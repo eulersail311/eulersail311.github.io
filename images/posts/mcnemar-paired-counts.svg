@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">边际通过率相同的两张配对表</title>
+  <desc id="desc">样本甲四格计数依次是 14、6、0、20，样本乙依次是 4、16、10、10。两份的新版通过率均为 50%，旧版均为 35%。</desc>
+  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
+    <text x="34" y="41" font-size="25" font-weight="700">同样多答对六题，不一致的方向可以不同</text>
+    <text x="34" y="71" font-size="16" fill="#455e71">两份各有 40 道完整配对题，边际通过率均为新版 50%、旧版 35%。</text>
+    <rect x="34" y="89" width="18" height="14" fill="#dce9f3" stroke="#90a5b5"/><text x="62" y="102" font-size="15">两版都对</text>
+    <rect x="210" y="89" width="18" height="14" fill="#0e7264"/><text x="238" y="102" font-size="15">仅新版对</text>
+    <rect x="387" y="89" width="18" height="14" fill="#a34a2e"/><text x="415" y="102" font-size="15">仅旧版对</text>
+    <rect x="564" y="89" width="18" height="14" fill="#e4e9ee" stroke="#9ba9b5"/><text x="592" y="102" font-size="15">两版都错</text>
+    <line x1="211.0" y1="121" x2="211.0" y2="256" stroke="#d9e1e8"/><text x="211.0" y="276" text-anchor="middle" font-size="15">0</text>
+    <line x1="365.0" y1="121" x2="365.0" y2="256" stroke="#d9e1e8"/><text x="365.0" y="276" text-anchor="middle" font-size="15">10</text>
+    <line x1="519.0" y1="121" x2="519.0" y2="256" stroke="#d9e1e8"/><text x="519.0" y="276" text-anchor="middle" font-size="15">20</text>
+    <line x1="673.0" y1="121" x2="673.0" y2="256" stroke="#d9e1e8"/><text x="673.0" y="276" text-anchor="middle" font-size="15">30</text>
+    <line x1="827.0" y1="121" x2="827.0" y2="256" stroke="#d9e1e8"/><text x="827.0" y="276" text-anchor="middle" font-size="15">40</text>
+    <text x="34" y="150" font-size="17" font-weight="700">样本甲</text><text x="34" y="171" font-size="15" fill="#455e71">6 对不一致</text>
+    <text x="34" y="222" font-size="17" font-weight="700">样本乙</text><text x="34" y="243" font-size="15" fill="#455e71">26 对不一致</text>
+    <rect x="211.0" y="132" width="215.6" height="40" fill="#dce9f3"/>
+    <text x="318.8" y="158" text-anchor="middle" font-size="17" font-weight="700">14</text>
+    <rect x="426.6" y="132" width="92.4" height="40" fill="#0e7264"/>
+    <text x="472.8" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">6</text>
+    <rect x="519.0" y="132" width="308.0" height="40" fill="#e4e9ee"/>
+    <text x="673.0" y="158" text-anchor="middle" font-size="17" font-weight="700">20</text>
+    <rect x="211.0" y="204" width="61.6" height="40" fill="#dce9f3"/>
+    <text x="241.8" y="230" text-anchor="middle" font-size="17" font-weight="700">4</text>
+    <rect x="272.6" y="204" width="246.4" height="40" fill="#0e7264"/>
+    <text x="395.8" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">16</text>
+    <rect x="519.0" y="204" width="154.0" height="40" fill="#a34a2e"/>
+    <text x="596.0" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">10</text>
+    <rect x="673.0" y="204" width="154.0" height="40" fill="#e4e9ee"/>
+    <text x="750.0" y="230" text-anchor="middle" font-size="17" font-weight="700">10</text>
+    <text x="515" y="303" text-anchor="middle" font-size="15" fill="#455e71">配对题数</text>
+    <text x="34" y="328" font-size="15" fill="#455e71">甲的「仅旧版对」为零，因此不占条形宽度。</text>
+  </g>
+</svg>

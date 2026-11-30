@@ -82,7 +82,14 @@
         if(n.labelKey!==key){n.labelKey=key;label.replaceChildren(...wrapTitle(caption,width,pixels).map((line,i)=>el('tspan',{x:0,dy:i?'1.35em':'0'},line)));}
         label.setAttribute('x','0');label.setAttribute('y','0');label.removeAttribute('transform');const b=label.getBBox(),w=b.width*scale,h=b.height*scale,d=p.r+9;
         const candidates=[{x:p.x+d,y:p.y-h/2},{x:p.x-d-w,y:p.y-h/2},{x:p.x-w/2,y:p.y-d-h},{x:p.x-w/2,y:p.y+d},{x:p.x+d,y:p.y-d-h},{x:p.x-d-w,y:p.y+d}];
-        if(isSelected)for(const y of[r.top+12,r.bottom-h-12])for(const x of[r.left+12,r.right-w-12])candidates.push({x,y});
+        if(isSelected){
+          const left=r.left+12,right=r.right-w-12;
+          const aligned=Math.max(left,Math.min(right,p.x-w/2));
+          for(const offset of [0,24,48])for(const x of [aligned,left,right]){
+            candidates.push({x,y:p.y-d-h-offset},{x,y:p.y+d+offset});
+          }
+          for(const y of [r.top+12,r.bottom-h-12])for(const x of [aligned,left,right])candidates.push({x,y});
+        }
         const place=candidates.find(a=>a.x>=r.left+6&&a.y>=r.top+6&&a.x+w<=r.right-6&&a.y+h<=r.bottom-6&&!occupied.some(o=>intersects({...a,w,h},o))&&!points.some(q=>q.id!==n.id&&intersects({...a,w,h},{x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2},4)));
         if(!place)continue;
         const dx=(place.x-p.x)/scale-b.x,dy=(place.y-p.y)/scale-b.y;label.setAttribute('transform',`translate(${dx} ${dy})`);label.style.opacity='1';occupied.push({...place,w,h});
