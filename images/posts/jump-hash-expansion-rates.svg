@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="rates-title rates-desc">
+  <title id="rates-title">从四桶扩容时发生主归属变化的比例</title>
+  <desc id="rates-desc">扩到五至十桶时，跳跃一致性哈希的理论迁移率逐步升高，取模随最大公约数变化。扩到八桶时，两种方法都是百分之五十。</desc>
+  <rect width="900" height="360" rx="18" fill="#f8fafb"/>
+  <g fill="#183343" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="43" font-size="25" font-weight="700">从四桶扩容时发生主归属变化的比例</text>
+    <text x="40" y="73" font-size="16">固定键编码与旧桶号 · 按理想均匀键空间计算</text>
+    <path d="M102 113H684 M102 152H684 M102 191H684 M102 230H684 M102 269H684" fill="none" stroke="#d4e2e7"/>
+    <path d="M102 113V269H684" fill="none" stroke="#718e9b"/>
+    <g font-size="16" text-anchor="end">
+      <text x="86" y="118">100%</text><text x="86" y="157">75%</text><text x="86" y="196">50%</text>
+      <text x="86" y="235">25%</text><text x="86" y="274">0%</text>
+    </g>
+    <path d="M138 237.8L240 217L342 202.143L444 191L546 182.333L648 175.4" fill="none" stroke="#126783" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M138 144.2L240 165L342 135.286L444 191L546 130.333L648 144.2" fill="none" stroke="#9e4f28" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round"/>
+    <g fill="#f8fafb" stroke="#9e4f28" stroke-width="2.5">
+      <rect x="132" y="138.2" width="12" height="12"/><rect x="234" y="159" width="12" height="12"/>
+      <rect x="336" y="129.286" width="12" height="12"/><rect x="438" y="185" width="12" height="12"/>
+      <rect x="540" y="124.333" width="12" height="12"/><rect x="642" y="138.2" width="12" height="12"/>
+    </g>
+    <g fill="#126783" stroke="#f8fafb" stroke-width="1.1">
+      <circle cx="138" cy="237.8" r="4.5"/><circle cx="240" cy="217" r="4.5"/><circle cx="342" cy="202.143" r="4.5"/>
+      <circle cx="444" cy="191" r="4.5"/><circle cx="546" cy="182.333" r="4.5"/><circle cx="648" cy="175.4" r="4.5"/>
+    </g>
+    <rect x="704" y="113" width="161" height="156" rx="12" fill="#e8f2f5"/>
+    <circle cx="722" cy="138" r="4.5" fill="#126783"/>
+    <text x="735" y="143" font-size="15" font-weight="700">跳跃一致性哈希</text>
+    <rect x="718" y="158" width="8" height="8" fill="none" stroke="#9e4f28" stroke-width="2"/>
+    <text x="735" y="167" font-size="15" font-weight="700">简单取模</text>
+    <path d="M716 184H850" stroke="#cbdfe5"/>
+    <text x="716" y="209" font-size="15">五桶 · 20% / 80%</text>
+    <text x="716" y="236" font-size="15">八桶 · 50% / 50%</text>
+    <g font-size="16" text-anchor="middle">
+      <text x="138" y="299">5</text><text x="240" y="299">6</text><text x="342" y="299">7</text>
+      <text x="444" y="299">8</text><text x="546" y="299">9</text><text x="648" y="299">10</text>
+      <text x="393" y="331" font-weight="600">扩容后的桶数</text>
+    </g>
+  </g>
+</svg>

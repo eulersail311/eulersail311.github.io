@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>半无限体对流脉冲 从阶跃叠加到埋点延迟峰 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="把有限时长的流体升温拆成两次对流阶跃，计算表面热流反转与内部延迟峰，并比较相同温度暴露量下的峰温差异。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="半无限体对流脉冲 从阶跃叠加到埋点延迟峰">
+<meta property="og:url" content="https://eulersail.com/esblog/86806.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="把有限时长的流体升温拆成两次对流阶跃，计算表面热流反转与内部延迟峰，并比较相同温度暴露量下的峰温差异。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T14:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T14:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="材料模型">
+<meta property="article:tag" content="导热">
+<meta property="article:tag" content="瞬态传热">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/86806.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '半无限体对流脉冲 从阶跃叠加到埋点延迟峰',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 22:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261201-2"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">半无限体对流脉冲 从阶跃叠加到埋点延迟峰</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T14:40:00.000Z" title="更新于 2026-12-01 22:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/">化学与材料</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="半无限体对流脉冲 从阶跃叠加到埋点延迟峰" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="materials"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="materials"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>MATERIALS NOTES</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>6</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>4</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>2</strong><small>组对照与手算表</small></span></div></div><p>把概念、模型计算与实测证据分开，阅读时留意条件、单位和比较口径。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>6 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#先说清楚被切换的是哪个量"><span>01</span><strong>先说清楚被切换的是哪个量</strong></a></li><li><a href="#一次升阶加上一次延迟降阶"><span>02</span><strong>一次升阶加上一次延迟降阶</strong></a></li><li><a href="#为什么深处的峰值会在关断之后"><span>03</span><strong>为什么深处的峰值会在关断之后</strong></a></li><li><a href="#用八百秒加热算出两支探头的延迟"><span>04</span><strong>用八百秒加热算出两支探头的延迟</strong></a></li><li><a href="#同样的温度暴露，能否压成一个数"><span>05</span><strong>同样的温度暴露，能否压成一个数</strong></a></li><li><a href="#扫描峰温时，保留原始时间与边界记录"><span>06</span><strong>扫描峰温时，保留原始时间与边界记录</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary><strong>图表索引</strong><span>4 项</span></summary><nav aria-label="本文图表索引"><ol><li><a href="#reading-visual-1"><span>表 1</span><small>所在章节「用八百秒加热算出两支探头的延迟」</small></a></li><li><a href="#reading-visual-2"><span>图 1</span><strong>同一次关断，表面和埋点的峰值时间不同</strong></a></li><li><a href="#reading-visual-3"><span>图 2</span><strong>表面已变凉，较深处的剖面仍能抬高</strong></a></li><li><a href="#reading-visual-4"><span>表 2</span><small>所在章节「同样的温度暴露，能否压成一个数」</small></a></li></ol></nav></details></section><p>热流体吹了八百秒，随后恢复原来的温度。贴在固体表面的温度探头已经开始下降，埋在内部的探头却可能继续上升。怎样用一个模型同时解释这两个读数？上一节<a href="/esblog/86695.html">半无限体对流阶跃</a>计算持续改变流体温度后的温度场。这一篇保留同一组材料参数，把有限时长的升温拆成先升后降的两次阶跃，计算各测点的峰温和滞后。</p>
+<span id="more"></span>
+
+<h2 id="先说清楚被切换的是哪个量"><a href="#先说清楚被切换的是哪个量" class="headerlink" title="先说清楚被切换的是哪个量"></a>先说清楚被切换的是哪个量</h2><p data-reading-numbers="true">令 x 从表面向固体内部增加，材料在 x≥<span class="reading-number">0</span> 内均匀，热导率 k、体积热容 Cᵥ、热扩散率 α=k/Cᵥ 均为常数。整块材料从 Tᵢ 开始，交换热量的表面足够宽，考察时段内也暂不考虑背面。流体在 t=<span class="reading-number">0</span> 从 Tᵢ 升到 Tᵢ+ΔT，保持 τ 秒，然后降回 Tᵢ。两次切换前后均采用同一个恒定换热系数 h。无内部热源、相变或辐射。</p>
+<p data-reading-numbers="true">以固体内部为热流正方向，表面热流密度 qᵢₙ=h[T∞(t)−T(<span class="reading-number">0</span>,t)]，单位 W/m²。给定的是流体温度 T∞(t)，表面温度由导热方程与边界共同确定。流体恢复原温后，若固体表面仍然较热，qᵢₙ 立即变成负值，表示流体开始从固体取走热量。如果实验中切换的是加热器功率或风扇转速，应先查清它们分别怎样改变实际的流体温度和 h。两项都变时，后面的平移相减一般无法直接沿用。</p>
+<p><a href="/esblog/86362.html">集总热容的周期热响应</a>也会遇到加热和冷却的切换，但那个模型只有单一均温状态。这里每个深度都可以有自己的温度历史。知道表面什么时候转入降温，有助于定位边界的变化，埋点的峰温则还要算内部扩散。</p>
+<h2 id="一次升阶加上一次延迟降阶"><a href="#一次升阶加上一次延迟降阶" class="headerlink" title="一次升阶加上一次延迟降阶"></a>一次升阶加上一次延迟降阶</h2><p data-reading-numbers="true">记 S(x,t) 为单位流体升温所带来的温度响应比例，采用上一篇对流阶跃解。定义 t≤<span class="reading-number">0</span> 时 S=<span class="reading-number">0</span>，表示该阶跃尚未生效。对 t&gt;<span class="reading-number">0</span>，设 η=x/[<span class="reading-number">2</span>√(αt)]、β=(h/k)√(αt)，则 S=erfc(η)−exp(<span class="reading-number">2</span>ηβ+β²)erfc(η+β)。它在表面从零起步，浅层与深层的爬升速度不同。</p>
+<p>由于方程线性，且系数和换热条件在切换前后保持相同，流体升温 ΔT 可以乘在单位响应前面。再施加幅值 −ΔT 的阶跃，并把它的计时原点移到 τ，就能让流体恢复原温。把两个归零的扰动相加，得到固体温度。</p>
+
+<div class="article-equation"><strong>公式 W1 · 两次阶跃的叠加</strong><p class="reading-math-inline">T(x,t) = Tᵢ + ΔT[S(x,t)−S(x,t−τ)]。</p><p data-reading-numbers="true">当 <span class="reading-number">0</span>＜t≤τ 时，第二项为零。t＞τ 时，两项都参与，较晚的阶跃使用经过的时间 t−τ。</p></div>
+
+
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[流体升温并保持一段时间] --&gt; B[用单位升阶乘温差]
+ A --&gt; C[在恢复原温的时刻加入负阶跃]
+ B --&gt; D[对相同深度叠加两个响应]
+ C --&gt; D
+ D --&gt; E[读取温度并用边界求表面热流]
+  </pre></div>
+
+<p data-reading-numbers="true">这个做法也可直接核对边界。对每个阶跃写 −kSₓ=h[<span class="reading-number">1</span>−S]，其中常数 <span class="reading-number">1</span> 只在对应时刻开启。相减以后，τ 秒后的两个常数正好抵消，留下 −k∂(T−Tᵢ)/∂x=−h(Tₛ−Tᵢ)。表面按当前温差散热，已有温度场则从切换前连续过渡。若在 τ 秒把全场重新设为初温，就会丢掉已经进入内部的热量。</p>
+<p data-reading-numbers="true">如果流体先升后分两段回落，也可以逐段处理。例如从 <span class="reading-quantity"><span class="reading-number">20</span> °C</span> 变到 <span class="reading-quantity"><span class="reading-number">40</span> °C</span>，再降到 <span class="reading-quantity"><span class="reading-number">35</span> °C</span>，最后回到 <span class="reading-quantity"><span class="reading-number">20</span> °C</span>，应分别记 <span class="reading-number">+20</span>、<span class="reading-number">−5</span>、<span class="reading-quantity"><span class="reading-number">−15</span> K</span> 三个变化量。每一项都从各自的切换时刻开始，并在后续时刻继续参与。输入记录如果是分段常数，应按每次跳变量乘 S。直接用各档的绝对温度加权，会把初温重复计入。</p>
+
+<details class="mechanism-check"><summary>自检 · 流体在 800 s 回到初温，是否把整个温度场清零？</summary><p>流体输入恢复原值。固体到这一刻已有温度分布，降阶的响应比例刚从零开始。由 W1，固体温度连续，热流密度却可因边界温差骤变而跳到另一个值。</p></details>
+
+
+<h2 id="为什么深处的峰值会在关断之后"><a href="#为什么深处的峰值会在关断之后" class="headerlink" title="为什么深处的峰值会在关断之后"></a>为什么深处的峰值会在关断之后</h2><p data-reading-numbers="true">先看固定深度的阶跃升温率。令 E=exp(<span class="reading-number">2</span>ηβ+β²)erfc(η+β)。当 t 变化时，ηβ=h x/(<span class="reading-number">2</span>k) 保持不变。对 S 求时间导数，两项的高斯导数合起来，得到下面的表达式。用它求峰值，可避开对相邻两个温度作数值差分带来的误差。</p>
+
+<div class="article-equation"><strong>公式 W2 · 阶跃斜率与脉冲峰值条件</strong><p>记 G(x,t)=∂S/∂t，则 G=[β exp(−η²)/√π−β²E]/t。</p><p>当 t＞τ，∂T/∂t=ΔT[G(x,t)−G(x,t−τ)]。斜率变号的候选点满足 G(x,t)=G(x,t−τ)。</p></div>
+
+
+<p data-reading-numbers="true">对固定 x&gt;<span class="reading-number">0</span>，热扩散的高斯因子让刚启动的 G(x,<span class="reading-number">0⁺</span>) 趋近零。刚关断时，前一阶跃在此深度依旧提供正升温率，反向阶跃的影响才从零起步，所以埋点在关断后还有一小段升温。长时间后两个阶跃都趋于相同值，差趋于零，升过的温度终会下降。这个解释针对扩散方程的响应尺度：短时间内深层变化很弱，模型里并无严格前沿。若把峰值延迟除以深度，也无法得到一个普适的传热速度。</p>
+<p data-reading-numbers="true">表面是特殊位置。由余误差函数的高斯积分，S(<span class="reading-number">0</span>,t) 可以写成对 <span class="reading-number">1</span>−exp(<span class="reading-number">−2</span>βv) 的正权平均，积分变量 v≥<span class="reading-number">0</span>。每项都是 β 的递增凹函数，而 β 正比于 √t，因此表面阶跃的升温率随时间递减。关断后，时间较短的反向阶跃带来的降温率更大。这个方波模型里的表温正好在关断时达到峰值，内部的峰则要逐个深度求。<a href="/esblog/86251.html">双节点热网络</a>中也能看到全体在散热而某处还在升温，只是这里由连续深度上的导热产生。</p>
+<h2 id="用八百秒加热算出两支探头的延迟"><a href="#用八百秒加热算出两支探头的延迟" class="headerlink" title="用八百秒加热算出两支探头的延迟"></a>用八百秒加热算出两支探头的延迟</h2><p data-reading-numbers="true">继续取 k=<span class="reading-quantity"><span class="reading-number">0.8</span> W/(m·K)</span>、Cᵥ=<span class="reading-number">1.6</span>×<span class="reading-quantity"><span class="reading-number">10⁶</span> J/(m³·K)</span>、α=<span class="reading-number">5</span>×<span class="reading-quantity"><span class="reading-number">10⁻⁷</span> m²/s</span>、h=<span class="reading-quantity"><span class="reading-number">20</span> W/(m²·K)</span>。材料初温 <span class="reading-quantity"><span class="reading-number">20</span> °C</span>，热流体为 <span class="reading-quantity"><span class="reading-number">40</span> °C</span>，τ=<span class="reading-quantity"><span class="reading-number">800</span> s</span>。在关断时，扩散尺度 √(ατ)=<span class="reading-quantity"><span class="reading-number">2</span> cm</span>，β=<span class="reading-number">0.5</span>。表面代入 S=<span class="reading-number">1</span>−exp(<span class="reading-number">0.25</span>)erfc(<span class="reading-number">0.5</span>)，得到约 <span class="reading-quantity"><span class="reading-number">27.686</span> °C</span>。<span class="reading-quantity"><span class="reading-number">2</span> cm</span> 深度的 η=<span class="reading-number">0.5</span>，代入 W1 得约 <span class="reading-quantity"><span class="reading-number">22.930</span> °C</span>。</p>
+<p data-reading-numbers="true">沿用同一个表面温度，关断前向内热流约为 <span class="reading-quantity"><span class="reading-number">246.3</span> W/m²</span>，刚关断后则为 <span class="reading-quantity"><span class="reading-number">−153.7</span> W/m²</span>。差值为 <span class="reading-quantity"><span class="reading-number">−400</span> W/m²</span>，正是换热系数乘流体温度的 <span class="reading-quantity"><span class="reading-number">20</span> K</span> 跳变。热流反向可立即发生，埋深 <span class="reading-quantity"><span class="reading-number">2</span> cm</span> 的温度却还没到峰。对这个深度的 W2，在 <span class="reading-quantity"><span class="reading-number">900</span> s</span> 为正、<span class="reading-quantity"><span class="reading-number">1000</span> s</span> 为负，继续缩小夹区间得到 t≈<span class="reading-quantity"><span class="reading-number">923.055</span> s</span>，代回 W1 得 <span class="reading-quantity"><span class="reading-number">23.190</span> °C</span>。此处的正负斜率分别约为 <span class="reading-number">+0.000747</span> 和 <span class="reading-quantity"><span class="reading-number">−0.001358</span> K/s</span>，给出了夹区间的独立数值检查。</p>
+<table id="reading-visual-1" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th>深度</th>
+<th>关断时温度</th>
+<th>峰值时刻</th>
+<th>关断后的等待</th>
+<th>峰温</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表面</td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">27.686</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">800.0</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">0.0</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">27.686</span> °C</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">1</span> cm</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">24.949</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">820.2</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">20.2</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">25.002</span> °C</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">2</span> cm</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">22.930</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">923.1</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">123.1</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">23.190</span> °C</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">3</span> cm</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">21.585</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">1153.7</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">353.7</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">22.116</span> °C</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">5</span> cm</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">20.347</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">1971.8</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">1171.8</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">21.112</span> °C</span></td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure" id="reading-visual-2" data-reading-visual="" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="表面和两处埋点的脉冲升温曲线，可横向滚动"><img class="no-lazy" src="/images/posts/thermal-robin-pulse-timing.svg" width="900" height="360" alt="表面约在800秒达到27.686摄氏度，2厘米和5厘米深处约在923.1和1971.8秒分别达到23.190与21.112摄氏度。"></div><figcaption><strong>同一次关断，表面和埋点的峰值时间不同</strong><p data-reading-numbers="true">竖虚线标记流体恢复到 <span class="reading-quantity"><span class="reading-number">20</span> °C</span> 的时刻，圆点标记由公式 W1 和 W2 求出的温度峰。</p><a href="/images/posts/thermal-robin-pulse-timing.svg">查看原图</a></figcaption></figure>
+<figure class="evidence-figure concept-figure" id="reading-visual-3" data-reading-visual="" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="关断前后固体各深度的温度剖面，可横向滚动"><img class="no-lazy" src="/images/posts/thermal-robin-pulse-depth.svg" width="900" height="360" alt="800秒到2000秒期间，表面温度从27.686摄氏度降到21.399摄氏度，5厘米深处则从20.347升到21.112摄氏度附近。"></div><figcaption><strong>表面已变凉，较深处的剖面仍能抬高</strong><p data-reading-numbers="true">每条曲线固定一个时刻。竖虚线是 <span class="reading-quantity"><span class="reading-number">5</span> cm</span> 测点，三个圆点用于对比同一位置温度如何变化。</p><a href="/images/posts/thermal-robin-pulse-depth.svg">查看原图</a></figcaption></figure>
+
+
+<p>还可把全体升温量换成单位面积的储热。用 Cᵥ 乘以温升沿深度的积分，单位是 J/m²。横截面之间的内部热流在积分后相互抵消，深处热流趋零，所以此储热量的变化率等于表面 qᵢₙ。关断后 qᵢₙ 为负，整体已经在退热。若埋点附近的温度曲率仍为正，局部热量净流入，埋点就仍可升温。两条记录分别检查整体和局部的能量账本。</p>
+
+<details class="mechanism-check"><summary>自检 · 在 800 s 关断时，哪个读数适合当作 5 cm 深处的最高温度？</summary><p data-reading-numbers="true">该深度当时只有约 <span class="reading-quantity"><span class="reading-number">20.347</span> °C</span>，继续求 W2 的斜率过零点才得到约 <span class="reading-quantity"><span class="reading-number">21.112</span> °C</span>。关断时间适合对齐输入的切换，内部峰值需要延长观测窗口。</p></details>
+
+
+<h2 id="同样的温度暴露，能否压成一个数"><a href="#同样的温度暴露，能否压成一个数" class="headerlink" title="同样的温度暴露，能否压成一个数"></a>同样的温度暴露，能否压成一个数</h2><p data-reading-numbers="true">用一组同样初温、同样 h 的对照。把流体提高 <span class="reading-quantity"><span class="reading-number">20</span> K</span> 并保持 <span class="reading-quantity"><span class="reading-number">400</span> s</span>，或提高 <span class="reading-quantity"><span class="reading-number">10</span> K</span> 保持 <span class="reading-quantity"><span class="reading-number">800</span> s</span>，两者的流体温升对时间的积分都是 <span class="reading-quantity"><span class="reading-number">8000</span> K</span>·s。它衡量输入的温度暴露量。实际传入的热量还取决于 h 与随时间变化的表面温度，需要另行对热流积分。</p>
+<table id="reading-visual-4" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th>流体升温与持续时间</th>
+<th>表面峰温</th>
+<th>2 cm 峰温与时刻</th>
+<th>5 cm 峰温与时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">20</span> K</span>，<span class="reading-quantity"><span class="reading-number">400</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">26.015</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">21.764</span> °C</span>，<span class="reading-quantity"><span class="reading-number">569.0</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">20.561</span> °C</span>，<span class="reading-quantity"><span class="reading-number">1723.3</span> s</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">10</span> K</span>，<span class="reading-quantity"><span class="reading-number">800</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">23.843</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">21.595</span> °C</span>，<span class="reading-quantity"><span class="reading-number">923.1</span> s</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">20.556</span> °C</span>，<span class="reading-quantity"><span class="reading-number">1971.8</span> s</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">这里只改变正幅值时，W2 中的整体乘数不会移动导数过零点，所以第二行直接将 <span class="reading-quantity"><span class="reading-number">800</span> s</span> 算例的温升减半，时刻沿用原值。改变宽度则改变两阶跃的相对时间。这个对照里，<span class="reading-quantity"><span class="reading-number">5</span> cm</span> 处的峰温相差很小，峰值时间却还差约 <span class="reading-quantity"><span class="reading-number">248.5</span> s</span>。输入积分相同可作为比较起点，检查峰温和滞后仍要保留脉冲的形状。</p>
+
+<details class="mechanism-check"><summary>自检 · 把 800 s 脉冲的升温量缩成一半，峰温时刻会向前移动吗？</summary><p>在这个恒参数线性模型里，只改正幅值会成比例地缩放温升。斜率变号的位置保持不变。若同时缩短脉冲，W2 中的 t−τ 会改变，此时需要重新求峰。</p></details>
+
+
+<h2 id="扫描峰温时，保留原始时间与边界记录"><a href="#扫描峰温时，保留原始时间与边界记录" class="headerlink" title="扫描峰温时，保留原始时间与边界记录"></a>扫描峰温时，保留原始时间与边界记录</h2><p data-reading-numbers="true">先对固体各位置输出完整温度序列，再选峰值。用离散时间点找局部峰时，应在上升和下降之间细化采样，核对求得的斜率过零点。对窄脉冲和很久以后的时刻，两项 S 可能都接近 <span class="reading-number">1</span>，直接相减会损失相对精度。可以改写成在 max(<span class="reading-number">0</span>,t−τ) 至 t 之间对 G 积分，避免用两个接近的阶跃值相减。计算 E 时用缩放余误差函数可减少中间量溢出。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[同步记录流体温度与换热工况] --&gt; B[按记录时间定位升阶和降阶]
+ B --&gt; C[对每个测点计算关断后的温度]
+ C --&gt; D[围住斜率变号的峰值区间]
+ D --&gt; E[对照表面热流与深层峰温]
+ E --&gt; F[换一个脉冲宽度复核]
+  </pre></div>
+
+<p data-reading-numbers="true">若任务是判断有没有短暂超出给定温度，峰值和超温时段都要记。把 <span class="reading-quantity"><span class="reading-number">22</span> °C</span> 取为这组算例的比较线，<span class="reading-quantity"><span class="reading-number">2</span> cm</span> 测点在约 <span class="reading-quantity"><span class="reading-number">550.8</span> s</span> 越过它，关断后到约 <span class="reading-quantity"><span class="reading-number">1722.6</span> s</span> 才降回去。<span class="reading-quantity"><span class="reading-number">5</span> cm</span> 测点的峰值低于这条线。在两个位置分别求交点，可以分辨同一输入对观测窗口的不同要求。</p>
+<p>测量端还应核对探头自身的响应与埋深。即使两支探头在同一个位置，粘接、采样和响应时间不同也可能记录到不同的峰。验证时先记录表面和流体，再用一支位置已知的内部探头检查峰在什么时候出现。如果为了看深层峰而延长记录，扩散到真实背面的影响也要纳入检查。材料有分层、接触热阻或背面换热时，可参照<a href="/esblog/86584.html">双层壁周期导热</a>梳理界面和背面条件，再为有限厚度建立相应的瞬态模型。</p>
+<p>线性边界历史的叠加可对照 <a target="_blank" rel="noopener" href="https://nvlpubs.nist.gov/nistpubs/jres/126/jres.126.030.pdf#page=20">NIST 的 Duhamel 定理说明 §2.2.1.3</a>，半无限体单次对流阶跃的解析式参照 <a target="_blank" rel="noopener" href="https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTT_Chapters4-10_Solutions-v1.07.pdf#page=99">Lienhard 教材作者题解 5.62</a>。图表均由文中合成参数计算。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/86806.html">https://eulersail.com/esblog/86806.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%9D%90%E6%96%99%E6%A8%A1%E5%9E%8B/">材料模型</a><a class="post-meta__tags" href="/tags/%E5%AF%BC%E7%83%AD/">导热</a><a class="post-meta__tags" href="/tags/%E7%9E%AC%E6%80%81%E4%BC%A0%E7%83%AD/">瞬态传热</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/66924.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>Friedman 检验 从区组内秩到并列修正</strong></a><a class="post-adjacent-card" href="/esblog/67132.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>跳跃一致性哈希 从单调扩容到稳定桶号</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;86695.html"><time datetime="2026-12-01">2026-12-01</time><strong>半无限体对流阶跃 从流体骤冷到表面温度响应</strong></a></li><li><a href="&#x2F;esblog&#x2F;85750.html"><time datetime="2026-10-31">2026-10-31</time><strong>稳态导热 从串联热阻到界面温度</strong></a></li><li><a href="&#x2F;esblog&#x2F;85861.html"><time datetime="2026-11-01">2026-11-01</time><strong>集总热容 从冷却时间常数到 Biot 数</strong></a></li><li><a href="&#x2F;esblog&#x2F;86473.html"><time datetime="2026-11-27">2026-11-27</time><strong>半无限体周期导热 从热穿透深度到测温滞后</strong></a></li><li><a href="&#x2F;esblog&#x2F;86584.html"><time datetime="2026-11-30">2026-11-30</time><strong>双层壁周期导热 从层间连续到温度—热流矩阵</strong></a></li><li><a href="&#x2F;esblog&#x2F;85526.html"><time datetime="2026-10-22">2026-10-22</time><strong>Fick 扩散 从浓度梯度到长度与时间尺度</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E8%A2%AB%E5%88%87%E6%8D%A2%E7%9A%84%E6%98%AF%E5%93%AA%E4%B8%AA%E9%87%8F"><span class="toc-text">先说清楚被切换的是哪个量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%AC%A1%E5%8D%87%E9%98%B6%E5%8A%A0%E4%B8%8A%E4%B8%80%E6%AC%A1%E5%BB%B6%E8%BF%9F%E9%99%8D%E9%98%B6"><span class="toc-text">一次升阶加上一次延迟降阶</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B7%B1%E5%A4%84%E7%9A%84%E5%B3%B0%E5%80%BC%E4%BC%9A%E5%9C%A8%E5%85%B3%E6%96%AD%E4%B9%8B%E5%90%8E"><span class="toc-text">为什么深处的峰值会在关断之后</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%85%AB%E7%99%BE%E7%A7%92%E5%8A%A0%E7%83%AD%E7%AE%97%E5%87%BA%E4%B8%A4%E6%94%AF%E6%8E%A2%E5%A4%B4%E7%9A%84%E5%BB%B6%E8%BF%9F"><span class="toc-text">用八百秒加热算出两支探头的延迟</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E6%A0%B7%E7%9A%84%E6%B8%A9%E5%BA%A6%E6%9A%B4%E9%9C%B2%EF%BC%8C%E8%83%BD%E5%90%A6%E5%8E%8B%E6%88%90%E4%B8%80%E4%B8%AA%E6%95%B0"><span class="toc-text">同样的温度暴露，能否压成一个数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%AB%E6%8F%8F%E5%B3%B0%E6%B8%A9%E6%97%B6%EF%BC%8C%E4%BF%9D%E7%95%99%E5%8E%9F%E5%A7%8B%E6%97%B6%E9%97%B4%E4%B8%8E%E8%BE%B9%E7%95%8C%E8%AE%B0%E5%BD%95"><span class="toc-text">扫描峰温时，保留原始时间与边界记录</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66924.html" title="Friedman 检验 从区组内秩到并列修正">Friedman 检验 从区组内秩到并列修正</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86806.html" title="半无限体对流脉冲 从阶跃叠加到埋点延迟峰">半无限体对流脉冲 从阶跃叠加到埋点延迟峰</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67132.html" title="跳跃一致性哈希 从单调扩容到稳定桶号">跳跃一致性哈希 从单调扩容到稳定桶号</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

@@ -3070,19 +3070,35 @@
   #post .reading-article .reading-overview > p { font-size: 0.95em; line-height: 1.8; opacity: 1; }
 }
 #post .reading-article .reading-overview > p { color: var(--sail-reading-ink); opacity: 1; }
-#post .reading-article .reading-static-chapters { margin-top: 1em; border-top: 1px solid var(--article-rule); }
+#post .reading-article :is(.reading-static-chapters, .reading-visual-index) { margin-top: 1em; border-top: 1px solid var(--article-rule); }
 #post .reading-article .reading-static-chapters[hidden] { display: none; }
-#post .reading-article .reading-static-chapters > summary {
+#post .reading-article :is(.reading-static-chapters, .reading-visual-index) > summary {
   min-height: 44px;
   padding: 12px 0 4px;
   color: var(--article-accent);
   cursor: pointer;
   line-height: 1.7;
 }
-#post .reading-article .reading-static-chapters > summary > span { margin-inline-start: .8em; color: var(--sail-reading-ink); font-size: .9em; }
-#post .reading-article .reading-static-chapters ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
-#post .reading-article .reading-static-chapters li { min-width: 0; margin: 0; }
-#post .reading-article :is(.reading-static-chapters a, .reading-static-chapters summary):focus-visible { outline: 2px solid var(--article-accent); outline-offset: 3px; }
+#post .reading-article :is(.reading-static-chapters, .reading-visual-index) > summary > span { margin-inline-start: .8em; color: var(--sail-reading-ink); font-size: .9em; }
+#post .reading-article :is(.reading-static-chapters, .reading-visual-index) ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
+#post .reading-article :is(.reading-static-chapters, .reading-visual-index) li { min-width: 0; margin: 0; }
+#post .reading-article :is(.reading-static-chapters, .reading-visual-index) :is(a, summary):focus-visible { outline: 2px solid var(--article-accent); outline-offset: 3px; }
+
+@media screen {
+  #post .reading-article .reading-visual-index nav {
+    max-block-size: min(55vh, 30rem);
+    overflow: auto;
+    padding: 5px;
+    margin-inline: -5px;
+  }
+  #post .reading-article .reading-visual-index ol { margin: 0; }
+  #post .reading-article .reading-visual-index small { font-size: inherit; }
+  #post .reading-article [data-reading-visual] { scroll-margin-block-start: 88px; }
+  #post .reading-article [data-reading-visual]:target {
+    outline: 2px solid var(--article-accent);
+    outline-offset: -2px;
+  }
+}
 
 #post #article-container.reading-article > h2 { padding: 0.5em 0.65em 0.6em; border-bottom-width: 2px; border-radius: 8px 8px 0 0; background: linear-gradient(90deg, var(--article-soft), transparent 85%); text-wrap: pretty; }
 #post #article-container.reading-article[data-reading-tone='music'] > h2 { padding-left: 0; background: none; font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif; letter-spacing: 0.03em; }
@@ -3130,7 +3146,7 @@
 #article-container .algorithm-exercises > summary { min-height: 44px; color: var(--sail-accent); font-weight: 700; line-height: 1.8; cursor: pointer; }
 #article-container .algorithm-exercises > summary:focus-visible { outline: 2px solid var(--sail-accent); outline-offset: 3px; }
 @media (max-width: 600px) {
-  #post .reading-article .reading-static-chapters ol,
+  #post .reading-article :is(.reading-static-chapters, .reading-visual-index) ol,
   #post .reading-article .algorithm-topic-pager { grid-template-columns: 1fr; }
   #post #article-container.reading-article > h2 { padding-left: 0.45em; padding-right: 0.2em; }
   #post #article-container.reading-article[data-reading-tone='music'] > h2 { padding-left: 0; }
@@ -3234,7 +3250,7 @@
 #post #article-container.reading-article > h2:target { border-bottom-color: var(--article-accent); }
 #post #article-container.reading-article > h3:target { border-left-color: var(--article-accent); }
 #post .reading-article .reading-font-status { color: var(--article-accent); }
-#post #article-container.reading-article :is(.reading-static-chapters, .reading-chapter-list) a {
+#post #article-container.reading-article :is(.reading-static-chapters, .reading-chapter-list, .reading-visual-index) a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
@@ -3249,7 +3265,7 @@
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-#post .reading-article :is(.reading-static-chapters, .reading-chapter-list) a > span {
+#post .reading-article :is(.reading-static-chapters, .reading-chapter-list, .reading-visual-index) a > span {
   display: grid;
   min-inline-size: 2.2em;
   min-block-size: 2em;
@@ -3262,13 +3278,13 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-#post .reading-article :is(.reading-static-chapters, .reading-chapter-list) a > strong {
+#post .reading-article :is(.reading-static-chapters, .reading-chapter-list, .reading-visual-index) a > strong {
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
   line-height: inherit;
 }
-#post #article-container.reading-article :is(.reading-static-chapters, .reading-chapter-list) a:is(:hover, :focus-visible, [aria-current='location']),
+#post #article-container.reading-article :is(.reading-static-chapters, .reading-chapter-list, .reading-visual-index) a:is(:hover, :focus-visible, [aria-current='location']),
 #post .reading-article .reading-font-controls button:is(:hover, :focus-visible):not(:disabled),
 #post .reading-article .reading-chapters-toggle:is(:hover, :focus-visible) {
   color: var(--article-accent);

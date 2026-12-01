@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>跳跃一致性哈希 从单调扩容到稳定桶号 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="手算跳跃一致性哈希的下一次迁移，比较扩容的归属变化、有限键集的分布和任意下线的边界，并给出可校验的整数实现。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="跳跃一致性哈希 从单调扩容到稳定桶号">
+<meta property="og:url" content="https://eulersail.com/esblog/67132.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="手算跳跃一致性哈希的下一次迁移，比较扩容的归属变化、有限键集的分布和任意下线的边界，并给出可校验的整数实现。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T14:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T14:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="数据结构">
+<meta property="article:tag" content="服务可靠性">
+<meta property="article:tag" content="缓存">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67132.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '跳跃一致性哈希 从单调扩容到稳定桶号',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 22:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261201-2"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">跳跃一致性哈希 从单调扩容到稳定桶号</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T14:40:00.000Z" title="更新于 2026-12-01 22:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/">计算机基础</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.1k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="跳跃一致性哈希 从单调扩容到稳定桶号" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="systems"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="systems"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>SYSTEMS NOTES</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>6</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="code"><i class="fas fa-code" aria-hidden="true"></i><span><strong>1</strong><small>段代码示例</small></span></div><div class="reading-overview-metric" data-metric-kind="visuals"><i class="fas fa-chart-bar" aria-hidden="true"></i><span><strong>6</strong><small>组图片与图表</small></span></div></div><p>从一个具体请求或状态变化出发，追踪数据流与方法成立的条件。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>6 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#把扩容写成一列相邻的判断"><span>01</span><strong>把扩容写成一列相邻的判断</strong></a></li><li><a href="#一次抽样找到下一个跳点"><span>02</span><strong>一次抽样找到下一个跳点</strong></a></li><li><a href="#用十二个种子核对每一步迁移"><span>03</span><strong>用十二个种子核对每一步迁移</strong></a></li><li><a href="#用整数实现固定跨端行为"><span>04</span><strong>用整数实现固定跨端行为</strong></a></li><li><a href="#把桶号和物理机器分开"><span>05</span><strong>把桶号和物理机器分开</strong></a></li><li><a href="#发布前对同一批键做两次计算"><span>06</span><strong>发布前对同一批键做两次计算</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary><strong>图表索引</strong><span>4 项</span></summary><nav aria-label="本文图表索引"><ol><li><a href="#reading-visual-1"><span>表 1</span><small>所在章节「把扩容写成一列相邻的判断」</small></a></li><li><a href="#reading-visual-2"><span>图 1</span><strong>同一键的跳点固定，桶数决定最后一次有效跳跃</strong></a></li><li><a href="#reading-visual-3"><span>表 2</span><small>所在章节「用十二个种子核对每一步迁移」</small></a></li><li><a href="#reading-visual-4"><span>图 2</span><strong>四桶扩到八桶时，两种规则的理论迁移率相同</strong></a></li></ol></nav></details></section><p>有一个存储服务把对象划给四个逻辑分片。它准备增开两个分片，又希望已存在的四个分片之间尽量少搬数据。上篇<a href="/esblog/67021.html">一致性哈希</a>用环和逐键排名解释了这个目标。这次换一个条件：分片编号总是从零连续排到末尾，容量变化只延长或缩短这个编号范围。每个客户端拿到同一份分片数，就能单独算出一个键的逻辑归属。</p>
+<p>跳跃一致性哈希把每个键的归属表示为一系列跳跃位置。沿着扩容的尺度，只需计算下一个会改变归属的桶号。下面用十二个可手算的键看清每次跳跃，再回答一个上线时经常被遗漏的问题：如果中间一台物理机器坏了，能否直接在编号表里把它划掉？</p>
+<span id="more"></span>
+
+<h2 id="把扩容写成一列相邻的判断"><a href="#把扩容写成一列相邻的判断" class="headerlink" title="把扩容写成一列相邻的判断"></a>把扩容写成一列相邻的判断</h2><p data-reading-numbers="true">设桶数为 n，合法桶号是 <span class="reading-number">0</span> 到 n−1。每个键先得到一个固定的 <span class="reading-number">64</span> 位无符号整数作为种子。桶数为一时，所有键都在桶 <span class="reading-number">0</span>。再加入编号 n 的桶时，令每个键以 <span class="reading-number">1</span>/(n+1) 的概率跳到这个新桶，其余键留在上一步的归属。这里的概率描述理想均匀抽样模型。对固定种子，实际计算从同一初态开始，结果可重复。</p>
+<p data-reading-numbers="true">归纳一下就能同时看到均衡和迁移约束。扩容前某个旧桶占全部键空间的 <span class="reading-number">1</span>/n，下一步有 n/(n+1) 留下来。相乘后仍占 <span class="reading-number">1</span>/(n+1)。新桶接走的部分也是 <span class="reading-number">1</span>/(n+1)。每个已改变归属的键只能指向新增桶。如果旧机器之间还交换了一批键，这批搬运对填充新桶没有贡献。这里只计算单主归属，实际复制字节、流量与冷热分布要另算。</p>
+<table id="reading-visual-1" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th>桶数变更</th>
+<th align="right">应留在原桶的键空间比例</th>
+<th align="right">应在新增桶的比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-number">1</span> → <span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1/2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1/2</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">3</span> → <span class="reading-number">4</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3/4</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1/4</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">4</span> → <span class="reading-number">6</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4/6</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2/6</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">4</span> → <span class="reading-number">8</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4/8</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4/8</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">如果从四桶一次扩到六桶，留下来的比例也可以分两步算：先乘 <span class="reading-number">4/5</span>，再乘 <span class="reading-number">5/6</span>，结果是 <span class="reading-number">4/6</span>。理由是归属编号只会上升，一旦跳出原桶，就没有再跳回来的可能。直接用新桶数计算目标清单，可以省去在中间拓扑里重复准备同一键。若必须逐批扩容，各批的运维负荷仍要按实际发生的搬迁统计。</p>
+<h2 id="一次抽样找到下一个跳点"><a href="#一次抽样找到下一个跳点" class="headerlink" title="一次抽样找到下一个跳点"></a>一次抽样找到下一个跳点</h2><p data-reading-numbers="true">从当前桶 b 开始，至少要有 b+1 个桶才装得下它。设 J 是下一次跳到的桶号。在有 i 个桶时仍停在 b，等价于下一次跳点 J 至少是 i。对 i≥b+1，将从 b+1 桶到 i 桶的停留概率连乘，中间因子相消，得到 (b+1)/i。取在 (<span class="reading-number">0</span>,<span class="reading-number">1</span>] 均匀抽取的 R，事件 R≤(b+1)/i 有同样的概率。因此可以直接取满足不等式的最大整数 i，得到 J=⌊(b+1)/R⌋。推导采用连续均匀模型，代码用有限的伪随机整数近似该抽样。原论文用这个转换从逐桶判断改为逐跳计算。<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1406.2294#page=4">Lamping 与 Veach，2014，算法说明</a></p>
+
+<div class="article-equation"><strong>公式 J1 · 跳跃发生在新桶刚可用时</strong><p>Pr(J ≥ i) = (b+1)/i，且 J = ⌊(b+1)/R⌋。若 J ≥ n，当前可用桶里还没有这个跳点，保留 b。</p></div>
+
+
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart LR
+  A[种子与桶数] --&gt; B[当前桶从零开始]
+  B --&gt; C[抽取下一跳位置 J]
+  C --&gt; D{J 小于桶数吗}
+  D --&gt;|是| E[迁到 J]
+  E --&gt; C
+  D --&gt;|否| F[返回当前桶]
+  </pre></div>
+
+<p data-reading-numbers="true">例如，固定种子 <span class="reading-number">6</span>，以后面代码里的整数规则计算，跳点依次是 <span class="reading-number">1</span>、<span class="reading-number">2</span>、<span class="reading-number">5</span>、<span class="reading-number">8</span>。四桶和五桶的末尾还到不了桶 <span class="reading-number">5</span>，结果均为 <span class="reading-number">2</span>。只有当桶数达到六时，编号 5 才成为合法选择。如果把 <code class="reading-math-inline">J ≤ n</code> 当作循环条件，五桶会返回越界的桶 <span class="reading-number">5</span>。手算时可以给桶数和桶号分别写列名，以免把 <span class="reading-number">0</span> 起始与 <span class="reading-number">1</span> 起始混在一起。</p>
+
+<figure class="evidence-figure concept-figure" id="reading-visual-2" data-reading-visual="" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="键六在不同桶数下的阶梯归属，可横向滚动"><img class="no-lazy" src="/images/posts/jump-hash-key-staircase.svg" width="900" height="360" loading="lazy" alt="键6从桶0开始，桶数达到2、3、6和9时依次跳到桶1、2、5和8。四桶和五桶的结果都是2。"></div><figcaption><strong>同一键的跳点固定，桶数决定最后一次有效跳跃</strong><p data-reading-numbers="true">曲线旁的数字是所选桶号，底行数字是可用桶数。五桶扩到六桶时，键 <span class="reading-number">6</span> 才能跳到刚出现的桶 <span class="reading-number">5</span>。</p><a href="/images/posts/jump-hash-key-staircase.svg">查看原图</a></figcaption></figure>
+<details class="mechanism-check"><summary>自检 · 键 6 的下一跳是 8，八桶时要不要迁到它？</summary><p data-reading-numbers="true">八桶只有编号 0 到 <span class="reading-number">7</span>。仍留在桶 <span class="reading-number">5</span>，到九桶时才迁到桶 <span class="reading-number">8</span>。</p></details>
+
+
+<h2 id="用十二个种子核对每一步迁移"><a href="#用十二个种子核对每一步迁移" class="headerlink" title="用十二个种子核对每一步迁移"></a>用十二个种子核对每一步迁移</h2><p data-reading-numbers="true">下面直接取整数 <span class="reading-number">0</span> 到 <span class="reading-number">11</span> 作为种子，方便逐个复算。变更比较的是同一批键，横向从三桶走到六桶。四桶增加到五桶时，键 <span class="reading-number">5</span> 与 <span class="reading-number">8</span> 从两个不同的旧桶跳到新桶 <span class="reading-number">4</span>。五桶增加到六桶时，键 <span class="reading-number">6</span>、<span class="reading-number">10</span>、<span class="reading-number">11</span> 都从桶 <span class="reading-number">2</span> 去往新桶 <span class="reading-number">5</span>。只看本例，桶 <span class="reading-number">2</span> 在三桶时已有五个键，远高于理想均值四个键。十二个种子是演示用的相邻整数，不能据此评价真实键空间的均衡程度。</p>
+<table id="reading-visual-3" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th align="right">种子</th>
+<th align="right">3 桶</th>
+<th align="right">4 桶</th>
+<th align="right">5 桶</th>
+<th align="right">6 桶</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right" data-reading-numbers="true"><span class="reading-number">0</span>、<span class="reading-number">1</span>、<span class="reading-number">7</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">5</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4</span></td>
+</tr>
+<tr>
+<td align="right" data-reading-numbers="true"><span class="reading-number">6</span>、<span class="reading-number">10</span>、<span class="reading-number">11</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">5</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">8</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">9</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">直接比较三桶和六桶，有七个键改变主归属，本例的比例是 <span class="reading-number">7/12</span>。模型预测的 <span class="reading-number">1</span><span class="reading-number">−3/6</span> 是键空间比例，它不约束这十二个键恰好搬六个。固定的业务键也会有类似差别。可以用<a href="/esblog/65705.html">流式均值与方差</a>在抽样期间累计大小或耗时，但仍需要单独看访问最密集的键和容量最紧张的分片。</p>
+<p data-reading-numbers="true">如果换成简单取模，对同一段连续的整数，比较旧桶数 m 和新桶数 n（n≥m）。在长度为最小公倍数的完整周期里，保留旧编号 0 到 m−1 的相等余数各出现一次，因此不变比例是 gcd(m,n)/n。四桶扩到八桶时，取模也只移走一半，而且变更的键都进入新增桶。四桶扩到五桶，由于 <span class="reading-number">4</span> 和 <span class="reading-number">5</span> 互质，取模只保留 <span class="reading-number">1/5</span>，剩余 <span class="reading-number">4/5</span> 改归属。性能评估至少挑一个倍数扩容和一个非倍数扩容来比，才看得出拓扑变化不同带来的差别。</p>
+
+<figure class="evidence-figure concept-figure" id="reading-visual-4" data-reading-visual="" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="从四桶扩容的理论迁移率对比，可横向滚动"><img class="no-lazy" src="/images/posts/jump-hash-expansion-rates.svg" width="900" height="360" loading="lazy" alt="从四桶扩到五桶时，取模理论变更80%，跳跃哈希20%；扩到八桶时，两者均为50%。"></div><figcaption><strong>四桶扩到八桶时，两种规则的理论迁移率相同</strong><p>从四桶扩至其他规模时，相邻圆点或方块对应不同版本，连接线只用于对照趋势。概率依据完整周期和均匀键空间模型。</p><a href="/images/posts/jump-hash-expansion-rates.svg">查看原图</a></figcaption></figure>
+<details class="mechanism-check"><summary>自检 · 从四桶扩到十二桶，两种方法的理论变更率相同吗？</summary><p data-reading-numbers="true">是。<span class="reading-number">12</span> 是 <span class="reading-number">4</span> 的倍数，gcd(<span class="reading-number">4</span>,<span class="reading-number">12</span>)=<span class="reading-number">4</span>。两种方法都保留原归属的 <span class="reading-number">1/3</span>，另有 <span class="reading-number">2/3</span> 去新增桶。</p></details>
+
+
+<h2 id="用整数实现固定跨端行为"><a href="#用整数实现固定跨端行为" class="headerlink" title="用整数实现固定跨端行为"></a>用整数实现固定跨端行为</h2><p data-reading-numbers="true">原论文用 <span class="reading-number">64</span> 位线性同余状态产生高位随机数，取 u=(state 右移 <span class="reading-number">33</span> 位)<span class="reading-number">+1</span>，构造 R=u/<span class="reading-number">2³¹</span>。这里用同样的状态推进，把 J 的计算写成无符号整数乘除。输入桶数限定为正的 <span class="reading-number">32</span> 位有符号整数，循环内 b+1≤n，故乘 <span class="reading-number">2³¹</span> 不会超出无符号 <span class="reading-number">64</span> 位范围。分母介于 <span class="reading-number">1</span> 与 <span class="reading-number">2³¹</span> 之间，下一跳必比 b 大。若 n=<span class="reading-number">1</span>，第一跳一定达不到有效范围，返回 <span class="reading-number">0</span>。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;cstdint&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdexcept&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="function">std::<span class="type">int32_t</span> <span class="title">jump_bucket</span><span class="params">(std::<span class="type">uint64_t</span> state, std::<span class="type">int32_t</span> buckets)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span> (buckets &lt;= <span class="number">0</span>) {</span><br><span class="line">        <span class="keyword">throw</span> std::<span class="built_in">invalid_argument</span>(<span class="string">"buckets must be positive"</span>);</span><br><span class="line">    }</span><br><span class="line">    <span class="type">const</span> <span class="keyword">auto</span> limit = <span class="built_in">static_cast</span>&lt;std::<span class="type">uint64_t</span>&gt;(buckets);</span><br><span class="line">    std::<span class="type">uint64_t</span> bucket = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> (<span class="literal">true</span>) {</span><br><span class="line">        state = state * std::<span class="type">uint64_t</span>{<span class="number">2862933555777941757</span>} + <span class="number">1</span>;</span><br><span class="line">        <span class="type">const</span> std::<span class="type">uint64_t</span> divisor = (state &gt;&gt; <span class="number">33</span>) + <span class="number">1</span>;</span><br><span class="line">        <span class="type">const</span> std::<span class="type">uint64_t</span> next = ((bucket + <span class="number">1</span>) &lt;&lt; <span class="number">31</span>) / divisor;</span><br><span class="line">        <span class="keyword">if</span> (next &gt;= limit) {</span><br><span class="line">            <span class="keyword">return</span> <span class="built_in">static_cast</span>&lt;std::<span class="type">int32_t</span>&gt;(bucket);</span><br><span class="line">        }</span><br><span class="line">        bucket = next;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p data-reading-numbers="true">这份实现按整数商向下取整。论文实现先算浮点比例再截断，两种取整路径可能在大桶号的边界给出不同结果。若已有线上实现，应把键的字节编码、种子生成、溢出位宽和取整方式订进版本契约，再用共同的测试向量验证。<span class="reading-number">64</span> 位种子不能在只提供 <span class="reading-number">53</span> 位整数精度的浮点类型里无损保存。这里的常数和种子推进只用于分桶，无法替代用于防恶意碰撞的散列机制。</p>
+<p data-reading-numbers="true">按每桶都判断一次的直接模型，耗时随 n 线性增长。跳跃版只处理真正出现的新桶。理想模型里，加入编号 j 时被选中的概率为 <span class="reading-number">1</span>/(j+1)，把各次跳跃的指示变量相加再取期望。包含用于终止的那次抽样，期望次数为调和数 Hₙ，约随 ln n 增长。即使有一千桶，期望也只有约 <span class="reading-quantity"><span class="reading-number">7.49</span> 次</span>。对某个固定种子，极端情况下每次只跳一格，不能把期望次数写成每个键的硬上限。</p>
+<h2 id="把桶号和物理机器分开"><a href="#把桶号和物理机器分开" class="headerlink" title="把桶号和物理机器分开"></a>把桶号和物理机器分开</h2><p data-reading-numbers="true">设逻辑桶 <span class="reading-number">0</span>、<span class="reading-number">1</span>、<span class="reading-number">2</span>、<span class="reading-number">3</span> 的主机分别是 A、B、C、D。B 下线后，如果直接把 C、D 左移成桶 <span class="reading-number">1</span>、<span class="reading-number">2</span>，同时把桶数改为 <span class="reading-number">3</span>，许多原来在 C 的键计算结果仍是桶 <span class="reading-number">2</span>，却会被发送给 D。这些键在数字上没有变化，在物理上却发生了错配。原桶 <span class="reading-number">3</span> 的键会另行回落到早期成立的某个桶，也不能保证目标就是持有最新副本的主机。</p>
+<p data-reading-numbers="true">可以保留桶 <span class="reading-number">1</span> 这一逻辑身份，在独立的放置表里切换到可用的副本。桶数和键编码保持不变，键仍算到 <span class="reading-number">1</span>。发生变化的是桶 <span class="reading-number">1</span> 的主机与版本。只有永久调整逻辑分片规模时才使用跳跃结果重算归属，并按已经验证的复制进度切换。如果参与计算的对象本来就是任意增删的物理实例，而且没有逻辑桶层，可以评估<a href="/esblog/67021.html">一致性哈希环或 HRW</a>支持的稳定成员标识。使用有界并发准备副本时，可以结合<a href="/esblog/65831.html">有界准入与背压</a>安排回填。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+  A[收到容量调整或实例故障] --&gt; B{逻辑桶数发生变化吗}
+  B --&gt;|增加或移除尾部桶| C[对齐旧新桶号并对账]
+  B --&gt;|桶数不变| D[保留逻辑桶号并按副本协议接管]
+  C --&gt; E[核对复制进度后切换放置版本]
+  D --&gt; E
+  </pre></div>
+
+
+<details class="mechanism-check"><summary>自检 · 桶 1 的主机坏了，为什么用三桶重算没有指向持有旧桶 1 副本的保证？</summary><p data-reading-numbers="true">缩容规则只裁掉末尾桶 <span class="reading-number">3</span>，桶 <span class="reading-number">1</span> 仍在合法范围内。哈希函数不知道物理副本在哪。若桶 <span class="reading-number">1</span> 已有副本，应让放置表把逻辑桶 <span class="reading-number">1</span> 指向通过接管检查的副本。</p></details>
+
+
+<h2 id="发布前对同一批键做两次计算"><a href="#发布前对同一批键做两次计算" class="headerlink" title="发布前对同一批键做两次计算"></a>发布前对同一批键做两次计算</h2><p>先固定样本、键编码和算法版本，再分别计算旧桶号和新桶号。扩容时，逐项验证仍然保留旧编号或跳到新增编号区间。如果看到旧桶之间互跳，优先回查是否换了编码、散列版本或映射表。缩容时则检查所有仍存在的编号有没有被换掉。分别汇总每个桶接收的键量、对象字节和请求数，避免把理论均衡误当成生产负载已经均衡。</p>
+<p>应用切换之前，同时保留旧新逻辑桶与物理位置的对照。对长尾小键，入口受限时可分批迁移。对被许多请求同时访问的对象，应先验证副本版本、回填容量和新旧读写协议。回退时重新启用旧表也需要确认旧副本仍满足读写条件。能回答“这个键为什么改、逻辑桶的哪一版生效、哪份副本可读”，才有足够的信息将分桶函数用于实际发布。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67132.html">https://eulersail.com/esblog/67132.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a><a class="post-meta__tags" href="/tags/%E6%9C%8D%E5%8A%A1%E5%8F%AF%E9%9D%A0%E6%80%A7/">服务可靠性</a><a class="post-meta__tags" href="/tags/%E7%BC%93%E5%AD%98/">缓存</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/86806.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>半无限体对流脉冲 从阶跃叠加到埋点延迟峰</strong></a><a class="post-adjacent-card" href="/esblog/66813.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>Cochran Q 检验 从配对二分类到多版本比较</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;67021.html"><time datetime="2026-12-01">2026-12-01</time><strong>一致性哈希 从扩容键迁移到虚拟节点与 HRW</strong></a></li><li><a href="&#x2F;esblog&#x2F;46182.html"><time datetime="2026-10-20">2026-10-20</time><strong>LRU 缓存 从访问顺序到复用距离与淘汰边界</strong></a></li><li><a href="&#x2F;esblog&#x2F;35791.html"><time datetime="2026-09-14">2026-09-14</time><strong>Codeforces 547B Mike and Feet：单调栈、支配区间与答案回填</strong></a></li><li><a href="&#x2F;esblog&#x2F;28416.html"><time datetime="2026-09-14">2026-09-14</time><strong>Codeforces 339D Xenia and Bit Operations：交替 OR&#x2F;XOR 线段树</strong></a></li><li><a href="&#x2F;esblog&#x2F;65042.html"><time datetime="2026-09-14">2026-09-14</time><strong>Codeforces 线段树三题：懒标记、括号合并与 GCD 计数</strong></a></li><li><a href="&#x2F;esblog&#x2F;39281.html"><time datetime="2026-09-20">2026-09-20</time><strong>Codeforces 栈与单调栈三题：失配边界、山峰重建与最少跳跃</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E6%89%A9%E5%AE%B9%E5%86%99%E6%88%90%E4%B8%80%E5%88%97%E7%9B%B8%E9%82%BB%E7%9A%84%E5%88%A4%E6%96%AD"><span class="toc-text">把扩容写成一列相邻的判断</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%AC%A1%E6%8A%BD%E6%A0%B7%E6%89%BE%E5%88%B0%E4%B8%8B%E4%B8%80%E4%B8%AA%E8%B7%B3%E7%82%B9"><span class="toc-text">一次抽样找到下一个跳点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%8D%81%E4%BA%8C%E4%B8%AA%E7%A7%8D%E5%AD%90%E6%A0%B8%E5%AF%B9%E6%AF%8F%E4%B8%80%E6%AD%A5%E8%BF%81%E7%A7%BB"><span class="toc-text">用十二个种子核对每一步迁移</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E6%95%B4%E6%95%B0%E5%AE%9E%E7%8E%B0%E5%9B%BA%E5%AE%9A%E8%B7%A8%E7%AB%AF%E8%A1%8C%E4%B8%BA"><span class="toc-text">用整数实现固定跨端行为</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E6%A1%B6%E5%8F%B7%E5%92%8C%E7%89%A9%E7%90%86%E6%9C%BA%E5%99%A8%E5%88%86%E5%BC%80"><span class="toc-text">把桶号和物理机器分开</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%91%E5%B8%83%E5%89%8D%E5%AF%B9%E5%90%8C%E4%B8%80%E6%89%B9%E9%94%AE%E5%81%9A%E4%B8%A4%E6%AC%A1%E8%AE%A1%E7%AE%97"><span class="toc-text">发布前对同一批键做两次计算</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66924.html" title="Friedman 检验 从区组内秩到并列修正">Friedman 检验 从区组内秩到并列修正</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86806.html" title="半无限体对流脉冲 从阶跃叠加到埋点延迟峰">半无限体对流脉冲 从阶跃叠加到埋点延迟峰</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67132.html" title="跳跃一致性哈希 从单调扩容到稳定桶号">跳跃一致性哈希 从单调扩容到稳定桶号</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

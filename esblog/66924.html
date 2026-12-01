@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Friedman 检验 从区组内秩到并列修正 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="在同一批区组上比较多个评分版本，手算平均秩与并列修正，枚举精确置换分布并区分整体差异与两两收益。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Friedman 检验 从区组内秩到并列修正">
+<meta property="og:url" content="https://eulersail.com/esblog/66924.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="在同一批区组上比较多个评分版本，手算平均秩与并列修正，枚举精确置换分布并区分整体差异与两两收益。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T14:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T14:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="统计推断">
+<meta property="article:tag" content="模型评测">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/66924.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Friedman 检验 从区组内秩到并列修正',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 22:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261201-2"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Friedman 检验 从区组内秩到并列修正</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T14:40:00.000Z" title="更新于 2026-12-01 22:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/">数据分析</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="Friedman 检验 从区组内秩到并列修正" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="data"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="data"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>DATA NOTEBOOK</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>6</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>4</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>3</strong><small>组对照与手算表</small></span></div></div><p>先确认变量、单位与假设，再核对手算、图表和解释范围。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>6 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#只在同一区组内排名"><span>01</span><strong>只在同一区组内排名</strong></a></li><li><a href="#并列让哪些方差消失"><span>02</span><strong>并列让哪些方差消失</strong></a></li><li><a href="#小样本按行交换并精确数尾"><span>03</span><strong>小样本按行交换并精确数尾</strong></a></li><li><a href="#对照二分类与两版本的特例"><span>04</span><strong>对照二分类与两版本的特例</strong></a></li><li><a href="#整体证据之后，要定位哪一个差异"><span>05</span><strong>整体证据之后，要定位哪一个差异</strong></a></li><li><a href="#报告区组来源与可交换范围"><span>06</span><strong>报告区组来源与可交换范围</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary><strong>图表索引</strong><span>5 项</span></summary><nav aria-label="本文图表索引"><ol><li><a href="#reading-visual-1"><span>表 1</span><small>所在章节「只在同一区组内排名」</small></a></li><li><a href="#reading-visual-2"><span>图 1</span><strong>一行内先排序，并列按占用位置的平均值记</strong></a></li><li><a href="#reading-visual-3"><span>表 2</span><small>所在章节「小样本按行交换并精确数尾」</small></a></li><li><a href="#reading-visual-4"><span>图 2</span><strong>精确右尾把等于观察值的排列也计入</strong></a></li><li><a href="#reading-visual-5"><span>表 3</span><small>所在章节「整体证据之后，要定位哪一个差异」</small></a></li></ol></nav></details></section><p data-reading-numbers="true">三个版本分别在五个评测集上得到分数。第一个评测集的最高分只有 <span class="reading-number">6</span>，另一个却达到 <span class="reading-number">75</span>。如果直接汇总分数，先要说明这种幅度差是否可比。另一个问题是各集内部哪个版本排在前面，以及方向是否一致。Friedman 检验先在每个评测集内排序，再比较各版本累计的秩。</p>
+<p><a href="/esblog/66813.html">Cochran Q 检验</a>保留同一评测单位上的多版二元结果。本篇保留相同的区组结构，把每行的零和一换成可排序的数值。以下三个版本、五个区组以及阈值均为教学设定。</p>
+<span id="more"></span>
+
+<h2 id="只在同一区组内排名"><a href="#只在同一区组内排名" class="headerlink" title="只在同一区组内排名"></a>只在同一区组内排名</h2><p data-reading-numbers="true">设有 n 个独立区组，每组都有 k 个版本的观测。一个区组可以是一份数据集，也可以是同一个人在各方案下的观测。第 i 组内用相同的评分定义比较 k 个结果，本文约定由小到大给秩 <span class="reading-number">1</span> 到 k，分数越高，秩越大。不同区组的评分幅度可以不同，行内方向和口径须一致。若目标为越低越好的延迟，应先统一方向，避免把改善与退化混到同一个秩。</p>
+<p data-reading-numbers="true">平手时，把它们原本占据的连续秩取平均。<span class="reading-number">70</span>、<span class="reading-number">70</span>、<span class="reading-number">75</span> 占据 <span class="reading-number">1</span>、<span class="reading-number">2</span>、<span class="reading-number">3</span>，两个 <span class="reading-number">70</span> 各记 <span class="reading-number">1.5</span>，<span class="reading-number">75</span> 记 <span class="reading-number">3</span>。两个最高分并列时各取 <span class="reading-number">2.5</span>。若三版全平手，则各取 <span class="reading-number">2</span>。每行秩和始终为 k(k+1)/<span class="reading-number">2</span>，可以用这条恒等式检查录入和排序。</p>
+<table id="reading-visual-1" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th>区组</th>
+<th>A 分数</th>
+<th>B 分数</th>
+<th>C 分数</th>
+<th>A 秩</th>
+<th>B 秩</th>
+<th>C 秩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">6</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">12</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">8</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">75</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">70</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">70</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1.5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1.5</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">4</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">24</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">24</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">19</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2.5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2.5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">41</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">42</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">37</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+</tr>
+<tr>
+<td>秩和</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td class="reading-numeric-cell"><span class="reading-number">13.5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">11</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">5.5</span></td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure" id="reading-visual-2" data-reading-visual="" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="每个区组的三版原始得分、平均秩和总体秩和，可横向滚动"><img class="no-lazy" src="/images/posts/friedman-block-ranks.svg" width="900" height="350" alt="区组三的分数75、70、70对应秩3、1.5、1.5；区组四的24、24、19对应秩2.5、2.5、1。三版最终秩和分别为13.5、11、5.5。"></div><figcaption><strong>一行内先排序，并列按占用位置的平均值记</strong><p>颜色仅用来指示两组并列。列和是秩之和，原始分数继续留在报告里。</p><a href="/images/posts/friedman-block-ranks.svg">查看原图</a></figcaption></figure>
+
+
+<p data-reading-numbers="true">任一行加常数或乘正数，行内秩都不变。例如把区组 <span class="reading-number">1</span> 的 <span class="reading-number">6</span>、<span class="reading-number">3</span>、<span class="reading-number">1</span> 改成 <span class="reading-number">60</span>、<span class="reading-number">30</span>、<span class="reading-number">10</span>，原始分差变十倍，Friedman 结果保持原样。这正是秩检验的取舍。每个区组的相对位置进入检验，原始优势的幅度需要另外记录。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[同一批区组对齐所有版本] --&gt; B[统一评分方向并核对完整记录]
+ B --&gt; C[每个区组内排序]
+ C --&gt; D[给并列观测分配平均秩]
+ D --&gt; E[汇总各列的秩和]
+ D --&gt; F[记录每行的并列规模]
+ E --&gt; G[计算修正统计量和右尾]
+ F --&gt; G
+  </pre></div>
+
+<h2 id="并列让哪些方差消失"><a href="#并列让哪些方差消失" class="headerlink" title="并列让哪些方差消失"></a>并列让哪些方差消失</h2><p data-reading-numbers="true">记第 j 列秩和为 Rⱼ。在每行版本标签均匀可交换的零模型下，每列平均收到的秩为 (k+1)/<span class="reading-number">2</span>，所以 Rⱼ 的期望为 n(k+1)/<span class="reading-number">2</span>。秩和偏离这个共同中心，可以用各列偏差的平方和衡量。无并列时，单行以行均值为中心的秩平方和为 k(k²<span class="reading-number">−1</span>)/<span class="reading-number">12</span>。均匀交换下，单列方差等于这项除以 k，两列之间的协方差是单列方差的 <span class="reading-number">−1</span>/(k−1)，因为一行总秩固定。叠加独立行后，任一单位零和对比方向上的方差为 nk(k+1)/<span class="reading-number">12</span>，倒数便是常见 Friedman 统计量的系数。</p>
+<p data-reading-numbers="true">并列会缩小这个方差。若连续 t 个位置合并成同一个平均秩，替换前后的平方和之差等于这 t 个位置到它们自身均值的平方和，为 (t³−t)/<span class="reading-number">12</span>。把它在所有并列组上求和，就能算出仍保留多少行内秩变异。参数 C 是修正前的总方差中实际保留下来的比例。</p>
+
+<div class="article-equation"><strong>式 F1 · 并列修正的 Friedman 统计量</strong><p class="reading-math-inline">Q₀=12Σⱼ[Rⱼ−n(k+1)/2]²/[nk(k+1)]。</p><p data-reading-numbers="true">C=<span class="reading-number">1</span>−Σ(t³−t)/[nk(k²<span class="reading-number">−1</span>)]，对所有行内并列组求和。</p><p data-reading-numbers="true">当 C&gt;<span class="reading-number">0</span> 时，修正统计量 Q=Q₀/C。</p></div>
+
+
+<p data-reading-numbers="true">本例 n=<span class="reading-number">5</span>、k=<span class="reading-number">3</span>，共同中心是 <span class="reading-number">10</span>。秩和偏差是 <span class="reading-number">3.5</span>、<span class="reading-number">1.0</span>、<span class="reading-number">−4.5</span>，平方和为 <span class="reading-number">33.5</span>，故 Q₀=<span class="reading-number">6.7</span>。两组并列各有两个位置，扣除项为 <span class="reading-number">6</span><span class="reading-number">+6</span>=<span class="reading-number">12</span>，除以 <span class="reading-number">5</span>×<span class="reading-number">3</span>×<span class="reading-number">8</span>=<span class="reading-number">120</span>，于是 C=<span class="reading-number">0.9</span>，Q=<span class="reading-number">67/9</span>≈<span class="reading-number">7.444</span>。若所有行都全平手，C=<span class="reading-number">0</span>，统计量无法计算。全平手行的中心秩偏差为零，亦不给分母提供变异；只要其余行仍有变异，增加一条全平手行不会改变修正后的 Q。</p>
+
+<details class="mechanism-check"><summary>自检 · 同排第一的两个版本可以按展示顺序排成 2 和 3 吗？</summary><p data-reading-numbers="true">这个规则会让出场顺序制造一个原始观测没有的差异。两个并列最高分各分配 <span class="reading-number">2.5</span>，保留总秩，同时扣除平手前后方差的变化。</p></details>
+
+
+<h2 id="小样本按行交换并精确数尾"><a href="#小样本按行交换并精确数尾" class="headerlink" title="小样本按行交换并精确数尾"></a>小样本按行交换并精确数尾</h2><p data-reading-numbers="true">在每个区组标签都可以独立、均匀交换的假设下，三值互异的行各有 <span class="reading-quantity"><span class="reading-number">6</span> 个</span>不同摆法，两个分数并列的行各有 <span class="reading-quantity"><span class="reading-number">3</span> 个</span>，共 <span class="reading-number">6³</span>×<span class="reading-number">3²</span>=<span class="reading-quantity"><span class="reading-number">1944</span> 个</span>等可能秩表。若仍按三个有身份的原始位置枚举全部 <span class="reading-number">6⁵</span> 种置换，每个秩表都会重复四次，分子分母一起乘四，尾概率相同。两个不同的置换表也可能得到同一组秩和；数尾时要保留它们各自的计数。</p>
+<p data-reading-numbers="true">把秩乘 <span class="reading-number">2</span> 后，只需存整数。逐行展开该行的所有摆法，把它们加到当前的列和向量，累加每种新向量的出现次数。最终对每种列和计算 Q，计入所有大于或等于观察值的次数。这里行和与并列模式保持不变，Q 在尾部排序与中心偏差平方和的排序一致。</p>
+<table id="reading-visual-3" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th>修正后 Q 的范围</th>
+<th>置换秩表数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-number">0</span> ≤ Q &lt; <span class="reading-number">2</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1122</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">2</span> ≤ Q &lt; <span class="reading-number">4</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">498</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">4</span> ≤ Q &lt; <span class="reading-number">6</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">234</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">6</span> ≤ Q &lt; <span class="reading-number">67/9</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">48</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true">Q ≥ <span class="reading-number">67/9</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">42</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">右尾为 <span class="reading-number">42/1944</span>=<span class="reading-number">7/324</span>≈<span class="reading-number">0.02160</span>，其中恰好等于观察值的有 <span class="reading-quantity"><span class="reading-number">36</span> 个</span>，另有 <span class="reading-quantity"><span class="reading-number">6</span> 个</span>更极端。有三列偏差但它们之和为零，所以通常用自由度 <span class="reading-number">2</span> 的卡方分布近似；在 Q=<span class="reading-number">67/9</span> 处得到约 <span class="reading-number">0.02418</span>。小样本的精确分布是离散的，把等号漏掉会误算成 <span class="reading-number">6/1944</span>。本例两个方法在 <span class="reading-quantity"><span class="reading-number">5</span>%</span> 水平判断相同，尾概率仍应标清来源。</p>
+
+<figure class="evidence-figure concept-figure" id="reading-visual-4" data-reading-visual="" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="固定五组秩构成后精确置换范围的计数及右尾，可横向滚动"><img class="no-lazy" src="/images/posts/friedman-exact-tail.svg" width="900" height="350" alt="五组Q范围的秩表计数依次为1122、498、234、48和42，最后42个达到或超过观察值。"></div><figcaption><strong>精确右尾把等于观察值的排列也计入</strong><p>横轴是归类后的 Q 范围，柱高是构型计数。区间宽度不同，图中柱宽仅用于分组。</p><a href="/images/posts/friedman-exact-tail.svg">查看原图</a></figcaption></figure>
+
+
+
+<details class="mechanism-check"><summary>自检 · 如果把整列的区组顺序打乱，还能用 1944 作分母吗？</summary><p data-reading-numbers="true">这样的打乱会把原来不同区组的分数重新组对，改变行内的比较对象。<span class="reading-number">1944</span> 只适用于保留每行的秩集合、独立交换版本标签的规则。</p></details>
+
+
+<h2 id="对照二分类与两版本的特例"><a href="#对照二分类与两版本的特例" class="headerlink" title="对照二分类与两版本的特例"></a>对照二分类与两版本的特例</h2><p data-reading-numbers="true">若观察值只有 <span class="reading-number">0</span> 和 <span class="reading-number">1</span>，一行有 s 个 <span class="reading-number">1</span>，低值组取秩 <span class="reading-number">1</span> 至 k−s 的平均，高值组取余下秩的平均。两组都存在时，平均秩恰好差 k/<span class="reading-number">2</span>。每个秩相对行均值的偏差可写成 (kx−s)/<span class="reading-number">2</span>，其中 x 为原始的 <span class="reading-number">0</span> 或 <span class="reading-number">1</span>。该行偏差的平方和为 ks(k−s)/<span class="reading-number">4</span>。由此把各列中心秩和换回二分类列和，代入修正统计量，正好得到前文的 Cochran Q。全错或全对时该行秩变异全部消失，混合行仍按 s(k−s) 为比较提供信息。</p>
+<p data-reading-numbers="true">若只有两个版本，无论原始分差多大，每个非并列行都只贡献一个方向。在标签可交换的前提下，固定非并列的行数，某版取较大秩的次数服从成功概率为 <span class="reading-number">1/2</span> 的二项分布。这说明两版情形与精确符号检验相连。若科学问题需要保留差值幅度及其采样机制，则应先决定合适的配对统计量。<a href="/esblog/65087.html">配对置换检验</a></p>
+<h2 id="整体证据之后，要定位哪一个差异"><a href="#整体证据之后，要定位哪一个差异" class="headerlink" title="整体证据之后，要定位哪一个差异"></a>整体证据之后，要定位哪一个差异</h2><p>整体 p 值说明观察到的秩离散在指定零模型下罕见，只有它并不能点名一对版本。作为独立的定位示例，先把 A−B、A−C、B−C 列为同一个家族，分别用两列的原始分数作双侧精确符号检验。每对跳过平手，给定非平手数后比较方向。再按 <a href="/esblog/65198.html">Holm 多重检验</a>规定的方式调整三项 p 值。</p>
+<table id="reading-visual-5" data-reading-visual="" tabindex="-1">
+<thead>
+<tr>
+<th>比较</th>
+<th>前者胜 / 负 / 平</th>
+<th>原始 p</th>
+<th>Holm 调整 p</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A−B</td>
+<td data-reading-numbers="true"><span class="reading-number">3</span> / <span class="reading-number">1</span> / <span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.6250</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.6250</span></td>
+</tr>
+<tr>
+<td>A−C</td>
+<td data-reading-numbers="true"><span class="reading-number">5</span> / <span class="reading-number">0</span> / <span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.0625</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.1875</span></td>
+</tr>
+<tr>
+<td>B−C</td>
+<td data-reading-numbers="true"><span class="reading-number">4</span> / <span class="reading-number">0</span> / <span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.1250</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.2500</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">这次最小原始 p 是 <span class="reading-number">0.0625</span>，连三项一并比较时第一步的 <span class="reading-number">0.05/3</span> 都未达到。整体检验综合三列秩和的离散，两两符号检验压缩为各对的方向计数，两套统计量及其拒绝区域各不相同。写报告时可同时保留通过整体门槛、尚未定位到一对的结果，并把 A 相对 C 的五个原始分差 <span class="reading-number">5</span>、<span class="reading-number">9</span>、<span class="reading-number">5</span>、<span class="reading-number">5</span>、<span class="reading-number">4</span> 单独列出。</p>
+
+<details class="mechanism-check"><summary>自检 · A 的平均秩最高，能否写成它至少提高了五分？</summary><p data-reading-numbers="true">秩只记次序，无法推出原始分差下限。本例 A 相对 C 的五组分差最小为 <span class="reading-number">4</span>，而且样本中的最小值也不提供总体保证。若要论证最小有用改进，应先定义单位和效应，再选择相符的不确定性分析。</p></details>
+
+
+<h2 id="报告区组来源与可交换范围"><a href="#报告区组来源与可交换范围" class="headerlink" title="报告区组来源与可交换范围"></a>报告区组来源与可交换范围</h2><p>评分表要记录哪个观测单位进入了哪一行。五次交叉验证的训练集若重叠，得到的五行可能相关；多题来自同一原始文档也会产生组间依赖。仅因为每个版本有五个分数，不能声称存在五个独立置换区组。随机化设计若限制了顺序或跨区组分配，置换要保留同样的限制。对固定基准集合，关于更广总体的推断仍需说明任务如何代表目标。</p>
+<p data-reading-numbers="true">各版的边际分数分布相同，也不足以推出行内可交换。构造一个只有三种行的例子，(<span class="reading-number">1</span>,<span class="reading-number">2</span>,<span class="reading-number">3</span>)、(<span class="reading-number">2</span>,<span class="reading-number">3</span>,<span class="reading-number">1</span>)、(<span class="reading-number">3</span>,<span class="reading-number">1</span>,<span class="reading-number">2</span>) 各有三分之一概率。每列取到 <span class="reading-number">1</span>、<span class="reading-number">2</span>、<span class="reading-number">3</span> 的机会相同，但交换 B 与 C 会产生模型中从来不出现的 (<span class="reading-number">1</span>,<span class="reading-number">3</span>,<span class="reading-number">2</span>)。抽两条独立的行时，若两行顺序相同，三列秩和就是 (<span class="reading-number">2</span>,<span class="reading-number">4</span>,<span class="reading-number">6</span>) 的某种排列，Q=<span class="reading-number">4</span>；若两行顺序不同，三个列和为 (<span class="reading-number">3</span>,<span class="reading-number">4</span>,<span class="reading-number">5</span>) 的某种排列，Q=<span class="reading-number">1</span>。</p>
+<p data-reading-numbers="true">因此在这个循环模型下，Q 至少达到 <span class="reading-number">4</span> 的概率是 <span class="reading-number">3</span>×(<span class="reading-number">1/3</span>)²=<span class="reading-number">1/3</span>。若将每行换成六种秩序都等可能的参考模型，两行恰好相同的概率变为 <span class="reading-number">1/6</span>，而且只有这部分能达到 <span class="reading-number">4</span>。差别来自两个模型允许的联合记录不同。即使样本来自独立区组、每列边际分布也完全一样，机械地用全排列仍可能低估尾概率。实验设计究竟随机分配了什么，必须在计算前写清。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[先记录区组来源和允许的置换] --&gt; B[报告平均秩与整体 p]
+ B --&gt; C[按预定家族定位两两差异]
+ B --&gt; D[保留原始效应与实际单位]
+ C --&gt; E[说明哪些判断已获数据支持]
+ D --&gt; E
+  </pre></div>
+
+<p>遇到某版缺测，应说明完整区组的筛选口径。直接填成最差分会把缺测当成失败，补成平均分则可能制造平手。若更关心原始分差的不确定性，可结合独立单位与抽样设计选择相符的估计方法，保留同一单位对各版本的原始分数。<a href="/esblog/64893.html">配对 Bootstrap</a></p>
+<p>最后报告时同时留出三项摘要。整体判断回答列秩和的分散程度，定位判断回答预定比较家族中哪些版本对有证据，效应描述回答在原始指标上改变量有多大。若各评测的原始单位不同，应按单位分别描述差值，再解释为何合并的秩仍能服务于共同的研究问题。</p>
+<p>方法历史、平均秩和用秩代替分数的取舍见 <a target="_blank" rel="noopener" href="https://sci2s.ugr.es/keel/pdf/algorithm/articulo/1937-JSTOR-Friedman.pdf">Friedman 1937 原论文</a>。区组内置换、整体统计量与后续配对比较的区别见 <a target="_blank" rel="noopener" href="https://link.springer.com/article/10.1186/s12859-017-1486-2">Eisinga 等 2017 原研究</a>。「并列修正」与二元特例的代数关系及数值示例按本文设定独立推导。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/66924.html">https://eulersail.com/esblog/66924.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/">统计推断</a><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B/">模型评测</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/86806.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>半无限体对流脉冲 从阶跃叠加到埋点延迟峰</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;64893.html"><time datetime="2026-10-15">2026-10-15</time><strong>配对 Bootstrap 从模型差值到置信区间</strong></a></li><li><a href="&#x2F;esblog&#x2F;65087.html"><time datetime="2026-10-16">2026-10-16</time><strong>配对置换检验 从符号翻转到精确 p 值</strong></a></li><li><a href="&#x2F;esblog&#x2F;65198.html"><time datetime="2026-10-19">2026-10-19</time><strong>多重检验 从最小 p 值到 Holm 校正与家族错误率</strong></a></li><li><a href="&#x2F;esblog&#x2F;65583.html"><time datetime="2026-10-23">2026-10-23</time><strong>概率校准 从可靠性图到 Brier 分解</strong></a></li><li><a href="&#x2F;esblog&#x2F;73631.html"><time datetime="2026-12-01">2026-12-01</time><strong>分割共形预测 从有限样本秩到覆盖率边界</strong></a></li><li><a href="&#x2F;esblog&#x2F;66591.html"><time datetime="2026-11-27">2026-11-27</time><strong>独立两组比例差 从 Wilson 区间到 Newcombe 区间</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AA%E5%9C%A8%E5%90%8C%E4%B8%80%E5%8C%BA%E7%BB%84%E5%86%85%E6%8E%92%E5%90%8D"><span class="toc-text">只在同一区组内排名</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B6%E5%88%97%E8%AE%A9%E5%93%AA%E4%BA%9B%E6%96%B9%E5%B7%AE%E6%B6%88%E5%A4%B1"><span class="toc-text">并列让哪些方差消失</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E6%A0%B7%E6%9C%AC%E6%8C%89%E8%A1%8C%E4%BA%A4%E6%8D%A2%E5%B9%B6%E7%B2%BE%E7%A1%AE%E6%95%B0%E5%B0%BE"><span class="toc-text">小样本按行交换并精确数尾</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E7%85%A7%E4%BA%8C%E5%88%86%E7%B1%BB%E4%B8%8E%E4%B8%A4%E7%89%88%E6%9C%AC%E7%9A%84%E7%89%B9%E4%BE%8B"><span class="toc-text">对照二分类与两版本的特例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93%E8%AF%81%E6%8D%AE%E4%B9%8B%E5%90%8E%EF%BC%8C%E8%A6%81%E5%AE%9A%E4%BD%8D%E5%93%AA%E4%B8%80%E4%B8%AA%E5%B7%AE%E5%BC%82"><span class="toc-text">整体证据之后，要定位哪一个差异</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%A5%E5%91%8A%E5%8C%BA%E7%BB%84%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%8F%AF%E4%BA%A4%E6%8D%A2%E8%8C%83%E5%9B%B4"><span class="toc-text">报告区组来源与可交换范围</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66924.html" title="Friedman 检验 从区组内秩到并列修正">Friedman 检验 从区组内秩到并列修正</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86806.html" title="半无限体对流脉冲 从阶跃叠加到埋点延迟峰">半无限体对流脉冲 从阶跃叠加到埋点延迟峰</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67132.html" title="跳跃一致性哈希 从单调扩容到稳定桶号">跳跃一致性哈希 从单调扩容到稳定桶号</a><time datetime="2026-12-01T14:40:00.000Z" title="发表于 2026-12-01 22:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

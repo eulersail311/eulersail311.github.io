@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="stair-title stair-desc">
+  <title id="stair-title">键 6 随桶数增加的归属</title>
+  <desc id="stair-desc">桶数从一增加到九，归属在桶数二、三、六和九时依次跳到桶一、二、五和八。</desc>
+  <rect width="900" height="360" rx="18" fill="#f5fafb"/>
+  <g fill="#183343" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="40" y="43" font-size="25" font-weight="700">键 6 随桶数增加的归属</text>
+    <text x="40" y="73" font-size="16">种子固定 · 每个圆点表示一个合法桶数下的选择</text>
+    <text x="93" y="104" font-size="15" font-weight="600">所选桶号</text>
+    <path d="M92 127H818 M92 181H818 M92 235H818 M92 271H818" fill="none" stroke="#d1e4e9"/>
+    <path d="M92 119V271H818" fill="none" stroke="#7794a0"/>
+    <g font-size="16" text-anchor="end">
+      <text x="74" y="132">8</text>
+      <text x="74" y="186">5</text>
+      <text x="74" y="240">2</text>
+      <text x="74" y="276">0</text>
+    </g>
+    <path d="M120 271H200V253H280V235H520V181H760V127" fill="none" stroke="#136681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#136681" stroke="#f5fafb" stroke-width="2">
+      <circle cx="120" cy="271" r="6"/><circle cx="200" cy="253" r="6"/><circle cx="280" cy="235" r="6"/>
+      <circle cx="360" cy="235" r="6"/><circle cx="440" cy="235" r="6"/><circle cx="520" cy="181" r="6"/>
+      <circle cx="600" cy="181" r="6"/><circle cx="680" cy="181" r="6"/><circle cx="760" cy="127" r="6"/>
+    </g>
+    <g fill="#a04c28" font-size="16" font-weight="700">
+      <text x="192" y="228">跳到 1</text>
+      <text x="298" y="211">跳到 2</text>
+      <text x="532" y="157">跳到 5</text>
+      <text x="777" y="113">跳到 8</text>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="120" y="301">1</text><text x="200" y="301">2</text><text x="280" y="301">3</text>
+      <text x="360" y="301">4</text><text x="440" y="301">5</text><text x="520" y="301">6</text>
+      <text x="600" y="301">7</text><text x="680" y="301">8</text><text x="760" y="301">9</text>
+      <text x="450" y="332" font-weight="600">可用桶数</text>
+    </g>
+  </g>
+</svg>
