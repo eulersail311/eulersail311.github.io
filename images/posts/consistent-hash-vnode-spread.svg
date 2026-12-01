@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="384" viewBox="0 0 900 384" role="img" aria-labelledby="title desc">
+  <title id="title">更多虚拟节点降低机器份额的相对标准差</title>
+  <desc id="desc">固定四台等容量机器，独立均匀布点。每台环点数从一到二百五十六，机器份额的相对标准差依次为 77.46%、42.01%、21.48%、10.80%、5.41%。</desc>
+  <rect width="900" height="384" rx="18" fill="#f4f9fb"/>
+  <g fill="#173440" font-family="system-ui, 'Microsoft YaHei', sans-serif">
+    <text x="40" y="43" font-size="26" font-weight="700">每台机器拥有更多环点时，份额波动缩小</text>
+    <text x="40" y="73" font-size="16">4 台机器，等量独立布点。纵轴为单台机器份额的相对标准差。</text>
+    <line x1="109" x2="835" y1="93" y2="93" stroke="#d5e3e9"/>
+    <text x="95" y="98" text-anchor="end" font-size="15">100%</text>
+    <line x1="109" x2="835" y1="146" y2="146" stroke="#d5e3e9"/>
+    <text x="95" y="151" text-anchor="end" font-size="15">75%</text>
+    <line x1="109" x2="835" y1="199" y2="199" stroke="#d5e3e9"/>
+    <text x="95" y="204" text-anchor="end" font-size="15">50%</text>
+    <line x1="109" x2="835" y1="252" y2="252" stroke="#d5e3e9"/>
+    <text x="95" y="257" text-anchor="end" font-size="15">25%</text>
+    <line x1="109" x2="835" y1="305" y2="305" stroke="#517583"/>
+    <text x="95" y="310" text-anchor="end" font-size="15">0%</text>
+    <rect x="154" y="140.7855" width="70" height="164.2145" rx="4" fill="#285f73"/>
+    <text x="189" y="130.7855" text-anchor="middle" font-size="17" font-weight="700">77.46%</text>
+    <text x="189" y="330" text-anchor="middle" font-size="16">1</text>
+    <rect x="304" y="215.9422" width="70" height="89.0578" rx="4" fill="#468494"/>
+    <text x="339" y="205.9422" text-anchor="middle" font-size="17" font-weight="700">42.01%</text>
+    <text x="339" y="330" text-anchor="middle" font-size="16">4</text>
+    <rect x="454" y="259.4551" width="70" height="45.5449" rx="4" fill="#468494"/>
+    <text x="489" y="249.4551" text-anchor="middle" font-size="17" font-weight="700">21.48%</text>
+    <text x="489" y="330" text-anchor="middle" font-size="16">16</text>
+    <rect x="604" y="282.0950" width="70" height="22.9050" rx="4" fill="#468494"/>
+    <text x="639" y="272.0950" text-anchor="middle" font-size="17" font-weight="700">10.80%</text>
+    <text x="639" y="330" text-anchor="middle" font-size="16">64</text>
+    <rect x="754" y="293.5308" width="70" height="11.4692" rx="4" fill="#468494"/>
+    <text x="789" y="283.5308" text-anchor="middle" font-size="17" font-weight="700">5.41%</text>
+    <text x="789" y="330" text-anchor="middle" font-size="16">256</text>
+    <text x="473" y="360" text-anchor="middle" font-size="16">每台机器的环点数 r（五种配置）</text>
+  </g>
+</svg>

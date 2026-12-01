@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">一台新机器接过十二格环中的三格</title>
+  <desc id="desc">将十二格环在零点展开。旧节点 A、B、C 位于二、六、十。D 在五加入后，只有哈希值三至五的键由 B 改归 D。</desc>
+  <rect width="900" height="360" rx="18" fill="#f4f9fb"/>
+  <g fill="#173440" font-family="system-ui, 'Microsoft YaHei', sans-serif">
+    <text x="40" y="48" font-size="26" font-weight="700">十二格环扩容前后的键归属</text>
+    <text x="40" y="81" font-size="16">A 位于 2，B 位于 6，C 位于 10。新节点 D 插在 5。</text>
+    <text x="40" y="121" font-size="16" font-weight="700">哈希值</text>
+    <text x="200" y="121" text-anchor="middle" font-size="15">0</text>
+    <text x="254" y="121" text-anchor="middle" font-size="15">1</text>
+    <text x="308" y="121" text-anchor="middle" font-size="15">2</text>
+    <text x="362" y="121" text-anchor="middle" font-size="15">3</text>
+    <text x="416" y="121" text-anchor="middle" font-size="15">4</text>
+    <text x="470" y="121" text-anchor="middle" font-size="15">5</text>
+    <text x="524" y="121" text-anchor="middle" font-size="15">6</text>
+    <text x="578" y="121" text-anchor="middle" font-size="15">7</text>
+    <text x="632" y="121" text-anchor="middle" font-size="15">8</text>
+    <text x="686" y="121" text-anchor="middle" font-size="15">9</text>
+    <text x="740" y="121" text-anchor="middle" font-size="15">10</text>
+    <text x="794" y="121" text-anchor="middle" font-size="15">11</text>
+    <text x="40" y="164" font-size="16" font-weight="700">扩容前</text>
+    <rect x="174" y="137" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="200" y="164" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <rect x="228" y="137" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="254" y="164" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <rect x="282" y="137" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="308" y="164" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <rect x="336" y="137" width="52" height="42" rx="5" fill="#dce9f5" stroke="#8da2b0" stroke-width="1"/>
+    <text x="362" y="164" text-anchor="middle" font-size="17" font-weight="700">B</text>
+    <rect x="390" y="137" width="52" height="42" rx="5" fill="#dce9f5" stroke="#8da2b0" stroke-width="1"/>
+    <text x="416" y="164" text-anchor="middle" font-size="17" font-weight="700">B</text>
+    <rect x="444" y="137" width="52" height="42" rx="5" fill="#dce9f5" stroke="#8da2b0" stroke-width="1"/>
+    <text x="470" y="164" text-anchor="middle" font-size="17" font-weight="700">B</text>
+    <rect x="498" y="137" width="52" height="42" rx="5" fill="#dce9f5" stroke="#8da2b0" stroke-width="1"/>
+    <text x="524" y="164" text-anchor="middle" font-size="17" font-weight="700">B</text>
+    <rect x="552" y="137" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="578" y="164" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="606" y="137" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="632" y="164" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="660" y="137" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="686" y="164" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="714" y="137" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="740" y="164" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="768" y="137" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="794" y="164" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <text x="40" y="220" font-size="16" font-weight="700">扩容后</text>
+    <rect x="174" y="193" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="200" y="220" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <rect x="228" y="193" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="254" y="220" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <rect x="282" y="193" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="308" y="220" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <rect x="336" y="193" width="52" height="42" rx="5" fill="#ffdf99" stroke="#875417" stroke-width="2"/>
+    <text x="362" y="220" text-anchor="middle" font-size="17" font-weight="700">D</text>
+    <rect x="390" y="193" width="52" height="42" rx="5" fill="#ffdf99" stroke="#875417" stroke-width="2"/>
+    <text x="416" y="220" text-anchor="middle" font-size="17" font-weight="700">D</text>
+    <rect x="444" y="193" width="52" height="42" rx="5" fill="#ffdf99" stroke="#875417" stroke-width="2"/>
+    <text x="470" y="220" text-anchor="middle" font-size="17" font-weight="700">D</text>
+    <rect x="498" y="193" width="52" height="42" rx="5" fill="#dce9f5" stroke="#8da2b0" stroke-width="1"/>
+    <text x="524" y="220" text-anchor="middle" font-size="17" font-weight="700">B</text>
+    <rect x="552" y="193" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="578" y="220" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="606" y="193" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="632" y="220" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="660" y="193" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="686" y="220" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="714" y="193" width="52" height="42" rx="5" fill="#e8e4f6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="740" y="220" text-anchor="middle" font-size="17" font-weight="700">C</text>
+    <rect x="768" y="193" width="52" height="42" rx="5" fill="#d1ece6" stroke="#8da2b0" stroke-width="1"/>
+    <text x="794" y="220" text-anchor="middle" font-size="17" font-weight="700">A</text>
+    <path d="M336 245v10h160v-10" fill="none" stroke="#875417" stroke-width="2"/>
+    <text x="416" y="282" text-anchor="middle" font-size="17" font-weight="700" fill="#72450f">B → D（3 格）</text>
+    <line x1="40" x2="859" y1="305" y2="305" stroke="#beccd4"/>
+    <text x="40" y="333" font-size="16">环向编号增大方向寻找后继。11 之后绕回 0，格内字母是负责该键的机器。</text>
+  </g>
+</svg>

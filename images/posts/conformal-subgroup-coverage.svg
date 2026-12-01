@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title description">
+  <title id="title">同一构造的整体与少数类覆盖率</title>
+  <desc id="description">校准样本量为9、19、29、49、99，整体覆盖始终高于95%，少数B类覆盖率从36.98%降至2.65%。</desc>
+  <rect width="900" height="350" fill="#f5f9fd"/>
+  <g fill="#1e344d" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="36" y="38" font-size="25" font-weight="700">总体与少数类的覆盖率可以相差很大</text>
+    <text x="36" y="67" font-size="17">B 类占 5%，每次校准均从同一混合总体独立抽样</text>
+    <rect x="615" y="54" width="15" height="15" fill="#335a93"/><text x="639" y="67" font-size="16">整体</text>
+    <rect x="705" y="54" width="15" height="15" fill="#a04b16"/><text x="730" y="67" font-size="16">少数 B 类</text>
+    <path d="M106 108V270H815 M106 230H815 M106 190H815 M106 150H815 M106 110H815" stroke="#bccada" fill="none"/>
+    <g font-size="14" text-anchor="end">
+      <text x="96" y="275">0%</text><text x="96" y="235">25%</text><text x="96" y="195">50%</text><text x="96" y="155">75%</text><text x="96" y="115">100%</text>
+    </g>
+    <g font-size="14" text-anchor="middle">
+    <rect x="144" y="115.04" width="29" height="154.96" fill="#335a93"/>
+    <rect x="187" y="210.83" width="29" height="59.17" fill="#a04b16"/>
+    <text x="158.5" y="100">96.85</text><text x="201.5" y="202.83">36.98</text><text x="180" y="291">9</text>
+    <rect x="283" y="116.03" width="29" height="153.97" fill="#335a93"/>
+    <rect x="326" y="230.75" width="29" height="39.25" fill="#a04b16"/>
+    <text x="297.5" y="100">96.23</text><text x="340.5" y="222.75">24.53</text><text x="319" y="291">19</text>
+    <rect x="422" y="116.59" width="29" height="153.41" fill="#335a93"/>
+    <rect x="465" y="241.98" width="29" height="28.02" fill="#a04b16"/>
+    <text x="436.5" y="100">95.88</text><text x="479.5" y="233.98">17.51</text><text x="458" y="291">29</text>
+    <rect x="561" y="117.22" width="29" height="152.78" fill="#335a93"/>
+    <rect x="604" y="254.48" width="29" height="15.52" fill="#a04b16"/>
+    <text x="575.5" y="100">95.49</text><text x="618.5" y="246.48">9.70</text><text x="597" y="291">49</text>
+    <rect x="700" y="117.79" width="29" height="152.21" fill="#335a93"/>
+    <rect x="743" y="265.76" width="29" height="4.24" fill="#a04b16"/>
+    <text x="714.5" y="100">95.13</text><text x="757.5" y="257.76">2.65</text><text x="736" y="291">99</text>
+      <text x="458" y="320" font-size="16">校准样本量（不同组等距陈列）</text>
+    </g>
+    <path d="M106 126H815" stroke="#1e344d" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <text x="824" y="131" font-size="14">目标 90%</text>
+  </g>
+</svg>

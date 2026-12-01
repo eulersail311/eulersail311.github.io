@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>分割共形预测 从有限样本秩到覆盖率边界 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用独立校准样本的误差秩构造回归预测区间，手算有限样本修正、并列与分组覆盖，区分总体保证和单组表现。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="分割共形预测 从有限样本秩到覆盖率边界">
+<meta property="og:url" content="https://eulersail.com/esblog/73631.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用独立校准样本的误差秩构造回归预测区间，手算有限样本修正、并列与分组覆盖，区分总体保证和单组表现。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="统计推断">
+<meta property="article:tag" content="模型评测">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/73631.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '分割共形预测 从有限样本秩到覆盖率边界',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 21:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261130-1"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">分割共形预测 从有限样本秩到覆盖率边界</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T13:40:00.000Z" title="更新于 2026-12-01 21:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI-%E5%B7%A5%E7%A8%8B/">AI 工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.1k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="分割共形预测 从有限样本秩到覆盖率边界" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="ai"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="ai"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>AI ENGINEERING</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>6</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>4</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>3</strong><small>组对照与手算表</small></span></div></div><p>沿定义、计算与实验边界阅读，分开模型原理、教学验证和实际系统效果。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>6 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#留一批数据，只用来定区间宽度"><span>01</span><strong>留一批数据，只用来定区间宽度</strong></a></li><li><a href="#把第-n-1-条记录放进同一个秩账本"><span>02</span><strong>把第 n+1 条记录放进同一个秩账本</strong></a></li><li><a href="#九条残差，手算三种要求"><span>03</span><strong>九条残差，手算三种要求</strong></a></li><li><a href="#整体覆盖率高，少数类仍可能频繁漏盖"><span>04</span><strong>整体覆盖率高，少数类仍可能频繁漏盖</strong></a></li><li><a href="#让区间宽度随工况改变"><span>05</span><strong>让区间宽度随工况改变</strong></a></li><li><a href="#从一条保证走到上线前的核对"><span>06</span><strong>从一条保证走到上线前的核对</strong></a></li></ol></nav></details></section><p data-reading-numbers="true">一个回归模型预测某批工件的加工时间为 <span class="reading-quantity"><span class="reading-number">60</span> 秒</span>。团队报出的误差区间是「预测值上下各 <span class="reading-quantity"><span class="reading-number">2</span> 秒</span>」，理由是历史误差平均不到 <span class="reading-quantity"><span class="reading-number">2</span> 秒</span>。下一个工件真的有九成机会落在这个区间里吗？平均误差只把残差汇总成一个数，无法告诉我们还有多少残差超过 <span class="reading-quantity"><span class="reading-number">2</span> 秒</span>。分割共形预测用一批独立校准数据，把这件事变成可以按顺序复算的秩问题。</p>
+<p>本文从固定模型开始，先算一个新目标的预测区间，再用一个分组反例说明整体覆盖得很好时，某一类工件为何仍可能经常落到区间外。所有时间与群体比例均为合成教学参数。</p>
+<span id="more"></span>
+
+<h2 id="留一批数据，只用来定区间宽度"><a href="#留一批数据，只用来定区间宽度" class="headerlink" title="留一批数据，只用来定区间宽度"></a>留一批数据，只用来定区间宽度</h2><p>设每条记录包含特征 X 和加工时间 Y。先用训练集拟合点预测函数 f(x)。若要选特征、超参数、残差形式或缩放函数，先在训练阶段及其验证数据上完成，再把这些选择固定。接下来对 n 条单独的校准记录计算分数 Sᵢ=|Yᵢ−f(Xᵢ)|。由于 Y 以秒计，S 也是秒。较大的 S 表示真值离点预测较远。</p>
+<p>保证需要一个条件：在已经固定训练过程的前提下，校准记录和一个新的待预测记录可交换。直观地说，如果把这 n+1 条记录重新编号，共同的概率规律保持不变。独立同分布是常用的充分条件。只要这个条件成立，固定的模型可以拟合得一般，秩保证仍然成立。模型很差时，大残差会把区间推宽，区间的实用性仍需检查。</p>
+<p>这里要预测下一条记录的实际时间。区间宽度反映模型残差和记录之间的变化，也可能反映标签噪声。<a href="/esblog/65583.html">概率校准</a>讨论分类概率与发生频率怎样对应；分割共形在此使用的是回归残差和覆盖事件。二者都需要清楚区分训练、校准和评估数据。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[训练并确定残差定义] --&gt; B[冻结模型和参数]
+ B --&gt; C[在独立校准记录上计算残差]
+ C --&gt; D[按有限样本秩选阈值]
+ D --&gt; E[为新记录输出预测区间]
+ E --&gt; F[用另留的记录核对覆盖与宽度]
+  </pre></div>
+
+<h2 id="把第-n-1-条记录放进同一个秩账本"><a href="#把第-n-1-条记录放进同一个秩账本" class="headerlink" title="把第 n+1 条记录放进同一个秩账本"></a>把第 n+1 条记录放进同一个秩账本</h2><p data-reading-numbers="true">给定允许的漏盖水平 α，设 k=⌈(n+1)(<span class="reading-number">1</span>−α)⌉。当 k≤n，取 n 个校准分数中第 k 小的值 q。对新输入 x 输出闭区间 [f(x)−q, f(x)+q]。当 k=n+1，约定 q=+∞，区间覆盖整个实数轴。这个边界如实反映可用校准样本对给定覆盖要求的限制。</p>
+
+<div class="article-equation"><strong>公式 C1 · 有限样本阶次和预测区间</strong><p data-reading-numbers="true">k=⌈(n+1)(<span class="reading-number">1</span>−α)⌉，q=S₍ₖ₎（k≤n），否则 q=+∞。</p><p>C(x)=[f(x)−q, f(x)+q]，覆盖事件等价于新残差 Sₙ₊₁≤q。</p></div>
+
+
+<p data-reading-numbers="true">先假设所有 n+1 个分数彼此不同。把新分数想象成插入校准序列的一张卡，它在合并序列的秩 R 可取 <span class="reading-number">1</span> 至 n+1。由可交换性，每个位置由新卡占据的概率都是 <span class="reading-number">1</span>/(n+1)。当 k≤n，R≤k 恰好等价于 Sₙ₊₁≤q：放在前 k 位，表示新卡排在校准集第 k 小之前；落到第 k+1 位或更后，表示它超过了那条阈值。于是新记录的覆盖概率等于 k/(n+1)，并达到 <span class="reading-number">1</span>−α。由于向上取整，覆盖概率比目标最多多出不到 <span class="reading-number">1</span>/(n+1)，这也是小校准集的等级刻度。</p>
+<p>若残差存在并列，可以在证明里对并列的卡片均匀打散，数学上的秩仍均匀。任何被排进前 k 位的新卡，其原始分数至少满足 Sₙ₊₁≤q。实际预测保留闭区间，用原始分数直接比较，可能再收进一些恰好踩在阈值上的记录，因此覆盖只会更保守。计算时无需给测量值加随机噪声。</p>
+
+<details class="mechanism-check"><summary>自检 · 为什么 n=8 时无法用最大校准残差给出 90% 的通用保证？</summary><p data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">8</span> 条</span>校准记录加一条新记录共有 <span class="reading-quantity"><span class="reading-number">9</span> 个</span>秩。若无并列，以校准最大值为阈值会覆盖前 <span class="reading-quantity"><span class="reading-number">8</span> 个</span>秩，概率只有 <span class="reading-number">8/9</span>≈<span class="reading-quantity"><span class="reading-number">88.89</span>%</span>。公式把向上取整后的第 9 位记为无穷，明确保留覆盖要求。</p></details>
+
+
+<h2 id="九条残差，手算三种要求"><a href="#九条残差，手算三种要求" class="headerlink" title="九条残差，手算三种要求"></a>九条残差，手算三种要求</h2><p data-reading-numbers="true">固定一个已经训练好的模型。九条校准残差排序后依次是 <span class="reading-number">0.4</span>、<span class="reading-number">0.7</span>、<span class="reading-number">0.9</span>、<span class="reading-number">1.2</span>、<span class="reading-number">1.5</span>、<span class="reading-number">1.7</span>、<span class="reading-number">2.1</span>、<span class="reading-number">2.4</span>、<span class="reading-quantity"><span class="reading-number">3.2</span> 秒</span>。现在 f(x)=<span class="reading-quantity"><span class="reading-number">60</span> 秒</span>，先对照表确定阶次，再从实际序列取值，最后把阈值放回预测时间的单位。</p>
+<table>
+<thead>
+<tr>
+<th>目标覆盖</th>
+<th>计算阶次 k</th>
+<th>阈值 q</th>
+<th>60 秒点预测对应的区间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">80</span>%</span></td>
+<td data-reading-numbers="true">⌈<span class="reading-number">10</span>×<span class="reading-number">0.80</span>⌉=<span class="reading-number">8</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">2.4</span> 秒</span></td>
+<td data-reading-numbers="true">[<span class="reading-number">57.6</span>, <span class="reading-number">62.4</span>] 秒</td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">90</span>%</span></td>
+<td data-reading-numbers="true">⌈<span class="reading-number">10</span>×<span class="reading-number">0.90</span>⌉=<span class="reading-number">9</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">3.2</span> 秒</span></td>
+<td data-reading-numbers="true">[<span class="reading-number">56.8</span>, <span class="reading-number">63.2</span>] 秒</td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">95</span>%</span></td>
+<td data-reading-numbers="true">⌈<span class="reading-number">10</span>×<span class="reading-number">0.95</span>⌉=<span class="reading-number">10</span></td>
+<td>+∞</td>
+<td>全体实数</td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="九个校准残差的有序散点及阈值，可横向滚动"><img class="no-lazy" src="/images/posts/conformal-residual-ranks.svg" width="900" height="340" alt="九条残差按秩递增。第八条为2.4秒，供80%区间使用。第九条为3.2秒，供90%区间使用。"></div><figcaption><strong>覆盖水平升高，取值位置向右移动</strong><p>横轴为校准残差的整数秩，纵轴以秒计。蓝色虚线与橙色虚线分别标出第八和第九条残差所在的高度。</p><a href="/images/posts/conformal-residual-ranks.svg">查看原图</a></figcaption></figure>
+
+
+<p data-reading-numbers="true">一个常见错误是直接调用默认分位数函数，让程序按 <span class="reading-quantity"><span class="reading-number">90</span>%</span> 在第八个和第九个观测值之间插值。这样得到的数往往小于 <span class="reading-quantity"><span class="reading-number">3.2</span> 秒</span>。校准集因此少保留了最大残差所在的秩位置，公式 C1 的有限样本计数也随之改变。实现时应把阶次当成整数，先检查 k 是否越界，然后直接取排序后的相应值。校准残差单位、分位数索引规则和是否保留端点，应写入报告以便复算。</p>
+
+<details class="mechanism-check"><summary>自检 · 为了方便展示，把阈值 3.2 秒向下取成 3 秒，保证还能沿用吗？</summary><p data-reading-numbers="true">若仍用原始连续残差比较，<span class="reading-quantity"><span class="reading-number">3</span> 秒</span>至 <span class="reading-quantity"><span class="reading-number">3.2</span> 秒</span>之间的一部分真值会被排除，覆盖事件已经改变。可以保留 <span class="reading-quantity"><span class="reading-number">3.2</span> 秒</span>，或在发布区间时把边界向外扩展。若确实要使用舍入分数，则先明确舍入后的分数和候选真值怎样对应，再用同一规则校准和预测。</p></details>
+
+
+<h2 id="整体覆盖率高，少数类仍可能频繁漏盖"><a href="#整体覆盖率高，少数类仍可能频繁漏盖" class="headerlink" title="整体覆盖率高，少数类仍可能频繁漏盖"></a>整体覆盖率高，少数类仍可能频繁漏盖</h2><p data-reading-numbers="true">设工件只有两类。A 类占 <span class="reading-quantity"><span class="reading-number">95</span>%</span>，模型每次都预测准确，残差总是 <span class="reading-number">0</span>。B 类占 <span class="reading-quantity"><span class="reading-number">5</span>%</span>，模型对它总是差 <span class="reading-quantity"><span class="reading-number">4</span> 秒</span>。每次校准与预测均独立地从同一个混合总体抽一件，因而满足可交换性。以 n=<span class="reading-number">9</span>、目标 <span class="reading-quantity"><span class="reading-number">90</span>%</span> 为例，q 是九条残差中的最大值。有一件 B 就取到 <span class="reading-quantity"><span class="reading-number">4</span> 秒</span>，否则 q=<span class="reading-number">0</span>。A 类一定覆盖。给定下一件为 B 时，是否覆盖取决于过去九件里是否出现过 B，概率为 <span class="reading-number">1</span><span class="reading-number">−0.95⁹</span>≈<span class="reading-quantity"><span class="reading-number">36.98</span>%</span>。整体覆盖率为 <span class="reading-number">0.95</span>×<span class="reading-number">1</span><span class="reading-number">+0.05</span>×<span class="reading-number">0.36975</span>≈<span class="reading-quantity"><span class="reading-number">96.85</span>%</span>。</p>
+<p data-reading-numbers="true">这个构造也能直接检查校准样本多少的影响。若 n=<span class="reading-number">19</span>，k=<span class="reading-number">18</span>。要让第 18 小的误差为 <span class="reading-quantity"><span class="reading-number">4</span> 秒</span>，<span class="reading-quantity"><span class="reading-number">19</span> 条</span>中至少需要两件 B。一般地，令 J 为校准集中 B 类件数，J 服从参数为 n 和 <span class="reading-number">0.05</span> 的二项分布。只要 n−J≤k−1，阈值就是 <span class="reading-quantity"><span class="reading-number">4</span> 秒</span>，因此 B 类覆盖概率为 P(J≥n−k+1)。表中使用同一种 <span class="reading-quantity"><span class="reading-number">90</span>%</span> 规则，逐行对二项概率求和。</p>
+<table>
+<thead>
+<tr>
+<th>校准条数 n</th>
+<th>阶次 k</th>
+<th>为覆盖 B 所需的最少 B 条数</th>
+<th>B 类覆盖</th>
+<th>整体覆盖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="reading-numeric-cell"><span class="reading-number">9</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">9</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">36.98</span>%</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">96.85</span>%</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">19</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">18</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">24.53</span>%</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">96.23</span>%</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">29</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">27</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">17.51</span>%</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">95.88</span>%</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">49</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">45</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">5</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">9.70</span>%</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">95.49</span>%</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">99</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">90</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">10</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">2.65</span>%</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">95.13</span>%</span></td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="整体覆盖率与少数类覆盖率对照，可横向滚动"><img class="no-lazy" src="/images/posts/conformal-subgroup-coverage.svg" width="900" height="350" alt="五组校准样本量下整体覆盖率保持在95.13%至96.85%，少数B类覆盖分别为36.98%、24.53%、17.51%、9.70%和2.65%。"></div><figcaption><strong>同一套区间规则，两种覆盖口径</strong><p data-reading-numbers="true">横轴是表中五个校准样本量，纵轴从 <span class="reading-quantity"><span class="reading-number">0</span>%</span> 起。划线标的是整体目标 <span class="reading-quantity"><span class="reading-number">90</span>%</span>。少数类的数值由二项分布直接计算。</p><a href="/images/posts/conformal-subgroup-coverage.svg">查看原图</a></figcaption></figure>
+
+
+<p data-reading-numbers="true">图中的低覆盖率来自模型对 B 始终有较大残差，混合总体又只给 B <span class="reading-quantity"><span class="reading-number">5</span>%</span> 的权重。总体保证允许把漏盖集中在这 <span class="reading-quantity"><span class="reading-number">5</span>%</span> 的记录上。随着样本变多，整体阈值会更稳定地落在常见的 <span class="reading-quantity"><span class="reading-number">0</span> 秒</span>附近，B 反而更难被这套阈值覆盖。这里的百分比是对重复抽校准集和新记录的精确计算。某次校准一旦固定，B 的覆盖可能全为零或全为一。</p>
+
+<details class="mechanism-check"><summary>自检 · 如果 B 类要单独达到 90%，可以把整体 90% 直接写进 B 类报告吗？</summary><p data-reading-numbers="true">需要先明确目标和组的定义。可在预先固定的 B 组内校准，在组内可交换的前提下用相应的阶次重新给出保证。若该组少于九条校准记录，<span class="reading-quantity"><span class="reading-number">90</span>%</span> 目标会遇到 k 超过样本量的边界。先报出组内样本量和区间宽度，读者才能判断结果能否使用。</p></details>
+
+
+<h2 id="让区间宽度随工况改变"><a href="#让区间宽度随工况改变" class="headerlink" title="让区间宽度随工况改变"></a>让区间宽度随工况改变</h2><p>当大工件的残差天然较大，可以在校准之前训练一个正的尺度函数 g(x)，用 |Y−f(X)|/g(X) 作为分数。反演成区间时回到 [f(x)−qg(x), f(x)+qg(x)]。这样窄区间可以更多分配给容易预测的输入，难预测处允许更宽。若 g 在查看同一份校准标签后反复调过，选出的分数可能不再对校准记录和下一条记录一视同仁。应先冻结 g，再使用独立数据定 q；改动模型或尺度函数后，用新的校准记录复算。</p>
+<p data-reading-numbers="true">用另一批合成数据练一次。已经固定的尺度模型给两种工况分别输出 <span class="reading-quantity"><span class="reading-number">0.8</span> 秒</span>、<span class="reading-quantity"><span class="reading-number">2.2</span> 秒</span>。九条校准记录经过标准化后，分数排序为 <span class="reading-number">0.4</span>、<span class="reading-number">0.7</span>、<span class="reading-number">0.9</span>、<span class="reading-number">1.1</span>、<span class="reading-number">1.3</span>、<span class="reading-number">1.5</span>、<span class="reading-number">1.6</span>、<span class="reading-number">1.9</span>、<span class="reading-number">2.0</span>。要求 <span class="reading-quantity"><span class="reading-number">90</span>%</span> 整体覆盖，取第九条 q=<span class="reading-number">2.0</span>。q 无量纲，要乘回以秒计的尺度，最后才得到可报告的区间。</p>
+<table>
+<thead>
+<tr>
+<th>新记录的点预测</th>
+<th>尺度 g(x)</th>
+<th>半宽 qg(x)</th>
+<th>预测区间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">60</span> 秒</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">0.8</span> 秒</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">1.6</span> 秒</span></td>
+<td data-reading-numbers="true">[<span class="reading-number">58.4</span>, <span class="reading-number">61.6</span>] 秒</td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">60</span> 秒</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">2.2</span> 秒</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">4.4</span> 秒</span></td>
+<td data-reading-numbers="true">[<span class="reading-number">55.6</span>, <span class="reading-number">64.4</span>] 秒</td>
+</tr>
+</tbody></table>
+<p>同样的点预测能够有不同的宽度。判断尺度模型是否有帮助，应看独立测试上各工况的覆盖和区间宽度。若高误差的少数工况依旧频繁漏盖，回到分组校准与样本量核对。仅凭区间随输入变化，还不能推出每组的覆盖率。</p>
+<h2 id="从一条保证走到上线前的核对"><a href="#从一条保证走到上线前的核对" class="headerlink" title="从一条保证走到上线前的核对"></a>从一条保证走到上线前的核对</h2><p>先写清新记录将从哪里来。按设备划分时，同一设备的相邻样本可能相关，把它们随机切进训练与校准会让校准过程过于乐观。按时间预测时，最新设备或工艺的误差分布也可能变了。需要重新定义抽样单位、检查时间与组别，并根据实际部署条件重新收集校准或测试数据。<a href="/esblog/66485.html">主动学习</a>中优先选难例的规则也会改变校准样本的代表性。若要处理分布变化，可从<a href="/esblog/66369.html">重要性采样</a>的支持集条件了解为何简单加权需要额外假设。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart LR
+ A[报告覆盖和平均宽度] --&gt; B[分设备和工况回查]
+ B --&gt; C{少数工况样本足够}
+ C --&gt;|足够| D[评估预设组内区间]
+ C --&gt;|不足| E[补样或明确有限宽度边界]
+ D --&gt; F[对新数据保留独立检查]
+ E --&gt; F
+  </pre></div>
+
+<p>评估时至少留下四项：校准条数及取值阶次，测试条数与实际覆盖个数，整体和各组的区间宽度，以及这次部署用的样本来源。若区间还要触发人工复核，另按影响设定决策规则，分别检查漏盖和人工负担。<a href="/esblog/65694.html">分类阈值</a>里的成本表可作为两者分账的参考。分割共形的秩论证与回归区间见 <a target="_blank" rel="noopener" href="https://www.stat.berkeley.edu/~ryantibs/papers/conformal-jasa.pdf">Lei 等人的原论文第 2 节</a>。分组反例和图表均由本文设定独立计算。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/73631.html">https://eulersail.com/esblog/73631.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/">统计推断</a><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B/">模型评测</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67021.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>一致性哈希 从扩容键迁移到虚拟节点与 HRW</strong></a><a class="post-adjacent-card" href="/esblog/86695.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>半无限体对流阶跃 从流体骤冷到表面温度响应</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;64893.html"><time datetime="2026-10-15">2026-10-15</time><strong>配对 Bootstrap 从模型差值到置信区间</strong></a></li><li><a href="&#x2F;esblog&#x2F;65087.html"><time datetime="2026-10-16">2026-10-16</time><strong>配对置换检验 从符号翻转到精确 p 值</strong></a></li><li><a href="&#x2F;esblog&#x2F;65198.html"><time datetime="2026-10-19">2026-10-19</time><strong>多重检验 从最小 p 值到 Holm 校正与家族错误率</strong></a></li><li><a href="&#x2F;esblog&#x2F;65583.html"><time datetime="2026-10-23">2026-10-23</time><strong>概率校准 从可靠性图到 Brier 分解</strong></a></li><li><a href="&#x2F;esblog&#x2F;66591.html"><time datetime="2026-11-27">2026-11-27</time><strong>独立两组比例差 从 Wilson 区间到 Newcombe 区间</strong></a></li><li><a href="&#x2F;esblog&#x2F;66702.html"><time datetime="2026-11-30">2026-11-30</time><strong>McNemar 检验 从配对二分类到精确尾概率</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%95%99%E4%B8%80%E6%89%B9%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%8F%AA%E7%94%A8%E6%9D%A5%E5%AE%9A%E5%8C%BA%E9%97%B4%E5%AE%BD%E5%BA%A6"><span class="toc-text">留一批数据，只用来定区间宽度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E7%AC%AC-n-1-%E6%9D%A1%E8%AE%B0%E5%BD%95%E6%94%BE%E8%BF%9B%E5%90%8C%E4%B8%80%E4%B8%AA%E7%A7%A9%E8%B4%A6%E6%9C%AC"><span class="toc-text">把第 n+1 条记录放进同一个秩账本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E6%9D%A1%E6%AE%8B%E5%B7%AE%EF%BC%8C%E6%89%8B%E7%AE%97%E4%B8%89%E7%A7%8D%E8%A6%81%E6%B1%82"><span class="toc-text">九条残差，手算三种要求</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93%E8%A6%86%E7%9B%96%E7%8E%87%E9%AB%98%EF%BC%8C%E5%B0%91%E6%95%B0%E7%B1%BB%E4%BB%8D%E5%8F%AF%E8%83%BD%E9%A2%91%E7%B9%81%E6%BC%8F%E7%9B%96"><span class="toc-text">整体覆盖率高，少数类仍可能频繁漏盖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A9%E5%8C%BA%E9%97%B4%E5%AE%BD%E5%BA%A6%E9%9A%8F%E5%B7%A5%E5%86%B5%E6%94%B9%E5%8F%98"><span class="toc-text">让区间宽度随工况改变</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E4%B8%80%E6%9D%A1%E4%BF%9D%E8%AF%81%E8%B5%B0%E5%88%B0%E4%B8%8A%E7%BA%BF%E5%89%8D%E7%9A%84%E6%A0%B8%E5%AF%B9"><span class="toc-text">从一条保证走到上线前的核对</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/73631.html" title="分割共形预测 从有限样本秩到覆盖率边界">分割共形预测 从有限样本秩到覆盖率边界</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86695.html" title="半无限体对流阶跃 从流体骤冷到表面温度响应">半无限体对流阶跃 从流体骤冷到表面温度响应</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66702.html" title="McNemar 检验 从配对二分类到精确尾概率">McNemar 检验 从配对二分类到精确尾概率</a><time datetime="2026-11-30T08:46:00.000Z" title="发表于 2026-11-30 16:46:00">2026-11-30</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Cochran Q 检验 从配对二分类到多版本比较 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="对同一批评测单位上的三个二分类版本手算 Cochran Q，枚举区组内置换，并用 Holm 校正解释整体检验与局部比较的差异。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cochran Q 检验 从配对二分类到多版本比较">
+<meta property="og:url" content="https://eulersail.com/esblog/66813.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="对同一批评测单位上的三个二分类版本手算 Cochran Q，枚举区组内置换，并用 Holm 校正解释整体检验与局部比较的差异。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="统计推断">
+<meta property="article:tag" content="二项比例">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/66813.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Cochran Q 检验 从配对二分类到多版本比较',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 21:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261130-1"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Cochran Q 检验 从配对二分类到多版本比较</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T13:40:00.000Z" title="更新于 2026-12-01 21:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/">数据分析</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="Cochran Q 检验 从配对二分类到多版本比较" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="data"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="data"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>DATA NOTEBOOK</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>5</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>4</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>3</strong><small>组对照与手算表</small></span></div></div><p>先确认变量、单位与假设，再核对手算、图表和解释范围。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>5 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#每一行是一个完整区组"><span>01</span><strong>每一行是一个完整区组</strong></a></li><li><a href="#从列间离散到-Q-的分母"><span>02</span><strong>从列间离散到 Q 的分母</strong></a></li><li><a href="#三个版本怎样手算出-Q-等于-9"><span>03</span><strong>三个版本怎样手算出 Q 等于 9</strong></a></li><li><a href="#固定行和枚举，明确什么允许互换"><span>04</span><strong>固定行和枚举，明确什么允许互换</strong></a></li><li><a href="#用两版本代入，再检查三次两两比较"><span>05</span><strong>用两版本代入，再检查三次两两比较</strong></a></li></ol></nav></details></section><p>三个版本在同一批八道题上分别答对七、一道和四道。把它们当成三次独立抽样会丢掉逐题的对应关系，因为一道难题可能同时让三版失误。把三组配对检验各做一次也有代价。看完三个结果才挑最小的 p 值，误把一个或多个差异当真的机会可能上升。</p>
+<p><a href="/esblog/66702.html">McNemar 检验</a>处理同一批单位的两份二分类结果。把版本增加到三个，需要一个同时利用所有列的统计量，再把整体判断与事先定义的两两比较分开。下文的数据和决策门槛均为合成教学设定。</p>
+<span id="more"></span>
+
+<h2 id="每一行是一个完整区组"><a href="#每一行是一个完整区组" class="headerlink" title="每一行是一个完整区组"></a>每一行是一个完整区组</h2><p data-reading-numbers="true">设 N 道题都恰好接受 k 个版本评测。用 xᵢⱼ∈{<span class="reading-number">0</span>,<span class="reading-number">1</span>} 记录第 i 道题在版本 j 的成败。这里每道题是一个区组，同一区组内的结果可以相关；例如简单题常常让所有版本都答对，题与题之间则需要有独立性的依据。若一道题派生了十种改写，评测行之间可能成组相关。此时把十行都当成可以独立置换的区组，会扩大表面样本量。</p>
+<p data-reading-numbers="true">对每行求和得到 Rᵢ，表示这一题有多少版本答对。对每列求和得到 Cⱼ，表示这一版总共答对多少题。行和与列和之和都等于 T，即整张表中 <span class="reading-number">1</span> 的总数；第 j 版的样本通过率为 Cⱼ/N。整体问题是各版本总体边际通过率是否相等。检验用的是通过率的分散程度，同时要考虑完整区组内的联合结果。</p>
+<p data-reading-numbers="true">先定好题目 ID、通过阈值、缺失口径与重复记录的处理方式。若某版超时是否等于失败取决于评测目标，需预先统一。某些题只有部分版本作答时，原始表属于不完整区组，直接补 <span class="reading-number">0</span> 会混淆缺测与错误。只用完整记录可能改变目标总体，尤其当缺失集中于某版或某种难度时。正式报告可以先查各列的缺失模式，并说明分析的完整区组如何得到。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[用同一组题对齐各版本记录] --&gt; B[核对独立单位与缺失口径]
+ B --&gt; C[对完整二元表计算行和与列和]
+ C --&gt; D[行和决定可交换位置与分母]
+ C --&gt; E[列和决定观察到的离散程度]
+ D --&gt; F[计算整体 Q 并选择参考分布]
+ E --&gt; F
+  </pre></div>
+
+<h2 id="从列间离散到-Q-的分母"><a href="#从列间离散到-Q-的分母" class="headerlink" title="从列间离散到 Q 的分母"></a>从列间离散到 Q 的分母</h2><p data-reading-numbers="true">在区组内可交换的零假设下，给定某行有 Rᵢ 个 <span class="reading-number">1</span>，这些 <span class="reading-number">1</span> 落在各版本的所有位置组合等可能。所以每列在该行的条件期望都是 Rᵢ/k，列和的条件均值为 T/k。行的方差为 (Rᵢ/k)(<span class="reading-number">1</span>−Rᵢ/k)。同一行总共有多少个 <span class="reading-number">1</span> 已经固定，一列拿到 <span class="reading-number">1</span> 会减少其他列拿到 <span class="reading-number">1</span> 的机会。因为各列对称且总和固定，两列间协方差等于单列方差的 <span class="reading-number">−1</span>/(k−1) 倍。</p>
+<p data-reading-numbers="true">把各独立区组的协方差相加。对一行而言，若比较方向由一组系数 vⱼ 给出，令系数和为零、平方和为 <span class="reading-number">1</span>。零和条件使不同系数的乘积之和恰为 <span class="reading-number">−1</span>，该行对加权结果的方差就是单列方差乘以 k/(k−1)。叠加全部行后，在这个分量和为零的对比空间内，沿任意单位方向比较列和，共同的方差尺度为 D/[k(k−1)]，其中 D=ΣᵢRᵢ(k−Rᵢ)。于是用这个尺度标准化列和偏差的平方和，得到 Cochran Q。</p>
+
+<div class="article-equation"><strong>公式 C1 · 完整区组的 Cochran Q</strong><p class="reading-math-inline">D=Σᵢ Rᵢ(k−Rᵢ)，T=Σⱼ Cⱼ。</p><p data-reading-numbers="true">当 D&gt;<span class="reading-number">0</span>，Q=k(k−1)Σⱼ(Cⱼ−T/k)²/D，也等于 (k−1)[kΣⱼ Cⱼ²−T²]/D。</p></div>
+
+
+<p data-reading-numbers="true">列间离得越远，分子越大。同一行全对或全错时，Rᵢ(k−Rᵢ)=<span class="reading-number">0</span>，因为行内没有位置可以改变差异；增加全对行只会给每列和均值同时加 <span class="reading-number">1</span>。全对、全错行仍会影响用于报告通过率的样本分母。如果每一行都一致，D=<span class="reading-number">0</span>，Q 无法计算。此时应报告各版本在样本中的结果处处一致，整体统计量没有区分信息。</p>
+<p>在上述对称零模型下，固定 k，有充分多独立且可变的区组时，可把 Q 与 k−1 自由度的卡方分布比较。列偏差有 k 个分量，但它们加起来恒为零，只有 k−1 个独立方向。少数可变区组产生的列和只能取稀疏的一组整数，尾概率可能离卡方近似很远。区组很多但几乎全对或全错时，也要看实际提供比较信息的区组。</p>
+<h2 id="三个版本怎样手算出-Q-等于-9"><a href="#三个版本怎样手算出-Q-等于-9" class="headerlink" title="三个版本怎样手算出 Q 等于 9"></a>三个版本怎样手算出 Q 等于 9</h2><p>回到八道题。重复行合并展示，计算时按出现次数还原各区组。</p>
+<table>
+<thead>
+<tr>
+<th>行模式</th>
+<th>次数</th>
+<th>A 每题结果</th>
+<th>B 每题结果</th>
+<th>C 每题结果</th>
+<th>单题 Rᵢ</th>
+<th>各模式贡献的 D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅 A 答对</td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td data-reading-numbers="true"><span class="reading-number">3</span>×<span class="reading-number">2</span>=<span class="reading-number">6</span></td>
+</tr>
+<tr>
+<td>A、C 答对</td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">2</span></td>
+<td data-reading-numbers="true"><span class="reading-number">3</span>×<span class="reading-number">2</span>=<span class="reading-number">6</span></td>
+</tr>
+<tr>
+<td>全错</td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+</tr>
+<tr>
+<td>全对</td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">所以 A、B、C 的列和分别为 <span class="reading-number">7</span>、<span class="reading-number">1</span>、<span class="reading-number">4</span>，平均为 <span class="reading-number">12/3</span>=<span class="reading-number">4</span>。三个偏差分别为 <span class="reading-number">3</span>、<span class="reading-number">−3</span>、<span class="reading-number">0</span>，平方和是 <span class="reading-number">18</span>，代入得到 Q=<span class="reading-number">3</span>×<span class="reading-number">2</span>×<span class="reading-number">18/12</span>=<span class="reading-number">9</span>。若直接查自由度 <span class="reading-number">2</span> 的卡方右尾，会得到约 <span class="reading-number">0.01111</span>。六道非一致题能让我们把对应的精确置换尾部算出来。</p>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="三版本合成评测的四种行模式与分母贡献，可横向滚动"><img class="no-lazy" src="/images/posts/cochran-q-blocks.svg" width="900" height="350" alt="行模式 100、101、000、111 各出现三、三、一、一次。列总计为七、一、四，两组混合行各贡献分母六，整行一致的两组贡献零。"></div><figcaption><strong>列和提供观察差异，混合行提供比较尺度</strong><p>二元结果按重复次数合并展示。右侧短条量化每种行模式合计的 D 贡献。</p><a href="/images/posts/cochran-q-blocks.svg">查看原图</a></figcaption></figure>
+
+
+
+<details class="mechanism-check"><summary>自检 · 如果再补十道所有版本都答对的题，Q 会怎样？</summary><p data-reading-numbers="true">每列和与列和平均都增加 <span class="reading-number">10</span>，偏差仍为 <span class="reading-number">3</span>、<span class="reading-number">−3</span>、<span class="reading-number">0</span>；新行的 D 贡献为 <span class="reading-number">0</span>，所以 Q 仍为 <span class="reading-number">9</span>。三版通过率都用新的总题数 <span class="reading-number">18</span> 计算，变为 <span class="reading-number">17/18</span>、<span class="reading-number">11/18</span>、<span class="reading-number">14/18</span>。</p></details>
+
+
+<h2 id="固定行和枚举，明确什么允许互换"><a href="#固定行和枚举，明确什么允许互换" class="headerlink" title="固定行和枚举，明确什么允许互换"></a>固定行和枚举，明确什么允许互换</h2><p data-reading-numbers="true">每道只有一个 <span class="reading-number">1</span> 的题有三个摆法，每道有两个 <span class="reading-number">1</span> 的题也有三个摆法，因为这时只需选择 <span class="reading-number">0</span> 的位置。两道一致题各只有一个摆法。在每道题可以独立、均匀交换版本位置的假设下，六道混合题共有 <span class="reading-number">3⁶</span>=<span class="reading-quantity"><span class="reading-number">729</span> 个</span>等可能排列。每个排列的 T 与 D 都不变，只用更新三个 Cⱼ 和 Q，再数有多少个 Q 至少达到观察值。</p>
+<table>
+<thead>
+<tr>
+<th>置换后 Q</th>
+<th>0</th>
+<th>1</th>
+<th>3</th>
+<th>4</th>
+<th>7</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>排列数</td>
+<td class="reading-numeric-cell"><span class="reading-number">93</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">360</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">144</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">90</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">36</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">6</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">最右边六种可以单独验证。三道只有一个 <span class="reading-number">1</span> 的题都把成功给同一版，有三种选法；三道只有一个 <span class="reading-number">0</span> 的题都把失败给另一版，每次有两种选法。这就是三个中心化列和达到 (<span class="reading-number">3</span>,<span class="reading-number">−3</span>,<span class="reading-number">0</span>) 的六个排列。精确右尾为 <span class="reading-number">6/729</span>=<span class="reading-number">2/243</span>≈<span class="reading-number">0.00823</span>。Q 已经用平方衡量离散，不分方向；再把这个右尾乘二会重复计数。</p>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="Cochran Q 行内置换的精确排列数图，可横向滚动"><img class="no-lazy" src="/images/posts/cochran-q-exact-tail.svg" width="900" height="350" alt="可取 Q 值零、一、三、四、七、九，对应排列数 93、360、144、90、36、6。只有六个排列的 Q 至少和观察的九一样大。"></div><figcaption><strong>精确参考分布只落在六个 Q 值上</strong><p data-reading-numbers="true">图上横轴用 Q 的实际数值。纵轴为排列数，每次摆法的概率相同，所以除以总数 <span class="reading-number">729</span> 就得到相应概率。</p><a href="/images/posts/cochran-q-exact-tail.svg">查看原图</a></figcaption></figure>
+
+
+<p data-reading-numbers="true">独立交换须由实验的随机分配机制或概率模型支持。边际通过率相等本身，并不能保证三个版本在一行中的联合分布保持任意标签对称。反例是每题仅可能得到 <span class="reading-number">100</span> 或 <span class="reading-number">011</span>，各占一半。三个边际通过率都是 <span class="reading-quantity"><span class="reading-number">50</span>%</span>，但已知某行只有一个 <span class="reading-number">1</span>，就知道这个 <span class="reading-number">1</span> 必在 A 版，其他两个位置没有可能。该模型下 B 与 C 总相同，A 则与它们相反。照搬三个等可能位置甚至会使用真实模型不产生的记录。若实验限定了处理顺序或跨区组的平衡分配，置换也应按原来的随机化约束进行。<a href="/esblog/65087.html">配对置换检验</a></p>
+<p data-reading-numbers="true">这个反例也能检验卡方近似的条件。若 N 行中有 u 行是 <span class="reading-number">100</span>、v 行是 <span class="reading-number">011</span>，列和为 (u,v,v)，D=<span class="reading-quantity"><span class="reading-number">2</span>N</span>。代入 C1 得 Q=<span class="reading-number">2</span>(u−v)²/N。随着样本变多，(u−v)/√N 趋近标准正态，因为每题对 u−v 的贡献等可能为 <span class="reading-number">+1</span> 或 <span class="reading-number">−1</span>，所得 Q 极限是两倍的自由度 <span class="reading-number">1</span> 卡方。常规参照是自由度 <span class="reading-number">2</span> 的卡方，两者不同。这里即便样本变大，B 与 C 仍始终相等，标准近似所要求的各对比方向方差对称依然缺失。</p>
+<p data-reading-numbers="true">反过来，若三题的结果恰为 <span class="reading-number">100</span>、<span class="reading-number">010</span>、<span class="reading-number">001</span>，各版通过率都为 <span class="reading-number">1/3</span>，Q=<span class="reading-number">0</span>。这些题每道都有两个版本失败、一个版本成功，逐题结果并不一致。这个例子把「各版在整体上通过得一样多」和「同一道题上三版给出相同结果」分开。Cochran Q 比较的是前者，若目标是评价逐题一致性，还要另报共同通过、共同失败或意见分歧的分布。</p>
+
+<details class="mechanism-check"><summary>自检 · 把每一列内部独立打乱，能替代行内置换吗？</summary><p data-reading-numbers="true">列内打乱始终保留列和，却会改变每题有几版答对。它破坏本例固定的行和与题目匹配，生成的表不属于前述 <span class="reading-number">729</span> 种参考排列。</p></details>
+
+
+<h2 id="用两版本代入，再检查三次两两比较"><a href="#用两版本代入，再检查三次两两比较" class="headerlink" title="用两版本代入，再检查三次两两比较"></a>用两版本代入，再检查三次两两比较</h2><p data-reading-numbers="true">当 k=<span class="reading-number">2</span>，D 中只有 Rᵢ=<span class="reading-number">1</span> 的行各贡献 <span class="reading-number">1</span>，它们正好是 McNemar 的不一致对。若 b 记仅 A 成功，c 记仅 B 成功，则 Cₐ−Cᵦ=b−c。由代数恒等式 <span class="reading-number">2</span>(Cₐ²+Cᵦ²)−(Cₐ+Cᵦ)²=(Cₐ−Cᵦ)²，C1 化成 Q=(b−c)²/(b+c)。它对应未作连续性修正的 McNemar 渐近统计量。在两版本条件置换下，每个不一致对也恰有两种方向，这会给出原来的精确二项尾概率。</p>
+<p>整体检验问是否有列间差异，并不定位哪两版不同。把 A−B、A−C、B−C 定为同一个事后比较家族，各自从完整表提取对应两列，算精确的双侧 McNemar p 值，再做 Holm 校正。</p>
+<table>
+<thead>
+<tr>
+<th>比较方向</th>
+<th>仅前者对</th>
+<th>仅后者对</th>
+<th>样本差（百分点）</th>
+<th>原始 p</th>
+<th>Holm 调整 p</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A−B</td>
+<td class="reading-numeric-cell"><span class="reading-number">6</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">+75.0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.03125</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.09375</span></td>
+</tr>
+<tr>
+<td>A−C</td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">+37.5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.25000</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.50000</span></td>
+</tr>
+<tr>
+<td>B−C</td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">−37.5</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.25000</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.50000</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">最小的 <span class="reading-number">0.03125</span> 要先与 <span class="reading-number">0.05/3</span>≈<span class="reading-number">0.01667</span> 比较。它没有过线，所以三项都不拒绝。调整 p 值在排序后依次取乘以剩余假设数的结果，并保留此前的最大值、截于 <span class="reading-number">1</span>。A−C 和 B−C 原始 p 值并列，调整后都为 <span class="reading-number">0.50</span>。三个比较共享原始题目，检验结果相关。只要各原始 p 值在对应零假设下有效，Holm 仍可控制预先定义家族的错误率。<a href="/esblog/65198.html">Holm 多重检验</a></p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[说明整体零模型与参考分布] --&gt; B[报告观察 Q 和全局 p]
+ B --&gt; C[若做定位则明确两两比较家族]
+ C --&gt; D[逐对计算效应与配对 p 值]
+ D --&gt; E[按 Holm 阈值作家族推断]
+ E --&gt; F[写明差异大小与待解问题]
+  </pre></div>
+
+
+<details class="mechanism-check"><summary>自检 · 全局 p 约为 0.00823，能否写成「A 与 B 已有显著差异」？</summary><p data-reading-numbers="true">全局结果表明观察到的列间分散在指定零模型下罕见。三项事后检验中 A−B 的调整 p 为 <span class="reading-number">0.09375</span>，于家族 <span class="reading-quantity"><span class="reading-number">5</span>%</span> 水平未拒绝。可同时报告这组数据的 <span class="reading-quantity"><span class="reading-number">+75</span> 个</span>百分点样本差。</p></details>
+
+
+<p>实际报告可并列放出完整区组数、各版通过率、整体参考分布、备选方案间的样本差及调整 p 值。把通过阈值设在观看结果之后、挑最占优势的一组才定义家族，都会改变预先声明的比较问题。若目标是估计改善幅度或给出区间，保留单位层级的配对记录，并选用与设计对应的区间方法；整体检验或逐对 p 值本身不提供效果范围。<a href="/esblog/64893.html">配对 Bootstrap</a></p>
+<p>历史出处见 <a target="_blank" rel="noopener" href="https://doi.org/10.1093/biomet/37.3-4.256">Cochran 1950 原论文</a>，有限样本精确分布与近似比较见 <a target="_blank" rel="noopener" href="https://doi.org/10.1080/01621459.1975.10480285">Patil 1975</a> 和 <a target="_blank" rel="noopener" href="https://www.asasrms.org/Proceedings/papers/1981_146.pdf">Ramsey、Ramsey 1981 原研究</a>。家族检验依据 <a target="_blank" rel="noopener" href="https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf">Holm 1979 原论文</a>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/66813.html">https://eulersail.com/esblog/66813.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD/">统计推断</a><a class="post-meta__tags" href="/tags/%E4%BA%8C%E9%A1%B9%E6%AF%94%E4%BE%8B/">二项比例</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67021.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>一致性哈希 从扩容键迁移到虚拟节点与 HRW</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;66591.html"><time datetime="2026-11-27">2026-11-27</time><strong>独立两组比例差 从 Wilson 区间到 Newcombe 区间</strong></a></li><li><a href="&#x2F;esblog&#x2F;66702.html"><time datetime="2026-11-30">2026-11-30</time><strong>McNemar 检验 从配对二分类到精确尾概率</strong></a></li><li><a href="&#x2F;esblog&#x2F;64893.html"><time datetime="2026-10-15">2026-10-15</time><strong>配对 Bootstrap 从模型差值到置信区间</strong></a></li><li><a href="&#x2F;esblog&#x2F;65087.html"><time datetime="2026-10-16">2026-10-16</time><strong>配对置换检验 从符号翻转到精确 p 值</strong></a></li><li><a href="&#x2F;esblog&#x2F;65198.html"><time datetime="2026-10-19">2026-10-19</time><strong>多重检验 从最小 p 值到 Holm 校正与家族错误率</strong></a></li><li><a href="&#x2F;esblog&#x2F;65583.html"><time datetime="2026-10-23">2026-10-23</time><strong>概率校准 从可靠性图到 Brier 分解</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E4%B8%80%E8%A1%8C%E6%98%AF%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E5%8C%BA%E7%BB%84"><span class="toc-text">每一行是一个完整区组</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E5%88%97%E9%97%B4%E7%A6%BB%E6%95%A3%E5%88%B0-Q-%E7%9A%84%E5%88%86%E6%AF%8D"><span class="toc-text">从列间离散到 Q 的分母</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E4%B8%AA%E7%89%88%E6%9C%AC%E6%80%8E%E6%A0%B7%E6%89%8B%E7%AE%97%E5%87%BA-Q-%E7%AD%89%E4%BA%8E-9"><span class="toc-text">三个版本怎样手算出 Q 等于 9</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%BA%E5%AE%9A%E8%A1%8C%E5%92%8C%E6%9E%9A%E4%B8%BE%EF%BC%8C%E6%98%8E%E7%A1%AE%E4%BB%80%E4%B9%88%E5%85%81%E8%AE%B8%E4%BA%92%E6%8D%A2"><span class="toc-text">固定行和枚举，明确什么允许互换</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%A4%E7%89%88%E6%9C%AC%E4%BB%A3%E5%85%A5%EF%BC%8C%E5%86%8D%E6%A3%80%E6%9F%A5%E4%B8%89%E6%AC%A1%E4%B8%A4%E4%B8%A4%E6%AF%94%E8%BE%83"><span class="toc-text">用两版本代入，再检查三次两两比较</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/73631.html" title="分割共形预测 从有限样本秩到覆盖率边界">分割共形预测 从有限样本秩到覆盖率边界</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86695.html" title="半无限体对流阶跃 从流体骤冷到表面温度响应">半无限体对流阶跃 从流体骤冷到表面温度响应</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66702.html" title="McNemar 检验 从配对二分类到精确尾概率">McNemar 检验 从配对二分类到精确尾概率</a><time datetime="2026-11-30T08:46:00.000Z" title="发表于 2026-11-30 16:46:00">2026-11-30</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

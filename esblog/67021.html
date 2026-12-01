@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>一致性哈希 从扩容键迁移到虚拟节点与 HRW | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用十二格手算拆解取模与一致性哈希环的扩容迁移，推导虚拟节点的区间份额波动，再用最高随机权重法对照查找成本与变更边界。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一致性哈希 从扩容键迁移到虚拟节点与 HRW">
+<meta property="og:url" content="https://eulersail.com/esblog/67021.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用十二格手算拆解取模与一致性哈希环的扩容迁移，推导虚拟节点的区间份额波动，再用最高随机权重法对照查找成本与变更边界。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="数据结构">
+<meta property="article:tag" content="服务可靠性">
+<meta property="article:tag" content="缓存">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67021.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '一致性哈希 从扩容键迁移到虚拟节点与 HRW',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 21:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261130-1"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">一致性哈希 从扩容键迁移到虚拟节点与 HRW</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T13:40:00.000Z" title="更新于 2026-12-01 21:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/">计算机基础</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.7k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="一致性哈希 从扩容键迁移到虚拟节点与 HRW" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="systems"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="systems"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>SYSTEMS NOTES</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>6</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>4</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>4</strong><small>组对照与手算表</small></span></div></div><p>从一个具体请求或状态变化出发，追踪数据流与方法成立的条件。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>6 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#扩容前后先对着同一批键数"><span>01</span><strong>扩容前后先对着同一批键数</strong></a></li><li><a href="#顺时针后继把变更限制在一段环上"><span>02</span><strong>顺时针后继把变更限制在一段环上</strong></a></li><li><a href="#虚拟节点减少区间份额的波动"><span>03</span><strong>虚拟节点减少区间份额的波动</strong></a></li><li><a href="#HRW-为每个键保留一张候选名单"><span>04</span><strong>HRW 为每个键保留一张候选名单</strong></a></li><li><a href="#用键、字节和请求分别度量迁移"><span>05</span><strong>用键、字节和请求分别度量迁移</strong></a></li><li><a href="#把放置算法放进有版本的变更流程"><span>06</span><strong>把放置算法放进有版本的变更流程</strong></a></li></ol></nav></details></section><p><a href="/esblog/46182.html">LRU 缓存</a>回答一台机器应该留下哪些条目。把同一批键交给多台机器之后，还需要先决定每次请求去哪台。三台缓存扩到四台，第四台理应接过一部分工作。如果前三台也互相交换大批键，它们各自积累的命中率就可能在变更时一起下降。</p>
+<p>这里把问题缩到可以用纸笔追踪的规模。先固定一批键和机器编号，再计算取模和哈希环在扩容时分别改了多少归属。接着检查环的区间能否均分负载，最后对照一种逐键排名的办法。所有键、槽位、权重和请求率都是教学设定。</p>
+<span id="more"></span>
+
+<h2 id="扩容前后先对着同一批键数"><a href="#扩容前后先对着同一批键数" class="headerlink" title="扩容前后先对着同一批键数"></a>扩容前后先对着同一批键数</h2><p>设每个键只有一个主归属，机器等容量，键的编码和哈希函数保持不变。对固定键集 K，把扩容前后得到的机器名称逐项比较。改归属的键数除以 K 的大小，得到<strong>主归属变更率</strong>。比较的是稳定机器标识。例如给 B 换一个表内编号时，即使新旧数字相同，也要核对它们指向的机器是否相同。</p>
+<p data-reading-numbers="true">直接取模时，给 A、B、C 的下标依次编为 <span class="reading-number">0</span>、<span class="reading-number">1</span>、<span class="reading-number">2</span>，新机器 D 追加为 <span class="reading-number">3</span>。一个键的哈希值为 <span class="reading-number">5</span> 时，旧规则给出 <span class="reading-number">5</span> mod <span class="reading-number">3</span> = <span class="reading-number">2</span>，归 C。新规则给出 <span class="reading-number">5</span> mod <span class="reading-number">4</span> = <span class="reading-number">1</span>，归 B。这次迁移完全发生在两台旧机器之间。在哈希值 <span class="reading-number">0</span> 至 <span class="reading-number">11</span> 的一个完整共同周期里，只有 <span class="reading-number">0</span>、<span class="reading-number">1</span>、<span class="reading-number">2</span> 保持原下标，变更比例为 <span class="reading-number">9/12</span>。</p>
+<p data-reading-numbers="true">把 <span class="reading-number">3</span> 和 <span class="reading-number">4</span> 换成 n 和 n+1。两者互质，共同周期为 n(n+1)。若两次余数相同且为 j，就有 <span class="reading-number">0</span>≤j&lt;n，哈希值减去 j 同时被 n 和 n+1 整除。于是每个共同周期正好有 n 种保持原位的余数，相同归属的比例为 <span class="reading-number">1</span>/(n+1)。这个比例需要哈希值模共同周期后的余数均匀。有限样本可能偏离它，重排旧机器编号也会改变推导的前提。</p>
+<p data-reading-numbers="true">若新机器最终恰好接过全部键的 <span class="reading-number">1</span>/(n+1)，至少这些键要改归属。剩下的问题是，能不能只移走 D 真正接到的键？Karger 等在原始论文中把这种集合扩张性质称作<strong>单调性</strong>。扩张之后仍归旧机器的键，扩张前也归同一台旧机器。<a target="_blank" rel="noopener" href="https://people.csail.mit.edu/karger/Papers/web.pdf">Karger 等，1997，§4.1、§4.4</a></p>
+<h2 id="顺时针后继把变更限制在一段环上"><a href="#顺时针后继把变更限制在一段环上" class="headerlink" title="顺时针后继把变更限制在一段环上"></a>顺时针后继把变更限制在一段环上</h2><p data-reading-numbers="true">取固定的十二格环，位置为 <span class="reading-number">0</span> 到 <span class="reading-number">11</span>，<span class="reading-number">11</span> 的后一格回到 <span class="reading-number">0</span>。给 A、B、C 的位置分别为 <span class="reading-number">2</span>、<span class="reading-number">6</span>、<span class="reading-number">10</span>。主归属由哈希值所在位置向编号增大方向寻找第一个位置大于或等于它的节点，找不到时绕回首位。等号放在当前节点一侧，因此一台机器的区间写成“前节点开、当前节点闭”。连续坐标下等号几乎没有概率质量，离散槽位却会用到它。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+  A[固定键哈希与原有环坐标] --&gt; B[定位第一个不小于哈希值的环点]
+  B --&gt; C{是否越过最大环点}
+  C --&gt;|是| D[绕回最小环点]
+  C --&gt;|否| E[使用找到的环点]
+  D --&gt; F[返回该环点所属物理节点]
+  E --&gt; F
+  </pre></div>
+
+<p data-reading-numbers="true">加入位置为 <span class="reading-number">5</span> 的 D，不动任何旧位置。只有哈希值 <span class="reading-number">3</span>、<span class="reading-number">4</span>、<span class="reading-number">5</span> 原先越过 A 后遇见 B，现在先遇见 D。值 <span class="reading-number">2</span> 正好等于 A 的位置，仍归 A。值 <span class="reading-number">6</span> 正好落在 B 处，仍归 B。哈希值 <span class="reading-number">11</span>、<span class="reading-number">0</span>、<span class="reading-number">1</span> 同属跨零区间，绕回 A。</p>
+<table>
+<thead>
+<tr>
+<th>分组后的哈希值</th>
+<th>加入前</th>
+<th>加入 D 后</th>
+<th>变更键数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-number">11</span>、<span class="reading-number">0</span>、<span class="reading-number">1</span>、<span class="reading-number">2</span></td>
+<td>A</td>
+<td>A</td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">3</span>、<span class="reading-number">4</span>、<span class="reading-number">5</span></td>
+<td>B</td>
+<td>D</td>
+<td class="reading-numeric-cell"><span class="reading-number">3</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell"><span class="reading-number">6</span></td>
+<td>B</td>
+<td>B</td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">7</span>、<span class="reading-number">8</span>、<span class="reading-number">9</span>、<span class="reading-number">10</span></td>
+<td>C</td>
+<td>C</td>
+<td class="reading-numeric-cell"><span class="reading-number">0</span></td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="十二格环的扩容前后键归属，可横向滚动"><img class="no-lazy" src="/images/posts/consistent-hash-ring-movement.svg" width="900" height="360" loading="lazy" alt="十二格按哈希值从零到十一展开，扩容前后只在三、四、五三格由 B 切换到 D，零到二和十一仍归 A"></div><figcaption data-reading-numbers="true"><strong>扩容改变三个格子的主归属。</strong> 横轴将环切开摊平，位置 <span class="reading-number">11</span> 之后仍回到位置 <span class="reading-number">0</span>。边框和格内字母标记新的归属。<a href="/images/posts/consistent-hash-ring-movement.svg">查看原图</a></figcaption></figure>
+
+
+<p>一般地，把新点放在旧环上相邻的 P、S 之间。新点以前的后继是 S。插入后，区间 (P, 新点] 的后继变成新点，(新点, S] 仍归 S。其余区间没有因此出现更早的后继。删除节点则反过来，只把原本指向被删点的键交给后面第一个仍存活的点。删除同一台机器上的多个点，可以沿顺时针继续跳过这些点，直到到达其他存活机器。</p>
+<p data-reading-numbers="true">这保证了每个已改变归属的键都与新加入或刚移除的机器有关。目标负载均衡要另算。例子中新分布 A、B、C、D 分别有 <span class="reading-number">4</span>、<span class="reading-number">1</span>、<span class="reading-number">4</span>、<span class="reading-quantity"><span class="reading-number">3</span> 个</span>键。即使变更率恰好是 <span class="reading-quantity"><span class="reading-number">25</span>%</span>，B 也显著较空。如果改把 D 放在 <span class="reading-number">3</span>，只有一格迁移，D 只接到 <span class="reading-number">1/12</span> 的键。为了较小变更率而把新机器放在短区间，会让新增容量闲置。</p>
+
+<details class="mechanism-check"><summary>自检 · D 已加入，此时下线 B，哪几个键改归属？</summary><p data-reading-numbers="true">B 此时只负责哈希值 <span class="reading-number">6</span>。该位置的下一个存活点是位置 <span class="reading-number">10</span> 的 C，所以只改一个键。D 接管的 <span class="reading-number">3</span>、<span class="reading-number">4</span>、<span class="reading-number">5</span> 已经不属于 B。</p></details>
+
+
+<h2 id="虚拟节点减少区间份额的波动"><a href="#虚拟节点减少区间份额的波动" class="headerlink" title="虚拟节点减少区间份额的波动"></a>虚拟节点减少区间份额的波动</h2><p>让每台物理机器持有多个固定环点，每个点负责其前方一段区间，再把同一机器的多段长度加起来。单台机器碰上大空隙仍会多接一些键。许多分散小区间相加后，随机环的机器份额通常更接近平均。Dynamo 的分区章说明了顺时针分配、虚拟节点和跨不同物理节点选取副本的规则。<a target="_blank" rel="noopener" href="https://cdn.amazon.science/ac/1d/eb50c4064c538c8ac440ce6a1d91/dynamo-amazons-highly-available-key-value-store.pdf">DeCandia 等，2007，§4.2–4.3</a></p>
+<p data-reading-numbers="true">可以给“接近”一个可计算的尺度。设有 n≥<span class="reading-number">2</span> 台机器，每台分到 r 个独立均匀环点，总数 m=nr。绕环以一个有固定标识的点作零点，其他相对位置仍独立均匀。将它们排序并与零、一之间的端点相减，得到 m 个和为一的间距。排序位置在有序区域上具有常数密度，差分是线性变换，所以间距在相应的单纯形上均匀。给定环点顺序，任一机器拥有 r 个间距，位置排序与间距分布独立。在份额为 p 时，把这 r 段分完的体积正比于 p 的 r−1 次方，其余 m−r 段分完的体积正比于 (<span class="reading-number">1</span>−p) 的 m−r−1 次方。因此机器份额 P 服从 Beta(r,m−r)。</p>
+
+<div class="article-equation"><strong>公式 H1 · 随机环上单台机器的份额</strong><p data-reading-numbers="true">均值 E[P] = <span class="reading-number">1</span>/n，方差 Var(P) = r(m−r) / [m²(m+1)]，相对标准差 CV = √[(n−1)/(nr+1)]。</p><p>CV 是份额标准差除以份额均值，比较的是对同一规模重复抽取环点时的波动。</p></div>
+
+
+<table>
+<thead>
+<tr>
+<th align="right">每台环点 r</th>
+<th align="right">4 台机器的份额 CV</th>
+<th align="right">16 台机器的份额 CV</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">77.46</span>%</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">93.93</span>%</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">42.01</span>%</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">48.04</span>%</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">16</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">21.48</span>%</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">24.16</span>%</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">64</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">10.80</span>%</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">12.10</span>%</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">256</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">5.41</span>%</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">6.05</span>%</span></td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="四台机器时环点个数与份额相对标准差，可横向滚动"><img class="no-lazy" src="/images/posts/consistent-hash-vnode-spread.svg" width="900" height="384" loading="lazy" alt="四台机器每台布置一、四、十六、六十四、二百五十六个点时，单台份额相对标准差分别为百分之七十七点四六、四十二点零一、二十一点四八、十点八零、五点四一"></div><figcaption><strong>每台环点增加四倍，份额波动在 r 较大时约减半。</strong> 柱高来自 H1 的解析计算。横轴是选定的五种配置，柱间距离不对应 r 的线性差值。<a href="/images/posts/consistent-hash-vnode-spread.svg">查看原图</a></figcaption></figure>
+
+
+<p data-reading-numbers="true">例如 n=<span class="reading-number">4</span>、r=<span class="reading-number">64</span> 时，机器份额的均值为 <span class="reading-quantity"><span class="reading-number">25</span>%</span>，标准差约为 <span class="reading-quantity"><span class="reading-number">25</span>%</span>×<span class="reading-quantity"><span class="reading-number">10.80</span>%</span>=<span class="reading-quantity"><span class="reading-number">2.70</span> 个</span>百分点。这没有给出最忙机器的上界。固定已抽得的环点后，若 M 个不同键的哈希值独立均匀，则落在该机器的键数服从参数为 M 与 P 的二项分布。随键数增多，键比例会贴近<strong>该环的 P</strong>，随机环本身的区间偏差会保留下来。反过来，增加 r 主要减少环点抽样的波动，呼叫次数集中的热键仍可能令一台机器过载。</p>
+<p>如果容量不同，可以预先给容量较大的机器更多环点，此时单台期望份额是它的环点数除以总环点数。方差需要用该台的实际点数替换公式里对应的 r。改变历史环点的坐标会重新定义区间。需要验证只增节点的迁移承诺时，应锁定已发布环点与键哈希，再加入新点测量。</p>
+
+<details class="mechanism-check"><summary>自检 · 份额 CV 为 10.80%，能断言四台机器都至多偏离均值 10.80 个百分点吗？</summary><p data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">10.80</span>%</span> 是随机环下单台机器的相对标准差，相当于约 <span class="reading-quantity"><span class="reading-number">2.70</span> 个</span>百分点的绝对标准差。某次环布局的最大偏差需要单独计算。</p></details>
+
+
+<h2 id="HRW-为每个键保留一张候选名单"><a href="#HRW-为每个键保留一张候选名单" class="headerlink" title="HRW 为每个键保留一张候选名单"></a>HRW 为每个键保留一张候选名单</h2><p data-reading-numbers="true">最高随机权重法（HRW，也称 Rendezvous Hashing）用键和稳定节点标识计算固定分数，选择最高分的存活节点。并列时用稳定且各客户端一致的规则裁决。旧节点之间的相对顺序在增减机器时保持不变，单调性就来自这张排名。下线的是原赢家时，选择向后顺延。下线的是其他候选时，仍由原赢家负责。等容量模型假定同一键给各机器的分数独立同分布且连续，所以每个候选用对称性赢得 <span class="reading-number">1</span>/n 的概率。这里的“权重”是每个键的伪随机分数。<a target="_blank" rel="noopener" href="https://www.cs.ucr.edu/~ravi/Papers/Jrnl/HRW98.pdf">Thaler 与 Ravishankar，1998，§IV–V</a></p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th align="right">A 分</th>
+<th align="right">B 分</th>
+<th align="right">C 分</th>
+<th align="right">D 分</th>
+<th>原三台赢家</th>
+<th>加入 D 后</th>
+<th>再下线 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>k1</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">83</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">31</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">56</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">70</span></td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>k2</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">21</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">72</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">64</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">91</span></td>
+<td>B</td>
+<td>D</td>
+<td>D</td>
+</tr>
+<tr>
+<td>k3</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">41</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">77</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">32</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">59</span></td>
+<td>B</td>
+<td>B</td>
+<td>D</td>
+</tr>
+<tr>
+<td>k4</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">60</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">44</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">89</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">22</span></td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>k5</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">68</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">40</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">52</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">93</span></td>
+<td>A</td>
+<td>D</td>
+<td>D</td>
+</tr>
+<tr>
+<td>k6</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">46</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">88</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">73</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">71</span></td>
+<td>B</td>
+<td>B</td>
+<td>C</td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">六个键有两个因为新机加入而易主。样本数很小时，<span class="reading-number">2/6</span> 偏离理论期望 <span class="reading-number">1/4</span> 很正常。给定两个成员视图 S、T，如果每台节点的分数都固定，可先在并集里找最高分。它落在交集时，两个视图的选择相同。它只落在一边时，两边会选出不同节点。等权、独立、连续的分数假设下，相同归属的概率为交集大小除以并集大小。这个结论比较的是两个给定的视图。客户端何时采用新版成员表，由成员分发协议决定。</p>
+<p>在有序数组上二分找环后继，单键查询需要 O(log m)，另有键哈希与维护 m 个环点的成本。朴素 HRW 扫过 n 台候选并保留当前最高分，花费 O(n) 次评分就能选出赢家。环可以直接列出连续哈希区间，HRW 能给任意键列出按分数排列的备用节点。选择时，既要考虑逐键计算预算，也要考虑系统是否需要按区间枚举数据。</p>
+<h2 id="用键、字节和请求分别度量迁移"><a href="#用键、字节和请求分别度量迁移" class="headerlink" title="用键、字节和请求分别度量迁移"></a>用键、字节和请求分别度量迁移</h2><p data-reading-numbers="true">回到十二格环，设哈希值 <span class="reading-number">3</span> 的对象大小为 <span class="reading-quantity"><span class="reading-number">40</span> MB</span>、每秒请求 <span class="reading-quantity"><span class="reading-number">900</span> 次</span>，其余每个对象 <span class="reading-quantity"><span class="reading-number">1</span> MB</span>、每秒请求 <span class="reading-quantity"><span class="reading-number">10</span> 次</span>。扩容涉及的键仍只有 <span class="reading-number">3</span>、<span class="reading-number">4</span>、<span class="reading-number">5</span> 三个，但这三个键占的字节和流量非常不同。</p>
+<table>
+<thead>
+<tr>
+<th>统计口径</th>
+<th align="right">变更键贡献</th>
+<th align="right">全部贡献</th>
+<th align="right">比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>等权键数</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">3</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">12</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">25</span>%</span></td>
+</tr>
+<tr>
+<td>对象字节（各保留一份）</td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">42</span> MB</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">51</span> MB</span></td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">82.35</span>%</span></td>
+</tr>
+<tr>
+<td>该窗口的请求速率</td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">920</span> 次</span>/秒</td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">1010</span> 次</span>/秒</td>
+<td align="right" data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">91.09</span>%</span></td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">这里的 <span class="reading-quantity"><span class="reading-number">82.35</span>%</span> 是发生归属变更的对象所占字节，实际复制量还取决于目的地有没有旧副本、是否需要重传及迁移期间写入多少数据。<span class="reading-quantity"><span class="reading-number">91.09</span>%</span> 是会被路由到新主归属的请求权重。若新节点尚未预热，只有真正缺失或过期的请求才会回源。同一热键的许多并发请求也可以合并加载。<a href="/esblog/46293.html">HTTP 缓存的新鲜度</a>决定副本何时能复用，<a href="/esblog/45973.html">布隆过滤器</a>解决的是成员预检。路由只确定接下来问谁。</p>
+
+<details class="mechanism-check"><summary>自检 · 扩容后只有 25% 的键易主，能据此把预热流量预算设为原流量的 25% 吗？</summary><p data-reading-numbers="true">先在同一观测窗口按键累计请求率并做带权比较。本例变更部分覆盖 <span class="reading-quantity"><span class="reading-number">91.09</span>%</span> 的请求，实际回源还取决于新节点已有内容、TTL、合并加载和并发控制。</p></details>
+
+
+<h2 id="把放置算法放进有版本的变更流程"><a href="#把放置算法放进有版本的变更流程" class="headerlink" title="把放置算法放进有版本的变更流程"></a>把放置算法放进有版本的变更流程</h2><p>用相同键集、两份成员快照做一次离线对账。逐键输出旧主、新主和归属是否变化，再按键数、字节和请求率三种口径汇总。两次试验使用相同键编码、哈希范围和碰撞处理。环点重复时，应保证所有客户端获得同一组正式坐标，或者使用明确且可重复的并列规则。成员集为空则应明确返回无可选节点。离线检查最好包含边界位置、绕回零点、两个相邻点都归同一机器以及一次下线多个点。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+  A[冻结旧成员版本和观测键集] --&gt; B[用旧快照与新快照各算一次主归属]
+  B --&gt; C[按键数、字节和请求率汇总变化]
+  C --&gt; D[按目标节点准备所需副本或缓存预热]
+  D --&gt; E[按服务的切换协议启用新版并监测]
+  </pre></div>
+
+<p>同一个键在两个版本里可能有两个合理的主归属。判断副本新旧、防止客户端同时向旧主和新主写入，都要依赖版本规则和切换协议。需要复制时，应按物理节点去重，并按实际故障域、版本与切换协议配置。用缓存替换场景做实测，可以先限制并发回填、监测命中率和上游负荷，再分批切换。若是唯一持久副本，则应先明确复制完成、防止漏写和回滚期间的版本处理。这里区分的是地址选择、数据生命周期与运行容量。<a href="/esblog/65831.html">有界准入与背压</a>可以约束变更期间的并行工作量。</p>
+<p>回到最初的三台扩四台，把新旧选择相同的键先占住，再检查新机器真正接走的区间和代价。能明确区分哪些键必须易主、机器会承担多少份额、各类迁移统计用了哪个分母，才有足够的信息估算本次变更的容量。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67021.html">https://eulersail.com/esblog/67021.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a><a class="post-meta__tags" href="/tags/%E6%9C%8D%E5%8A%A1%E5%8F%AF%E9%9D%A0%E6%80%A7/">服务可靠性</a><a class="post-meta__tags" href="/tags/%E7%BC%93%E5%AD%98/">缓存</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/66813.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>Cochran Q 检验 从配对二分类到多版本比较</strong></a><a class="post-adjacent-card" href="/esblog/73631.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>分割共形预测 从有限样本秩到覆盖率边界</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;46182.html"><time datetime="2026-10-20">2026-10-20</time><strong>LRU 缓存 从访问顺序到复用距离与淘汰边界</strong></a></li><li><a href="&#x2F;esblog&#x2F;35791.html"><time datetime="2026-09-14">2026-09-14</time><strong>Codeforces 547B Mike and Feet：单调栈、支配区间与答案回填</strong></a></li><li><a href="&#x2F;esblog&#x2F;28416.html"><time datetime="2026-09-14">2026-09-14</time><strong>Codeforces 339D Xenia and Bit Operations：交替 OR&#x2F;XOR 线段树</strong></a></li><li><a href="&#x2F;esblog&#x2F;65042.html"><time datetime="2026-09-14">2026-09-14</time><strong>Codeforces 线段树三题：懒标记、括号合并与 GCD 计数</strong></a></li><li><a href="&#x2F;esblog&#x2F;39281.html"><time datetime="2026-09-20">2026-09-20</time><strong>Codeforces 栈与单调栈三题：失配边界、山峰重建与最少跳跃</strong></a></li><li><a href="&#x2F;esblog&#x2F;45973.html"><time datetime="2026-10-19">2026-10-19</time><strong>布隆过滤器 从位数组到误判概率与精确枚举</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A9%E5%AE%B9%E5%89%8D%E5%90%8E%E5%85%88%E5%AF%B9%E7%9D%80%E5%90%8C%E4%B8%80%E6%89%B9%E9%94%AE%E6%95%B0"><span class="toc-text">扩容前后先对着同一批键数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%BA%E6%97%B6%E9%92%88%E5%90%8E%E7%BB%A7%E6%8A%8A%E5%8F%98%E6%9B%B4%E9%99%90%E5%88%B6%E5%9C%A8%E4%B8%80%E6%AE%B5%E7%8E%AF%E4%B8%8A"><span class="toc-text">顺时针后继把变更限制在一段环上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%99%9A%E6%8B%9F%E8%8A%82%E7%82%B9%E5%87%8F%E5%B0%91%E5%8C%BA%E9%97%B4%E4%BB%BD%E9%A2%9D%E7%9A%84%E6%B3%A2%E5%8A%A8"><span class="toc-text">虚拟节点减少区间份额的波动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#HRW-%E4%B8%BA%E6%AF%8F%E4%B8%AA%E9%94%AE%E4%BF%9D%E7%95%99%E4%B8%80%E5%BC%A0%E5%80%99%E9%80%89%E5%90%8D%E5%8D%95"><span class="toc-text">HRW 为每个键保留一张候选名单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E9%94%AE%E3%80%81%E5%AD%97%E8%8A%82%E5%92%8C%E8%AF%B7%E6%B1%82%E5%88%86%E5%88%AB%E5%BA%A6%E9%87%8F%E8%BF%81%E7%A7%BB"><span class="toc-text">用键、字节和请求分别度量迁移</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E6%94%BE%E7%BD%AE%E7%AE%97%E6%B3%95%E6%94%BE%E8%BF%9B%E6%9C%89%E7%89%88%E6%9C%AC%E7%9A%84%E5%8F%98%E6%9B%B4%E6%B5%81%E7%A8%8B"><span class="toc-text">把放置算法放进有版本的变更流程</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/73631.html" title="分割共形预测 从有限样本秩到覆盖率边界">分割共形预测 从有限样本秩到覆盖率边界</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86695.html" title="半无限体对流阶跃 从流体骤冷到表面温度响应">半无限体对流阶跃 从流体骤冷到表面温度响应</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66702.html" title="McNemar 检验 从配对二分类到精确尾概率">McNemar 检验 从配对二分类到精确尾概率</a><time datetime="2026-11-30T08:46:00.000Z" title="发表于 2026-11-30 16:46:00">2026-11-30</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

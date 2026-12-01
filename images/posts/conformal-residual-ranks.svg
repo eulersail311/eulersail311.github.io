@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+  <title id="title">九条校准残差按秩排列</title>
+  <desc id="description">第八条残差为2.4秒，供80%区间使用。第九条为3.2秒，供90%区间使用。</desc>
+  <rect width="900" height="340" fill="#f5f9fd"/>
+  <g fill="#1e344d" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="36" y="38" font-size="25" font-weight="700">按整数秩选出残差阈值</text>
+    <text x="36" y="65" font-size="17">九条校准记录 · 纵轴为绝对残差（秒）</text>
+    <path d="M106 82V242H808 M106 193H808 M106 144H808 M106 95H808" stroke="#b6c7d7" fill="none"/>
+    <path d="M106 124.4H704" stroke="#335a93" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="M106 85.2H786" stroke="#a04b16" stroke-width="2" stroke-dasharray="7 5"/>
+    <g font-size="15" text-anchor="end">
+      <text x="96" y="247">0</text><text x="96" y="198">1</text><text x="96" y="149">2</text><text x="96" y="102">3</text>
+    </g>
+    <circle cx="130" cy="222.4" r="5" fill="#335a93"/>
+    <circle cx="212" cy="207.7" r="5" fill="#335a93"/>
+    <circle cx="294" cy="197.9" r="5" fill="#335a93"/>
+    <circle cx="376" cy="183.2" r="5" fill="#335a93"/>
+    <circle cx="458" cy="168.5" r="5" fill="#335a93"/>
+    <circle cx="540" cy="158.7" r="5" fill="#335a93"/>
+    <circle cx="622" cy="139.1" r="5" fill="#335a93"/>
+    <circle cx="704" cy="124.4" r="7" fill="#335a93"/>
+    <circle cx="786" cy="85.2" r="7" fill="#a04b16"/>
+    <text x="720" y="118" font-size="16" fill="#335a93" font-weight="700">2.4 秒</text>
+    <text x="807" y="90" font-size="16" fill="#a04b16" font-weight="700">3.2 秒</text>
+    <g font-size="15" text-anchor="middle">
+      <text x="130" y="266">1</text>
+      <text x="212" y="266">2</text>
+      <text x="294" y="266">3</text>
+      <text x="376" y="266">4</text>
+      <text x="458" y="266">5</text>
+      <text x="540" y="266">6</text>
+      <text x="622" y="266">7</text>
+      <text x="704" y="266">8</text>
+      <text x="786" y="266">9</text>
+      <text x="458" y="294">校准残差由小到大的秩</text>
+    </g>
+    <text x="36" y="320" font-size="16">第 8 条对应 80% 区间，第 9 条对应 90% 区间</text>
+  </g>
+</svg>

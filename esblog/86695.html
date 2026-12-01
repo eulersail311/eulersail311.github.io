@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>半无限体对流阶跃 从流体骤冷到表面温度响应 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用第三类边界区分流体温度与固体表面温度，推导半无限体的误差函数解，比较短时热流和测温反演的限制。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="半无限体对流阶跃 从流体骤冷到表面温度响应">
+<meta property="og:url" content="https://eulersail.com/esblog/86695.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用第三类边界区分流体温度与固体表面温度，推导半无限体的误差函数解，比较短时热流和测温反演的限制。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:40:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="材料模型">
+<meta property="article:tag" content="导热">
+<meta property="article:tag" content="瞬态传热">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/86695.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '半无限体对流阶跃 从流体骤冷到表面温度响应',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 21:40:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261130-1"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">半无限体对流阶跃 从流体骤冷到表面温度响应</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-01T13:40:00.000Z" title="更新于 2026-12-01 21:40:00">2026-12-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/">化学与材料</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">3.3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="半无限体对流阶跃 从流体骤冷到表面温度响应" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="materials"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="materials"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>MATERIALS NOTES</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>6</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>4</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>2</strong><small>组对照与手算表</small></span></div></div><p>把概念、模型计算与实测证据分开，阅读时留意条件、单位和比较口径。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>6 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#从边界记账开始"><span>01</span><strong>从边界记账开始</strong></a></li><li><a href="#用两个无量纲数整理解析解"><span>02</span><strong>用两个无量纲数整理解析解</strong></a></li><li><a href="#短时像给定热流，强换热逼近给定壁温"><span>03</span><strong>短时像给定热流，强换热逼近给定壁温</strong></a></li><li><a href="#一组数同时看表面和两处内部"><span>04</span><strong>一组数同时看表面和两处内部</strong></a></li><li><a href="#数值计算先看两个容易失真的位置"><span>05</span><strong>数值计算先看两个容易失真的位置</strong></a></li><li><a href="#仅用表面记录能反推多少"><span>06</span><strong>仅用表面记录能反推多少</strong></a></li></ol></nav></details></section><p data-reading-numbers="true">初温 <span class="reading-quantity"><span class="reading-number">40</span> °C</span> 的厚板，左面吹过的流体突然降到 <span class="reading-quantity"><span class="reading-number">20</span> °C</span>。贴在板面上的温度探头会立即显示 <span class="reading-quantity"><span class="reading-number">20</span> °C</span> 吗？如果再把一支探头埋到 <span class="reading-quantity"><span class="reading-number">2</span> cm</span> 深处，两支曲线能告诉我们什么？在<a href="/esblog/86473.html">半无限体周期导热</a>中，表面温度是输入。这一次变动的是流体温度，表面读数要由表面换热和内部储热共同算出。这个区别会影响对测点降温和瞬时热流的估计。</p>
+<span id="more"></span>
+
+<h2 id="从边界记账开始"><a href="#从边界记账开始" class="headerlink" title="从边界记账开始"></a>从边界记账开始</h2><p data-reading-numbers="true">令 x 从固体表面向内增加，材料占据 x≥<span class="reading-number">0</span>。初始温度 Tᵢ 均匀，流体在 t=<span class="reading-number">0</span> 跳到恒定温度 T∞，换热系数 h 从开始冷却起取常数。固体的热导率 k 与体积热容 Cᵥ 恒定，且内部没有热源与相变。表面均匀受冷，离侧边与真实背面足够远，先只计算厚度方向上的变化。设热扩散率 α=k/Cᵥ，单位 m²/s。</p>
+<p data-reading-numbers="true">按这个坐标，指向固体内部的热流密度是 −k∂T/∂x。冷却时内层比表面热，表面附近 ∂T/∂x&gt;<span class="reading-number">0</span>，热流密度便是负值。若想报从固体流向流体的正热流，用 qₒᵤₜ=h(Tₛ−T∞)，其中 Tₛ=T(<span class="reading-number">0</span>,t)。能量账本要求这个 qₒᵤₜ 等于表面处 k∂T/∂x。它把一个温度和它的空间导数绑在一起，称为第三类边界，也叫 Robin 边界。<a href="/esblog/86584.html">双层壁周期导热</a>的末端换热也使用同样的温差账本，热流符号随各自坐标统一选取。</p>
+<p data-reading-numbers="true">为同时覆盖冷却与加热，定义响应比例 u=(T−Tᵢ)/(T∞−Tᵢ)。冷却时分子和分母都会小于等于零，仍能把向新流体温度靠近的进度用 <span class="reading-number">0</span> 到 <span class="reading-number">1</span> 的数表示。若两温度恰好相同，直接保留初态即可，不需要做这一步归一化。</p>
+
+<div class="article-equation"><strong>方程 R1 · 一维扩散与对流边界</strong><p class="reading-math-inline">uₜ=αuₓₓ，u(x,0)=0，u(x,t)→0（x→∞）。</p><p data-reading-numbers="true">−k uₓ(<span class="reading-number">0</span>,t)=h[<span class="reading-number">1</span>−u(<span class="reading-number">0</span>,t)]。实际温度 T=Tᵢ+(T∞−Tᵢ)u。</p></div>
+
+
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[流体温度发生阶跃] --&gt; B[根据流体和表面温差计算热流]
+ B --&gt; C[内部扩散改变表面温度]
+ C --&gt; D[更新表面与流体温差]
+ D --&gt; B
+ D --&gt; E[读取目标深度的温度]
+  </pre></div>
+
+<p>测量时要说清楚探头在哪里。流体探头用于记录输入，贴片探头观测待求的表面温度，埋入探头还多经历了内部扩散。三支探头即使共用时间零点，也会读到不同演变过程。</p>
+<h2 id="用两个无量纲数整理解析解"><a href="#用两个无量纲数整理解析解" class="headerlink" title="用两个无量纲数整理解析解"></a>用两个无量纲数整理解析解</h2><p data-reading-numbers="true">相似坐标 η=x/[<span class="reading-number">2</span>√(αt)] 衡量测点离表面有多远。另一个量 β=(h/k)√(αt)，衡量对流与眼下扩散长度上的导热尺度之比。两者随时间一个下降、一个上升。定温表面的阶跃问题用 η 即可描述，给定的是流体温度时，还需用 β 区分薄弱换热和强换热。</p>
+<p data-reading-numbers="true">可以先在变换域里解。令 U(x,s) 为 u 对时间的拉普拉斯变换，取实数 s&gt;<span class="reading-number">0</span>。因为初值为零，热方程变为 αUₓₓ=sU。深处扰动趋零，留下 U=A(s)exp[−x√(s/α)]。边界上的常数阶跃变成 <span class="reading-number">1</span>/s，因此 k√(s/α)A=h(<span class="reading-number">1</span>/s−A)，得 A=h/{s[h+k√(s/α)]}。逆变换后的解可用余误差函数 erfc 写出。它是高斯尾部积分，erfc(z)=(<span class="reading-number">2</span>/√π)∫ 从 z 到 ∞ e^(−v²) dv，因而 erfc(<span class="reading-number">0</span>)=<span class="reading-number">1</span>，实数 z 增大时函数下降。</p>
+
+<div class="article-equation"><strong>公式 R2 · 半无限体的对流阶跃</strong><p class="reading-math-inline">η = x/[2√(αt)]，β = (h/k)√(αt)。</p><p class="reading-math-inline">u(x,t) = erfc(η) − exp(2ηβ+β²) erfc(η+β)。</p><p data-reading-numbers="true">表面尚未走完的温差比例 <span class="reading-number">1</span>−u(<span class="reading-number">0</span>,t) = exp(β²) erfc(β)。</p></div>
+
+
+<p data-reading-numbers="true">还可以核对符号。把 R2 中的乘积项记为 E。对 x 求导时，高斯导数一项会和 erfc(η) 的导数抵消，留下 uₓ=−(h/k)E。代 x=<span class="reading-number">0</span> 后，E=<span class="reading-number">1</span>−uₛ，刚好回到 R1。再看初态：固定 x&gt;<span class="reading-number">0</span> 而 t 趋零，η 趋于无穷，扰动消失。表面在有限 h 下也连续地从初温起步。</p>
+
+<details class="mechanism-check"><summary>自检 · 流体温度跳了 20 K，表面在一开始跳多少？</summary><p data-reading-numbers="true">在这个有限 h 的模型里 β 随 t 一起趋零，uₛ 趋零，所以表面从原来的 <span class="reading-quantity"><span class="reading-number">40</span> °C</span> 连续起步。初始向外的热流密度为 h(<span class="reading-number">40</span><span class="reading-number">−20</span>)，可以从零跳到有限正值。</p></details>
+
+
+<h2 id="短时像给定热流，强换热逼近给定壁温"><a href="#短时像给定热流，强换热逼近给定壁温" class="headerlink" title="短时像给定热流，强换热逼近给定壁温"></a>短时像给定热流，强换热逼近给定壁温</h2><p data-reading-numbers="true">当 β 很小时，表面还接近初温，qₒᵤₜ 暂时接近 h(Tᵢ−T∞)。用 erfc 在零附近的一阶展开得 uₛ≈<span class="reading-number">2</span>β/√π。因此表面的早期温降随 √t 增长，对流给出的初始热流有限，但理想阶跃刚发生时表面温度对时间的斜率不必有限。真实设备的流体降温过程与传感器迟滞都会抹平很短的起步阶段。</p>
+<p data-reading-numbers="true">固定 t&gt;<span class="reading-number">0</span> 与 x，让 h 不断增大，β 增大，R2 中减去的那项趋零，剩下 u=erfc(η)。此时才回到把表面直接钉在 T∞ 的模型。另一端，h=<span class="reading-number">0</span> 时两项抵消，材料全程保持初温。在有限 h 的短时段里直接代定温边界，会把已经进入材料的冷却扰动算得过大。下表把表面变化和空间变化放在各自的尺度上。</p>
+<table>
+<thead>
+<tr>
+<th>所做比较</th>
+<th>需要观察的量</th>
+<th>可用的判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚切换流体，h 有限</td>
+<td>β 很小</td>
+<td>热流接近初值，表面温降正比于 √t</td>
+</tr>
+<tr>
+<td>固定时刻强化表面换热</td>
+<td>β 增大</td>
+<td>逐渐接近定温表面的空间响应</td>
+</tr>
+<tr>
+<td>不同深度在同一时刻</td>
+<td>η 随深度变大</td>
+<td>内部温差变化随深度逐渐减小</td>
+</tr>
+<tr>
+<td>检查真实板的背面</td>
+<td>比较厚度与 √αt</td>
+<td>背面开始影响测点时，改用有限厚度边界</td>
+</tr>
+</tbody></table>
+<p data-reading-numbers="true">还可以把 β 写成 √(t/τₕ)，其中 τₕ=(k/h)²/α，把表面换热和内部扩散合成一个时间尺度。取 h=<span class="reading-quantity"><span class="reading-number">20</span> W/(m²·K)</span> 与下文材料参数，有 k/h=<span class="reading-quantity"><span class="reading-number">0.04</span> m</span>，τₕ=<span class="reading-quantity"><span class="reading-number">3200</span> s</span>。当扩散长度 √(αt) 恰好等于 k/h 时，β=<span class="reading-number">1</span>。这告诉我们为什么本例 <span class="reading-quantity"><span class="reading-number">100</span> 秒</span>和 <span class="reading-quantity"><span class="reading-number">3200</span> 秒</span>的表面响应不能同时用同一短时近似。拿 <span class="reading-quantity"><span class="reading-number">10</span> s</span> 做核对，β≈<span class="reading-number">0.0559</span>，短时公式给出约 <span class="reading-quantity"><span class="reading-number">38.74</span> °C</span>，完整式给出约 <span class="reading-quantity"><span class="reading-number">38.80</span> °C</span>。用同样近似计算 <span class="reading-quantity"><span class="reading-number">3200</span> s</span>，甚至会让降温比例超过 <span class="reading-number">1</span>，此时须回到完整解。</p>
+
+<details class="mechanism-check"><summary>自检 · h 乘四，要等多久才有同样的表面降温比例？</summary><p>其他量相同时，表面比例只由 β=(h/k)√(αt) 决定。h 乘四后让 √t 变为四分之一即可，时间减少到原来的十六分之一。温度场的深度分布还依赖 η，两次的内部读数不必相同。</p></details>
+
+
+<h2 id="一组数同时看表面和两处内部"><a href="#一组数同时看表面和两处内部" class="headerlink" title="一组数同时看表面和两处内部"></a>一组数同时看表面和两处内部</h2><p data-reading-numbers="true">取教学参数 k=<span class="reading-quantity"><span class="reading-number">0.8</span> W/(m·K)</span>、Cᵥ=<span class="reading-number">1.6</span>×<span class="reading-quantity"><span class="reading-number">10⁶</span> J/(m³·K)</span>、α=<span class="reading-number">5</span>×<span class="reading-quantity"><span class="reading-number">10⁻⁷</span> m²/s</span>、h=<span class="reading-quantity"><span class="reading-number">20</span> W/(m²·K)</span>。初温 <span class="reading-quantity"><span class="reading-number">40</span> °C</span>，流体温度一步降为 <span class="reading-quantity"><span class="reading-number">20</span> °C</span>。在 t=<span class="reading-quantity"><span class="reading-number">3200</span> s</span>，√αt=<span class="reading-quantity"><span class="reading-number">0.04</span> m</span>，所以 β=<span class="reading-number">1</span>。表面剩余温差比例 exp(<span class="reading-number">1</span>)erfc(<span class="reading-number">1</span>)≈<span class="reading-number">0.427584</span>，表面约为 <span class="reading-quantity"><span class="reading-number">28.55</span> °C</span>。流体早已是 <span class="reading-quantity"><span class="reading-number">20</span> °C</span>，此时向外热流仍有 <span class="reading-number">20</span>×(<span class="reading-number">28.55</span><span class="reading-number">−20</span>)≈<span class="reading-quantity"><span class="reading-number">171.0</span> W/m²</span>。</p>
+<p data-reading-numbers="true">同一时刻若埋深 <span class="reading-quantity"><span class="reading-number">2</span> cm</span>，η 变成 <span class="reading-number">0.25</span>。R2 第一项约 <span class="reading-number">0.723674</span>，再扣掉 exp(<span class="reading-number">1.5</span>)erfc(<span class="reading-number">1.25</span>)≈<span class="reading-number">0.345538</span>，得到响应比例约 <span class="reading-number">0.378136</span>。把它乘以 <span class="reading-quantity"><span class="reading-number">20</span> K</span> 温差后，从 <span class="reading-quantity"><span class="reading-number">40</span> °C</span> 扣除，得到约 <span class="reading-quantity"><span class="reading-number">32.44</span> °C</span>。假如误用定温表面，内部结果会改成 <span class="reading-number">40</span><span class="reading-number">−20</span>×<span class="reading-number">0.723674</span>≈<span class="reading-quantity"><span class="reading-number">25.53</span> °C</span>，比上述对流解低约 <span class="reading-quantity"><span class="reading-number">6.91</span> °C</span>。</p>
+<table>
+<thead>
+<tr>
+<th>流体切换后的时间</th>
+<th>β</th>
+<th>表面温度</th>
+<th>2 cm 深处</th>
+<th>5 cm 深处</th>
+<th>向流体换出的热流密度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">100</span> s</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.177</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">36.56</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">39.92</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">40.00</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">331.2</span> W/m²</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">800</span> s</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">0.500</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">32.31</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">37.07</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">39.65</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">246.3</span> W/m²</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">3200</span> s</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1.000</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">28.55</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">32.44</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">36.56</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">171.0</span> W/m²</span></td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">7200</span> s</span></td>
+<td class="reading-numeric-cell"><span class="reading-number">1.500</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">26.43</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">29.49</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">33.33</span> °C</span></td>
+<td data-reading-numbers="true"><span class="reading-quantity"><span class="reading-number">128.6</span> W/m²</span></td>
+</tr>
+</tbody></table>
+
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="流体温度阶跃和固体测温曲线，可横向滚动"><img class="no-lazy" src="/images/posts/thermal-robin-step-wall.svg" width="900" height="360" alt="流体在计时零点跳至20摄氏度，固体表面与2厘米埋点从40摄氏度连续冷却，3200秒时分别为28.55和32.44摄氏度。"></div><figcaption><strong>同一个流体阶跃，留下不同的测温曲线</strong><p data-reading-numbers="true">横轴按时间平方根排布，刻度标原始秒数。用同一竖线读 <span class="reading-quantity"><span class="reading-number">3200</span> s</span>，可以同时读出表面、埋点和流体温度。</p><a href="/images/posts/thermal-robin-step-wall.svg">查看原图</a></figcaption></figure>
+<figure class="evidence-figure concept-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="对流边界和定温表面的温度剖面对照，可横向滚动"><img class="no-lazy" src="/images/posts/thermal-robin-step-depth.svg" width="900" height="360" alt="对流边界800秒和3200秒的深度温度曲线。3200秒在2厘米处约32.44摄氏度，给定表面20摄氏度的模型约25.53摄氏度，两者相差约6.91度。"></div><figcaption><strong>误把流体温度当表温，内部冷却会估早</strong><p data-reading-numbers="true">两条对流剖面显示扰动怎样向内部展开。灰虚线用相同材料和 <span class="reading-quantity"><span class="reading-number">3200</span> s</span>，但把表面直接固定在 <span class="reading-quantity"><span class="reading-number">20</span> °C</span>，竖线标出 <span class="reading-quantity"><span class="reading-number">2</span> cm</span> 位置。</p><a href="/images/posts/thermal-robin-step-depth.svg">查看原图</a></figcaption></figure>
+
+
+<p data-reading-numbers="true">表中 <span class="reading-quantity"><span class="reading-number">100</span> s</span> 的 <span class="reading-quantity"><span class="reading-number">5</span> cm</span> 读数保留两位小数后仍是 <span class="reading-quantity"><span class="reading-number">40.00</span> °C</span>。扩散解的变化随距离衰减很快，是否能观察到要看测量精度。半无限的称呼只说明先把真实背面放远。举例说，<span class="reading-quantity"><span class="reading-number">7200</span> s</span> 时 √(αt) 已达 <span class="reading-quantity"><span class="reading-number">6</span> cm</span>。若整个板厚也只有 <span class="reading-quantity"><span class="reading-number">6</span> cm</span>，不能为了延长拟合时间继续沿用这张表。此时先明确背面是绝热、受另一股流体冲刷，还是贴在恒温基底上，再用相同的换热边界求有限板或对背面做监测。若需要描述整块薄板的平均温度，可回看<a href="/esblog/85861.html">集总热容</a>并检查内部梯度是否可忽略。若背面恒温、层间接触或加热面尺寸已经影响目标测点，应将这些条件加入模型。给定两个恒定边界时，可用<a href="/esblog/85750.html">稳态导热</a>核对符号与热阻量纲。</p>
+<h2 id="数值计算先看两个容易失真的位置"><a href="#数值计算先看两个容易失真的位置" class="headerlink" title="数值计算先看两个容易失真的位置"></a>数值计算先看两个容易失真的位置</h2><p>直接计算 R2 时，指数可能很大，erfc(η+β) 又可能极小。先分别算它们再相乘，可能提前遇到溢出与下溢。数学上把乘积改写为 exp(−η²) erfcx(η+β)，其中 erfcx(z)=exp(z²)erfc(z) 是缩放后的余误差函数。实现时调用能稳定计算 erfcx 的函数，避免再照定义分开乘一次。</p>
+<p data-reading-numbers="true">很弱的换热则有另一种困难：R2 的两项几乎相等。利用高斯积分，把它改写成单个非负积分。积分变量 v 从零到无穷，沿同一条积分变量相减，括号里的 <span class="reading-number">1</span>−exp(<span class="reading-number">−2</span>βv) 可用数值库的 −expm1(<span class="reading-number">−2</span>βv) 计算。这样能留住原本很小的响应，也给手头没有可信 erfcx 实现的读者一个独立校验方式。</p>
+
+<div class="article-equation"><strong>公式 R3 · 直接积分比较两边界</strong><p class="reading-math-inline">u(x,t) = (2/√π) ∫₀∞ exp[−(η+v)²] · [1−exp(−2βv)] dv。</p><p data-reading-numbers="true">β≥<span class="reading-number">0</span> 时方括号介于 <span class="reading-number">0</span> 与 <span class="reading-number">1</span> 之间，所以响应介于零与定温解 erfc(η) 之间。</p></div>
+
+
+<h2 id="仅用表面记录能反推多少"><a href="#仅用表面记录能反推多少" class="headerlink" title="仅用表面记录能反推多少"></a>仅用表面记录能反推多少</h2><p data-reading-numbers="true">β 可以改写为 [h/√(kCᵥ)]√t。表面整条曲线都只识别这个比值，无法凭它分别识别 h、k 与 Cᵥ。比如保持 h=<span class="reading-number">20</span>，把 k 及 Cᵥ 分别改为 <span class="reading-quantity"><span class="reading-number">0.4</span> W/(m·K)</span> 和 <span class="reading-number">3.2</span>×<span class="reading-quantity"><span class="reading-number">10⁶</span> J/(m³·K)</span>，乘积 kCᵥ 相同，两组表温完全重合，α 却只有原来的四分之一。<span class="reading-quantity"><span class="reading-number">3200</span> s</span> 时新的 <span class="reading-quantity"><span class="reading-number">2</span> cm</span> 测点具有原模型 <span class="reading-quantity"><span class="reading-number">4</span> cm</span> 测点的 η，得到约 <span class="reading-quantity"><span class="reading-number">35.42</span> °C</span>，与原来 <span class="reading-quantity"><span class="reading-number">2</span> cm</span> 的 <span class="reading-quantity"><span class="reading-number">32.44</span> °C</span> 有可测差异。把表面和埋点一起拟合，才有机会验证是否遗漏内部扩散差异。</p>
+<p data-reading-numbers="true">即使 k 与 Cᵥ 已知，选很早或很晚的一帧也可能产生很宽的反推范围。用原先教学参数模拟表面测量，以精确模型值为中心加减 <span class="reading-quantity"><span class="reading-number">0.5</span> °C</span>，再对 h 单调求根。<span class="reading-quantity"><span class="reading-number">10</span> s</span> 时表温约 <span class="reading-quantity"><span class="reading-number">38.80</span> °C</span>，对应 h 约 <span class="reading-number">11.44</span> 至 <span class="reading-quantity"><span class="reading-number">28.93</span> W/(m²·K)</span>。<span class="reading-quantity"><span class="reading-number">3200</span> s</span> 时同样的误差给出约 <span class="reading-number">18.26</span> 至 <span class="reading-quantity"><span class="reading-number">21.93</span> W/(m²·K)</span>。这只是测温误差的传播示例，未包含 h 随时间改变、探头粘接与流体实际降温延迟产生的偏差。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden="">  flowchart TD
+ A[同步记录流体和固体测温] --&gt; B[用表面曲线估计换热与材料的比值]
+ A --&gt; C[用多个埋点核对扩散尺度]
+ B --&gt; D[检查模型能否解释两类记录]
+ C --&gt; D
+ D --&gt; E[用另一段时窗或独立热流校验]
+  </pre></div>
+
+
+<details class="mechanism-check"><summary>自检 · 表面曲线完全拟合，能断定材料热导率正确吗？</summary><p>表面只约束 h/√(kCᵥ)。不同参数组可以产生相同表面曲线。用埋点检验 α=k/Cᵥ，再结合已知材料参数或独立的热流测量，才能进一步区分这些量。</p></details>
+
+
+<p data-reading-numbers="true">解析解参照 <a target="_blank" rel="noopener" href="https://ahtt.mit.edu/table-of-contents/">Lienhard《A Heat Transfer Textbook》第六版 §5.6</a>及<a target="_blank" rel="noopener" href="https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTT_Chapters4-10_Solutions-v1.07.pdf#page=99">作者题解 5.62 对式 5.53 的复核</a>，误差函数定义见 <a target="_blank" rel="noopener" href="https://dlmf.nist.gov/7.2">NIST DLMF §7.2</a>。正文采用「从初态走过的比例」u，和题解的「距新流体温度的剩余比例」互为 <span class="reading-number">1</span> 减。图表和反演数字均为合成算例。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/86695.html">https://eulersail.com/esblog/86695.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%9D%90%E6%96%99%E6%A8%A1%E5%9E%8B/">材料模型</a><a class="post-meta__tags" href="/tags/%E5%AF%BC%E7%83%AD/">导热</a><a class="post-meta__tags" href="/tags/%E7%9E%AC%E6%80%81%E4%BC%A0%E7%83%AD/">瞬态传热</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/73631.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>分割共形预测 从有限样本秩到覆盖率边界</strong></a><a class="post-adjacent-card" href="/esblog/66702.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>McNemar 检验 从配对二分类到精确尾概率</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;85750.html"><time datetime="2026-10-31">2026-10-31</time><strong>稳态导热 从串联热阻到界面温度</strong></a></li><li><a href="&#x2F;esblog&#x2F;85861.html"><time datetime="2026-11-01">2026-11-01</time><strong>集总热容 从冷却时间常数到 Biot 数</strong></a></li><li><a href="&#x2F;esblog&#x2F;86473.html"><time datetime="2026-11-27">2026-11-27</time><strong>半无限体周期导热 从热穿透深度到测温滞后</strong></a></li><li><a href="&#x2F;esblog&#x2F;86584.html"><time datetime="2026-11-30">2026-11-30</time><strong>双层壁周期导热 从层间连续到温度—热流矩阵</strong></a></li><li><a href="&#x2F;esblog&#x2F;85526.html"><time datetime="2026-10-22">2026-10-22</time><strong>Fick 扩散 从浓度梯度到长度与时间尺度</strong></a></li><li><a href="&#x2F;esblog&#x2F;85639.html"><time datetime="2026-10-28">2026-10-28</time><strong>热膨胀 从自由伸长到约束热应力</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">303</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E8%BE%B9%E7%95%8C%E8%AE%B0%E8%B4%A6%E5%BC%80%E5%A7%8B"><span class="toc-text">从边界记账开始</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%97%A0%E9%87%8F%E7%BA%B2%E6%95%B0%E6%95%B4%E7%90%86%E8%A7%A3%E6%9E%90%E8%A7%A3"><span class="toc-text">用两个无量纲数整理解析解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9F%AD%E6%97%B6%E5%83%8F%E7%BB%99%E5%AE%9A%E7%83%AD%E6%B5%81%EF%BC%8C%E5%BC%BA%E6%8D%A2%E7%83%AD%E9%80%BC%E8%BF%91%E7%BB%99%E5%AE%9A%E5%A3%81%E6%B8%A9"><span class="toc-text">短时像给定热流，强换热逼近给定壁温</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E7%BB%84%E6%95%B0%E5%90%8C%E6%97%B6%E7%9C%8B%E8%A1%A8%E9%9D%A2%E5%92%8C%E4%B8%A4%E5%A4%84%E5%86%85%E9%83%A8"><span class="toc-text">一组数同时看表面和两处内部</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97%E5%85%88%E7%9C%8B%E4%B8%A4%E4%B8%AA%E5%AE%B9%E6%98%93%E5%A4%B1%E7%9C%9F%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-text">数值计算先看两个容易失真的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%85%E7%94%A8%E8%A1%A8%E9%9D%A2%E8%AE%B0%E5%BD%95%E8%83%BD%E5%8F%8D%E6%8E%A8%E5%A4%9A%E5%B0%91"><span class="toc-text">仅用表面记录能反推多少</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66813.html" title="Cochran Q 检验 从配对二分类到多版本比较">Cochran Q 检验 从配对二分类到多版本比较</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67021.html" title="一致性哈希 从扩容键迁移到虚拟节点与 HRW">一致性哈希 从扩容键迁移到虚拟节点与 HRW</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/73631.html" title="分割共形预测 从有限样本秩到覆盖率边界">分割共形预测 从有限样本秩到覆盖率边界</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86695.html" title="半无限体对流阶跃 从流体骤冷到表面温度响应">半无限体对流阶跃 从流体骤冷到表面温度响应</a><time datetime="2026-12-01T13:40:00.000Z" title="发表于 2026-12-01 21:40:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/66702.html" title="McNemar 检验 从配对二分类到精确尾概率">McNemar 检验 从配对二分类到精确尾概率</a><time datetime="2026-11-30T08:46:00.000Z" title="发表于 2026-11-30 16:46:00">2026-11-30</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  if (typeof pangu === 'object') pangu.autoSpacingPage()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        pangu.autoSpacingPage()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261130-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261101-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

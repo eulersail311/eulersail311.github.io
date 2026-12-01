@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">三版本配对评测的行模式、列和与 Q 分母贡献</title>
+  <desc id="desc">三次仅 A 答对和三次 A、C 答对，各对分母贡献 6，其余两道题的贡献为 0。列和依次为 7、1、4。</desc>
+  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
+    <text x="32" y="39" font-size="25" font-weight="700">八道题的列总计和行贡献分开计算</text>
+    <text x="32" y="68" font-size="16" fill="#455e71">每行模式把重复题合并显示。右侧条形长度按分母贡献绘制。</text>
+    <g font-size="15" fill="#455e71">
+      <text x="46" y="98">行模式</text>
+      <text x="180" y="98" text-anchor="middle">A</text>
+      <text x="265" y="98" text-anchor="middle">B</text>
+      <text x="350" y="98" text-anchor="middle">C</text>
+      <text x="463" y="98" text-anchor="middle">重复次数</text>
+      <text x="560" y="98" text-anchor="middle">单题行和</text>
+      <text x="644" y="98">各模式 D 贡献</text>
+    </g>
+    <rect x="32" y="107" width="832" height="34" rx="5" fill="#eaf1f5"/>
+    <text x="46" y="129" font-size="16">仅 A 答对</text>
+    <rect x="162" y="111" width="36" height="26" rx="4" fill="#0f7265"/>
+    <text x="180" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <rect x="247" y="111" width="36" height="26" rx="4" fill="#fff" stroke="#a3b5c3"/>
+    <text x="265" y="129" text-anchor="middle" font-size="16" font-weight="700">0</text>
+    <rect x="332" y="111" width="36" height="26" rx="4" fill="#fff" stroke="#a3b5c3"/>
+    <text x="350" y="129" text-anchor="middle" font-size="16" font-weight="700">0</text>
+    <text x="463" y="129" text-anchor="middle" font-size="16">3</text>
+    <text x="560" y="129" text-anchor="middle" font-size="16">1</text>
+    <rect x="644" y="119" width="138" height="10" rx="4" fill="#0f7265"/>
+    <text x="826" y="129" text-anchor="middle" font-size="16">6</text>
+    <rect x="32" y="148" width="832" height="34" rx="5" fill="#f2f6f8"/>
+    <text x="46" y="170" font-size="16">A、C 答对</text>
+    <rect x="162" y="152" width="36" height="26" rx="4" fill="#0f7265"/>
+    <text x="180" y="170" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <rect x="247" y="152" width="36" height="26" rx="4" fill="#fff" stroke="#a3b5c3"/>
+    <text x="265" y="170" text-anchor="middle" font-size="16" font-weight="700">0</text>
+    <rect x="332" y="152" width="36" height="26" rx="4" fill="#0f7265"/>
+    <text x="350" y="170" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <text x="463" y="170" text-anchor="middle" font-size="16">3</text>
+    <text x="560" y="170" text-anchor="middle" font-size="16">2</text>
+    <rect x="644" y="160" width="138" height="10" rx="4" fill="#0f7265"/>
+    <text x="826" y="170" text-anchor="middle" font-size="16">6</text>
+    <rect x="32" y="189" width="832" height="34" rx="5" fill="#eaf1f5"/>
+    <text x="46" y="211" font-size="16">全错</text>
+    <rect x="162" y="193" width="36" height="26" rx="4" fill="#fff" stroke="#a3b5c3"/>
+    <text x="180" y="211" text-anchor="middle" font-size="16" font-weight="700">0</text>
+    <rect x="247" y="193" width="36" height="26" rx="4" fill="#fff" stroke="#a3b5c3"/>
+    <text x="265" y="211" text-anchor="middle" font-size="16" font-weight="700">0</text>
+    <rect x="332" y="193" width="36" height="26" rx="4" fill="#fff" stroke="#a3b5c3"/>
+    <text x="350" y="211" text-anchor="middle" font-size="16" font-weight="700">0</text>
+    <text x="463" y="211" text-anchor="middle" font-size="16">1</text>
+    <text x="560" y="211" text-anchor="middle" font-size="16">0</text>
+    <line x1="644" y1="200" x2="644" y2="212" stroke="#647b8b" stroke-width="2"/>
+    <text x="826" y="211" text-anchor="middle" font-size="16">0</text>
+    <rect x="32" y="230" width="832" height="34" rx="5" fill="#f2f6f8"/>
+    <text x="46" y="252" font-size="16">全对</text>
+    <rect x="162" y="234" width="36" height="26" rx="4" fill="#0f7265"/>
+    <text x="180" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <rect x="247" y="234" width="36" height="26" rx="4" fill="#0f7265"/>
+    <text x="265" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <rect x="332" y="234" width="36" height="26" rx="4" fill="#0f7265"/>
+    <text x="350" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+    <text x="463" y="252" text-anchor="middle" font-size="16">1</text>
+    <text x="560" y="252" text-anchor="middle" font-size="16">3</text>
+    <line x1="644" y1="241" x2="644" y2="253" stroke="#647b8b" stroke-width="2"/>
+    <text x="826" y="252" text-anchor="middle" font-size="16">0</text>
+    <line x1="32" y1="278" x2="864" y2="278" stroke="#d3dee6"/>
+    <g font-size="17" font-weight="700">
+      <text x="46" y="301">总计</text>
+      <text x="180" y="301" text-anchor="middle">7</text>
+      <text x="265" y="301" text-anchor="middle">1</text>
+      <text x="350" y="301" text-anchor="middle">4</text>
+      <text x="463" y="301" text-anchor="middle">8 道题</text>
+      <text x="826" y="301" text-anchor="middle">12</text>
+    </g>
+    <text x="32" y="329" font-size="15" fill="#455e71">六道混合题每道贡献 2。全错、全对的题不增加 D。</text>
+  </g>
+</svg>
