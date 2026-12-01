@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">从前缀最优值回查两个窗口</title>
+  <desc id="desc">从 F 二六开始，跳过第六、第五个位置。取第三至第四个位置后退到 F 一二，再取第一至第二个位置，各获十一分。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#675181"/></marker></defs>
+  <rect width="900" height="340" fill="#fbf9fd"/>
+  <g fill="#282641" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="36" y="38" font-size="25" font-weight="700">从答案倒着走，取段时跳回上一层</text>
+    <text x="36" y="65" font-size="17">原六格反例 · 每段长度 2 · 恰好选 2 段</text>
+    <rect x="76" y="104" width="162" height="65" rx="9" fill="#ece6f6"/>
+    <rect x="365" y="104" width="162" height="65" rx="9" fill="#ece6f6"/>
+    <rect x="654" y="104" width="162" height="65" rx="9" fill="#e4e8f7"/>
+    <rect x="654" y="238" width="162" height="65" rx="9" fill="#e4e8f7"/>
+    <rect x="365" y="238" width="162" height="65" rx="9" fill="#ece6f6"/>
+    <g stroke="#675181" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M242 144h114"/><path d="M531 144h114"/><path d="M735 174v55"/><path d="M649 271H536"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="21" font-weight="700">
+        <text x="157" y="131">F[2][6] = 22</text><text x="446" y="131">F[2][5] = 22</text><text x="735" y="131">F[2][4] = 22</text>
+        <text x="735" y="265">F[1][2] = 11</text><text x="446" y="265">F[0][0] = 0</text>
+      </g>
+      <g font-size="15">
+        <text x="157" y="153">从答案开始</text><text x="446" y="153">还需回查两段</text><text x="735" y="153">位置不足以再继承</text>
+        <text x="735" y="288">还需回查一段</text><text x="446" y="288">已收齐两段</text>
+        <text x="299" y="133">跳过位置 6</text><text x="588" y="133">跳过位置 5</text>
+        <text x="589" y="254">取 [1,2] · 11 分</text>
+      </g>
+    </g>
+    <text x="749" y="205" font-size="15">取 [3,4] · 11 分</text>
+    <text x="76" y="323" font-size="16">把两次取段的记录反转，得到从左到右的 [1,2]、[3,4]。</text>
+  </g>
+</svg>

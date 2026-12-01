@@ -3543,6 +3543,36 @@
     color: var(--article-accent);
   }
 
+  #post #article-container.reading-article :is(.concept-figure, .evidence-figure) figcaption > a[href^='/images/posts/'] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    margin: .55em 0 0;
+    padding: .35em .85em;
+    border: 1px solid var(--article-rule);
+    border-radius: .6em;
+    background: var(--sail-surface-strong);
+    color: var(--article-accent);
+    font-size: .95em;
+    line-height: 1.45;
+  }
+
+  #post #article-container.reading-article :is(.concept-figure, .evidence-figure) figcaption > a[href^='/images/posts/']:is(:hover, :focus-visible) {
+    border-color: var(--article-accent);
+    background: var(--article-soft);
+  }
+
+  #post #article-container.reading-article :is(.concept-figure, .evidence-figure) figcaption > a[href^='/images/posts/']:focus-visible {
+    outline: 2px solid var(--article-accent);
+    outline-offset: 3px;
+  }
+
+  #post #article-container.reading-article .concept-figure-canvas {
+    scrollbar-color: var(--article-accent) var(--article-soft);
+  }
+
   #post #article-container.reading-article .chart-figure-canvas img[width='900'] {
     min-width: 720px;
   }
@@ -3570,6 +3600,14 @@
   #post #article-container.reading-article table:not(figure.highlight table) tbody > tr:focus-within {
     outline: 2px solid var(--article-accent);
     outline-offset: -2px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #post #article-container.reading-article .concept-figure-canvas::after {
+    border-block-start: 1px solid var(--article-rule);
+    background: var(--sail-surface-strong);
+    color: var(--article-accent);
   }
 }
 

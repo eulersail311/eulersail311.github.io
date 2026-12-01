@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392" role="img" aria-labelledby="title desc">
+  <title id="title">索引更新决策与运行切换有各自的时间表</title>
+  <desc id="desc">第零天接受随包发布。第二十八天四次超时触发复核。第三十一天接受独立快照更新。第三十五天试点离线查询通过十九条，暂停扩大。第四十二天复测通过全部二十条并分批启用。</desc>
+  <rect width="900" height="392" rx="18" fill="#f4f8fa"/>
+  <g fill="#1c3742" font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <text x="32" y="47" font-size="26" font-weight="700">索引更新决策与运行切换的时间表</text>
+    <text x="32" y="80" font-size="16">上行记录评审与验收，下行记录设备上实际启用的更新方式。</text>
+    <rect x="20" y="137" width="864" height="76" rx="10" fill="#e8eef3"/>
+    <rect x="20" y="224" width="864" height="76" rx="10" fill="#e8eef3"/>
+    <text x="31" y="180" font-size="17" font-weight="700">记录</text>
+    <text x="31" y="267" font-size="17" font-weight="700">运行</text>
+    <text x="167" y="121" text-anchor="middle" font-size="17" font-weight="700">第 0 天</text>
+    <rect x="94" y="141" width="146" height="68" rx="10" fill="#eaf3fa" stroke="#8eacc9"/>
+    <text x="167" y="168" text-anchor="middle" font-size="16" font-weight="700">接受 ADR-001</text>
+    <text x="167" y="190" text-anchor="middle" font-size="15">选随包更新</text>
+    <rect x="94" y="228" width="146" height="68" rx="10" fill="#fff" stroke="#9eb4bb"/>
+    <text x="167" y="255" text-anchor="middle" font-size="16" font-weight="700">随包发布</text>
+    <text x="167" y="277" text-anchor="middle" font-size="15">原方案上线</text>
+    <text x="324" y="121" text-anchor="middle" font-size="17" font-weight="700">第 28 天</text>
+    <rect x="251" y="141" width="146" height="68" rx="10" fill="#fff0da" stroke="#ba7631"/>
+    <text x="324" y="168" text-anchor="middle" font-size="16" font-weight="700">四次更新超时</text>
+    <text x="324" y="190" text-anchor="middle" font-size="15">触发复核</text>
+    <rect x="251" y="228" width="146" height="68" rx="10" fill="#fff" stroke="#9eb4bb"/>
+    <text x="324" y="255" text-anchor="middle" font-size="16" font-weight="700">继续随包</text>
+    <text x="324" y="277" text-anchor="middle" font-size="15">留存延迟明细</text>
+    <text x="481" y="121" text-anchor="middle" font-size="17" font-weight="700">第 31 天</text>
+    <rect x="408" y="141" width="146" height="68" rx="10" fill="#e5efe9" stroke="#48806c"/>
+    <text x="481" y="168" text-anchor="middle" font-size="16" font-weight="700">接受 ADR-002</text>
+    <text x="481" y="190" text-anchor="middle" font-size="15">替代更新方式</text>
+    <rect x="408" y="228" width="146" height="68" rx="10" fill="#fff" stroke="#9eb4bb"/>
+    <text x="481" y="255" text-anchor="middle" font-size="16" font-weight="700">开始实现</text>
+    <text x="481" y="277" text-anchor="middle" font-size="15">用户仍用旧方案</text>
+    <text x="638" y="121" text-anchor="middle" font-size="17" font-weight="700">第 35 天</text>
+    <rect x="565" y="141" width="146" height="68" rx="10" fill="#fff0da" stroke="#ba7631"/>
+    <text x="638" y="168" text-anchor="middle" font-size="16" font-weight="700">离线查询</text>
+    <text x="638" y="190" text-anchor="middle" font-size="15">通过 19/20</text>
+    <rect x="565" y="228" width="146" height="68" rx="10" fill="#fff0da" stroke="#ba7631"/>
+    <text x="638" y="255" text-anchor="middle" font-size="16" font-weight="700">暂停扩大试点</text>
+    <text x="638" y="277" text-anchor="middle" font-size="15">退回旧方案</text>
+    <text x="795" y="121" text-anchor="middle" font-size="17" font-weight="700">第 42 天</text>
+    <rect x="722" y="141" width="146" height="68" rx="10" fill="#e5efe9" stroke="#48806c"/>
+    <text x="795" y="168" text-anchor="middle" font-size="16" font-weight="700">离线查询</text>
+    <text x="795" y="190" text-anchor="middle" font-size="15">通过 20/20</text>
+    <rect x="722" y="228" width="146" height="68" rx="10" fill="#e5efe9" stroke="#48806c"/>
+    <text x="795" y="255" text-anchor="middle" font-size="16" font-weight="700">快照更新</text>
+    <text x="795" y="277" text-anchor="middle" font-size="15">分批启用</text>
+    <line x1="32" x2="872" y1="326" y2="326" stroke="#b9cbd3"/>
+    <text x="32" y="356" font-size="16">横向间距用于排列事件。第 31 天接受更新决策，第 42 天通过验收后分批启用。</text>
+  </g>
+</svg>

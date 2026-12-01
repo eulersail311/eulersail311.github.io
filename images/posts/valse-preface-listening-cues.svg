@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">沿谱前说明找回两处复听位置</title>
+  <desc id="description">三栏按顺序提示开场、标记 A 与标记 B 的强奏。比较开场与 A 的舞蹈重心，比较 A 与 B 的声音前景。</desc>
+  <rect x="0" y="0" width="900" height="360" rx="15" fill="#fcf9f6"/>
+  <g fill="#36273f" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16">
+    <text x="39" y="43" font-size="25" font-weight="700">沿谱前说明找回两处复听位置</text>
+    <text x="39" y="72">场景提示指向位置，聆听问题交给耳朵验证</text>
+    <rect x="39" y="105" width="252" height="146" rx="13" fill="#f1eaf5"/>
+    <text x="56" y="144" font-size="22" font-weight="700" fill="#6c4c80">开场</text>
+    <text x="56" y="179" font-size="17">云雾与零星舞步</text>
+    <line x1="56.00" y1="197.00" x2="274.00" y2="197.00" stroke="#6c4c80" opacity=".32"/>
+    <text x="56" y="225" font-weight="600">能抓住哪个低音落点？</text>
+    <rect x="324" y="105" width="252" height="146" rx="13" fill="#eee7f0"/>
+    <text x="341" y="144" font-size="22" font-weight="700" fill="#744b74">标记 A</text>
+    <text x="341" y="179" font-size="17">大舞厅露出轮廓</text>
+    <line x1="341.00" y1="197.00" x2="559.00" y2="197.00" stroke="#744b74" opacity=".32"/>
+    <text x="341" y="225" font-weight="600">重心能否接成循环？</text>
+    <rect x="609" y="105" width="252" height="146" rx="13" fill="#faede0"/>
+    <text x="626" y="144" font-size="22" font-weight="700" fill="#8f5128">标记 B · ff</text>
+    <text x="626" y="179" font-size="17">吊灯亮起的强奏</text>
+    <line x1="626.00" y1="197.00" x2="844.00" y2="197.00" stroke="#8f5128" opacity=".32"/>
+    <text x="626" y="225" font-weight="600">哪条声音来到前景？</text>
+    <path d="M 297 176 h 20 m -6 -6 l 6 6 -6 6" fill="none" stroke="#6c5070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 582 176 h 20 m -6 -6 l 6 6 -6 6" fill="none" stroke="#6c5070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="40" y="291" font-weight="700">开场 → A</text>
+    <text x="182" y="291">找回舞蹈重心</text>
+    <text x="40" y="322" font-weight="700">A → B</text>
+    <text x="182" y="322">核对强奏中仍可追踪的声音</text>
+  </g>
+</svg>

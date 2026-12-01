@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">遗漏质量界与实际输出误差</title>
+  <desc id="desc">实际误差约 0.519，用精确遗漏质量得到 0.667 的界，两个粗略权重界分别产生 0.857、2.400 的误差上限。虚线是 0.900 容差。</desc>
+  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
+    <text x="32" y="40" font-size="25" font-weight="700">界越松，同一行越难用它验收</text>
+    <rect x="32" y="64" width="21" height="13" rx="2" fill="#376d9b"/><text x="63" y="76" font-size="15">误差上界</text>
+    <rect x="190" y="64" width="21" height="13" rx="2" fill="#0f7265"/><text x="221" y="76" font-size="15">实际误差</text>
+    <text x="600" y="76" font-size="15" fill="#455e71">标量值的直径 D=6</text>
+    <line x1="220" y1="110" x2="220" y2="294" stroke="#92a6b6"/><text x="220" y="315" font-size="15" text-anchor="middle">0.0</text>
+    <line x1="332.5" y1="110" x2="332.5" y2="294" stroke="#d8e2e9"/><text x="332.5" y="315" font-size="15" text-anchor="middle">0.5</text>
+    <line x1="445" y1="110" x2="445" y2="294" stroke="#d8e2e9"/><text x="445" y="315" font-size="15" text-anchor="middle">1.0</text>
+    <line x1="557.5" y1="110" x2="557.5" y2="294" stroke="#d8e2e9"/><text x="557.5" y="315" font-size="15" text-anchor="middle">1.5</text>
+    <line x1="670" y1="110" x2="670" y2="294" stroke="#d8e2e9"/><text x="670" y="315" font-size="15" text-anchor="middle">2.0</text>
+    <line x1="782.5" y1="110" x2="782.5" y2="294" stroke="#d8e2e9"/><text x="782.5" y="315" font-size="15" text-anchor="middle">2.5</text>
+    <text x="32" y="133" font-size="15">使用精确遗漏质量时的界</text>
+    <rect x="220" y="116" width="150.00" height="23" rx="3" fill="#376d9b"/>
+    <text x="380.00" y="133" font-size="15">0.667</text>
+    <text x="32" y="176" font-size="15">遗漏权重统一界为 1</text>
+    <rect x="220" y="159" width="192.86" height="23" rx="3" fill="#376d9b"/>
+    <text x="426.86" y="176" font-size="15">0.857</text>
+    <text x="32" y="219" font-size="15">遗漏权重统一界为 4</text>
+    <rect x="220" y="202" width="540.00" height="23" rx="3" fill="#376d9b"/>
+    <text x="770.00" y="219" font-size="15">2.400</text>
+    <text x="32" y="262" font-size="15">本行实际误差</text>
+    <rect x="220" y="245" width="116.67" height="23" rx="3" fill="#0f7265"/>
+    <text x="346.67" y="262" font-size="15">0.519</text>
+    <line x1="422.5" y1="106" x2="422.5" y2="294" stroke="#a34f27" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="422.5" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#963f1d">容差 0.900</text>
+    <text x="501" y="338" text-anchor="middle" font-size="15" fill="#455e71">输出误差与误差上界</text>
+  </g>
+</svg>

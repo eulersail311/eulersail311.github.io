@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392" role="img" aria-labelledby="title desc">
+  <title id="title">普通二分定位 F1，第一父搜索定位 M2</title>
+  <desc id="desc">M1 的输出只有一个 LF，F1 引入多余的 LF。F2 保留问题，经第二父边合入 M2，问题随主线来到 M3。普通二分沿完整祖先图得到 F1，第一父搜索在主线得到 M2。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9z" fill="#547783"/>
+    </marker>
+  </defs>
+  <rect width="900" height="392" rx="18" fill="#f4f8fa"/>
+  <g fill="#1c3742" font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <text x="35" y="46" font-size="26" font-weight="700">同一份输出证据，两种搜索边界</text>
+    <text x="35" y="79" font-size="16">判定规则是标题后恰好一个 LF，连线由父提交指向子提交。</text>
+    <text x="35" y="169" font-size="17" font-weight="700">主线</text>
+    <text x="35" y="270" font-size="17" font-weight="700">分支</text>
+    <g stroke="#547783" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M270 164H551"/>
+      <path d="M676 164H727"/>
+      <path d="M208 193V264H296"/>
+      <path d="M421 264H448"/>
+      <path d="M573 264H614V193"/>
+    </g>
+    <text x="413" y="150" text-anchor="middle" font-size="15">M2 的第一父边</text>
+    <text x="635" y="232" font-size="15">第二父边</text>
+    <rect x="145" y="135" width="125" height="58" rx="10" fill="#eaf3fa" stroke="#8eacc9" stroke-width="1"/>
+    <text x="207.5" y="159" text-anchor="middle" font-size="17" font-weight="700">M1 通过</text>
+    <text x="207.5" y="180" text-anchor="middle" font-size="15">一个 LF</text>
+    <rect x="551" y="135" width="125" height="58" rx="10" fill="#e5efe9" stroke="#48806c" stroke-width="2"/>
+    <text x="613.5" y="159" text-anchor="middle" font-size="17" font-weight="700">M2 失败</text>
+    <text x="613.5" y="180" text-anchor="middle" font-size="15">两个 LF</text>
+    <rect x="727" y="135" width="125" height="58" rx="10" fill="#fff" stroke="#9eb4bb" stroke-width="1"/>
+    <text x="789.5" y="159" text-anchor="middle" font-size="17" font-weight="700">M3 失败</text>
+    <text x="789.5" y="180" text-anchor="middle" font-size="15">两个 LF</text>
+    <rect x="296" y="235" width="125" height="58" rx="10" fill="#fff0da" stroke="#ba7631" stroke-width="2"/>
+    <text x="358.5" y="259" text-anchor="middle" font-size="17" font-weight="700">F1 失败</text>
+    <text x="358.5" y="280" text-anchor="middle" font-size="15">两个 LF</text>
+    <rect x="448" y="235" width="125" height="58" rx="10" fill="#fff" stroke="#9eb4bb" stroke-width="1"/>
+    <text x="510.5" y="259" text-anchor="middle" font-size="17" font-weight="700">F2 失败</text>
+    <text x="510.5" y="280" text-anchor="middle" font-size="15">两个 LF</text>
+    <rect x="35" y="322" width="397" height="43" rx="8" fill="#fff0da" stroke="#ba7631"/>
+    <rect x="450" y="322" width="402" height="43" rx="8" fill="#e5efe9" stroke="#48806c"/>
+    <text x="54" y="350" font-size="17" font-weight="700">普通二分在完整祖先图找到 F1</text>
+    <text x="470" y="350" font-size="17" font-weight="700">第一父搜索在主线找到 M2</text>
+  </g>
+</svg>

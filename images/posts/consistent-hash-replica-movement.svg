@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">十二个键的主归属与副本变动</title>
+  <desc id="desc">扩容后，哈希值3、4、5的键改变主归属和副本集合，11、0、1、2的键只改第二份，剩下五个键不变。目标节点D新增七份。</desc>
+  <rect width="900" height="340" fill="#f6fafc"/>
+  <g fill="#17324a" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="36" y="39" font-weight="700" font-size="25">扩容时，七个键要在 D 准备数据</text>
+    <text x="36" y="67" font-size="17">十二键教学算例 · 每个键存两份 · 下面按影响分组</text>
+    <rect x="54" y="109" width="198" height="56" rx="6" fill="#daf0eb"/>
+    <rect x="252" y="109" width="264" height="56" rx="6" fill="#deeaf7"/>
+    <rect x="516" y="109" width="330" height="56" rx="6" fill="#e8edf2"/>
+    <path d="M120 109v56 M186 109v56 M252 109v56 M318 109v56 M384 109v56 M450 109v56 M516 109v56 M582 109v56 M648 109v56 M714 109v56 M780 109v56" stroke="#a5bacd" fill="none"/>
+    <g text-anchor="middle">
+      <text x="153" y="96" font-size="17" font-weight="700">主归属与副本都改</text>
+      <text x="384" y="96" font-size="17" font-weight="700">只改第二份</text>
+      <text x="681" y="96" font-size="17" font-weight="700">两个位置都不变</text>
+      <g font-size="21" font-weight="700">
+        <text x="87" y="145">3</text><text x="153" y="145">4</text><text x="219" y="145">5</text>
+        <text x="285" y="145">11</text><text x="351" y="145">0</text><text x="417" y="145">1</text><text x="483" y="145">2</text>
+        <text x="549" y="145">6</text><text x="615" y="145">7</text><text x="681" y="145">8</text><text x="747" y="145">9</text><text x="813" y="145">10</text>
+      </g>
+      <text x="285" y="218" font-size="18" fill="#164764" font-weight="700">新增目标 · 在 D 放 7 份</text>
+      <text x="681" y="218" font-size="18" fill="#435a71">保留原有位置</text>
+    </g>
+    <path d="M54 177v14h462v-14 M285 191v12" stroke="#28546e" stroke-width="2" fill="none"/>
+    <rect x="54" y="246" width="792" height="62" rx="9" fill="#e6eef6"/>
+    <text x="77" y="273" font-size="17" font-weight="700">旧位置变动</text>
+    <text x="77" y="295" font-size="16">按目标清单核对，B 可移出 4 份，C 可移出 3 份。计划总量始终是 24 份。</text>
+  </g>
+</svg>
