@@ -293,7 +293,8 @@
           element.setAttribute('role', 'region');
           element.setAttribute('aria-label', label);
         } else {
-          element.removeAttribute('tabindex');
+          if (element.hasAttribute('data-reading-visual')) element.tabIndex = -1;
+          else element.removeAttribute('tabindex');
           element.removeAttribute('role');
           element.removeAttribute('aria-label');
         }

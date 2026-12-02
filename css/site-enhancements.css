@@ -3083,6 +3083,8 @@
 #post .reading-article :is(.reading-static-chapters, .reading-visual-index) ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
 #post .reading-article :is(.reading-static-chapters, .reading-visual-index) li { min-width: 0; margin: 0; }
 #post .reading-article :is(.reading-static-chapters, .reading-visual-index) :is(a, summary):focus-visible { outline: 2px solid var(--article-accent); outline-offset: 3px; }
+#post .reading-article .reading-visual-return,
+#post .reading-article [data-reading-diagram] > .mermaid-src { display: none; }
 
 @media screen {
   #post .reading-article .reading-visual-index nav {
@@ -3093,11 +3095,57 @@
   }
   #post .reading-article .reading-visual-index ol { margin: 0; }
   #post .reading-article .reading-visual-index small { font-size: inherit; }
-  #post .reading-article [data-reading-visual] { scroll-margin-block-start: 88px; }
-  #post .reading-article [data-reading-visual]:target {
+  #post .reading-article :is([data-reading-visual], .reading-visual-index > summary) { scroll-margin-block-start: 88px; }
+  #post .reading-article :is([data-reading-visual], .reading-visual-index > summary):target {
     outline: 2px solid var(--article-accent);
     outline-offset: -2px;
   }
+
+  /* The theme can wrap a table or insert a scroll hint before the return link. */
+  #post .reading-article :is([data-reading-visual]:target, :is([data-reading-visual-return-container], .table-wrap):has([data-reading-visual]:target)) + .reading-visual-return,
+  #post .reading-article :is([data-reading-visual]:target, :is([data-reading-visual-return-container], .table-wrap):has([data-reading-visual]:target)) + .reading-scroll-hint + .reading-visual-return {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    max-inline-size: 100%;
+    padding: .35em .75em;
+    margin-block: 0 .8em;
+    box-sizing: border-box;
+    border: 1px solid var(--article-rule);
+    border-radius: 8px;
+    color: var(--article-accent);
+    background: var(--article-soft);
+    font-size: .95em;
+    line-height: 1.45;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  #post .reading-article .reading-visual-return:is(:hover, :focus-visible) { border-color: var(--article-accent); }
+
+  #post .reading-article [data-reading-diagram]:target:not(:has(> svg)) {
+    max-block-size: min(50vh, 24rem);
+    overflow: auto;
+  }
+  #post .reading-article [data-reading-diagram]:target:not(:has(> svg)) > .mermaid-src {
+    display: block;
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+    padding: .65em;
+    overflow: visible;
+    white-space: pre;
+    text-align: start;
+    color: var(--hl-color, var(--sail-reading-ink));
+    background: var(--hl-bg, var(--article-soft));
+    box-shadow: none;
+  }
+}
+
+@media print {
+  #post .reading-article [data-reading-diagram]:not(:has(> svg)) { display: none; }
 }
 
 #post #article-container.reading-article > h2 { padding: 0.5em 0.65em 0.6em; border-bottom-width: 2px; border-radius: 8px 8px 0 0; background: linear-gradient(90deg, var(--article-soft), transparent 85%); text-wrap: pretty; }
