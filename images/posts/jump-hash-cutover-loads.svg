@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="loads-title loads-desc">
+  <title id="loads-title">从四桶扩至五桶时的归属、路由和回源对账</title>
+  <desc id="loads-desc">十二分之二的键换了主归属，十分之六的请求被送往新桶。旧桶照常命中时，新桶空且容量为二会带来十分之二的前台回源，容量为一会带来十分之六。</desc>
+  <rect width="900" height="360" rx="18" fill="#f8fafb"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#183343">
+    <text x="40" y="47" font-size="26" font-weight="700">从四桶扩到五桶的三笔对账</text>
+    <text x="40" y="79" font-size="17">键归属按十二个种子统计 · 路由和回源按切换后十次请求统计</text>
+    <path d="M287 104V296 M388 104V296 M489 104V296 M590 104V296 M691 104V296 M792 104V296" fill="none" stroke="#d4e2e7"/>
+    <g fill="#126783">
+      <rect x="287" y="122" width="84.167" height="19" rx="4"/>
+      <rect x="287" y="170" width="303" height="19" rx="4"/>
+    </g>
+    <g fill="#9c522e">
+      <rect x="287" y="218" width="101" height="19" rx="4"/>
+      <rect x="287" y="266" width="303" height="19" rx="4"/>
+    </g>
+    <g font-size="17">
+      <text x="40" y="138">换主归属的键</text>
+      <text x="40" y="186">发往新桶的请求</text>
+      <text x="40" y="234">前台回源 · 新桶容量 2</text>
+      <text x="40" y="282">前台回源 · 新桶容量 1</text>
+      <g font-weight="700">
+        <text x="382" y="138">2/12 ≈ 16.7%</text>
+        <text x="602" y="186">6/10 = 60%</text>
+        <text x="400" y="234">2/10 = 20%</text>
+        <text x="602" y="282">6/10 = 60%</text>
+      </g>
+    </g>
+    <path d="M287 296H792" stroke="#718e9b"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="287" y="322">0%</text><text x="388" y="322">20%</text><text x="489" y="322">40%</text>
+      <text x="590" y="322">60%</text><text x="691" y="322">80%</text><text x="792" y="322">100%</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">候选位置差的精确符号翻转尾概率</title>
+  <desc id="desc">精确 p 值随候选值呈阶梯变化。检验水平为 0.05，保留的候选差恰为零至 5.5 分的闭区间。</desc>
+  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
+    <text x="32" y="40" font-size="25" font-weight="700">用候选位置差的精确尾概率反演区间</text>
+    <text x="32" y="73" font-size="16" fill="#455e71">双侧精确 p 值</text>
+    <line x1="636" y1="67" x2="662" y2="67" stroke="#a35030" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="670" y="73" font-size="15">拒绝界线 0.05</text>
+    <line x1="104" y1="253" x2="822.3" y2="253" stroke="#91a7b7"/>
+    <text x="89" y="258" text-anchor="end" font-size="15">0.00</text>
+    <line x1="104" y1="215.25" x2="822.3" y2="215.25" stroke="#d9e3ea"/>
+    <text x="89" y="220.25" text-anchor="end" font-size="15">0.25</text>
+    <line x1="104" y1="177.5" x2="822.3" y2="177.5" stroke="#d9e3ea"/>
+    <text x="89" y="182.5" text-anchor="end" font-size="15">0.50</text>
+    <line x1="104" y1="139.75" x2="822.3" y2="139.75" stroke="#d9e3ea"/>
+    <text x="89" y="144.75" text-anchor="end" font-size="15">0.75</text>
+    <line x1="104" y1="102" x2="822.3" y2="102" stroke="#d9e3ea"/>
+    <text x="89" y="107" text-anchor="end" font-size="15">1.00</text>
+    <rect x="234.6" y="101" width="359.1" height="152" fill="#eaf5f0" fill-opacity="0.55"/>
+    <path d="M104.00,250.64H169.30 V248.28H201.95 V245.92H234.60 V238.84H256.37 V236.48H267.25 V229.41H278.13 V224.69H283.57 V222.33H299.90 V201.09H312.96 V198.73H316.23 V194.02H321.67 V186.94H326.02 V184.58H332.55 V168.06H339.08 V165.70H343.43 V158.63H348.88 V153.91H352.14 V151.55H365.20 V125.59H376.08 V123.23H378.26 V120.88H381.52 V116.16H386.97 V106.72H391.32 V102.00H397.85 V116.16H404.38 V120.88H408.73 V127.95H414.18 V135.03H417.44 V142.11H419.62 V144.47H430.50 V170.42H443.56 V175.14H446.82 V182.22H452.27 V186.94H456.62 V189.30H463.15 V201.09H469.68 V203.45H474.03 V210.53H479.47 V215.25H495.80 V227.05H512.13 V229.41H517.57 V234.13H528.45 V236.48H539.33 V238.84H561.10 V243.56H593.75 V245.92H626.40 V248.28H757.00 V250.64H822.30" fill="none" stroke="#0e7466" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M104 245.45H822.3" stroke="#a35030" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <line x1="104.00" y1="253" x2="104.00" y2="260" stroke="#91a7b7"/>
+    <text x="104.00" y="277" text-anchor="middle" font-size="15">−2</text>
+    <line x1="234.60" y1="253" x2="234.60" y2="260" stroke="#91a7b7"/>
+    <text x="234.60" y="277" text-anchor="middle" font-size="15">0</text>
+    <line x1="365.20" y1="253" x2="365.20" y2="260" stroke="#91a7b7"/>
+    <text x="365.20" y="277" text-anchor="middle" font-size="15">2</text>
+    <line x1="495.80" y1="253" x2="495.80" y2="260" stroke="#91a7b7"/>
+    <text x="495.80" y="277" text-anchor="middle" font-size="15">4</text>
+    <line x1="593.75" y1="253" x2="593.75" y2="260" stroke="#91a7b7"/>
+    <text x="593.75" y="277" text-anchor="middle" font-size="15">5.5</text>
+    <line x1="691.70" y1="253" x2="691.70" y2="260" stroke="#91a7b7"/>
+    <text x="691.70" y="277" text-anchor="middle" font-size="15">7</text>
+    <line x1="822.30" y1="253" x2="822.30" y2="260" stroke="#91a7b7"/>
+    <text x="822.30" y="277" text-anchor="middle" font-size="15">9</text>
+    <text x="848" y="277" font-size="15" fill="#455e71">分</text>
+    <line x1="234.60" y1="300" x2="593.75" y2="300" stroke="#0e7466" stroke-width="3"/>
+    <circle cx="234.60" cy="300" r="4.7" fill="#0e7466"/><circle cx="593.75" cy="300" r="4.7" fill="#0e7466"/>
+    <text x="414.18" y="329" text-anchor="middle" font-size="16" font-weight="700" fill="#0e685b">保留 0 至 5.5 分，含两端</text>
+  </g>
+</svg>

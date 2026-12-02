@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">两种组内配对重采样口径的正负构成</title>
+  <desc id="desc">每题等权有 19 个负差、8 个正差；每份文档等权有 7 个负差、20 个正差。两行均代表相同的 27 个等概率重采样。</desc>
+  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
+    <text x="32" y="39" font-size="25" font-weight="700">重采样相同，按题与按文档平均方向不同</text>
+    <text x="32" y="69" font-size="16" fill="#455e71">A、B、C 三文档有放回抽三次，共 27 个等概率有序结果。</text>
+    <rect x="32" y="91" width="19" height="13" rx="2" fill="#a35030"/><text x="62" y="102" font-size="15">负的重采样差</text>
+    <rect x="225" y="91" width="19" height="13" rx="2" fill="#0e7466"/><text x="255" y="102" font-size="15">正的重采样差</text>
+    <text x="32" y="158" font-size="18" font-weight="700">每题等权</text>
+    <text x="32" y="184" font-size="15" fill="#455e71">原始样本差 −4/7 分</text>
+    <rect x="239" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="260" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="281" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="302" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="323" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="344" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="365" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="386" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="407" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="428" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="449" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="470" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="491" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="512" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="533" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="554" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="575" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="596" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="617" y="138" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="638" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="659" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="680" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="701" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="722" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="743" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="764" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="785" y="138" width="19" height="27" rx="2" fill="#0e7466"/>
+    <text x="438.5" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#854125">19 个负差</text>
+    <text x="722" y="189" text-anchor="middle" font-size="16" font-weight="700" fill="#0e685b">8 个正差</text>
+    <text x="32" y="242" font-size="18" font-weight="700">每份文档等权</text>
+    <text x="32" y="268" font-size="15" fill="#455e71">原始样本差 +5/3 分</text>
+    <rect x="239" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="260" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="281" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="302" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="323" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="344" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="365" y="222" width="19" height="27" rx="2" fill="#a35030"/>
+    <rect x="386" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="407" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="428" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="449" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="470" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="491" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="512" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="533" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="554" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="575" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="596" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="617" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="638" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="659" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="680" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="701" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="722" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="743" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="764" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <rect x="785" y="222" width="19" height="27" rx="2" fill="#0e7466"/>
+    <text x="312.5" y="273" text-anchor="middle" font-size="16" font-weight="700" fill="#854125">7 个负差</text>
+    <text x="596" y="273" text-anchor="middle" font-size="16" font-weight="700" fill="#0e685b">20 个正差</text>
+    <line x1="239" y1="291" x2="806" y2="291" stroke="#95a8b8"/>
+    <line x1="239" y1="287" x2="239" y2="296" stroke="#95a8b8"/><text x="239" y="316" font-size="15" text-anchor="middle">0</text>
+    <line x1="428" y1="287" x2="428" y2="296" stroke="#95a8b8"/><text x="428" y="316" font-size="15" text-anchor="middle">9</text>
+    <line x1="617" y1="287" x2="617" y2="296" stroke="#95a8b8"/><text x="617" y="316" font-size="15" text-anchor="middle">18</text>
+    <line x1="806" y1="287" x2="806" y2="296" stroke="#95a8b8"/><text x="806" y="316" font-size="15" text-anchor="middle">27</text>
+    <text x="521" y="337" text-anchor="middle" font-size="15" fill="#455e71">按差值符号归并后的排列数</text>
+  </g>
+</svg>
