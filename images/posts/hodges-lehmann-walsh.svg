@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">七台设备的二十八个 Walsh 平均数</title>
+  <desc id="desc">每个点对应一个有序表格位置。纵轴为排序位置，横轴为从一秒到四十秒的两两平均值。第十四和第十五个点的横坐标都为八点五秒。</desc>
+  <rect width="900" height="350" rx="18" fill="#f8fcfc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#193641">
+    <text x="34" y="36" font-size="25" font-weight="700">七台设备的 Walsh 平均数</text>
+    <text x="34" y="63" font-size="15" fill="#435f68">每点对应一个上三角格子，含七个对角线值</text>
+    <text x="93" y="91" font-size="14" font-weight="700">排序位置</text>
+    <path d="M94 95V300H844 M94 102H844 M94 144.5H844 M94 187H844 M94 229.5H844 M94 272H844" fill="none" stroke="#c7dadd"/>
+    <g text-anchor="end" font-size="13" fill="#3f6068">
+      <text x="82" y="106">28</text><text x="82" y="149">22</text><text x="82" y="191">16</text><text x="82" y="234">10</text><text x="82" y="276">4</text>
+    </g>
+    <path d="M94 300v5m187.5-5v5m187.5-5v5m187.5-5v5m187.5-5v5" fill="none" stroke="#789ca1"/>
+    <g text-anchor="middle" font-size="13" fill="#3f6068">
+      <text x="94" y="320">0</text><text x="281.5" y="320">10</text><text x="469" y="320">20</text><text x="656.5" y="320">30</text><text x="844" y="320">40</text>
+      <text x="469" y="341" font-size="15" font-weight="700">Walsh 平均数（秒）</text>
+    </g>
+    <rect x="94" y="190" width="750" height="15.5" fill="#dceeea"/>
+    <path d="M253.375 201.17V300" stroke="#209181" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M269 197.63H381L416 180" fill="none" stroke="#267c72" stroke-width="1.5"/>
+    <rect x="416" y="152" width="208" height="61" rx="9" fill="#e8f5f1" stroke="#a9cdc5"/>
+    <text x="433" y="178" font-size="16" font-weight="700" fill="#18594f">第 14、15 位都是 8.5 秒</text>
+    <text x="433" y="201" font-size="13" fill="#315e56">两点的中点即为位置估计</text>
+    <g fill="#5b7590" stroke="#f8fcfc" stroke-width="1" aria-hidden="true">
+      <circle cx="112.75" cy="293.25" r="3.6"/><circle cx="122.125" cy="286.17" r="3.6"/><circle cx="131.5" cy="279.08" r="3.6"/>
+      <circle cx="140.875" cy="272" r="3.6"/><circle cx="150.25" cy="264.92" r="3.6"/><circle cx="169" cy="257.83" r="3.6"/>
+      <circle cx="169" cy="250.75" r="3.6"/><circle cx="178.375" cy="243.67" r="3.6"/><circle cx="197.125" cy="236.58" r="3.6"/>
+      <circle cx="197.125" cy="229.5" r="3.6"/><circle cx="206.5" cy="222.42" r="3.6"/><circle cx="225.25" cy="215.33" r="3.6"/>
+      <circle cx="225.25" cy="208.25" r="3.6"/>
+      <circle cx="262.75" cy="187" r="3.6"/><circle cx="281.5" cy="179.92" r="3.6"/><circle cx="281.5" cy="172.83" r="3.6"/>
+      <circle cx="309.625" cy="165.75" r="3.6"/><circle cx="337.75" cy="158.67" r="3.6"/><circle cx="394" cy="151.58" r="3.6"/>
+      <circle cx="478.375" cy="144.5" r="3.6"/><circle cx="487.75" cy="137.42" r="3.6"/><circle cx="506.5" cy="130.33" r="3.6"/>
+      <circle cx="534.625" cy="123.25" r="3.6"/><circle cx="562.75" cy="116.17" r="3.6"/><circle cx="619" cy="109.08" r="3.6"/>
+      <circle cx="844" cy="102" r="3.6"/>
+    </g>
+    <g fill="#197a6e" stroke="#f8fcfc" stroke-width="1.3" aria-hidden="true">
+      <circle cx="253.375" cy="201.17" r="3.5"/><circle cx="253.375" cy="194.08" r="3.5"/>
+    </g>
+  </g>
+</svg>

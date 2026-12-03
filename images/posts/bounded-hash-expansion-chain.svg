@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="chain-title chain-desc">
+  <title id="chain-title">加一个桶之后的三次键归属变化</title>
+  <desc id="chain-desc">旧桶 A 有 k1、k2，B 有 k3、k4，C 有 k5。新桶 D 在环位置十启用后，k1 从 A 到 D，k3 从 B 到 A，k5 从 C 到 B。k2、k4 留在原桶，C 变为空桶。</desc>
+  <defs>
+    <marker id="move" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L7 3L0 6Z" fill="#9a4d27"/>
+    </marker>
+  </defs>
+  <rect width="900" height="390" rx="18" fill="#f8fafb"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#183343">
+    <text x="42" y="46" font-size="26" font-weight="700">加一个桶后，空位在旧桶间依次出现</text>
+    <text x="42" y="74" font-size="17">每桶容量仍为 2 · 始终按同一键序计算</text>
+    <g font-size="16" font-weight="700">
+      <text x="42" y="150">扩容前</text><text x="42" y="285">扩容后</text>
+    </g>
+    <g fill="#e2eff2" stroke="#91b2bf">
+      <rect x="328" y="112" width="140" height="69" rx="10"/><rect x="509" y="112" width="140" height="69" rx="10"/><rect x="690" y="112" width="140" height="69" rx="10"/>
+      <rect x="328" y="247" width="140" height="69" rx="10"/><rect x="509" y="247" width="140" height="69" rx="10"/>
+    </g>
+    <rect x="147" y="112" width="140" height="69" rx="10" fill="#f8fafb" stroke="#91a9b3" stroke-dasharray="5 4"/>
+    <rect x="147" y="247" width="140" height="69" rx="10" fill="#f6e9df" stroke="#c68e72"/>
+    <rect x="690" y="247" width="140" height="69" rx="10" fill="#f3f8f9" stroke="#91b2bf"/>
+    <g text-anchor="middle" font-size="17">
+      <g font-weight="700">
+        <text x="217" y="141">桶 D</text><text x="398" y="141">桶 A · 2/2</text><text x="579" y="141">桶 B · 2/2</text><text x="760" y="141">桶 C · 1/2</text>
+        <text x="217" y="276">桶 D · 1/2</text><text x="398" y="276">桶 A · 2/2</text><text x="579" y="276">桶 B · 2/2</text><text x="760" y="276">桶 C · 0/2</text>
+      </g>
+      <text x="217" y="165">位置 10 未启用</text><text x="398" y="165">k1、k2</text><text x="579" y="165">k3、k4</text><text x="760" y="165">k5</text>
+      <text x="217" y="301">k1</text><text x="398" y="301">k2、k3</text><text x="579" y="301">k4、k5</text><text x="760" y="301">空</text>
+    </g>
+    <g fill="none" stroke="#9a4d27" stroke-width="2.4" marker-end="url(#move)">
+      <path d="M376 183C361 206 287 211 246 243"/>
+      <path d="M557 183C542 206 468 211 427 243"/>
+      <path d="M738 183C723 206 649 211 608 243"/>
+    </g>
+    <g fill="#743f29" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="303" y="202">k1</text><text x="484" y="202">k3</text><text x="665" y="202">k5</text>
+    </g>
+    <path d="M42 336H858" stroke="#c6d9df"/>
+    <text x="42" y="366" font-size="17">三次搬迁中，一次去新桶，另两次发生在原有桶之间。</text>
+  </g>
+</svg>

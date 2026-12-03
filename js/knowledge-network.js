@@ -90,7 +90,22 @@
           }
           for(const y of [r.top+12,r.bottom-h-12])for(const x of [aligned,left,right])candidates.push({x,y});
         }
-        const place=candidates.find(a=>a.x>=r.left+6&&a.y>=r.top+6&&a.x+w<=r.right-6&&a.y+h<=r.bottom-6&&!occupied.some(o=>intersects({...a,w,h},o))&&!points.some(q=>q.id!==n.id&&intersects({...a,w,h},{x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2},4)));
+        const fits=a=>a.x>=r.left+6&&a.y>=r.top+6&&a.x+w<=r.right-6&&a.y+h<=r.bottom-6&&!occupied.some(o=>intersects({...a,w,h},o))&&!points.some(q=>q.id!==n.id&&intersects({...a,w,h},{x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2},4));
+        let place=candidates.find(fits);
+        if(!place&&isSelected){
+          // A dense cluster can block every close slot. Search farther along the viewport.
+          const left=r.left+12,right=r.right-w-12,top=r.top+12,bottom=r.bottom-h-12;
+          const x=Math.max(left,Math.min(right,p.x-w/2)),y=Math.max(top,Math.min(bottom,p.y-h/2));
+          const columns=[x,left,right,(left+x)/2,(x+right)/2];
+          const dot={x:p.x-p.r,y:p.y-p.r,w:p.r*2,h:p.r*2};
+          for(let offset=0;offset<=bottom-top&&!place;offset+=24){
+            for(const row of offset?[y-offset,y+offset]:[y]){
+              if(row<top||row>bottom)continue;
+              place=columns.map(col=>({x:col,y:row})).find(slot=>!intersects({...slot,w,h},dot,4)&&fits(slot));
+              if(place)break;
+            }
+          }
+        }
         if(!place)continue;
         const dx=(place.x-p.x)/scale-b.x,dy=(place.y-p.y)/scale-b.y;label.setAttribute('transform',`translate(${dx} ${dy})`);label.style.opacity='1';occupied.push({...place,w,h});
         if(isSelected&&Math.hypot(place.x+w/2-p.x,place.y+h/2-p.y)>w/2+35){n.leader.setAttribute('x1','0');n.leader.setAttribute('y1','0');n.leader.setAttribute('x2',String((Math.max(place.x,Math.min(p.x,place.x+w))-p.x)/scale));n.leader.setAttribute('y2',String((Math.max(place.y,Math.min(p.y,place.y+h))-p.y)/scale));n.leader.style.opacity='1';}

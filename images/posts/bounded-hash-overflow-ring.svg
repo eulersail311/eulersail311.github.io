@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="overflow-title overflow-desc">
+  <title id="overflow-title">五个键沿着三个容量为二的桶依次放置</title>
+  <desc id="overflow-desc">环坐标为零到九十九，桶 A、B、C 位于二十、五十、八十。键 k1、k2、k3、k4、k5 位于五、十五、十八、三十五、四十。按键名顺序放置，k3 从满 A 顺延到 B，k5 从满 B 顺延到 C。</desc>
+  <defs>
+    <marker id="advance" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L7 3L0 6Z" fill="#9a4d27"/>
+    </marker>
+  </defs>
+  <rect width="900" height="390" rx="18" fill="#f8fafb"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#183343">
+    <text x="42" y="46" font-size="26" font-weight="700">桶满以后，后来放置的键沿环顺延</text>
+    <text x="42" y="74" font-size="17">按键名 k1 到 k5 放置 · 每桶容量 2 · 数字方向为顺时针</text>
+    <path d="M54 160H846L834 154M846 160L834 166" fill="none" stroke="#718e9b" stroke-width="2"/>
+    <path d="M94 135V154 M146 107V118L174 153 M198 135V154 M334 135V154 M384 107V120L374 153" fill="none" stroke="#9a4d27" stroke-width="1.5"/>
+    <g fill="#9a4d27">
+      <circle cx="94" cy="160" r="5"/><circle cx="174" cy="160" r="5"/><circle cx="198" cy="160" r="5"/>
+      <circle cx="334" cy="160" r="5"/><circle cx="374" cy="160" r="5"/>
+    </g>
+    <g fill="#126783">
+      <rect x="207" y="153" width="14" height="14" rx="2"/><rect x="447" y="153" width="14" height="14" rx="2"/><rect x="687" y="153" width="14" height="14" rx="2"/>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <g fill="#743f29" font-weight="700">
+        <text x="94" y="129">k1 · 5</text><text x="146" y="100">k2 · 15</text><text x="198" y="129">k3 · 18</text>
+        <text x="334" y="129">k4 · 35</text><text x="384" y="100">k5 · 40</text>
+      </g>
+      <text x="54" y="193">0</text><text x="214" y="193">A · 20</text><text x="454" y="193">B · 50</text><text x="694" y="193">C · 80</text>
+      <text x="846" y="193" text-anchor="end">99 后回到 0</text>
+    </g>
+    <path d="M42 207H858" stroke="#c6d9df"/>
+    <g stroke="#91b2bf">
+      <rect x="48" y="234" width="234" height="103" rx="12" fill="#e2eff2"/>
+      <rect x="333" y="234" width="234" height="103" rx="12" fill="#e2eff2"/>
+      <rect x="618" y="234" width="234" height="103" rx="12" fill="#f3f8f9"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="70" y="267">桶 A · 2/2</text><text x="355" y="267">桶 B · 2/2</text><text x="640" y="267">桶 C · 1/2</text>
+    </g>
+    <g font-size="22">
+      <text x="70" y="312">k1、k2</text><text x="355" y="312">k3、k4</text><text x="640" y="312">k5</text>
+    </g>
+    <g fill="#743f29" font-size="15" text-anchor="middle" font-weight="700">
+      <text x="307" y="281">k3</text><text x="592" y="281">k5</text>
+    </g>
+    <g stroke="#9a4d27" stroke-width="2" marker-end="url(#advance)">
+      <path d="M288 296H326"/><path d="M573 296H611"/>
+    </g>
+    <text x="48" y="369" font-size="17">由键坐标先找首选桶，再沿箭头跳过已经占满的桶。</text>
+  </g>
+</svg>
