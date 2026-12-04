@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">五份仍在预算内，六份越过共享预算</title>
+  <desc id="desc">堆叠柱展示目标三份到七份中原料 B 和 C 的缺口。总缺口依次为零、四、十二、二十、二十八克，水平虚线标出十四克预算。</desc>
+  <defs>
+    <pattern id="ingredient-c" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#a75334"/>
+      <path d="M-5 5L5 -5M0 10L10 0M5 15L15 5" fill="none" stroke="#d49272" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="380" rx="20" fill="#faf8f3"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#2c343c">
+    <text x="34" y="42" font-size="27" font-weight="700">产生缺口的原料，要共用一份通用粉</text>
+    <text x="34" y="69" font-size="17" fill="#53606a">自拟配方，A 的库存足以制作图中的所有份数</text>
+    <rect x="578" y="52" width="22" height="19" rx="2" fill="#28645f"/>
+    <text x="609" y="68" font-size="17">B 的缺口</text>
+    <rect x="731" y="52" width="22" height="19" rx="2" fill="url(#ingredient-c)"/>
+    <text x="762" y="68" font-size="17">C 的缺口</text>
+    <text x="23" y="130" font-size="16" fill="#53606a">缺口（克）</text>
+    <rect x="112" y="90" width="683" height="210" fill="#fffdfa"/>
+    <path d="M112 90H795 M112 160H795 M112 230H795" fill="none" stroke="#d5d9d6" stroke-width="1"/>
+    <g font-size="16" text-anchor="end" fill="#53606a">
+      <text x="101" y="96">30</text><text x="101" y="166">20</text><text x="101" y="236">10</text><text x="101" y="306">0</text>
+    </g>
+    <g fill="#28645f">
+      <rect x="278" y="279" width="64" height="21"/>
+      <rect x="414" y="258" width="64" height="42"/>
+      <rect x="550" y="237" width="64" height="63"/>
+      <rect x="686" y="216" width="64" height="84"/>
+    </g>
+    <g fill="url(#ingredient-c)">
+      <rect x="278" y="272" width="64" height="7"/>
+      <rect x="414" y="216" width="64" height="42"/>
+      <rect x="550" y="160" width="64" height="77"/>
+      <rect x="686" y="104" width="64" height="112"/>
+    </g>
+    <path d="M112 90V300H795" fill="none" stroke="#344356" stroke-width="2"/>
+    <path d="M112 202H802" stroke="#24384e" stroke-width="2.5" stroke-dasharray="9 6"/>
+    <rect x="799" y="184" width="83" height="35" rx="7" fill="#24384e"/>
+    <text x="840" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">14 克预算</text>
+    <g font-size="18" font-weight="700">
+      <text x="164" y="289">0</text><text x="347" y="268">4</text><text x="484" y="230">12</text>
+      <text x="620" y="154">20</text><text x="756" y="102">28</text>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <path d="M174 300V307 M310 300V307 M446 300V307 M582 300V307 M718 300V307" stroke="#344356" stroke-width="2"/>
+      <text x="174" y="330">3</text><text x="310" y="330">4</text><text x="446" y="330">5</text><text x="582" y="330">6</text><text x="718" y="330">7</text>
+      <text x="448" y="359" fill="#53606a">制作目标（份）</text>
+    </g>
+  </g>
+</svg>

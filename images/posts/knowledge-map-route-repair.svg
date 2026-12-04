@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="358" viewBox="0 0 850 338" role="img" aria-labelledby="title description">
+  <title id="title">修复寻找已填来源卡的阅读入口</title>
+  <desc id="description">修订前，读者从改稿复盘进入文章列表和空白模板，最后折返。修订后，从改稿复盘正文直接进入已填的来源卡示例，随后可自行决定是否打开空白模板。</desc>
+  <defs>
+    <marker id="old-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#7b4e36" stroke-width="1.5"/>
+    </marker>
+    <marker id="new-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#286354" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="850" height="338" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#1b293b">
+    <text x="34" y="48" font-size="27" font-weight="700">让读者第一次点击就到填写示例</text>
+    <text x="34" y="76" font-size="17" fill="#42536a">试走任务：图表只读到摘要，来源卡应该怎么写？</text>
+    <rect x="34" y="94" width="782" height="108" rx="14" fill="#f7ede4"/>
+    <rect x="34" y="218" width="782" height="90" rx="14" fill="#e6f1ed"/>
+    <g font-size="20" font-weight="700">
+      <text x="51" y="137" fill="#633b28">修订前</text>
+      <text x="51" y="164" fill="#633b28" font-size="16">仍未找到</text>
+      <text x="51" y="255" fill="#1d594a">修订后</text>
+      <text x="51" y="282" fill="#1d594a" font-size="16">一跳到答案</text>
+    </g>
+    <g fill="#fff" stroke="#a97960">
+      <rect x="164" y="115" width="167" height="45" rx="8"/>
+      <rect x="396" y="115" width="167" height="45" rx="8"/>
+      <rect x="628" y="115" width="167" height="45" rx="8"/>
+    </g>
+    <g fill="#fff" stroke="#4a7e6e">
+      <rect x="164" y="239" width="167" height="46" rx="8"/>
+      <rect x="396" y="239" width="167" height="46" rx="8" fill="#cce8db"/>
+      <rect x="628" y="239" width="167" height="46" rx="8" stroke-dasharray="5 4"/>
+    </g>
+    <g fill="none" stroke="#7b4e36" stroke-width="2.3" marker-end="url(#old-arrow)">
+      <path d="M335 137h55"/>
+      <path d="M567 137h55"/>
+      <path d="M702 164v19H258v-17"/>
+    </g>
+    <g fill="none" stroke="#286354" stroke-width="2.3" marker-end="url(#new-arrow)">
+      <path d="M335 262h55"/>
+      <path d="M567 262h55" stroke-dasharray="5 4"/>
+    </g>
+    <g font-size="18" font-weight="650" text-anchor="middle">
+      <text x="248" y="144">改稿复盘</text>
+      <text x="480" y="144">通用文章列表</text>
+      <text x="712" y="144">空白模板</text>
+      <text x="248" y="269">改稿复盘</text>
+      <text x="480" y="269">已填的来源卡示例</text>
+      <text x="712" y="269">空白模板</text>
+    </g>
+    <text x="480" y="180" text-anchor="middle" font-size="14" fill="#633b28">未见示例，回到原文</text>
+    <text x="594" y="251" text-anchor="middle" font-size="13" fill="#1d594a">可选</text>
+  </g>
+</svg>

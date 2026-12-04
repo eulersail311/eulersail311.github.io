@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="418" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
+  <title id="title">双路径的总速率偏离两温度间的 Arrhenius 直线</title>
+  <desc id="desc">在倒数温度的中点330开尔文，端点直线给出0.02546每小时，双路径实际合成速率为0.016每小时。</desc>
+  <rect width="840" height="390" rx="16" fill="#faf8f2"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#49392b">
+    <text x="32" y="39" font-size="24" font-weight="700">两个端点画出的直线高估中间速率</text>
+    <text x="35" y="75" font-size="16">ln(k / k₃₀₀)</text>
+    <text x="498" y="74" font-size="15">端点直线</text>
+    <text x="661" y="74" font-size="15">双路径速率和</text>
+  </g>
+  <path d="M455 69h33" stroke="#976326" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M618 69h33" stroke="#405c8d" stroke-width="3"/>
+  <path d="M124 121h554 M124 176h554 M124 231h554 M124 286h554" stroke="#e3dccf"/>
+  <path d="M124 90v196h554" fill="none" stroke="#756859" stroke-width="1.5"/>
+  <path d="M124 286L678 95.38" fill="none" stroke="#976326" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M124.00 286.00 L137.85 283.43 L151.70 280.79 L165.55 278.09 L179.40 275.31 L193.25 272.45 L207.10 269.51 L220.95 266.48 L234.80 263.34 L248.65 260.11 L262.50 256.77 L276.35 253.31 L290.20 249.73 L304.05 246.03 L317.90 242.19 L331.75 238.22 L345.60 234.11 L359.45 229.86 L373.30 225.47 L387.15 220.92 L401.00 216.23 L414.85 211.39 L428.70 206.40 L442.55 201.27 L456.40 195.99 L470.25 190.57 L484.10 185.01 L497.95 179.31 L511.80 173.48 L525.65 167.53 L539.50 161.46 L553.35 155.27 L567.20 148.97 L581.05 142.58 L594.90 136.08 L608.75 129.49 L622.60 122.82 L636.45 116.07 L650.30 109.24 L664.15 102.34 L678.00 95.38" fill="none" stroke="#405c8d" stroke-width="3.5"/>
+  <path d="M401 286V190.69" stroke="#a19382" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g fill="#405c8d">
+    <circle cx="124" cy="286" r="5.5"/>
+    <circle cx="401" cy="216.23" r="6"/>
+    <circle cx="678" cy="95.38" r="5.5"/>
+  </g>
+  <rect x="395.5" y="185.19" width="11" height="11" fill="#fff" stroke="#976326" stroke-width="2"/>
+  <path d="M399 182l-12-17h-16 M408 224l20 18h19" fill="none" stroke="#756859" stroke-width="1.5"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#49392b">
+    <g font-size="15" text-anchor="end">
+      <text x="106" y="291">0</text>
+      <text x="106" y="236">1</text>
+      <text x="106" y="181">2</text>
+      <text x="106" y="126">3</text>
+    </g>
+    <text x="366" y="169" font-size="16" text-anchor="end">直线预测 0.02546 h⁻¹</text>
+    <text x="455" y="247" font-size="16" font-weight="700">合成值 0.016 h⁻¹</text>
+    <g font-size="15" text-anchor="middle">
+      <text x="124" y="318">300 K</text>
+      <text x="401" y="318">330 K</text>
+      <text x="678" y="318">366⅔ K</text>
+      <text x="401" y="353">横轴每格倒数温度相差 1/3300 K⁻¹，向右升温</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="375" viewBox="0 0 840 350" role="img" aria-labelledby="title desc">
+  <title id="title">按样本来源比较标注一致率与边际基线</title>
+  <desc id="desc">日常咨询和规则边界的观察一致率分别是90%和80%，两组的边际基线分别是86.125%和50%。</desc>
+  <rect width="840" height="350" rx="16" fill="#f5f9fa"/>
+  <path d="M152 111v177m89-177v177m90-177v177m89-177v177m89-177v177m89-177v177m90-177v177" fill="none" stroke="#d9e4e7"/>
+  <path d="M152 288h536" stroke="#607b84" stroke-width="1.5"/>
+  <path d="M564 141h34 M241 200h268 M448 259h133" stroke="#126978" stroke-width="3"/>
+  <g fill="#fff" stroke="#385b66" stroke-width="2">
+    <rect x="37" y="66" width="10" height="10"/>
+    <rect x="558" y="135" width="12" height="12"/>
+    <rect x="235" y="194" width="12" height="12"/>
+    <rect x="442" y="253" width="12" height="12"/>
+  </g>
+  <g fill="#126978">
+    <circle cx="169" cy="71" r="6"/>
+    <circle cx="598" cy="141" r="6"/>
+    <circle cx="509" cy="200" r="6"/>
+    <circle cx="581" cy="259" r="6"/>
+  </g>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#163d4a" font-size="16">
+    <text x="32" y="42" font-size="24" font-weight="700">同看标注一致率与边际基线</text>
+    <text x="57" y="77">边际基线</text>
+    <text x="183" y="77">观察一致率</text>
+    <text x="36" y="146">日常咨询</text>
+    <text x="36" y="205">规则边界</text>
+    <text x="36" y="264">合并计数</text>
+    <g text-anchor="middle">
+      <text x="762" y="107" font-size="17" font-weight="700">κ</text>
+      <text x="762" y="146">0.2793</text>
+      <text x="762" y="205">0.6000</text>
+      <text x="762" y="264">0.5536</text>
+    </g>
+    <g font-size="15">
+      <text x="563" y="127" text-anchor="end">86.125%</text>
+      <text x="617" y="127">90%</text>
+      <text x="241" y="186" text-anchor="middle">50%</text>
+      <text x="509" y="186" text-anchor="middle">80%</text>
+      <text x="448" y="245" text-anchor="middle">73.12%</text>
+      <text x="581" y="245" text-anchor="middle">88%</text>
+    </g>
+    <g fill="#325460" font-size="15" text-anchor="middle">
+      <text x="152" y="315">40%</text><text x="241" y="315">50%</text><text x="331" y="315">60%</text><text x="420" y="315">70%</text>
+      <text x="509" y="315">80%</text><text x="598" y="315">90%</text><text x="688" y="315">100%</text>
+    </g>
+  </g>
+</svg>

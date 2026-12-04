@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="358" viewBox="0 0 850 338" role="img" aria-labelledby="title description">
+  <title id="title">第一乐章开头三小节的两个声部</title>
+  <desc id="description">中提琴从第一小节起点发出连续短音。小提琴在第一小节的最后两个八分格出现，在第三小节第五和第六个八分格休止时，中提琴仍然前进。</desc>
+  <defs>
+    <pattern id="eighths" x="168" width="27" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0V36" stroke="#94a3b8" stroke-width="1"/>
+    </pattern>
+    <pattern id="pulse" x="168" width="27" height="20" patternUnits="userSpaceOnUse">
+      <path d="M8 4v12" fill="none" stroke="#f4f9ff" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="rest" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M-2 2l4-4M0 9l9-9m-2 11l4-4" fill="none" stroke="#92652b" stroke-width="2" opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect width="850" height="338" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#18243c">
+    <text x="34" y="45" font-size="27" font-weight="700">小提琴怎样进场，又在哪里换气</text>
+    <text x="34" y="74" font-size="17" fill="#42516d">莫扎特 K.550 第一乐章 · 开头三小节 · 每格一个八分音符时值</text>
+    <g fill="#edf1f6">
+      <rect x="168" y="130" width="648" height="36" rx="4"/>
+      <rect x="168" y="195" width="648" height="36" rx="4"/>
+    </g>
+    <g fill="url(#eighths)">
+      <rect x="168" y="130" width="648" height="36"/>
+      <rect x="168" y="195" width="648" height="36"/>
+    </g>
+    <g font-size="18" font-weight="650">
+      <text x="34" y="155">小提琴</text>
+      <text x="34" y="220">中提琴</text>
+      <text x="276" y="113" text-anchor="middle">第 1 小节</text>
+      <text x="492" y="113" text-anchor="middle">第 2 小节</text>
+      <text x="708" y="113" text-anchor="middle">第 3 小节</text>
+    </g>
+    <path d="M168 122v116m216-116v116m216-116v116m216-116v116" fill="none" stroke="#495872" stroke-width="2"/>
+    <rect id="viola-pulse" x="168" y="203" width="648" height="20" rx="4" fill="#285e82"/>
+    <rect x="168" y="203" width="648" height="20" fill="url(#pulse)"/>
+    <g fill="#5d3982">
+      <rect x="332" y="135" width="23" height="26" rx="4"/>
+      <rect x="359" y="135" width="23" height="26" rx="4"/>
+      <rect x="386" y="135" width="50" height="26" rx="4"/>
+      <rect x="440" y="135" width="23" height="26" rx="4"/>
+      <rect x="467" y="135" width="23" height="26" rx="4"/>
+      <rect x="494" y="135" width="50" height="26" rx="4"/>
+      <rect x="548" y="135" width="23" height="26" rx="4"/>
+      <rect x="575" y="135" width="23" height="26" rx="4"/>
+      <rect x="602" y="135" width="50" height="26" rx="4"/>
+      <rect x="656" y="135" width="50" height="26" rx="4"/>
+      <rect x="764" y="135" width="23" height="26" rx="4"/>
+      <rect x="791" y="135" width="23" height="26" rx="4"/>
+    </g>
+    <rect id="violin-rest" x="708" y="130" width="54" height="36" rx="4" fill="url(#rest)" stroke="#92652b" stroke-dasharray="4 3"/>
+    <text x="735" y="154" text-anchor="middle" font-size="16" font-weight="700" fill="#583719">休止</text>
+    <path d="M357 170v17M735 169v18" stroke="#5d3982" stroke-width="2" stroke-dasharray="4 3"/>
+    <g font-size="17" font-weight="650">
+      <rect x="168" y="263" width="206" height="40" rx="8" fill="#e5eef6"/>
+      <text x="271" y="289" text-anchor="middle">中提琴先建立脉搏</text>
+      <rect x="389" y="263" width="206" height="40" rx="8" fill="#eee6f4"/>
+      <text x="492" y="289" text-anchor="middle">两个短音引入旋律</text>
+      <rect x="610" y="263" width="206" height="40" rx="8" fill="#fcf0dd"/>
+      <text x="713" y="289" text-anchor="middle">上方留空，下方仍走</text>
+    </g>
+  </g>
+</svg>

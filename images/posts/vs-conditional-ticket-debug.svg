@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">工单 207 的两次条件断点</title>
+  <desc id="desc">输入顺序是 101、207、309、207、415。针对工单 207 的断点在第二、四次执行加法之前暂停。两个停点的累计额分别从 40 元变为 100 元、从 115 元变为 175 元。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#576980"/>
+    </marker>
+  </defs>
+  <rect width="900" height="340" rx="20" fill="#f6f7fb"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#182a44">
+    <text x="32" y="48" font-size="29" font-weight="700">工单 207 的两次条件断点</text>
+    <text x="32" y="83" font-size="17" fill="#526279">程序按 101 → 207 → 309 → 207 → 415 的顺序处理输入</text>
+
+    <rect x="32" y="110" width="404" height="177" rx="14" fill="#fff" stroke="#b9b9d6"/>
+    <rect x="464" y="110" width="404" height="177" rx="14" fill="#fff" stroke="#b9b9d6"/>
+    <g fill="#624b92">
+      <circle cx="57" cy="138" r="7"/>
+      <circle cx="489" cy="138" r="7"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="76" y="145">第 2 条输入暂停</text>
+      <text x="508" y="145">第 4 条输入暂停</text>
+    </g>
+    <g font-size="15" fill="#526279" text-anchor="middle">
+      <text x="108" y="187">加法前</text>
+      <text x="355" y="187">加法后</text>
+      <text x="540" y="187">加法前</text>
+      <text x="787" y="187">加法后</text>
+      <text x="238" y="256">F10 执行加法</text>
+      <text x="670" y="256">F10 执行加法</text>
+    </g>
+    <g font-size="27" font-weight="700" text-anchor="middle">
+      <text x="108" y="231">40 元</text>
+      <text x="355" y="231">100 元</text>
+      <text x="540" y="231">115 元</text>
+      <text x="787" y="231">175 元</text>
+    </g>
+    <path d="M168 222H302" fill="none" stroke="#576980" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M600 222H734" fill="none" stroke="#576980" stroke-width="2" marker-end="url(#arrow)"/>
+    <g font-size="15" fill="#624b92" text-anchor="middle" font-weight="700">
+      <text x="238" y="212">+60 元</text>
+      <text x="670" y="212">+60 元</text>
+    </g>
+    <text x="32" y="320" font-size="16" fill="#526279">两个停点之间还处理了 309 号工单，加了 15 元。</text>
+  </g>
+</svg>

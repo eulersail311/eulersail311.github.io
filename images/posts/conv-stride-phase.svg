@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="356" viewBox="0 0 840 356" role="img" aria-labelledby="title desc">
+  <title id="title">两种相位条纹经步幅二下采样的结果</title>
+  <desc id="desc">只读偶数列时，两行分别输出全亮和全暗。相邻成对平均后，每行都输出四个半亮格。</desc>
+  <rect width="840" height="356" rx="16" fill="#f5f9fa"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#163d4a" font-size="16">
+    <text x="32" y="43" font-size="25" font-weight="700">两种条纹相位，同样宽度的输出</text>
+    <text x="32" y="76">步幅 2，无填充。每排输入 8 格，每种方法输出 4 格。</text>
+    <text x="32" y="118" font-weight="700">交替亮暗的输入</text>
+    <text x="538" y="118" text-anchor="middle" font-weight="700">单点取样</text>
+    <text x="718" y="118" text-anchor="middle" font-weight="700">相邻两格平均</text>
+    <text x="32" y="185">偶数列亮</text>
+    <text x="32" y="253">奇数列亮</text>
+    <g font-size="15" text-anchor="middle">
+      <text x="152" y="147">0</text>
+      <text x="191" y="147">1</text>
+      <text x="230" y="147">2</text>
+      <text x="269" y="147">3</text>
+      <text x="308" y="147">4</text>
+      <text x="347" y="147">5</text>
+      <text x="386" y="147">6</text>
+      <text x="425" y="147">7</text>
+    </g>
+    <rect x="135" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="174" y="161" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="213" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="252" y="161" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="291" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="330" y="161" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="369" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="408" y="161" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="135" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="174" y="229" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="213" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="252" y="229" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="291" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="330" y="229" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <rect x="369" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <rect x="408" y="229" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <path d="M132 158h40v110h-40z M210 158h40v110h-40z M288 158h40v110h-40z M366 158h40v110h-40z" fill="none" stroke="#9b561e" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M135 279v7h73v-7 M213 279v7h73v-7 M291 279v7h73v-7 M369 279v7h73v-7" fill="none" stroke="#416772" stroke-width="2"/>
+    <rect x="460" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <text x="477" y="185" text-anchor="middle" fill="#fff">1</text>
+    <rect x="500" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <text x="517" y="185" text-anchor="middle" fill="#fff">1</text>
+    <rect x="540" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <text x="557" y="185" text-anchor="middle" fill="#fff">1</text>
+    <rect x="580" y="161" width="34" height="36" rx="4" fill="#154e63" stroke="#154e63"/>
+    <text x="597" y="185" text-anchor="middle" fill="#fff">1</text>
+    <rect x="460" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <text x="477" y="253" text-anchor="middle" fill="#163d4a">0</text>
+    <rect x="500" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <text x="517" y="253" text-anchor="middle" fill="#163d4a">0</text>
+    <rect x="540" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <text x="557" y="253" text-anchor="middle" fill="#163d4a">0</text>
+    <rect x="580" y="229" width="34" height="36" rx="4" fill="#fff" stroke="#687c85"/>
+    <text x="597" y="253" text-anchor="middle" fill="#163d4a">0</text>
+    <rect x="648" y="161" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="663" y="185" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="685" y="161" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="700" y="185" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="722" y="161" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="737" y="185" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="759" y="161" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="774" y="185" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="648" y="229" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="663" y="253" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="685" y="229" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="700" y="253" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="722" y="229" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="737" y="253" text-anchor="middle" fill="#163d4a">0.5</text>
+    <rect x="759" y="229" width="30" height="36" rx="4" fill="#deebee" stroke="#97aeb5"/>
+    <text x="774" y="253" text-anchor="middle" fill="#163d4a">0.5</text>
+    <text x="32" y="327">虚框标出隔列取样的位置</text>
+    <text x="295" y="327">括号把相邻两列配对</text>
+  </g>
+</svg>

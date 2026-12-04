@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="385" viewBox="0 0 900 385" role="img" aria-labelledby="title desc">
+  <title id="title">逐轮还原 A 到 D 的最短路线</title>
+  <desc id="desc">活动点 A、D 时直达代价十二。放开 B 后，经 B 代价九。放开 C 后，先经过 C 再到 B，最终代价八。第一跳依次是 D、B、C。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#47647b"/>
+    </marker>
+    <marker id="first-arrow" markerWidth="10" markerHeight="10" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9Z" fill="#137a68"/>
+    </marker>
+  </defs>
+  <rect width="900" height="385" rx="20" fill="#f2f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#20394a">
+    <text x="34" y="43" font-size="27" font-weight="700">同一个起终点，三轮读出三条路线</text>
+    <text x="34" y="71" font-size="17" fill="#456576">箭头旁的数字是边权，粗箭头表示从 A 出发的第一跳。</text>
+    <rect x="34" y="86" width="832" height="78" rx="12" fill="#ffffff" stroke="#c6ded9"/>
+    <rect x="34" y="179" width="832" height="78" rx="12" fill="#ffffff" stroke="#c6ded9"/>
+    <rect x="34" y="272" width="832" height="78" rx="12" fill="#ffffff" stroke="#c6ded9"/>
+    <g font-size="17" fill="#456576">
+      <text x="53" y="132">先加入 A、D</text><text x="53" y="225">加入 B 后</text><text x="53" y="318">加入 C 后</text>
+    </g>
+    <g fill="none" stroke="#137a68" stroke-width="4" marker-end="url(#first-arrow)">
+      <path d="M247 125H621"/>
+      <path d="M247 218H485"/>
+      <path d="M247 311H349"/>
+    </g>
+    <g fill="none" stroke="#47647b" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M519 218H621"/>
+      <path d="M385 311H485"/>
+      <path d="M519 311H621"/>
+    </g>
+    <g fill="#e1f5ee" stroke="#137a68" stroke-width="2.5">
+      <circle cx="228" cy="125" r="18"/><circle cx="640" cy="125" r="18"/>
+      <circle cx="228" cy="218" r="18"/><circle cx="502" cy="218" r="18"/>
+      <circle cx="228" cy="311" r="18"/><circle cx="368" cy="311" r="18"/>
+    </g>
+    <g fill="#eaf0f4" stroke="#47647b" stroke-width="2">
+      <circle cx="640" cy="218" r="18"/>
+      <circle cx="502" cy="311" r="18"/><circle cx="640" cy="311" r="18"/>
+    </g>
+    <g font-size="19" font-weight="700" text-anchor="middle">
+      <text x="228" y="132">A</text><text x="640" y="132">D</text>
+      <text x="228" y="225">A</text><text x="502" y="225">B</text><text x="640" y="225">D</text>
+      <text x="228" y="318">A</text><text x="368" y="318">C</text><text x="502" y="318">B</text><text x="640" y="318">D</text>
+    </g>
+    <g font-size="17" text-anchor="middle" fill="#456576">
+      <text x="435" y="111">12</text>
+      <text x="369" y="204">4</text><text x="572" y="204">5</text>
+      <text x="300" y="297">2</text><text x="434" y="297">1</text><text x="572" y="297">5</text>
+    </g>
+    <path d="M702 101V149M702 194V242M702 287V335" stroke="#c6ded9" stroke-width="2"/>
+    <g font-size="19" font-weight="700">
+      <text x="731" y="132">距离 12</text><text x="731" y="225">距离 9</text><text x="731" y="318">距离 8</text>
+    </g>
+    <text x="450" y="373" text-anchor="middle" font-size="17" fill="#456576">查询较早一轮时，应使用那一轮的第一跳。</text>
+  </g>
+</svg>
