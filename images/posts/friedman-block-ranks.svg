@@ -1,74 +1,113 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
-  <title id="title">同一组中的分数换成秩，两组并列保留为平均秩</title>
-  <desc id="desc">五行原始分数和对应秩。第三行分数 75、70、70 对应 3、1.5、1.5，第四行 24、24、19 对应 2.5、2.5、1。三列秩和依次为 13.5、11、5.5。</desc>
-  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
-  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
-    <text x="32" y="40" font-size="25" font-weight="700">一行一行地把分数换成秩</text>
-    <text x="32" y="69" font-size="16" fill="#455e71">三版在同一组内排序。第 3 组和第 4 组各有一处并列。</text>
-    <g fill="#455e71" font-size="15">
-      <text x="55" y="101">评测单位</text>
-      <text x="181" y="101" text-anchor="middle">A 分数</text>
-      <text x="268" y="101" text-anchor="middle">B 分数</text>
-      <text x="355" y="101" text-anchor="middle">C 分数</text>
-      <text x="544" y="101" text-anchor="middle">A 秩</text>
-      <text x="631" y="101" text-anchor="middle">B 秩</text>
-      <text x="718" y="101" text-anchor="middle">C 秩</text>
+  <title id="title">把五个区组的三版分数换成秩</title>
+  <desc id="desc">分数和秩矩阵中的每个短条按秩等比例绘制，并标有数值。第三行 75、70、70 对应 3、1.5、1.5，第四行 24、24、19 对应 2.5、2.5、1。五组中每行秩和为 6，A、B、C 的累计秩分别是 13.5、11、5.5。</desc>
+  <rect width="900" height="350" rx="20" fill="#fafbf7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#1d343f">
+    <text x="34" y="39" font-size="25" font-weight="700">从组内原始分数到累计秩</text>
+    <text x="35" y="65" font-size="15" fill="#435962">每行单独排序，分数高者秩大。短条长度表示秩，满长为 3。</text>
+    <path d="M35 101h314 M365 101h366 M747 101h120" fill="none" stroke="#b8cad0"/>
+    <text x="36" y="94" font-size="14" font-weight="700">原始分数</text>
+    <text x="366" y="94" font-size="14" font-weight="700">组内秩</text>
+    <text x="748" y="94" font-size="14" font-weight="700">平均秩的由来</text>
+    <g fill="#435962" font-size="14" font-weight="700">
+      <text x="49" y="121">评测单位</text>
+      <g text-anchor="middle">
+        <text x="155" y="121">A</text><text x="228" y="121">B</text><text x="301" y="121">C</text>
+        <text x="409" y="121">A</text><text x="528" y="121">B</text><text x="647" y="121">C</text>
+      </g>
     </g>
-    <text x="446" y="101" text-anchor="middle" font-size="23" font-weight="700">→</text>
-    <rect x="35" y="111" width="830" height="27" rx="5" fill="#eaf1f3"/>
-    <text x="55" y="130" font-size="15">区组 1</text>
-    <text x="181" y="130" text-anchor="middle" font-size="16">6</text>
-    <text x="268" y="130" text-anchor="middle" font-size="16">3</text>
-    <text x="355" y="130" text-anchor="middle" font-size="16">1</text>
-    <text x="544" y="130" text-anchor="middle" font-size="16" font-weight="400">3</text>
-    <text x="631" y="130" text-anchor="middle" font-size="16" font-weight="400">2</text>
-    <text x="718" y="130" text-anchor="middle" font-size="16" font-weight="400">1</text>
-
-    <rect x="35" y="144" width="830" height="27" rx="5" fill="#f1f6f7"/>
-    <text x="55" y="163" font-size="15">区组 2</text>
-    <text x="181" y="163" text-anchor="middle" font-size="16">12</text>
-    <text x="268" y="163" text-anchor="middle" font-size="16">8</text>
-    <text x="355" y="163" text-anchor="middle" font-size="16">3</text>
-    <text x="544" y="163" text-anchor="middle" font-size="16" font-weight="400">3</text>
-    <text x="631" y="163" text-anchor="middle" font-size="16" font-weight="400">2</text>
-    <text x="718" y="163" text-anchor="middle" font-size="16" font-weight="400">1</text>
-
-    <rect x="35" y="177" width="830" height="27" rx="5" fill="#eaf1f3"/>
-    <text x="55" y="196" font-size="15">区组 3</text>
-    <text x="181" y="196" text-anchor="middle" font-size="16">75</text>
-    <text x="268" y="196" text-anchor="middle" font-size="16">70</text>
-    <text x="355" y="196" text-anchor="middle" font-size="16">70</text>
-    <text x="544" y="196" text-anchor="middle" font-size="16" font-weight="400">3</text>
-    <rect x="607" y="179" width="48" height="23" rx="4" fill="#d6ebf0"/>
-    <text x="631" y="196" text-anchor="middle" font-size="16" font-weight="700">1.5</text>
-    <rect x="694" y="179" width="48" height="23" rx="4" fill="#d6ebf0"/>
-    <text x="718" y="196" text-anchor="middle" font-size="16" font-weight="700">1.5</text>
-    <text x="760" y="196" font-size="14" fill="#455e71">低分并列</text>
-    <rect x="35" y="210" width="830" height="27" rx="5" fill="#f1f6f7"/>
-    <text x="55" y="229" font-size="15">区组 4</text>
-    <text x="181" y="229" text-anchor="middle" font-size="16">24</text>
-    <text x="268" y="229" text-anchor="middle" font-size="16">24</text>
-    <text x="355" y="229" text-anchor="middle" font-size="16">19</text>
-    <rect x="520" y="212" width="48" height="23" rx="4" fill="#f7e7d9"/>
-    <text x="544" y="229" text-anchor="middle" font-size="16" font-weight="700">2.5</text>
-    <rect x="607" y="212" width="48" height="23" rx="4" fill="#f7e7d9"/>
-    <text x="631" y="229" text-anchor="middle" font-size="16" font-weight="700">2.5</text>
-    <text x="718" y="229" text-anchor="middle" font-size="16" font-weight="400">1</text>
-    <text x="760" y="229" font-size="14" fill="#455e71">高分并列</text>
-    <rect x="35" y="243" width="830" height="27" rx="5" fill="#eaf1f3"/>
-    <text x="55" y="262" font-size="15">区组 5</text>
-    <text x="181" y="262" text-anchor="middle" font-size="16">41</text>
-    <text x="268" y="262" text-anchor="middle" font-size="16">42</text>
-    <text x="355" y="262" text-anchor="middle" font-size="16">37</text>
-    <text x="544" y="262" text-anchor="middle" font-size="16" font-weight="400">2</text>
-    <text x="631" y="262" text-anchor="middle" font-size="16" font-weight="400">3</text>
-    <text x="718" y="262" text-anchor="middle" font-size="16" font-weight="400">1</text>
-
-    <line x1="36" y1="280" x2="864" y2="280" stroke="#d3dfe6"/>
-    <text x="470" y="304" font-size="16" font-weight="700">秩和</text>
-    <text x="544" y="304" text-anchor="middle" font-size="17" font-weight="700">13.5</text>
-    <text x="631" y="304" text-anchor="middle" font-size="17" font-weight="700">11</text>
-    <text x="718" y="304" text-anchor="middle" font-size="17" font-weight="700">5.5</text>
-    <text x="32" y="328" font-size="15" fill="#455e71">每组秩加起来都为 6，五组共 30。</text>
+    <g>
+      <rect x="34" y="130" width="697" height="29" rx="5" fill="#f0f4f4"/>
+      <text x="49" y="149" font-size="15">区组 1</text>
+      <text x="155" y="149" text-anchor="middle" font-size="16">6</text>
+      <text x="228" y="149" text-anchor="middle" font-size="16">3</text>
+      <text x="301" y="149" text-anchor="middle" font-size="16">1</text>
+      <path d="M379 144h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M379 144h60" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="465" y="149" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">3</text>
+      <path d="M498 144h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M498 144h40" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="584" y="149" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">2</text>
+      <path d="M617 144h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M617 144h20" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="703" y="149" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">1</text>
+    </g>
+    <g>
+      <rect x="34" y="161" width="697" height="29" rx="5" fill="#f8faf8"/>
+      <text x="49" y="180" font-size="15">区组 2</text>
+      <text x="155" y="180" text-anchor="middle" font-size="16">12</text>
+      <text x="228" y="180" text-anchor="middle" font-size="16">8</text>
+      <text x="301" y="180" text-anchor="middle" font-size="16">3</text>
+      <path d="M379 175h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M379 175h60" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="465" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">3</text>
+      <path d="M498 175h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M498 175h40" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="584" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">2</text>
+      <path d="M617 175h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M617 175h20" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="703" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">1</text>
+    </g>
+    <g>
+      <rect x="34" y="192" width="697" height="29" rx="5" fill="#f0f4f4"/>
+      <text x="49" y="211" font-size="15">区组 3</text>
+      <text x="155" y="211" text-anchor="middle" font-size="16">75</text>
+      <text x="228" y="211" text-anchor="middle" font-size="16">70</text>
+      <text x="301" y="211" text-anchor="middle" font-size="16">70</text>
+      <path d="M379 206h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M379 206h60" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="465" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">3</text>
+      <path d="M498 206h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M498 206h30" stroke="#48617a" stroke-width="7" stroke-linecap="round"/>
+      <text x="584" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#314e70">1.5</text>
+      <path d="M617 206h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M617 206h30" stroke="#48617a" stroke-width="7" stroke-linecap="round"/>
+      <text x="703" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#314e70">1.5</text>
+      <rect x="747" y="192" width="120" height="29" rx="5" fill="#e3ecfa"/>
+      <text x="757" y="211" font-size="12" font-weight="700" fill="#314e70">低分并列</text>
+      <text x="813" y="211" font-size="12" fill="#314e70">(1+2)÷2</text>
+    </g>
+    <g>
+      <rect x="34" y="223" width="697" height="29" rx="5" fill="#f8faf8"/>
+      <text x="49" y="242" font-size="15">区组 4</text>
+      <text x="155" y="242" text-anchor="middle" font-size="16">24</text>
+      <text x="228" y="242" text-anchor="middle" font-size="16">24</text>
+      <text x="301" y="242" text-anchor="middle" font-size="16">19</text>
+      <path d="M379 237h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M379 237h50" stroke="#97522b" stroke-width="7" stroke-linecap="round"/>
+      <text x="465" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="#743918">2.5</text>
+      <path d="M498 237h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M498 237h50" stroke="#97522b" stroke-width="7" stroke-linecap="round"/>
+      <text x="584" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="#743918">2.5</text>
+      <path d="M617 237h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M617 237h20" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="703" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">1</text>
+      <rect x="747" y="223" width="120" height="29" rx="5" fill="#faeadc"/>
+      <text x="757" y="242" font-size="12" font-weight="700" fill="#743918">高分并列</text>
+      <text x="813" y="242" font-size="12" fill="#743918">(2+3)÷2</text>
+    </g>
+    <g>
+      <rect x="34" y="254" width="697" height="29" rx="5" fill="#f0f4f4"/>
+      <text x="49" y="273" font-size="15">区组 5</text>
+      <text x="155" y="273" text-anchor="middle" font-size="16">41</text>
+      <text x="228" y="273" text-anchor="middle" font-size="16">42</text>
+      <text x="301" y="273" text-anchor="middle" font-size="16">37</text>
+      <path d="M379 268h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M379 268h40" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="465" y="273" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">2</text>
+      <path d="M498 268h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M498 268h60" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="584" y="273" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">3</text>
+      <path d="M617 268h60" stroke="#bdcbce" stroke-width="7" stroke-linecap="round"/>
+      <path d="M617 268h20" stroke="#49606a" stroke-width="7" stroke-linecap="round"/>
+      <text x="703" y="273" text-anchor="middle" font-size="16" font-weight="700" fill="#2b424c">1</text>
+    </g>
+    <path d="M350 107v175" stroke="#b8cad0" stroke-dasharray="2 4"/>
+    <rect x="365" y="295" width="366" height="35" rx="6" fill="#e6eeef"/>
+    <text x="35" y="318" font-size="15" fill="#435962">每行秩和为 6，五行共 30。</text>
+    <text x="378" y="318" font-size="14" font-weight="700">秩和</text>
+    <g text-anchor="middle" font-size="18" font-weight="700">
+      <text x="465" y="319">13.5</text><text x="584" y="319">11</text><text x="703" y="319">5.5</text>
+    </g>
   </g>
 </svg>

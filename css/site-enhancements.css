@@ -3703,6 +3703,84 @@
   }
 }
 
+/* Distinguish the reading frame without styling the original image data. */
+@media screen {
+  #post #article-container.reading-article figure[data-reading-visual-kind='chart'] {
+    border-block-start-width: 3px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  #post #article-container.reading-article figure[data-reading-visual-kind='chart'] > figcaption {
+    box-shadow: inset .2rem 0 var(--article-accent);
+  }
+
+  #post #article-container.reading-article :is(.concept-figure, .evidence-figure)[data-reading-visual-kind='illustration'] {
+    padding: clamp(.45rem, 1.2vw, .85rem);
+    border-radius: 16px;
+  }
+  #post #article-container.reading-article :is(.concept-figure, .evidence-figure)[data-reading-visual-kind='illustration'] > figcaption {
+    margin-block-start: .55em;
+    border-block-start-style: dashed;
+    border-radius: 0 0 .55em .55em;
+  }
+
+  #post #article-container.reading-article table[data-reading-table-style='matrix'],
+  #post #article-container.reading-article .table-wrap:has(> table[data-reading-table-style='matrix']) {
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  #post #article-container.reading-article table[data-reading-table-style='matrix'] thead th {
+    border-block-end: 2px solid var(--article-rule);
+  }
+  #post #article-container.reading-article table[data-reading-table-style='matrix'] tr > :is(th, td) + :is(th, td) {
+    border-inline-start: 1px solid var(--article-rule);
+  }
+  #post #article-container.reading-article table[data-reading-table-style='matrix'] [data-reading-column='numeric'] {
+    text-align: end;
+  }
+  #post #article-container.reading-article table[data-reading-table-style='comparison'] tbody > tr > :is(th, td):first-child:not(:only-child) {
+    border-inline-end: 2px solid var(--article-rule);
+    background: var(--article-soft);
+    color: var(--article-accent);
+    font-weight: 700;
+  }
+
+  #post #article-container.reading-article .mermaid-wrap[data-reading-visual-kind='diagram'] {
+    border-style: dashed;
+    background-image: linear-gradient(180deg, var(--article-soft), transparent 5rem);
+    box-shadow: none;
+  }
+  #post #article-container.reading-article .mermaid-wrap[data-reading-visual-kind='diagram'] .diagram-tools {
+    flex-wrap: wrap;
+    row-gap: .35em;
+  }
+  #post #article-container.reading-article .mermaid-wrap[data-reading-visual-kind='diagram'] .diagram-tools button {
+    min-block-size: 44px;
+  }
+
+  #post .reading-article .reading-visual-index [data-reading-visual-kind] > a > span {
+    box-sizing: border-box;
+    padding-inline: .38em;
+    border: 1px solid var(--article-rule);
+    white-space: nowrap;
+  }
+  #post .reading-article .reading-visual-index [data-reading-visual-kind='chart'] > a > span {
+    border-block-start: 2px solid var(--article-accent);
+    border-radius: 3px;
+  }
+  #post .reading-article .reading-visual-index [data-reading-visual-kind='illustration'] > a > span {
+    border-radius: 1rem;
+    background: var(--sail-surface-strong);
+  }
+  #post .reading-article .reading-visual-index [data-reading-visual-kind='table'] > a > span {
+    border-block-end: 3px double var(--article-accent);
+    border-radius: 3px;
+  }
+  #post .reading-article .reading-visual-index [data-reading-visual-kind='diagram'] > a > span {
+    border-style: dashed;
+  }
+}
+
 @media screen {
   #post .post-continuation {
     margin-block-start: 2.2rem;

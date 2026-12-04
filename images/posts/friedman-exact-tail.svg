@@ -1,38 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
-  <title id="title">1944 个逐行置换的秩表和精确右尾</title>
-  <desc id="desc">从低至高分五段的秩表数为 1122、498、234、48、42。最后 42 个达到或超过观察值 67/9。</desc>
-  <rect width="900" height="350" rx="20" fill="#f8fbfc"/>
-  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#172d42">
-    <text x="32" y="40" font-size="25" font-weight="700">最后一组计入右尾的全部 42 个秩表</text>
-    <text x="33" y="72" font-size="16" fill="#455e71">置换秩表数</text>
-    <rect x="635" y="60" width="20" height="13" rx="2" fill="#a34e28"/>
-    <text x="663" y="72" font-size="15">达到观察值 67/9</text>
-    <line x1="104" y1="253.00" x2="826" y2="253.00" stroke="#91a6b6"/>
-    <text x="89" y="258.00" text-anchor="end" font-size="15">0</text>
-    <line x1="104" y1="216.10" x2="826" y2="216.10" stroke="#d9e3e9"/>
-    <text x="89" y="221.10" text-anchor="end" font-size="15">300</text>
-    <line x1="104" y1="179.20" x2="826" y2="179.20" stroke="#d9e3e9"/>
-    <text x="89" y="184.20" text-anchor="end" font-size="15">600</text>
-    <line x1="104" y1="142.30" x2="826" y2="142.30" stroke="#d9e3e9"/>
-    <text x="89" y="147.30" text-anchor="end" font-size="15">900</text>
-    <line x1="104" y1="105.40" x2="826" y2="105.40" stroke="#d9e3e9"/>
-    <text x="89" y="110.40" text-anchor="end" font-size="15">1200</text>
-    <rect x="134" y="114.99" width="62" height="138.01" rx="2" fill="#1c786b"/>
-    <text x="165" y="105.99" text-anchor="middle" font-size="16" font-weight="700">1122</text>
-    <text x="165" y="277" text-anchor="middle" font-size="15">[0, 2)</text>
-    <rect x="279" y="191.75" width="62" height="61.25" rx="2" fill="#1c786b"/>
-    <text x="310" y="182.75" text-anchor="middle" font-size="16" font-weight="700">498</text>
-    <text x="310" y="277" text-anchor="middle" font-size="15">[2, 4)</text>
-    <rect x="424" y="224.22" width="62" height="28.78" rx="2" fill="#1c786b"/>
-    <text x="455" y="215.22" text-anchor="middle" font-size="16" font-weight="700">234</text>
-    <text x="455" y="277" text-anchor="middle" font-size="15">[4, 6)</text>
-    <rect x="569" y="247.10" width="62" height="5.90" rx="2" fill="#1c786b"/>
-    <text x="600" y="238.10" text-anchor="middle" font-size="16" font-weight="700">48</text>
-    <text x="600" y="277" text-anchor="middle" font-size="15">[6, 67/9)</text>
-    <rect x="714" y="247.83" width="62" height="5.17" rx="2" fill="#a34e28"/>
-    <text x="745" y="238.83" text-anchor="middle" font-size="16" font-weight="700">42</text>
-    <text x="745" y="277" text-anchor="middle" font-size="15">[67/9, 9]</text>
-    <text x="458" y="304" text-anchor="middle" font-size="16">修正统计量 Q 的分组范围</text>
-    <text x="32" y="329" font-size="15" fill="#455e71">末组中 36 个与观察值相等，6 个更大。精确 p=42/1944≈0.02160。</text>
+  <title id="title">1944 个置换秩表的分布与精确右尾</title>
+  <desc id="desc">五个 Q 分组低到高分别有 1122、498、234、48、42 个置换秩表。虚线将小于观察值 67/9 的组与最后的右尾隔开。右侧展开 42 个右尾秩表，其中 36 个恰等于观察值，6 个严格超过。精确 p 值为 42/1944，约 0.02160。</desc>
+  <defs>
+    <pattern id="tail-stripe" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f2d9c9"/>
+      <path d="M0 0v6" stroke="#9a4b27" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="strict-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#f2d9c9"/>
+      <path d="M0 0v7" stroke="#9a4b27" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="350" rx="20" fill="#f9fbfd"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#182f48">
+    <text x="33" y="40" font-size="25" font-weight="700">精确置换分布的右尾</text>
+    <text x="34" y="66" font-size="15" fill="#3f566e">计入达到或超过观察值的所有秩表，包括恰好相等的情况。</text>
+    <text x="65" y="97" font-size="14" font-weight="700">置换秩表数</text>
+    <path d="M287 92h25" stroke="#8b4528" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="319" y="97" font-size="14" font-weight="700" fill="#733a20">观察阈值 Q = 67/9</text>
+    <rect x="452" y="108" width="93" height="150" fill="#fbf0e8"/>
+    <path d="M62 108h483 M62 145.5h483 M62 183h483 M62 220.5h483 M62 258h483" fill="none" stroke="#cedbe6"/>
+    <path d="M451 109v149" fill="none" stroke="#8b4528" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M62 105v153h483" fill="none" stroke="#7b8fa3"/>
+    <g text-anchor="end" font-size="13" fill="#435974">
+      <text x="53" y="113">1200</text><text x="53" y="150.5">900</text><text x="53" y="188">600</text>
+      <text x="53" y="225.5">300</text><text x="53" y="263">0</text>
+    </g>
+    <g text-anchor="middle">
+      <rect x="83.5" y="117.75" width="51" height="140.25" fill="#45668c"/>
+      <text x="109" y="138" font-size="16" font-weight="700" fill="#fff">1122</text>
+      <text x="109" y="281" font-size="14">[0, 2)</text>
+      <rect x="181.5" y="195.75" width="51" height="62.25" fill="#45668c"/>
+      <text x="207" y="186.75" font-size="16" font-weight="700" fill="#193852">498</text>
+      <text x="207" y="281" font-size="14">[2, 4)</text>
+      <rect x="279.5" y="228.75" width="51" height="29.25" fill="#45668c"/>
+      <text x="305" y="219.75" font-size="16" font-weight="700" fill="#193852">234</text>
+      <text x="305" y="281" font-size="14">[4, 6)</text>
+      <rect x="377.5" y="252" width="51" height="6" fill="#45668c"/>
+      <text x="403" y="243" font-size="16" font-weight="700" fill="#193852">48</text>
+      <text x="403" y="281" font-size="14">[6, 67/9)</text>
+      <rect x="475.5" y="252.75" width="51" height="5.25" fill="url(#tail-stripe)" stroke="#733a20"/>
+      <text x="501" y="243.75" font-size="16" font-weight="700" fill="#733a20">42</text>
+      <text x="501" y="281" font-size="14">[67/9, 9]</text>
+      <text x="303" y="310" font-size="15" font-weight="700" fill="#435974">修正统计量 Q 的分组范围</text>
+    </g>
+
+    <rect x="577" y="86" width="289" height="238" rx="12" fill="#fff8f2" stroke="#e4c8b3"/>
+    <g fill="#673d2d">
+      <rect x="599" y="106" width="16" height="16" rx="2" fill="url(#tail-stripe)" stroke="#733a20"/>
+      <text x="624" y="120" font-size="16" font-weight="700">右尾 Q ≥ 67/9 · 共 42 个</text>
+      <rect x="603" y="141" width="198" height="24" fill="#97502d"/>
+      <rect x="801" y="141" width="33" height="24" fill="url(#strict-hatch)"/>
+      <rect x="603" y="141" width="231" height="24" fill="none" stroke="#733a20"/>
+      <text x="702" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">36</text>
+      <text x="817.5" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#311a10" stroke="#ffebdc" stroke-width="2" paint-order="stroke">6</text>
+      <rect x="603" y="182" width="13" height="13" rx="2" fill="#97502d"/>
+      <text x="623" y="193" font-size="14">恰等于观察值</text>
+      <text x="835" y="193" text-anchor="end" font-size="14" font-weight="700">36 个</text>
+      <rect x="603" y="208" width="13" height="13" rx="2" fill="url(#strict-hatch)" stroke="#733a20"/>
+      <text x="623" y="219" font-size="14">严格超过观察值</text>
+      <text x="835" y="219" text-anchor="end" font-size="14" font-weight="700">6 个</text>
+      <path d="M603 237h231" stroke="#dfc2b0"/>
+      <text x="603" y="261" font-size="14" font-weight="700">精确右尾概率</text>
+      <text x="603" y="292" font-size="20" font-weight="700">p = 42 / 1944 ≈ 0.02160</text>
+    </g>
   </g>
 </svg>
