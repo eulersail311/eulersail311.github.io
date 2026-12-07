@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+  <title id="title">同一批计数下的两种完成比例</title>
+  <desc id="description">旧版 120 人报名、60 人开始、54 人完成；新版 120 人报名、90 人开始、72 人完成。以开始者为分母时完成比例从 90% 降至 80%，以全体报名者为分母时则从 45% 升至 60%。数字为虚构教学案例。</desc>
+  <defs>
+    <pattern id="unfinished" patternUnits="userSpaceOnUse" width="8" height="8">
+      <rect width="8" height="8" fill="#eecb8c"/>
+      <path d="M0 8l8-8m-2 10l4-4m-12-4l4-4" stroke="#9a6425" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="340" rx="20" fill="#faf9f6"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#20283b">
+    <text x="34" y="47" font-size="30" font-weight="700">两份完成率为什么一升一降</text>
+    <text x="34" y="77" font-size="17" fill="#4e5a6c">人数来自同一统计窗口 · 教学案例</text>
+    <text x="34" y="121" font-size="18" font-weight="650">每版各有 120 位报名者</text>
+    <path d="M116 141v114m360-114v114" stroke="#9ca5ae" stroke-width="1"/>
+    <g font-size="18" font-weight="650">
+      <text x="34" y="179">旧版</text>
+      <text x="34" y="237">新版</text>
+    </g>
+    <g fill="#285e5b">
+      <rect id="old-completed" x="116" y="156" width="162" height="32"/>
+      <rect id="new-completed" x="116" y="214" width="216" height="32"/>
+    </g>
+    <g fill="url(#unfinished)">
+      <rect id="old-unfinished" x="278" y="156" width="18" height="32"/>
+      <rect id="new-unfinished" x="332" y="214" width="54" height="32"/>
+    </g>
+    <g fill="#dbe2e9">
+      <rect id="old-not-started" x="296" y="156" width="180" height="32"/>
+      <rect id="new-not-started" x="386" y="214" width="90" height="32"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="650" fill="#fff">
+      <text x="197" y="178">完成 54</text>
+      <text x="224" y="236">完成 72</text>
+    </g>
+    <g font-size="16" fill="#404c5d">
+      <rect x="34" y="284" width="19" height="15" rx="2" fill="#285e5b"/>
+      <text x="61" y="297">已完成</text>
+      <rect x="143" y="284" width="19" height="15" rx="2" fill="url(#unfinished)"/>
+      <text x="170" y="297">开始后未完成</text>
+      <rect x="299" y="284" width="19" height="15" rx="2" fill="#dbe2e9"/>
+      <text x="326" y="297">未开始</text>
+    </g>
+    <rect x="520" y="101" width="346" height="93" rx="12" fill="#f6ead7"/>
+    <rect x="520" y="209" width="346" height="93" rx="12" fill="#e6efea"/>
+    <g font-size="18" font-weight="650">
+      <text x="544" y="130" fill="#66421f">以开始人数为分母</text>
+      <text x="544" y="238" fill="#305d48">以报名人数为分母</text>
+    </g>
+    <g font-size="23" font-weight="700">
+      <text x="544" y="168">90% → 80%</text>
+      <text x="544" y="276">45% → 60%</text>
+    </g>
+    <g font-size="17">
+      <text x="735" y="166" fill="#66421f">下降</text>
+      <text x="735" y="274" fill="#305d48">上升</text>
+    </g>
+  </g>
+</svg>

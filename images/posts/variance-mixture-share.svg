@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+  <title id="title">固定两个批次，改变 B 组占比</title>
+  <desc id="desc">组内项从 1 线性增到 5。组间项在占比一半时达 9。总方差在九分之五处达到九分之一百零九，三个观测点为 8.75、12、10.75。</desc>
+  <rect width="900" height="410" rx="20" fill="#f3f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#24374a">
+    <text x="34" y="43" font-size="27" font-weight="700">固定两个批次，改变 B 组占比</text>
+    <text x="34" y="69" font-size="17" fill="#4b6172">方差单位为 ms²。三个圆点是表中三个观测窗口的总方差。</text>
+    <rect x="108" y="87" width="696" height="229" rx="5" fill="#ffffff"/>
+    <path d="M108 100H804 M108 154H804 M108 208H804 M108 262H804" fill="none" stroke="#d7e2e9"/>
+    <path d="M282 87V316 M456 87V316 M630 87V316" fill="none" stroke="#d7e2e9" stroke-dasharray="4 5"/>
+    <path d="M108 87V316H804" fill="none" stroke="#344b60" stroke-width="2"/>
+    <g text-anchor="end" font-size="16" fill="#4b6172">
+      <text x="96" y="105">12</text><text x="96" y="159">9</text><text x="96" y="213">6</text>
+      <text x="96" y="267">3</text><text x="96" y="321">0</text>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M108 298L804 226" stroke="#9a5525" stroke-width="2.5" stroke-dasharray="10 6"/>
+      <path d="M108 316Q456 -8 804 316" stroke="#19746c" stroke-width="2.5" stroke-dasharray="3 6"/>
+      <path d="M108 298Q456 -62 804 226" stroke="#263e72" stroke-width="3.5"/>
+    </g>
+    <g fill="#ffffff" stroke="#263e72" stroke-width="2.5">
+      <circle cx="282" cy="158.5" r="5.5"/><circle cx="456" cy="100" r="5.5"/><circle cx="630" cy="122.5" r="5.5"/>
+    </g>
+    <path d="M494.667 91.5l6.5 6.5-6.5 6.5-6.5-6.5Z" fill="#263e72"/>
+    <path d="M503 95L534 87" stroke="#263e72" stroke-width="1.5"/>
+    <rect x="534" y="74" width="212" height="28" rx="6" fill="#e7eef9"/>
+    <text x="547" y="94" font-size="16" font-weight="700">峰值 109/9（占比 5/9）</text>
+    <g text-anchor="middle" font-size="17" fill="#4b6172">
+      <text x="108" y="343">0%</text><text x="282" y="343">25%</text><text x="456" y="343">50%</text>
+      <text x="630" y="343">75%</text><text x="804" y="343">100%</text>
+    </g>
+    <path d="M111 382H148" stroke="#263e72" stroke-width="3.5"/>
+    <text x="161" y="388" font-size="17" font-weight="700">总方差</text>
+    <path d="M275 382H314" stroke="#9a5525" stroke-width="2.5" stroke-dasharray="10 6"/>
+    <text x="327" y="388" font-size="17">组内项</text>
+    <path d="M441 382H480" stroke="#19746c" stroke-width="2.5" stroke-dasharray="3 6"/>
+    <text x="493" y="388" font-size="17">组间项</text>
+    <text x="804" y="388" font-size="17" text-anchor="end" fill="#4b6172">B 组占比</text>
+  </g>
+</svg>

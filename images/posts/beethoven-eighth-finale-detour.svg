@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="322" viewBox="0 0 900 322" role="img" aria-labelledby="title description">
+  <title id="title">升 C 闯入之后，主题走到哪里</title>
+  <desc id="description">贝多芬第八交响曲第四乐章的三处乐谱定位。第 17 小节附近，升 C 突入，主题仍回 F 大调。第 372 到 380 小节，强音反复出现，主部主题移入升 F 小调。第 391 小节起，铜管和定音鼓强调 F，听觉转回主调。</desc>
+  <rect width="900" height="322" rx="20" fill="#faf8f4"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#292238">
+    <text x="34" y="47" font-size="30" font-weight="700">升 C 闯入之后，主题走到哪里</text>
+    <text x="34" y="77" font-size="17" fill="#565066">贝多芬第八交响曲 · 第四乐章的三处总谱定位</text>
+    <rect x="34" y="102" width="244" height="159" rx="14" fill="#ece9f4"/>
+    <rect x="328" y="102" width="244" height="159" rx="14" fill="#f4e7ec"/>
+    <rect x="622" y="102" width="244" height="159" rx="14" fill="#e5eee7"/>
+    <path d="M286 181h34m-8-6l8 6-8 6M580 181h34m-8-6l8 6-8 6" fill="none" stroke="#766e80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="17" font-weight="650">
+      <text x="53" y="133" fill="#554572">第 17 小节附近</text>
+      <text x="347" y="133" fill="#75415a">第 372–380 小节</text>
+      <text x="641" y="133" fill="#365c43">第 391 小节起</text>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="53" y="176">升 C 短暂闯入</text>
+      <text x="347" y="176">插话开始反复</text>
+      <text x="641" y="176">铜管、鼓强调 F</text>
+    </g>
+    <g font-size="18">
+      <text x="53" y="218">主题接回，仍在 F 大调</text>
+      <text x="347" y="218">主部主题移入升 F 小调</text>
+      <text x="641" y="218">听主题怎样找回主调</text>
+    </g>
+    <text x="34" y="296" font-size="16" fill="#565066">图上省略三处之间的其他段落，不按乐章时长绘制。</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">乙组过滤器重建前后的目录读取预算</title>
+  <desc id="desc">横向堆叠条形图。重建前 1000 次真实成员读取与 1700 次误判读取，合计 2700。重建后 1000 次真实成员读取与 500 次误判读取，合计 1500。</desc>
+  <defs>
+    <pattern id="false-positive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f6d4ab"/>
+      <path d="M0 0V8" stroke="#bc7028" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="350" rx="18" fill="#f7f9fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#182c43">
+    <text x="33" y="46" font-size="29" font-weight="700">乙组重建前后的目录读取</text>
+    <text x="33" y="78" font-size="16" fill="#4d6079">同一批 9000 个合成查询，读取预算随乙组的位占用率下降</text>
+    <rect x="176" y="96" width="18" height="16" rx="2" fill="#145f78"/>
+    <text x="203" y="110" font-size="15">真成员</text>
+    <rect x="299" y="96" width="18" height="16" rx="2" fill="url(#false-positive)" stroke="#a6682d"/>
+    <text x="326" y="110" font-size="15">假阳性</text>
+
+    <path d="M176 133V267 M276 133V267 M376 133V267 M476 133V267 M576 133V267 M676 133V267 M776 133V267" stroke="#ced9e7" fill="none"/>
+    <path d="M176 267H776" stroke="#637b93" fill="none"/>
+    <g font-size="17" font-weight="700">
+      <text x="33" y="167">乙组重建前</text>
+      <text x="33" y="230">乙组重建后</text>
+    </g>
+    <g font-size="14" fill="#445a73">
+      <text x="33" y="188">占用率 1/2</text>
+      <text x="33" y="251">占用率 1/4</text>
+    </g>
+    <g>
+      <rect x="176" y="150" width="200" height="34" fill="#145f78"/>
+      <rect x="376" y="150" width="340" height="34" fill="url(#false-positive)" stroke="#a6682d"/>
+      <rect x="176" y="213" width="200" height="34" fill="#145f78"/>
+      <rect x="376" y="213" width="100" height="34" fill="url(#false-positive)" stroke="#a6682d"/>
+    </g>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="276" y="173" fill="#fff">1000</text>
+      <text x="546" y="173" fill="#3b240d">1700</text>
+      <text x="276" y="236" fill="#fff">1000</text>
+      <text x="426" y="236" fill="#3b240d">500</text>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="734" y="174">2700</text>
+      <text x="494" y="237">1500</text>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#445a73">
+      <text x="176" y="289">0</text>
+      <text x="276" y="289">500</text>
+      <text x="376" y="289">1000</text>
+      <text x="476" y="289">1500</text>
+      <text x="576" y="289">2000</text>
+      <text x="676" y="289">2500</text>
+      <text x="776" y="289">3000</text>
+      <text x="476" y="324">预期目录读取次数</text>
+    </g>
+  </g>
+</svg>
