@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title description">
+  <title id="title">木管加入时，先前的弦乐还在</title>
+  <desc id="description">第二乐章第 1 至 4 小节听弦乐。第 4 小节末的弱起听长笛与第一双簧管加入，第 5 至 8 小节可以沿原来的小提琴旋律追踪新音色。</desc>
+  <rect width="900" height="320" rx="18" fill="#f7f8fc"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#202a3f">
+    <text x="34" y="48" font-size="28" font-weight="700">木管加入时，先前的弦乐还在</text>
+    <text x="34" y="77" font-size="17" fill="#47566b">舒伯特 D.485 · 第二乐章开头的聆听焦点</text>
+    <rect x="218" y="96" width="278" height="168" rx="12" fill="#edf0f7"/>
+    <rect x="524" y="96" width="342" height="168" rx="12" fill="#e7f0ee"/>
+    <path d="M509 102v158" stroke="#536287" stroke-width="2" stroke-dasharray="5 5"/>
+    <g font-size="17" font-weight="650">
+      <text x="238" y="124">第 1–4 小节</text>
+      <text x="544" y="124">第 5–8 小节</text>
+      <text x="34" y="175">上方旋律 · 弦乐</text>
+      <text x="34" y="232">新增焦点 · 木管</text>
+    </g>
+    <rect x="238" y="147" width="608" height="40" rx="10" fill="#4e5c83"/>
+    <text x="260" y="173" font-size="18" fill="#fff">第一小提琴带进旋律，第二句仍可继续跟</text>
+    <path d="M475 225h28" stroke="#2c645c" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="503" y="204" width="343" height="40" rx="10" fill="#2c645c"/>
+    <text x="524" y="230" font-size="18" fill="#fff">长笛与第一双簧管在弱起处加入</text>
+    <text x="34" y="294" font-size="16" fill="#47566b">线段标记可留意的音色，不能据此判断每个音的时长或力度。</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+  <title id="title">同一双层膜的活度与膜内浓度剖面</title>
+  <desc id="desc">界面活度为0.5。A、B两侧浓度分别为0.5及2.0 mol/m³，穿过两层的通量相同。</desc>
+  <rect width="900" height="410" rx="16" fill="#f6faf8"/>
+  <g fill="#e2f1ec"><path d="M90 121h110v197H90z M533 121h110v197H533z"/></g>
+  <g fill="#eee9f6"><path d="M200 121h220v197H200z M643 121h220v197H643z"/></g>
+  <g fill="none" stroke="#cad7d4"><path d="M90 158h330 M90 218h330 M90 278h330 M533 148h330 M533 233h330 M533 318h330"/></g>
+  <g fill="none" stroke="#688078" stroke-width="1.5">
+    <path d="M90 121v197h330 M533 121v197h330"/>
+    <path d="M200 121v197 M643 121v197" stroke-dasharray="5 5"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M90 158L200 218" stroke="#156b58"/><path d="M200 218L420 278" stroke="#69538b"/>
+    <path d="M533 250L643 275.5" stroke="#156b58"/><path d="M643 148L863 250" stroke="#69538b"/>
+  </g>
+  <path d="M643 148v127.5" stroke="#503d73" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="200" cy="218" r="6" fill="#2e695e"/>
+  <circle cx="643" cy="275.5" r="5" fill="#156b58"/><circle cx="643" cy="148" r="5" fill="#69538b"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#244941">
+    <text x="32" y="43" font-size="24" font-weight="700">双层薄膜中的同一条稳态通路</text>
+    <text x="32" y="75" font-size="16">A 层 100 μm，B 层 200 μm。通量方向向右，两层数值相同。</text>
+    <text x="90" y="107" font-size="18" font-weight="700">活度 a</text>
+    <text x="533" y="107" font-size="18" font-weight="700">膜内浓度 c / (mol/m³)</text>
+    <g font-size="15" text-anchor="end">
+      <text x="78" y="164">0.8</text><text x="78" y="224">0.5</text><text x="78" y="284">0.2</text>
+      <text x="521" y="154">2.0</text><text x="521" y="239">1.0</text><text x="521" y="324">0</text>
+    </g>
+    <g font-size="16">
+      <text x="213" y="209">界面处 0.5</text>
+      <text x="650" y="138">B 侧 2.0</text>
+      <text x="649" y="283">A 侧 0.5</text>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="90" y="342">0</text><text x="200" y="342">100</text><text x="420" y="342">300</text>
+      <text x="533" y="342">0</text><text x="643" y="342">100</text><text x="863" y="342">300</text>
+      <text x="255" y="376">距离 / μm</text><text x="698" y="376">距离 / μm</text>
+    </g>
+  </g>
+</svg>

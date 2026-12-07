@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="364" viewBox="0 0 900 364" role="img" aria-labelledby="title desc">
+  <title id="title">拒绝甲的任务之后，乙能否接纳</title>
+  <desc id="desc">按顺序处理同刻的三笔任务。甲首笔通过后共享余 2。再次拒绝甲时若保留共享余额 2，乙费用 2 可以接纳。若提前把共享桶扣到 1，乙被拒绝。</desc>
+  <rect width="900" height="364" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="47" font-size="29" font-weight="700">甲被拒后，乙能否通过？</text>
+    <text x="32" y="80" font-size="16" fill="#465b74">同一时刻按顺序处理三笔任务，单元格里写处理后的共享余额</text>
+    <rect x="32" y="136" width="836" height="76" rx="10" fill="#e4f4ef"/>
+    <rect x="32" y="225" width="836" height="76" rx="10" fill="#f9ede4"/>
+    <path d="M229 135V301 M450 135V301 M672 135V301" stroke="#b7c6d7" stroke-dasharray="4 4"/>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <text x="340" y="119">甲请求 4</text>
+      <text x="561" y="119">甲请求 1</text>
+      <text x="770" y="119">乙请求 2</text>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="52" y="178" fill="#195c4b">两桶联合扣除</text>
+      <text x="52" y="267" fill="#884b24">先扣共享桶</text>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <text x="340" y="168">接纳</text>
+      <text x="561" y="168">拒绝</text>
+      <text x="770" y="168" font-weight="700" fill="#195c4b">接纳</text>
+      <text x="340" y="257">接纳</text>
+      <text x="561" y="257">拒绝</text>
+      <text x="770" y="257" font-weight="700" fill="#884b24">拒绝</text>
+    </g>
+    <g font-size="16" text-anchor="middle" fill="#465b74">
+      <text x="340" y="193">共享余 2</text>
+      <text x="561" y="193">共享仍余 2</text>
+      <text x="770" y="193">共享余 0</text>
+      <text x="340" y="282">共享余 2</text>
+      <text x="561" y="282">共享被扣到 1</text>
+      <text x="770" y="282">共享余 1</text>
+    </g>
+    <text x="32" y="337" font-size="16" fill="#465b74">两种实现中，乙到达前的部门余额都为 4。</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+  <title id="title">两个桶都达到任务费用的最早时刻</title>
+  <desc id="desc">共享桶从 1 按每秒 2 补充，1 秒到达门槛 3。甲桶从 1.5 按每秒 1 补充，在 1.5 秒到达门槛。若期间都未扣除，最早经过 1.5 秒可以接纳。</desc>
+  <rect width="900" height="410" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="46" font-size="29" font-weight="700">两份余额都达到费用 3，任务才可接纳</text>
+    <text x="128" y="78" font-size="16" fill="#465b74">纵轴是可用额度，补充期间没有其他消耗</text>
+    <path d="M444 72h34" stroke="#157466" stroke-width="3"/>
+    <text x="489" y="78" font-size="15">共享桶</text>
+    <path d="M559 72h34" stroke="#6e50a1" stroke-width="3" stroke-dasharray="6 4"/>
+    <text x="604" y="78" font-size="15">甲部门桶</text>
+
+    <path d="M128 330H793 M128 282H793 M128 234H793 M128 186H793 M128 138H793 M128 90H793" stroke="#d2dce8" fill="none"/>
+    <path d="M128 90V330H793" stroke="#74889e" fill="none"/>
+    <path d="M128 186H793" stroke="#708398" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <text x="805" y="191" font-size="15" fill="#465b74">费用门槛</text>
+    <path d="M508 186V330 M698 186V330" stroke="#8293a7" stroke-dasharray="4 5" fill="none"/>
+    <path d="M128 282L793 114" stroke="#157466" stroke-width="3" fill="none"/>
+    <path d="M128 258L793 174" stroke="#6e50a1" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+    <circle cx="508" cy="186" r="5" fill="#157466" stroke="#fff"/>
+    <rect x="693" y="181" width="10" height="10" rx="1" fill="#6e50a1" stroke="#fff"/>
+    <g fill="#465b74" font-size="15" text-anchor="end">
+      <text x="115" y="335">0</text>
+      <text x="115" y="287">1</text>
+      <text x="115" y="239">2</text>
+      <text x="115" y="191">3</text>
+      <text x="115" y="143">4</text>
+      <text x="115" y="95">5</text>
+    </g>
+    <g fill="#465b74" font-size="15" text-anchor="middle">
+      <text x="128" y="352">0</text>
+      <text x="318" y="352">0.5</text>
+      <text x="508" y="352">1.0</text>
+      <text x="698" y="352">1.5</text>
+      <text x="460" y="384">经过的时间（秒）</text>
+    </g>
+  </g>
+</svg>

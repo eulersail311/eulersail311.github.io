@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+  <title id="title">辨认新的乐句与装饰后的旧乐句</title>
+  <desc id="description">第 1 至 8 小节记下开头旋律的轮廓。第 24 至 27 小节过渡到降 C 大调的新主题，伴奏织体也改变。第 67 小节开头轮廓回来，随后第 71 至 74 小节留意更细的装饰。</desc>
+  <rect width="900" height="340" rx="18" fill="#fbf9f4"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#242a39">
+    <text x="34" y="46" font-size="29" font-weight="700">辨认新的乐句与装饰后的旧乐句</text>
+    <text x="34" y="76" font-size="17" fill="#505971">对照片段，而不是凭快音多少给旋律归类</text>
+    <rect x="34" y="105" width="832" height="55" rx="11" fill="#e4eeeb"/>
+    <rect x="34" y="169" width="832" height="55" rx="11" fill="#f3ebdc"/>
+    <rect x="34" y="233" width="832" height="55" rx="11" fill="#e4eeeb"/>
+    <g font-size="18" font-weight="700">
+      <text x="55" y="140" fill="#215957">第 1–8 小节</text>
+      <text x="55" y="204" fill="#754922">第 24–27 小节</text>
+      <text x="55" y="268" fill="#215957">第 67–74 小节</text>
+      <text x="246" y="140">记开头轮廓</text>
+      <text x="246" y="204">辨认换材料</text>
+      <text x="246" y="268">辨认回归与装饰</text>
+    </g>
+    <g font-size="17" fill="#45566b">
+      <text x="464" y="140">降 E 大调主题先由弦乐带进</text>
+      <text x="464" y="204">细碎伴奏下，开始新的歌唱段</text>
+      <text x="464" y="268">主旋律归来，稍后多了快音分组</text>
+    </g>
+    <text x="34" y="317" font-size="16" fill="#505971">各行只选一段对照，未列出两个片段之间的其他音乐。</text>
+  </g>
+</svg>

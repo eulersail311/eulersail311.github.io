@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">两种 DQN 在动作真实价值相同或不同时的目标均值</title>
+  <desc id="desc">虚线上的参考值为 5.5。普通 DQN 分别估为 5.95 和 5.8375，Double DQN 分别估为 5.5 和 5.3875。</desc>
+  <rect width="900" height="380" rx="16" fill="#f5f8fc"/>
+  <g stroke="#dce5ee"><path d="M190.00 126v167"/><path d="M396.67 126v167"/><path d="M603.33 126v167"/><path d="M810.00 126v167"/></g>
+  <path d="M190 293h620" fill="none" stroke="#6f8295" stroke-width="1.5"/>
+  <path d="M396.67 121v172" fill="none" stroke="#6f8295" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g stroke="#8299ae" stroke-width="3">
+    <path d="M396.67 174H768.67"/>
+    <path d="M303.67 250H675.67"/>
+  </g>
+  <g fill="#925124"><circle cx="40" cy="94" r="6"/><circle cx="768.67" cy="174" r="7"/><circle cx="675.67" cy="250" r="7"/></g>
+  <g fill="#fff" stroke="#245f85" stroke-width="3"><rect x="251" y="88" width="12" height="12"/><rect x="390.67" y="168" width="12" height="12"/><rect x="297.67" y="244" width="12" height="12"/></g>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#253c55">
+    <text x="34" y="41" font-size="25" font-weight="700">拆开选值之后，仍可能选错动作</text>
+    <text x="34" y="70" font-size="16">每个点表示同一分布反复抽样所得的目标均值。</text>
+    <g font-size="16">
+      <text x="56" y="100">DQN</text><text x="277" y="100">Double DQN</text>
+      <text x="28" y="180">两路同值</text><text x="28" y="256">乙道低 0.5</text>
+      <text x="396.67" y="149" text-anchor="middle">5.5，与真实值重合</text>
+      <text x="768.67" y="149" text-anchor="middle">5.95</text>
+      <text x="303.67" y="225" text-anchor="middle">5.3875</text>
+      <text x="675.67" y="225" text-anchor="middle">5.8375</text>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="190.00" y="320">5.25</text>
+      <text x="396.67" y="320">5.5</text>
+      <text x="603.33" y="320">5.75</text>
+      <text x="810.00" y="320">6</text>
+      <text x="500" y="353">训练目标均值，虚线为真实目标 5.5</text>
+    </g>
+  </g>
+</svg>

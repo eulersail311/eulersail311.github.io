@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">只补暂存缺少的连接上限文件</title>
+  <desc id="desc">前后对照。queue.ini 的索引值始终是 8；limits.ini 的索引值从 20 变为 40；bench-notes.txt 始终未跟踪。</desc>
+  <rect width="900" height="365" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#182a42">
+    <text x="32" y="46" font-size="28" font-weight="700">只补暂存缺少的连接上限文件</text>
+    <text x="32" y="79" font-size="16" fill="#475d77">两份配置属于同一次修改，实验记录留在工作区</text>
+    <rect x="32" y="130" width="836" height="50" rx="8" fill="#e9eef8"/>
+    <rect x="32" y="189" width="836" height="50" rx="8" fill="#e2f3ed"/>
+    <rect x="32" y="248" width="836" height="50" rx="8" fill="#e9eef8"/>
+    <path d="M287 130V298 M575 130V298" stroke="#b8c6d7" stroke-dasharray="4 4"/>
+    <g font-size="17" font-weight="700">
+      <text x="54" y="115">路径</text>
+      <text x="311" y="115">补暂存前</text>
+      <text x="600" y="115">补暂存后</text>
+    </g>
+    <g font-size="17" font-family="Consolas, 'Courier New', monospace" font-weight="700">
+      <text x="54" y="161">queue.ini</text>
+      <text x="54" y="220">limits.ini</text>
+      <text x="54" y="279">bench-notes.txt</text>
+    </g>
+    <g font-size="16">
+      <text x="311" y="161">索引已有新值 8</text>
+      <text x="600" y="161">继续保留新值 8</text>
+      <text x="311" y="220">索引仍为旧值 20</text>
+      <text x="600" y="220" font-weight="700" fill="#195e4e">索引变为新值 40</text>
+      <text x="311" y="279">未跟踪</text>
+      <text x="600" y="279">仍未跟踪</text>
+    </g>
+    <text x="32" y="333" font-size="16" fill="#475d77">候选需同时满足 4 × 8 ≤ 40，并且只含这两份配置的改动。</text>
+  </g>
+</svg>

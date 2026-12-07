@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">配对差的平均与逐列均值之差</title>
+  <desc id="desc">完整配对的平均差为负一毫秒，逐列均值相减为正一点九五毫秒。两列互不重叠的反例有逐列均值差三毫秒，但配对差未定义。</desc>
+  <rect width="900" height="360" rx="20" fill="#f6f9fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#27394e">
+    <text x="34" y="43" font-size="26" font-weight="700">两种口径的结果落在零线两侧</text>
+    <circle cx="49" cy="68" r="6" fill="#237669"/>
+    <text x="66" y="74" font-size="17">完整配对的平均差</text>
+    <rect x="296" y="62" width="12" height="12" fill="#985528" rx="1"/>
+    <text x="320" y="74" font-size="17">两列各自的均值之差</text>
+    <rect x="224" y="91" width="605" height="189" rx="10" fill="#ffffff" stroke="#cedbe5"/>
+    <path d="M284 103V280M379 103V280M569 103V280M664 103V280M759 103V280" fill="none" stroke="#dce6ed"/>
+    <path d="M474 103V280" stroke="#435a6a" stroke-dasharray="5 4" stroke-width="2"/>
+    <path d="M224 181H829" fill="none" stroke="#cedbe5"/>
+    <text x="34" y="141" font-size="19" font-weight="700">六条记录的算例</text>
+    <text x="34" y="232" font-size="19" font-weight="700">没有配对的反例</text>
+    <circle cx="379" cy="139" r="7.5" fill="#237669"/>
+    <rect x="652.25" y="132" width="14" height="14" rx="1" fill="#985528"/>
+    <rect x="752" y="223" width="14" height="14" rx="1" fill="#985528"/>
+    <g font-size="18" font-weight="700" text-anchor="middle">
+      <text x="379" y="122" fill="#166554">−1.00</text>
+      <text x="659.25" y="122" fill="#82461f">+1.95</text>
+      <text x="759" y="213" fill="#82461f">+3.00</text>
+    </g>
+    <rect x="297" y="217" width="162" height="27" rx="6" fill="#e7eff4"/>
+    <text x="378" y="236" text-anchor="middle" font-size="16" fill="#456071">配对数为 0，留空</text>
+    <path d="M224 280H829" stroke="#435a6a" stroke-width="1.6"/>
+    <g text-anchor="middle" font-size="17" fill="#456071">
+      <text x="284" y="304">−2</text><text x="379" y="304">−1</text><text x="474" y="304">0</text>
+      <text x="569" y="304">+1</text><text x="664" y="304">+2</text><text x="759" y="304">+3</text>
+      <text x="522" y="338">新配置减旧配置（ms）</text>
+    </g>
+  </g>
+</svg>

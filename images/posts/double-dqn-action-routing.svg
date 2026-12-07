@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">DQN 与 Double DQN 用不同的网络选择下一动作</title>
+  <desc id="desc">普通 DQN 由目标网络选乙并读出 6。Double DQN 在线选甲，目标对甲估值 4。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f687e"/></marker></defs>
+  <rect width="900" height="370" rx="16" fill="#f4f8fb"/>
+  <g fill="#e4edf6" stroke="#a0b3c6">
+    <rect x="169" y="107" width="201" height="86" rx="10"/>
+    <rect x="411" y="107" width="202" height="86" rx="10"/>
+    <rect x="655" y="107" width="207" height="86" rx="10"/>
+  </g>
+  <g fill="#e6f2ee" stroke="#9bbab0">
+    <rect x="169" y="223" width="201" height="86" rx="10"/>
+    <rect x="411" y="223" width="202" height="86" rx="10"/>
+    <rect x="655" y="223" width="207" height="86" rx="10"/>
+  </g>
+  <g fill="none" stroke="#4f687e" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M375 150h29"/><path d="M618 150h30"/>
+    <path d="M375 266h29"/><path d="M618 266h30"/>
+  </g>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#20384d">
+    <text x="34" y="44" font-size="25" font-weight="700">选动作和读估值，分别由谁负责？</text>
+    <text x="34" y="76" font-size="16">同一笔转移的奖励为 1，折扣为 0.9。</text>
+    <text x="30" y="155" font-size="18" font-weight="700">DQN</text>
+    <text x="30" y="272" font-size="18" font-weight="700">Double DQN</text>
+    <g text-anchor="middle">
+      <g font-size="17" font-weight="700">
+        <text x="270" y="140">目标网络选乙</text><text x="512" y="140">目标网络读乙</text><text x="758" y="140">训练目标</text>
+        <text x="270" y="256">在线网络选甲</text><text x="512" y="256">目标网络读甲</text><text x="758" y="256">训练目标</text>
+      </g>
+      <g font-size="16">
+        <text x="270" y="170">甲 4，乙 6</text><text x="512" y="170">乙的估值为 6</text><text x="758" y="170">1 ＋ 0.9 × 6 ＝ 6.4</text>
+        <text x="270" y="286">甲 6，乙 4</text><text x="512" y="286">甲的估值为 4</text><text x="758" y="286">1 ＋ 0.9 × 4 ＝ 4.6</text>
+      </g>
+    </g>
+    <text x="34" y="346" font-size="16">移交的是动作索引。在线选中甲，目标网络就只读取甲的值。</text>
+  </g>
+</svg>

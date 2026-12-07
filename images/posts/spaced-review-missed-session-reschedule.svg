@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+  <title id="title">错过 D3 后，按照实际尝试重排</title>
+  <desc id="description">示例时间线以相同日距绘制。D0 初学，D3 漏掉，D5 实际尝试。接下来 D6 复测 B 和 D，D8 复测 C 并给 A 换例，D12 写一份完整纪要。</desc>
+  <rect width="900" height="340" rx="18" fill="#f9f9f6"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#222b3d">
+    <text x="34" y="48" font-size="29" font-weight="700">错过 D3 后，按照实际尝试重排</text>
+    <text x="34" y="78" font-size="17" fill="#4c5a6d">四张卡片的示例日期 · 每格一天</text>
+    <path d="M80 170H818" fill="none" stroke="#5d6c7d" stroke-width="2" />
+    <path d="M141.5 165v10m61.5-10v10m123-10v10m184.5-10v10m123-10v10m61.5-10v10m61.5-10v10" stroke="#818e9e"/>
+    <path d="M80 149v-12h307.5v12" fill="none" stroke="#2a6e65" stroke-width="2"/>
+    <text x="234" y="127" text-anchor="middle" font-size="16" font-weight="650" fill="#2a6e65">首次实际复习间隔 5 天</text>
+    <g fill="#2a6e65">
+      <circle cx="80" cy="170" r="8"/>
+      <circle cx="387.5" cy="170" r="8"/>
+    </g>
+    <path d="M258.5 164l12 12m0-12l-12 12" stroke="#9a4b34" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#f9f9f6" stroke="#526688" stroke-width="2.5">
+      <circle cx="449" cy="170" r="8"/>
+      <circle cx="572" cy="170" r="8"/>
+      <circle cx="818" cy="170" r="8"/>
+    </g>
+    <path d="M80 180v24m184.5-24v60m123-60v24m61.5-24v60m123-60v24m246-24v60" fill="none" stroke="#8d99a8"/>
+    <g text-anchor="middle" font-size="18" font-weight="700">
+      <text x="80" y="229">D0 初学</text>
+      <text x="264.5" y="267" fill="#863f2b">D3 未进行</text>
+      <text x="387.5" y="229">D5 实际尝试</text>
+      <text x="449" y="267">D6 复测 B 和 D</text>
+      <text x="572" y="229">D8 复测 C，给 A 换例</text>
+      <text x="818" y="267">D12 写纪要</text>
+    </g>
+    <text x="34" y="317" font-size="16" fill="#4c5a6d">实心点为已发生，叉号为漏掉的计划，空心点为新的安排。</text>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392" role="img" aria-labelledby="title desc">
+  <title id="title">三份配置快照的连接需求</title>
+  <desc id="desc">HEAD 需要 16 条连接，上限 20。暂存区需要 32，上限 20。工作区需要 32，上限 40。只有暂存区短缺 12 条。</desc>
+  <defs>
+    <pattern id="excess" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffdfbb"/>
+      <path d="M0 0V8" stroke="#a65d2b" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="392" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="46" font-size="29" font-weight="700">三个快照各需要多少条连接？</text>
+    <text x="32" y="79" font-size="16" fill="#465b74">每个工作进程预留 4 条连接，条长表示需要量</text>
+    <rect x="492" y="65" width="24" height="14" fill="#195e80"/>
+    <text x="525" y="78" font-size="15">需求</text>
+    <rect x="581" y="65" width="24" height="14" fill="url(#excess)" stroke="#a65d2b"/>
+    <text x="614" y="78" font-size="15">超额</text>
+    <path d="M690 61V82" stroke="#0d4d45" stroke-width="3"/>
+    <text x="705" y="78" font-size="15">连接上限</text>
+    <path d="M165 106V321 M305 106V321 M445 106V321 M585 106V321 M725 106V321" stroke="#cbd7e5" fill="none"/>
+    <path d="M165 321H725" stroke="#71869c" fill="none"/>
+    <g font-size="18" font-weight="700">
+      <text x="33" y="152">HEAD</text>
+      <text x="33" y="217">暂存区</text>
+      <text x="33" y="282">工作区</text>
+    </g>
+    <rect x="165" y="130" width="224" height="30" fill="#195e80"/>
+    <rect x="165" y="195" width="280" height="30" fill="#195e80"/>
+    <rect x="445" y="195" width="168" height="30" fill="url(#excess)" stroke="#a65d2b"/>
+    <rect x="165" y="260" width="448" height="30" fill="#195e80"/>
+    <path d="M445 124V166 M445 189V231 M725 254V296" stroke="#0d4d45" stroke-width="3" fill="none"/>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="277" y="151" fill="#fff">需求 16</text>
+      <text x="305" y="216" fill="#fff">需求 32</text>
+      <text x="529" y="216" fill="#3f2514">超额 12</text>
+      <text x="389" y="281" fill="#fff">需求 32</text>
+    </g>
+    <g font-size="16" font-weight="700" fill="#465b74">
+      <text x="757" y="151">余 4</text>
+      <text x="757" y="216" fill="#8b4022">缺 12</text>
+      <text x="757" y="281">余 8</text>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#465b74">
+      <text x="165" y="343">0</text>
+      <text x="305" y="343">10</text>
+      <text x="445" y="343">20</text>
+      <text x="585" y="343">30</text>
+      <text x="725" y="343">40</text>
+      <text x="445" y="374">连接数（条）</text>
+    </g>
+  </g>
+</svg>

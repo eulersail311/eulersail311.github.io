@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img" aria-labelledby="title desc">
+  <title id="title">六条记录里有三个不同的有效数</title>
+  <desc id="desc">旧列有效记录五条，新列四条。只有 A、B、F 同时具备两次数值。F 的两个零都是数值。</desc>
+  <rect width="900" height="405" rx="20" fill="#f2f7fc"/>
+  <rect x="34" y="82" width="832" height="281" rx="12" fill="#ffffff" stroke="#c9d8e8"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#24394e">
+    <text x="34" y="43" font-size="26" font-weight="700">从两列有效值中找完整配对</text>
+    <text x="34" y="69" font-size="17" fill="#476075">等待时间单位为毫秒。空字段是缺失值，零可参与统计。</text>
+    <g text-anchor="middle" font-size="18" font-weight="700">
+      <text x="96" y="115">任务</text><text x="278" y="115">旧配置</text>
+      <text x="493" y="115">新配置</text><text x="731" y="115">完整配对</text>
+    </g>
+    <g fill="#e4eefb">
+      <rect x="196" y="132" width="164" height="31" rx="6"/><rect x="411" y="132" width="164" height="31" rx="6"/>
+      <rect x="196" y="170" width="164" height="31" rx="6"/><rect x="411" y="170" width="164" height="31" rx="6"/>
+      <rect x="196" y="208" width="164" height="31" rx="6"/>
+      <rect x="196" y="246" width="164" height="31" rx="6"/>
+      <rect x="411" y="284" width="164" height="31" rx="6"/>
+      <rect x="196" y="322" width="164" height="31" rx="6"/><rect x="411" y="322" width="164" height="31" rx="6"/>
+    </g>
+    <g fill="#fbf9f4" stroke="#aa8d65" stroke-dasharray="5 4">
+      <rect x="411" y="208" width="164" height="31" rx="6"/><rect x="411" y="246" width="164" height="31" rx="6"/>
+      <rect x="196" y="284" width="164" height="31" rx="6"/>
+    </g>
+    <g fill="#e1f3ed">
+      <rect x="645" y="132" width="172" height="31" rx="6"/><rect x="645" y="170" width="172" height="31" rx="6"/>
+      <rect x="645" y="322" width="172" height="31" rx="6"/>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="96" y="154">A</text><text x="278" y="154">10</text><text x="493" y="154">8</text><text x="731" y="154">保留</text>
+      <text x="96" y="192">B</text><text x="278" y="192">12</text><text x="493" y="192">11</text><text x="731" y="192">保留</text>
+      <text x="96" y="230">C</text><text x="278" y="230">20</text><text x="493" y="230">缺失</text><text x="731" y="230">排除</text>
+      <text x="96" y="268">D</text><text x="278" y="268">22</text><text x="493" y="268">缺失</text><text x="731" y="268">排除</text>
+      <text x="96" y="306">E</text><text x="278" y="306">缺失</text><text x="493" y="306">40</text><text x="731" y="306">排除</text>
+      <text x="96" y="344">F</text><text x="278" y="344">0</text><text x="493" y="344">0</text><text x="731" y="344">保留</text>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="700">
+      <text x="96" y="389">有效条数</text><text x="278" y="389">5</text><text x="493" y="389">4</text><text x="731" y="389">3</text>
+    </g>
+  </g>
+</svg>

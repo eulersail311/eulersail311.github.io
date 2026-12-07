@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img" aria-labelledby="title desc">
+  <title id="title">换根时沿通向新根的边切开树</title>
+  <desc id="desc">原根一，新根八，查询三。删去三五之间的边后，三所在侧保留一二三四七九，五所在侧有五六八。</desc>
+  <rect width="900" height="405" rx="20" fill="#f3f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#213b46">
+    <text x="34" y="43" font-size="26" font-weight="700">以 8 为新根，找节点 3 的子树</text>
+    <text x="34" y="69" font-size="17" fill="#496470">沿着 3 → 5 → 8，第一条边是 3 在新根方向上的父边。</text>
+    <rect x="34" y="86" width="490" height="265" rx="14" fill="#f9fdfb" stroke="#a8cfc2"/>
+    <rect x="552" y="86" width="314" height="265" rx="14" fill="#fffbf5" stroke="#ddc3a4"/>
+    <text x="53" y="118" font-size="20" font-weight="700" fill="#216556">保留侧</text>
+    <text x="573" y="118" font-size="20" font-weight="700" fill="#875025">新根所在侧</text>
+    <path d="M349 132L198 191 M349 132V202 M349 132L475 177 M349 202L252 263 M252 263V320
+             M669 235L599 318" fill="none" stroke="#527580" stroke-width="2.5"/>
+    <path d="M349 202L669 235" fill="none" stroke="#a75e28" stroke-width="3" stroke-dasharray="8 5"/>
+    <path d="M669 235L773 318" fill="none" stroke="#a75e28" stroke-width="3.5"/>
+    <circle cx="537" cy="221.39" r="12" fill="#fff5e9" stroke="#a75e28" stroke-width="1.7"/>
+    <path d="M533 217.39l8 8m0-8l-8 8" stroke="#a75e28" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#e2f3ed" stroke="#377b6a" stroke-width="2">
+      <circle cx="349" cy="132" r="17"/><circle cx="198" cy="191" r="17"/><circle cx="349" cy="202" r="17"/>
+      <circle cx="475" cy="177" r="17"/><circle cx="252" cy="263" r="17"/><circle cx="252" cy="320" r="17"/>
+    </g>
+    <g fill="#f9e8d4" stroke="#a75e28" stroke-width="2">
+      <circle cx="669" cy="235" r="17"/><circle cx="599" cy="318" r="17"/><circle cx="773" cy="318" r="17"/>
+    </g>
+    <g fill="#213b46" font-weight="700" font-size="18" text-anchor="middle">
+      <text x="349" y="138">1</text><text x="198" y="197">2</text><text x="349" y="208">3</text>
+      <text x="475" y="183">4</text><text x="252" y="269">7</text><text x="252" y="326">9</text>
+      <text x="669" y="241">5</text><text x="599" y="324">6</text><text x="773" y="324">8</text>
+    </g>
+    <g font-size="16" fill="#496470">
+      <text x="376" y="135">原根</text><text x="376" y="196">查询点</text>
+      <text x="799" y="324">新根</text>
+    </g>
+    <text x="450" y="381" text-anchor="middle" font-size="17" fill="#496470">切开 3 和 5，保留 3 所在的连通块。</text>
+  </g>
+</svg>

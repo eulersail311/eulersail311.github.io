@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">同一天的四张卡片，留下四种证据</title>
+  <desc id="description">D5 的课堂练习记录。A 卡独立答对文体，B 卡漏期限，C 卡在提示后补出插图形式，D 卡误将时间线提议当作已经批准的决定。</desc>
+  <rect width="900" height="360" rx="18" fill="#f7f8fb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#222a3e">
+    <text x="34" y="47" font-size="28" font-weight="700">同一天的四张卡片，留下四种证据</text>
+    <text x="34" y="76" font-size="17" fill="#495971">D5 闭卷记录 · 虚构的写作小组会议</text>
+    <rect x="34" y="101" width="407" height="108" rx="13" fill="#e1eee8"/>
+    <rect x="459" y="101" width="407" height="108" rx="13" fill="#e7eef8"/>
+    <rect x="34" y="224" width="407" height="108" rx="13" fill="#f3e9d8"/>
+    <rect x="459" y="224" width="407" height="108" rx="13" fill="#f3e6eb"/>
+    <g font-size="21" font-weight="700">
+      <text x="55" y="137" fill="#235847">A 卡 · 独立答对</text>
+      <text x="480" y="137" fill="#324f80">B 卡 · 漏一个字段</text>
+      <text x="55" y="260" fill="#724b24">C 卡 · 提示后补出</text>
+      <text x="480" y="260" fill="#81455c">D 卡 · 原答案有误</text>
+    </g>
+    <g font-size="17">
+      <text x="55" y="167">写出“问答体”</text>
+      <text x="55" y="190">下一次用新材料核验。</text>
+      <text x="480" y="167">写了执行人，漏了截止时间</text>
+      <text x="480" y="190">复测时检查能否补齐期限。</text>
+      <text x="55" y="290">听见“图”才想起插图待定</text>
+      <text x="55" y="313">另排一次无提示作答。</text>
+      <text x="480" y="290">把时间线提议写成已批准</text>
+      <text x="480" y="313">对照提议者与会议确认语。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">同一组成员的两种第四项</title>
+  <desc id="desc">原先序的一二三五六八七九四中跳过五六八。固定相对次序第四项是七，按换根后的父子方向重跑第四项是四。</desc>
+  <rect width="900" height="390" rx="20" fill="#f6f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263849">
+    <text x="34" y="43" font-size="26" font-weight="700">相同的六个点，有两种访问顺序</text>
+    <text x="34" y="69" font-size="17" fill="#4a6075">以 8 为根、查询节点 3，排名从 1 开始，数组位置从 0 开始。</text>
+    <g fill="#ffffff" stroke="#d1dce8">
+      <rect x="34" y="87" width="832" height="105" rx="12"/>
+      <rect x="34" y="207" width="832" height="63" rx="12"/>
+      <rect x="34" y="285" width="832" height="63" rx="12"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="53" y="145">原先序数组</text>
+      <text x="53" y="245">保留原相对次序</text>
+      <text x="53" y="323">换根后重跑 DFS</text>
+    </g>
+    <g fill="#e4edf7">
+      <rect x="223" y="115" width="54" height="40" rx="6"/><rect x="288" y="115" width="54" height="40" rx="6"/>
+      <rect x="353" y="115" width="54" height="40" rx="6"/>
+      <rect x="613" y="115" width="54" height="40" rx="6"/><rect x="678" y="115" width="54" height="40" rx="6"/>
+      <rect x="743" y="115" width="54" height="40" rx="6"/>
+      <rect x="223" y="221" width="54" height="36" rx="6"/><rect x="288" y="221" width="54" height="36" rx="6"/>
+      <rect x="353" y="221" width="54" height="36" rx="6"/>
+      <rect x="483" y="221" width="54" height="36" rx="6"/><rect x="548" y="221" width="54" height="36" rx="6"/>
+      <rect x="223" y="299" width="54" height="36" rx="6"/><rect x="288" y="299" width="54" height="36" rx="6"/>
+      <rect x="353" y="299" width="54" height="36" rx="6"/>
+      <rect x="483" y="299" width="54" height="36" rx="6"/><rect x="548" y="299" width="54" height="36" rx="6"/>
+    </g>
+    <rect x="418" y="115" width="184" height="40" rx="6" fill="#fae9d9" stroke="#a56736" stroke-dasharray="6 4"/>
+    <g fill="#225b74">
+      <rect x="418" y="221" width="54" height="36" rx="6"/><rect x="418" y="299" width="54" height="36" rx="6"/>
+    </g>
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="250" y="143">1</text><text x="315" y="143">2</text><text x="380" y="143">3</text>
+      <text x="445" y="143">5</text><text x="510" y="143">6</text><text x="575" y="143">8</text>
+      <text x="640" y="143">7</text><text x="705" y="143">9</text><text x="770" y="143">4</text>
+      <text x="250" y="247">1</text><text x="315" y="247">2</text><text x="380" y="247">3</text>
+      <text x="445" y="247" fill="#ffffff">7</text><text x="510" y="247">9</text><text x="575" y="247">4</text>
+      <text x="250" y="325">3</text><text x="315" y="325">1</text><text x="380" y="325">2</text>
+      <text x="445" y="325" fill="#ffffff">4</text><text x="510" y="325">7</text><text x="575" y="325">9</text>
+    </g>
+    <text x="510" y="177" text-anchor="middle" font-size="16" fill="#875025">跳过原位置 [3,6)</text>
+    <text x="650" y="245" font-size="18" font-weight="700">第 4 项是 7</text>
+    <text x="650" y="323" font-size="18" font-weight="700">第 4 项是 4</text>
+    <text x="450" y="374" text-anchor="middle" font-size="17" fill="#4a6075">两种查询返回的成员集合相同。</text>
+  </g>
+</svg>
