@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">分开改变每拍细点和大拍间隔</title>
+  <desc id="description">桌面练习的三行分别是一秒三细点，一秒六细点，以及 0.75 秒三细点。横轴三秒内三组分别有 9、18、12 个细点，计入零秒的起点，不重复计终点。</desc>
+  <rect width="900" height="360" rx="18" fill="#f8fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#213149">
+    <text x="34" y="46" font-size="29" font-weight="700">分开改变每拍细点和大拍间隔</text>
+    <text x="34" y="77" font-size="17" fill="#465571">桌面计数示例 · 圆点是细点，长线是大拍边界</text>
+    <path d="M240 110v193m192-193v193m192-193v193m192-193v193" stroke="#e0e5ec"/>
+    <path d="M240 143h576m-576 66h576m-576 66h576" fill="none" stroke="#a3afbe"/>
+    <g font-size="18" font-weight="700">
+      <text x="34" y="136">基准</text>
+      <text x="34" y="202">增加每拍细点</text>
+      <text x="34" y="268">缩短每个大拍</text>
+    </g>
+    <g font-size="15" fill="#45556c">
+      <text x="34" y="158">1 秒内 3 次</text>
+      <text x="34" y="224">1 秒内 6 次</text>
+      <text x="34" y="290">0.75 秒内 3 次</text>
+    </g>
+    <path d="M240 126v34m192-34v34m192-34v34m192-34v34" fill="none" stroke="#4f6d8c" stroke-width="2"/>
+    <path d="M240 192v34m192-34v34m192-34v34m192-34v34" fill="none" stroke="#6e548a" stroke-width="2"/>
+    <path d="M240 258v34m144-34v34m144-34v34m144-34v34m144-34v34" fill="none" stroke="#386c59" stroke-width="2"/>
+    <g id="base-attacks" fill="#27557a">
+      <circle cx="240" cy="143" r="4.5"/>
+      <circle cx="304" cy="143" r="4.5"/>
+      <circle cx="368" cy="143" r="4.5"/>
+      <circle cx="432" cy="143" r="4.5"/>
+      <circle cx="496" cy="143" r="4.5"/>
+      <circle cx="560" cy="143" r="4.5"/>
+      <circle cx="624" cy="143" r="4.5"/>
+      <circle cx="688" cy="143" r="4.5"/>
+      <circle cx="752" cy="143" r="4.5"/>
+    </g>
+    <g id="dense-attacks" fill="#653d8c">
+      <circle cx="240" cy="209" r="4.5"/>
+      <circle cx="272" cy="209" r="4.5"/>
+      <circle cx="304" cy="209" r="4.5"/>
+      <circle cx="336" cy="209" r="4.5"/>
+      <circle cx="368" cy="209" r="4.5"/>
+      <circle cx="400" cy="209" r="4.5"/>
+      <circle cx="432" cy="209" r="4.5"/>
+      <circle cx="464" cy="209" r="4.5"/>
+      <circle cx="496" cy="209" r="4.5"/>
+      <circle cx="528" cy="209" r="4.5"/>
+      <circle cx="560" cy="209" r="4.5"/>
+      <circle cx="592" cy="209" r="4.5"/>
+      <circle cx="624" cy="209" r="4.5"/>
+      <circle cx="656" cy="209" r="4.5"/>
+      <circle cx="688" cy="209" r="4.5"/>
+      <circle cx="720" cy="209" r="4.5"/>
+      <circle cx="752" cy="209" r="4.5"/>
+      <circle cx="784" cy="209" r="4.5"/>
+    </g>
+    <g id="short-attacks" fill="#286050">
+      <circle cx="240" cy="275" r="4.5"/>
+      <circle cx="288" cy="275" r="4.5"/>
+      <circle cx="336" cy="275" r="4.5"/>
+      <circle cx="384" cy="275" r="4.5"/>
+      <circle cx="432" cy="275" r="4.5"/>
+      <circle cx="480" cy="275" r="4.5"/>
+      <circle cx="528" cy="275" r="4.5"/>
+      <circle cx="576" cy="275" r="4.5"/>
+      <circle cx="624" cy="275" r="4.5"/>
+      <circle cx="672" cy="275" r="4.5"/>
+      <circle cx="720" cy="275" r="4.5"/>
+      <circle cx="768" cy="275" r="4.5"/>
+    </g>
+    <path d="M240 306h576" fill="none" stroke="#475978"/>
+    <g text-anchor="middle" font-size="16" fill="#41526b">
+      <text x="240" y="332">0</text>
+      <text x="432" y="332">1</text>
+      <text x="624" y="332">2</text>
+      <text x="816" y="332">3 秒</text>
+    </g>
+  </g>
+</svg>

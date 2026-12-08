@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">三行五列棋盘上放入七块骨牌</title>
+  <desc id="desc">第一行和第二行逐列用五块竖牌，第三行从左起用两块横牌，右下角空着。</desc>
+  <rect width="900" height="370" rx="20" fill="#f5f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#243a4c">
+    <text x="34" y="43" font-size="26" font-weight="700">先处理两行，再收尾最后一行</text>
+    <text x="34" y="69" font-size="17" fill="#4b6274">每块骨牌覆盖两个共享边的格子，标号是本例的放置顺序。</text>
+    <rect x="95" y="124" width="280" height="168" fill="#f0f4f8" stroke="#6b8496" stroke-width="1.6"/>
+    <path d="M151 124V292M207 124V292M263 124V292M319 124V292M95 180H375M95 236H375" stroke="#b3c4d1"/>
+    <g fill="#d7ebf4" stroke="#286080" stroke-width="2.2">
+      <rect x="100" y="129" width="46" height="102" rx="7"/><rect x="156" y="129" width="46" height="102" rx="7"/>
+      <rect x="212" y="129" width="46" height="102" rx="7"/><rect x="268" y="129" width="46" height="102" rx="7"/>
+      <rect x="324" y="129" width="46" height="102" rx="7"/>
+    </g>
+    <g fill="#def1e8" stroke="#326e59" stroke-width="2.2">
+      <rect x="100" y="241" width="102" height="46" rx="7"/><rect x="212" y="241" width="102" height="46" rx="7"/>
+    </g>
+    <circle cx="347" cy="264" r="10" fill="#ffffff" stroke="#826038" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="123" y="111">1</text><text x="179" y="111">2</text><text x="235" y="111">3</text><text x="291" y="111">4</text><text x="347" y="111">5</text>
+      <text x="76" y="158">1</text><text x="76" y="214">2</text><text x="76" y="270">3</text>
+    </g>
+    <g font-size="18" text-anchor="middle" font-weight="700">
+      <text x="123" y="186">1</text><text x="179" y="186">2</text><text x="235" y="186">3</text>
+      <text x="291" y="186">4</text><text x="347" y="186">5</text>
+      <text x="151" y="270">6</text><text x="263" y="270">7</text>
+    </g>
+    <rect x="438" y="106" width="428" height="186" rx="13" fill="#ffffff" stroke="#cad9e4"/>
+    <text x="463" y="137" font-size="19" font-weight="700">上界与摆法分别核对</text>
+    <path d="M463 151H839" stroke="#d4e0e8"/>
+    <text x="463" y="179" font-size="17">面积上界：15 格，最多放 7 块</text>
+    <text x="463" y="218" font-size="17">逐列竖放 5 块，覆盖前两行</text>
+    <text x="463" y="257" font-size="17">最后一行横放 2 块，留一格</text>
+    <text x="450" y="340" font-size="17" text-anchor="middle" fill="#4b6274">一共覆盖 14 格，右下角的圆圈标出未覆盖的位置。</text>
+  </g>
+</svg>

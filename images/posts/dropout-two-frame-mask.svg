@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">分别抽样和共用掩码的两帧输出</title>
+  <desc id="desc">两帧输入都为2。分别抽样能出现所有四种输出，共用时只能两帧同时为0或同时为4。</desc>
+  <rect width="900" height="380" rx="16" fill="#f6f9fc"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#233b54">
+    <text x="36" y="46" font-size="25" font-weight="700">两帧都输入 2，掩码可以怎样组合</text>
+    <text x="36" y="77" font-size="16">保留时将输入乘 2。图中每格是一种输出，按先后列出两帧。</text>
+    <text x="36" y="152" font-size="19" font-weight="700">分别抽样</text>
+    <text x="36" y="251" font-size="19" font-weight="700">共用掩码</text>
+    <g font-size="18" text-anchor="middle">
+      <rect x="183" y="109" width="152" height="70" rx="10" fill="#e5eff7" stroke="#aec2d2"/>
+      <text x="259" y="139" font-weight="700">(0, 0)</text>
+      <text x="259" y="163" font-size="15">概率 ¼</text>
+      <rect x="351" y="109" width="152" height="70" rx="10" fill="#e5eff7" stroke="#aec2d2"/>
+      <text x="427" y="139" font-weight="700">(0, 4)</text>
+      <text x="427" y="163" font-size="15">概率 ¼</text>
+      <rect x="519" y="109" width="152" height="70" rx="10" fill="#e5eff7" stroke="#aec2d2"/>
+      <text x="595" y="139" font-weight="700">(4, 0)</text>
+      <text x="595" y="163" font-size="15">概率 ¼</text>
+      <rect x="687" y="109" width="152" height="70" rx="10" fill="#e5eff7" stroke="#aec2d2"/>
+      <text x="763" y="139" font-weight="700">(4, 4)</text>
+      <text x="763" y="163" font-size="15">概率 ¼</text>
+      <rect x="183" y="208" width="152" height="70" rx="10" fill="#e2f0e8" stroke="#9ebbad"/>
+      <text x="259" y="239" font-weight="700">(0, 0)</text><text x="259" y="263" font-size="15">概率 ½</text>
+      <rect x="351" y="208" width="320" height="70" rx="10" fill="none" stroke="#8196a8" stroke-dasharray="6 5"/>
+      <text x="511" y="249" font-size="16">两帧同时开关，混合状态不会出现</text>
+      <rect x="687" y="208" width="152" height="70" rx="10" fill="#e2f0e8" stroke="#9ebbad"/>
+      <text x="763" y="239" font-weight="700">(4, 4)</text><text x="763" y="263" font-size="15">概率 ½</text>
+    </g>
+    <path d="M36 307h828" stroke="#cbd8e3"/>
+    <text x="36" y="340" font-size="16">单看任意一帧，它变成 4 的概率仍是 ½。</text>
+  </g>
+</svg>

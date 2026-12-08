@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="395" viewBox="0 0 900 395" role="img" aria-labelledby="title desc">
+  <title id="title">有缺口的两种四乘四棋盘</title>
+  <desc id="desc">左图封两个深角，余六深八浅，摆放六块。右图两色数量相同，但左上角没有可用邻格，只能摆五块。两种摆法均达到相应上界。</desc>
+  <defs>
+    <pattern id="checker" width="88" height="88" patternUnits="userSpaceOnUse">
+      <rect width="88" height="88" fill="#f7fafc"/>
+      <path d="M0 0H44V44H0ZM44 44H88V88H44Z" fill="#acbdcd"/>
+    </pattern>
+    <pattern id="blocked" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#eadfd5"/>
+      <path d="M-4.5 4.5L4.5 -4.5M0 9L9 0M4.5 13.5L13.5 4.5" stroke="#926c55" stroke-width="1.5"/>
+    </pattern>
+    <g id="board">
+      <rect width="176" height="176" fill="url(#checker)" stroke="#607689" stroke-width="1.4"/>
+      <path d="M44 0V176M88 0V176M132 0V176M0 44H176M0 88H176M0 132H176" stroke="#7d91a1" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <rect width="900" height="395" rx="20" fill="#f5f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#24384d">
+    <text x="34" y="43" font-size="26" font-weight="700">有缺口时，颜色数量和邻接都能限制摆法</text>
+    <text x="34" y="69" font-size="17" fill="#4b6274">斜纹为封住的格子。每个粗框是一块骨牌，圆圈标记孤立格。</text>
+    <rect x="34" y="87" width="399" height="277" rx="13" fill="#ffffff" stroke="#ccdae5"/>
+    <rect x="467" y="87" width="399" height="277" rx="13" fill="#ffffff" stroke="#ccdae5"/>
+    <g font-size="19" font-weight="700">
+      <text x="53" y="119">封住两个深色角</text>
+      <text x="486" y="119">颜色相同，左上格孤立</text>
+    </g>
+    <g transform="translate(145 139)">
+      <use href="#board"/>
+      <g fill="url(#blocked)" stroke="#926c55" stroke-width="1">
+        <rect x="0" y="0" width="44" height="44"/><rect x="132" y="132" width="44" height="44"/>
+      </g>
+      <g fill="#a1d4c7" fill-opacity=".64" stroke="#326c5f" stroke-width="2.6">
+        <rect x="92" y="4" width="36" height="80" rx="6"/>
+        <rect x="4" y="48" width="36" height="80" rx="6"/>
+        <rect x="48" y="48" width="36" height="80" rx="6"/>
+        <rect x="136" y="48" width="36" height="80" rx="6"/>
+        <rect x="92" y="92" width="36" height="80" rx="6"/>
+        <rect x="4" y="136" width="80" height="36" rx="6"/>
+      </g>
+    </g>
+    <g transform="translate(578 139)">
+      <use href="#board"/>
+      <g fill="url(#blocked)" stroke="#926c55" stroke-width="1">
+        <rect x="44" y="0" width="44" height="44"/><rect x="0" y="44" width="44" height="44"/>
+        <rect x="88" y="88" width="44" height="44"/><rect x="132" y="132" width="44" height="44"/>
+      </g>
+      <g fill="#c7cbee" fill-opacity=".65" stroke="#54568d" stroke-width="2.6">
+        <rect x="92" y="4" width="36" height="80" rx="6"/>
+        <rect x="48" y="48" width="36" height="80" rx="6"/>
+        <rect x="136" y="48" width="36" height="80" rx="6"/>
+        <rect x="4" y="92" width="36" height="80" rx="6"/>
+        <rect x="48" y="136" width="80" height="36" rx="6"/>
+      </g>
+      <circle cx="22" cy="22" r="12" fill="none" stroke="#7f4427" stroke-width="2.7"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="700">
+      <text x="233" y="344">6 深、8 浅，最多摆 6 块</text>
+      <text x="666" y="344">6 深、6 浅，最多摆 5 块</text>
+    </g>
+  </g>
+</svg>

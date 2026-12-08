@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="362" viewBox="0 0 900 362" role="img" aria-labelledby="title desc">
+  <title id="title">两次审查指向的产物路径</title>
+  <desc id="desc">两个工作区若使用同一绝对路径，输出会指向一个文件。按工作区根解析路径后，主工作区和审查工作区分别得到不同的 site-check.json。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#60778f"/>
+    </marker>
+  </defs>
+  <rect width="900" height="362" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172c43">
+    <text x="33" y="49" font-size="28" font-weight="700">输出路径会指向一个还是两个文件？</text>
+    <text x="33" y="81" font-size="16" fill="#455d77">两次检查使用同一提交。图中简写绝对路径以便对照。</text>
+    <rect x="32" y="101" width="402" height="208" rx="12" fill="#f9efe4" stroke="#d3b18d"/>
+    <rect x="466" y="101" width="402" height="208" rx="12" fill="#e5f3ee" stroke="#9dbeb1"/>
+    <g font-size="17" font-weight="700">
+      <text x="52" y="130">两个进程使用同一绝对路径</text>
+      <text x="486" y="130">路径分别从两个工作区根解析</text>
+    </g>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700">
+      <text x="125" y="168">main</text>
+      <text x="305" y="168">review</text>
+      <text x="487" y="174">main</text>
+      <text x="487" y="229">review</text>
+    </g>
+    <g fill="none" stroke="#60778f" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M145 175V199H229V217"/>
+      <path d="M335 175V206H239V217"/>
+      <path d="M550 170H579"/>
+      <path d="M550 225H579"/>
+    </g>
+    <rect x="61" y="224" width="344" height="46" rx="7" fill="#fff" stroke="#d3b18d"/>
+    <rect x="587" y="150" width="260" height="41" rx="7" fill="#fff" stroke="#9dbeb1"/>
+    <rect x="587" y="205" width="260" height="41" rx="7" fill="#fff" stroke="#9dbeb1"/>
+    <g font-family="Consolas, 'Courier New', monospace" text-anchor="middle">
+      <text x="233" y="252" font-size="17">shared-out/site-check.json</text>
+      <text x="717" y="176" font-size="16">main/out/site-check.json</text>
+      <text x="717" y="231" font-size="16">review/out/site-check.json</text>
+    </g>
+    <g font-size="15" fill="#455d77">
+      <text x="52" y="290">文件名无法指出最后一次写入来自哪里</text>
+      <text x="486" y="290">目录名保留两次运行的来源</text>
+      <text x="33" y="341">还应确认检查脚本实际使用了这个输出参数。</text>
+    </g>
+  </g>
+</svg>

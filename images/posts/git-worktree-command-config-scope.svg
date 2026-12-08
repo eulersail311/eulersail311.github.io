@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">仓库默认值与一次命令的覆盖</title>
+  <desc id="desc">主和审查工作区共享保存的 core.abbrev 为 12。审查工作区带 -c 的一次调用采用 16，下一次普通调用仍读取 12。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#60778f"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172c43">
+    <text x="33" y="49" font-size="28" font-weight="700">两个工作区读取同一个默认值</text>
+    <rect x="270" y="75" width="360" height="62" rx="10" fill="#e7edf8" stroke="#a0b4cd"/>
+    <text x="450" y="99" font-size="15" text-anchor="middle" fill="#435c76">共享仓库配置</text>
+    <text x="450" y="122" font-family="Consolas, 'Courier New', monospace" font-size="19" text-anchor="middle" font-weight="700">core.abbrev = 12</text>
+    <path d="M450 137V155H233V179" fill="none" stroke="#60778f" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M450 137V155H667V179" fill="none" stroke="#60778f" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="32" y="187" width="402" height="132" rx="12" fill="#eaf2fb" stroke="#b0bfd1"/>
+    <rect x="466" y="187" width="402" height="132" rx="12" fill="#eaf2fb" stroke="#b0bfd1"/>
+    <g font-size="18" font-weight="700">
+      <text x="52" y="216">主工作区</text>
+      <text x="486" y="216">审查工作区</text>
+    </g>
+    <g font-size="16" fill="#435c76">
+      <text x="52" y="247">普通调用：短提交号至少 12 位</text>
+      <text x="486" y="247">普通调用：短提交号至少 12 位</text>
+      <text x="52" y="281">后续默认值仍为 12</text>
+    </g>
+    <rect x="486" y="263" width="354" height="38" rx="6" fill="#f7e7ce" stroke="#d4b083"/>
+    <text x="500" y="287" font-size="16" font-weight="700" fill="#71471e">带 -c 的这次调用：至少 16 位</text>
+    <text x="32" y="344" font-size="15" fill="#435c76">单次覆盖结束后，两个工作区都继续使用保存的 12 位配置。</text>
+  </g>
+</svg>

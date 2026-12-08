@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">同一次遮光测量的两种面积折算</title>
+  <desc id="desc">同一测量最大功率为14.4毫瓦。按孔径入射功率80毫瓦得18.0%，按整片面积的100毫瓦参照值折算得14.4%。</desc>
+  <rect width="900" height="370" rx="16" fill="#f7faf7"/>
+  <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9"><path d="M-3 3L3-3 M0 9L9 0 M6 12L12 6" stroke="#ac9275" stroke-width="2"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#687a70"/></marker></defs>
+  <rect x="69" y="116" width="200" height="149" rx="3" fill="#f1eadb"/>
+  <path d="M69 116h20v149H69z M249 116h20v149h-20z" fill="url(#hatch)"/>
+  <rect x="89" y="116" width="160" height="149" fill="#cce6db"/>
+  <rect x="69" y="116" width="200" height="149" rx="3" fill="none" stroke="#52796c" stroke-width="2"/>
+  <path d="M281 191h55" fill="none" stroke="#687a70" stroke-width="2"/>
+  <path d="M336 191v-60h34" fill="none" stroke="#687a70" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M336 191v64h34" fill="none" stroke="#687a70" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="382" y="91" width="480" height="90" rx="12" fill="#e1efe8" stroke="#a7c1b3"/>
+  <rect x="382" y="212" width="480" height="90" rx="12" fill="#ececf1" stroke="#b8b1c4"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#25463a">
+    <text x="35" y="43" font-size="25" font-weight="700">测得的功率固定，面积要按口径记录</text>
+    <text x="69" y="102" font-size="16">样片外形 1.00 cm²</text>
+    <text x="169" y="184" text-anchor="middle" font-size="17" font-weight="700">照光孔径</text>
+    <text x="169" y="213" text-anchor="middle" font-size="17">0.80 cm²</text>
+    <text x="69" y="292" font-size="15">斜纹为被遮住的边缘</text>
+    <text x="402" y="123" font-size="17" font-weight="700">按照光孔径</text>
+    <text x="402" y="153" font-size="17">14.4 mW ÷ 80 mW ＝ 18.0%</text>
+    <text x="402" y="244" font-size="17" font-weight="700">按整片面积折算</text>
+    <text x="402" y="274" font-size="17">14.4 mW ÷ 100 mW ＝ 14.4%</text>
+    <text x="35" y="339" font-size="16">教学设定的辐照度为 100 mW/cm²，右下是折算值。</text>
+  </g>
+</svg>

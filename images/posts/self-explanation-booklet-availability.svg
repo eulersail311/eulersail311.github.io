@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">装订位外借三分钟的两种结果</title>
+  <desc id="description">第 0 至 3 分钟外借时，装订从第 3 分钟连续进行到第 15 分钟。第 5 至 8 分钟外借时，A 已装完，B 到 D 从第 8 分钟继续，最后在第 17 分钟完成。</desc>
+  <defs>
+    <pattern id="loan" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f2d8bb"/>
+      <path d="M0 8l8-8m-2 10l4-4m-12-4l4-4" fill="none" stroke="#b27643" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="360" rx="18" fill="#faf9f5"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#222e42">
+    <text x="34" y="46" font-size="29" font-weight="700">装订位外借三分钟的两种结果</text>
+    <text x="34" y="76" font-size="17" fill="#49596f">只改外借开始时刻 · 打印工位仍按照原计划工作</text>
+    <path d="M164 101v170m78-170v170m78-170v170m78-170v170m78-170v170m78-170v170m78-170v170m78-170v170m78-170v170" stroke="#e2e6ea"/>
+    <path d="M164 270h663" stroke="#5a687d"/>
+    <text x="34" y="151" font-size="17" font-weight="650">一开始就借</text>
+    <text x="34" y="221" font-size="17" font-weight="650">A 完工再借</text>
+    <path d="M242 104v145" fill="none" stroke="#6c5892" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="252" y="116" font-size="15" fill="#503d75">第 2 分钟 A 打印完成</text>
+    <g fill="url(#loan)" stroke="#9a6538">
+      <rect id="early-loan" x="164" y="130" width="117" height="33" rx="4"/>
+      <rect id="late-loan" x="359" y="200" width="117" height="33" rx="4"/>
+    </g>
+    <g fill="#2d6455" stroke="#fff">
+      <rect id="early-a" x="281" y="130" width="117" height="33" rx="4"/>
+      <rect id="early-b" x="398" y="130" width="117" height="33" rx="4"/>
+      <rect id="early-c" x="515" y="130" width="117" height="33" rx="4"/>
+      <rect id="early-d" x="632" y="130" width="117" height="33" rx="4"/>
+      <rect id="late-a" x="242" y="200" width="117" height="33" rx="4"/>
+      <rect id="late-b" x="476" y="200" width="117" height="33" rx="4"/>
+      <rect id="late-c" x="593" y="200" width="117" height="33" rx="4"/>
+      <rect id="late-d" x="710" y="200" width="117" height="33" rx="4"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="650" fill="#fff">
+      <text x="339.5" y="152">A</text>
+      <text x="456.5" y="152">B</text>
+      <text x="573.5" y="152">C</text>
+      <text x="690.5" y="152">D</text>
+      <text x="300.5" y="222">A</text>
+      <text x="534.5" y="222">B</text>
+      <text x="651.5" y="222">C</text>
+      <text x="768.5" y="222">D</text>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="700" fill="#593717">
+      <text x="222.5" y="152">外借</text>
+      <text x="417.5" y="222">外借</text>
+    </g>
+    <g font-size="16" font-weight="700" fill="#2d6455">
+      <text x="760" y="153">15 分钟</text>
+      <text x="827" y="253" text-anchor="end">17 分钟</text>
+    </g>
+    <g text-anchor="middle" font-size="15" fill="#49596f">
+      <text x="164" y="293">0</text>
+      <text x="242" y="293">2</text>
+      <text x="320" y="293">4</text>
+      <text x="398" y="293">6</text>
+      <text x="476" y="293">8</text>
+      <text x="554" y="293">10</text>
+      <text x="632" y="293">12</text>
+      <text x="710" y="293">14</text>
+      <text x="788" y="293">16</text>
+    </g>
+    <text x="34" y="330" font-size="16" fill="#49596f">与一直可用时的 14 分钟相比，较早外借多 1 分钟，较晚外借多 3 分钟。</text>
+  </g>
+</svg>

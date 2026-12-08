@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">用同一个大手势跨过第一乐章的换拍</title>
+  <desc id="description">12/8 的一个小节有四个大拍，每拍三个八分格。3/4 的四个小节，每小节三个四分格。依换拍处的谱面等号，旧附点四分音符等于新附点二分音符。</desc>
+  <rect width="900" height="360" rx="18" fill="#f8f9fc"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#263149">
+    <text x="34" y="46" font-size="29" font-weight="700">用同一个大手势跨过第一乐章的换拍</text>
+    <text x="34" y="77" font-size="17" fill="#4d5b72">西贝柳斯第五 · 1919 最终版 · Hansen 总谱第 30 页</text>
+    <g font-size="18" font-weight="700">
+      <text x="34" y="151">前段 12/8</text>
+      <text x="34" y="246">后段 3/4</text>
+    </g>
+    <g font-size="15" fill="#465772">
+      <text x="34" y="174">每拍三个八分格</text>
+      <text x="34" y="269">每小节三个四分格</text>
+    </g>
+    <text x="220" y="113" font-size="16" fill="#4d5b72">一个 12/8 小节中的四个大拍</text>
+    <rect x="220" y="122" width="640" height="48" rx="5" fill="#dfeaf4" stroke="#55708e" stroke-width="2"/>
+    <rect x="220" y="222" width="640" height="48" rx="5" fill="#e4efea" stroke="#527b6c" stroke-width="2"/>
+    <path d="M380 122v48m160-48v48m160-48v48" stroke="#597c9b" stroke-dasharray="4 3" stroke-width="2"/>
+    <path d="M380 222v48m160-48v48m160-48v48" stroke="#527b6c" stroke-width="2"/>
+    <path d="M300 178v36m160-36v36m160-36v36m160-36v36" stroke="#526786" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="18">
+      <text x="247" y="154">1</text>
+      <text x="300" y="154">2</text>
+      <text x="353" y="154">3</text>
+      <text x="407" y="154">1</text>
+      <text x="460" y="154">2</text>
+      <text x="513" y="154">3</text>
+      <text x="567" y="154">1</text>
+      <text x="620" y="154">2</text>
+      <text x="673" y="154">3</text>
+      <text x="727" y="154">1</text>
+      <text x="780" y="154">2</text>
+      <text x="833" y="154">3</text>
+      <text x="247" y="254">1</text>
+      <text x="300" y="254">2</text>
+      <text x="353" y="254">3</text>
+      <text x="407" y="254">1</text>
+      <text x="460" y="254">2</text>
+      <text x="513" y="254">3</text>
+      <text x="567" y="254">1</text>
+      <text x="620" y="254">2</text>
+      <text x="673" y="254">3</text>
+      <text x="727" y="254">1</text>
+      <text x="780" y="254">2</text>
+      <text x="833" y="254">3</text>
+    </g>
+    <text x="220" y="294" font-size="16" fill="#4b5b72">四个 3/4 小节，各用一个大手势</text>
+    <text x="34" y="331" font-size="16" fill="#4b5b72">对应的是换拍处标出的时间单位，图上的 1、2、3 只用于数拍。</text>
+  </g>
+</svg>

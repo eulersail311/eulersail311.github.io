@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">同一次融合，四路读数的权重怎样分</title>
+  <desc id="desc">固定独立误差。等权分成四个四分之一，融合方差八分之三。逆方差让 A、B 各得三分之一，C、D 各得六分之一，方差三分之一。</desc>
+  <rect width="900" height="330" rx="20" fill="#f3f7fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#26394d">
+    <text x="34" y="43" font-size="26" font-weight="700">独立误差下，精确的读数分得更多权重</text>
+    <text x="34" y="69" font-size="17" fill="#475e73">A、B 的方差各为 1 ms²，C、D 各为 2 ms²。每行权重总和为 1。</text>
+    <text x="205" y="107" font-size="17" font-weight="700">四路读数的归一化权重</text>
+    <text x="792" y="107" text-anchor="middle" font-size="17" font-weight="700">融合方差（ms²）</text>
+    <g fill="#ffffff" stroke="#ccdbe8">
+      <rect x="34" y="123" width="832" height="68" rx="10"/>
+      <rect x="34" y="209" width="832" height="68" rx="10"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="53" y="164">四路等权</text>
+      <text x="53" y="250">按各路逆方差</text>
+    </g>
+    <g stroke="#ffffff" stroke-width="1.5">
+      <rect x="202" y="135" width="120" height="44" fill="#235783"/>
+      <rect x="322" y="135" width="120" height="44" fill="#41619c"/>
+      <rect x="442" y="135" width="120" height="44" fill="#3b7265"/>
+      <rect x="562" y="135" width="120" height="44" fill="#74518c"/>
+      <rect x="202" y="221" width="160" height="44" fill="#235783"/>
+      <rect x="362" y="221" width="160" height="44" fill="#41619c"/>
+      <rect x="522" y="221" width="80" height="44" fill="#3b7265"/>
+      <rect x="602" y="221" width="80" height="44" fill="#74518c"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">
+      <text x="262" y="163">A · 1/4</text><text x="382" y="163">B · 1/4</text>
+      <text x="502" y="163">C · 1/4</text><text x="622" y="163">D · 1/4</text>
+      <text x="282" y="249">A · 1/3</text><text x="442" y="249">B · 1/3</text>
+      <text x="562" y="249">C · 1/6</text><text x="642" y="249">D · 1/6</text>
+    </g>
+    <g text-anchor="middle" font-size="20" font-weight="700">
+      <text x="792" y="164">3/8</text><text x="792" y="250">1/3</text>
+    </g>
+    <text x="450" y="307" text-anchor="middle" font-size="17" fill="#475e73">A、B 的总权重从 1/2 变为 2/3，融合方差同时降低。</text>
+  </g>
+</svg>

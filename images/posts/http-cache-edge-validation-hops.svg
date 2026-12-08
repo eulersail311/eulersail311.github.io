@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img" aria-labelledby="title desc">
+  <title id="title">浏览器和共享边缘看到不同状态码</title>
+  <desc id="desc">浏览器的无条件 GET 发给边缘，边缘用旧表示的 ETag 发条件 GET 给源站。源站返回 304 且无正文，边缘更新适用响应头后向浏览器发送已存的 200 正文。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#286179"/>
+    </marker>
+  </defs>
+  <rect width="900" height="405" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#162d43">
+    <text x="33" y="49" font-size="28" font-weight="700">源站返回 304，浏览器仍收到 200</text>
+    <text x="33" y="81" font-size="16" fill="#455d75">以同一次中文版 GET 为例，按从上到下的顺序读</text>
+    <g fill="#e8effa" stroke="#a5b8d3">
+      <rect x="43" y="104" width="176" height="39" rx="8"/>
+      <rect x="362" y="104" width="176" height="39" rx="8"/>
+      <rect x="681" y="104" width="176" height="39" rx="8"/>
+    </g>
+    <g font-size="17" text-anchor="middle" font-weight="700">
+      <text x="131" y="130">无副本的浏览器</text>
+      <text x="450" y="130">共享边缘</text>
+      <text x="769" y="130">源站</text>
+    </g>
+    <path d="M131 146V356 M450 146V356 M769 146V356" stroke="#9baec1" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <g fill="none" stroke="#286179" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M131 190H445"/>
+      <path d="M450 239H764"/>
+      <path d="M769 292H455"/>
+      <path d="M450 347H136"/>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="290" y="178">无条件 GET</text>
+      <text x="610" y="227" font-size="15">If-None-Match: "zh-v4"</text>
+      <text x="610" y="280">304 · 无正文</text>
+      <text x="290" y="335">200 · 已存正文 12 KiB</text>
+    </g>
+    <text x="467" y="319" font-size="15" fill="#455d75">合并适用响应头，保留原正文</text>
+    <text x="33" y="384" font-size="15" fill="#455d75">只统计表示正文。回源仍有请求和响应头。</text>
+  </g>
+</svg>

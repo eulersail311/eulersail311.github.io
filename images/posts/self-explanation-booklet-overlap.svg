@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title description">
+  <title id="title">同一条时间轴上的打印与装订</title>
+  <desc id="description">打印每份用 2 分钟，装订每份用 3 分钟。A 在第 2 分钟开始装订，其后 B、C、D 分别在第 5、8、11 分钟开始，最后一份第 14 分钟完成。</desc>
+  <rect width="900" height="340" rx="18" fill="#f8fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#223046">
+    <text x="34" y="46" font-size="29" font-weight="700">同一条时间轴上的打印与装订</text>
+    <text x="34" y="76" font-size="17" fill="#48596e">两道工序同时工作时，先检查每一份何时准备好</text>
+    <path d="M160 108v147m80-147v147m80-147v147m80-147v147m80-147v147m80-147v147m80-147v147m80-147v147m80-147v147" stroke="#e1e6ee"/>
+    <path d="M160 254h640" stroke="#58677f"/>
+    <g font-size="19" font-weight="650">
+      <text x="34" y="147">打印工位</text>
+      <text x="34" y="204">装订工位</text>
+    </g>
+    <g fill="#2a587c" stroke="#fff">
+      <rect id="print-a" x="160" y="124" width="80" height="34" rx="4"/>
+      <rect id="print-b" x="240" y="124" width="80" height="34" rx="4"/>
+      <rect id="print-c" x="320" y="124" width="80" height="34" rx="4"/>
+      <rect id="print-d" x="400" y="124" width="80" height="34" rx="4"/>
+    </g>
+    <g fill="#2c6353" stroke="#fff">
+      <rect id="bind-a" x="240" y="181" width="120" height="34" rx="4"/>
+      <rect id="bind-b" x="360" y="181" width="120" height="34" rx="4"/>
+      <rect id="bind-c" x="480" y="181" width="120" height="34" rx="4"/>
+      <rect id="bind-d" x="600" y="181" width="120" height="34" rx="4"/>
+    </g>
+    <g text-anchor="middle" font-size="18" font-weight="700" fill="#fff">
+      <text x="200" y="148">A</text>
+      <text x="280" y="148">B</text>
+      <text x="360" y="148">C</text>
+      <text x="440" y="148">D</text>
+      <text x="300" y="205">A</text>
+      <text x="420" y="205">B</text>
+      <text x="540" y="205">C</text>
+      <text x="660" y="205">D</text>
+    </g>
+    <path d="M320 161v9h40v7m-4-4l4 4 4-4" fill="none" stroke="#924931" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M720 217v32" fill="none" stroke="#2c6353" stroke-width="2" stroke-dasharray="3 3"/>
+    <g text-anchor="middle" font-size="16" fill="#4e5b72">
+      <text x="160" y="278">0</text>
+      <text x="240" y="278">2</text>
+      <text x="320" y="278">4</text>
+      <text x="400" y="278">6</text>
+      <text x="480" y="278">8</text>
+      <text x="560" y="278">10</text>
+      <text x="640" y="278">12</text>
+      <text x="720" y="278">14</text>
+      <text x="800" y="278">16 分钟</text>
+    </g>
+    <text x="34" y="315" font-size="16" fill="#5b443e">B 在第 4 分钟准备好，等装订位空出来后，第 5 分钟才开工。</text>
+  </g>
+</svg>

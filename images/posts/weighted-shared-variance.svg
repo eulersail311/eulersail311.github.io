@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">在两种相关条件下评估相同的三套权重</title>
+  <desc id="desc">按等权、逆方差、重新分配顺序，独立方差为八分之三、三分之一、二十五分之九，相关为零点七五时分别为三十二分之十五、二分之一、十五分之七。</desc>
+  <rect width="900" height="380" rx="20" fill="#f7f9fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#24384c">
+    <text x="34" y="43" font-size="26" font-weight="700">保留 A、B 的共享误差，方差排序随之改变</text>
+    <circle cx="42" cy="71" r="6" fill="#276754"/>
+    <text x="57" y="77" font-size="17">误差独立</text>
+    <rect x="183" y="65" width="12" height="12" rx="1" fill="#994e28"/>
+    <text x="208" y="77" font-size="17">A、B 的相关系数为 0.75</text>
+    <rect x="230" y="99" width="570" height="180" rx="10" fill="#ffffff" stroke="#cedae6"/>
+    <path d="M250 99V279M375 99V279M500 99V279M625 99V279M750 99V279" stroke="#dde6ee"/>
+    <path d="M230 167H800M230 222H800" stroke="#dde6ee" stroke-dasharray="4 5"/>
+    <g font-size="18" font-weight="700">
+      <text x="39" y="147">四路等权</text>
+      <text x="39" y="202">按各路逆方差</text>
+      <text x="39" y="257">按相关重新分配</text>
+    </g>
+    <path d="M437.5 142H671.875M333.333 197H750M400 252H666.667" stroke="#8c9caa" stroke-width="2"/>
+    <g fill="#276754">
+      <circle cx="437.5" cy="142" r="7"/>
+      <circle cx="333.333" cy="197" r="7"/>
+      <circle cx="400" cy="252" r="7"/>
+    </g>
+    <g fill="#994e28">
+      <rect x="664.875" y="135" width="14" height="14" rx="1"/>
+      <rect x="743" y="190" width="14" height="14" rx="1"/>
+      <rect x="659.667" y="245" width="14" height="14" rx="1"/>
+    </g>
+    <g font-size="17" text-anchor="middle" font-weight="700">
+      <text x="437.5" y="126" fill="#276754">0.3750</text><text x="671.875" y="126" fill="#994e28">0.4688</text>
+      <text x="333.333" y="181" fill="#276754">0.3333</text><text x="750" y="181" fill="#994e28">0.5000</text>
+      <text x="400" y="236" fill="#276754">0.3600</text><text x="666.667" y="236" fill="#994e28">0.4667</text>
+    </g>
+    <path d="M230 279H800" stroke="#516677" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="16" fill="#475e73">
+      <text x="250" y="303">0.30</text><text x="375" y="303">0.35</text><text x="500" y="303">0.40</text>
+      <text x="625" y="303">0.45</text><text x="750" y="303">0.50</text>
+      <text x="500" y="329">融合估计的方差（ms²）</text>
+    </g>
+    <text x="450" y="360" text-anchor="middle" font-size="16" fill="#475e73">第三行固定使用按相关为 0.75 算出的权重，也把这套权重放回独立条件下评估。</text>
+  </g>
+</svg>
