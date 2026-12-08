@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">两种规则的累计方案数</title>
+  <desc id="description">长度 1 到 5 的计数相同，从长度 6 开始出现差异。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">两种规则的累计方案数</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">长度 1 到 5 的计数相同，从长度 6 开始出现差异。</text>
+  <line x1="105" y1="278" x2="660" y2="278" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="93" y="283" fill="#465e72" font-size="14" text-anchor="end">0</text>
+  <line x1="105" y1="241.75" x2="660" y2="241.75" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="93" y="246.75" fill="#465e72" font-size="14" text-anchor="end">10</text>
+  <line x1="105" y1="205.5" x2="660" y2="205.5" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="93" y="210.5" fill="#465e72" font-size="14" text-anchor="end">20</text>
+  <line x1="105" y1="169.25" x2="660" y2="169.25" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="93" y="174.25" fill="#465e72" font-size="14" text-anchor="end">30</text>
+  <line x1="105" y1="133" x2="660" y2="133" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="93" y="138" fill="#465e72" font-size="14" text-anchor="end">40</text>
+  <line x1="105" y1="278" x2="105" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="105" y="301" fill="#465e72" font-size="14" text-anchor="middle">0</text>
+  <line x1="174.375" y1="278" x2="174.375" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="174.375" y="301" fill="#465e72" font-size="14" text-anchor="middle">1</text>
+  <line x1="243.75" y1="278" x2="243.75" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="243.75" y="301" fill="#465e72" font-size="14" text-anchor="middle">2</text>
+  <line x1="313.125" y1="278" x2="313.125" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="313.125" y="301" fill="#465e72" font-size="14" text-anchor="middle">3</text>
+  <line x1="382.5" y1="278" x2="382.5" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="382.5" y="301" fill="#465e72" font-size="14" text-anchor="middle">4</text>
+  <line x1="451.875" y1="278" x2="451.875" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="451.875" y="301" fill="#465e72" font-size="14" text-anchor="middle">5</text>
+  <line x1="521.25" y1="278" x2="521.25" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="521.25" y="301" fill="#465e72" font-size="14" text-anchor="middle">6</text>
+  <line x1="590.625" y1="278" x2="590.625" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="590.625" y="301" fill="#465e72" font-size="14" text-anchor="middle">7</text>
+  <line x1="660" y1="278" x2="660" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="660" y="301" fill="#465e72" font-size="14" text-anchor="middle">8</text>
+  <line x1="105" y1="278" x2="660" y2="278" stroke="#465e72" stroke-width="1.5"/>
+  <line x1="105" y1="278" x2="105" y2="133" stroke="#465e72" stroke-width="1.5"/>
+  <text x="105" y="121" fill="#465e72" font-size="15">累计方案</text>
+  <text x="382.5" y="326" fill="#465e72" font-size="15" text-anchor="middle">截至长度</text>
+  <polyline points="105,278 174.375,274.375 243.75,270.75 313.125,263.5 382.5,252.625 451.875,238.125 521.25,216.375 590.625,183.75 660,136.625" fill="none" stroke="#225e9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="105" cy="278" r="4" fill="#225e9b"/>
+  <circle cx="174.375" cy="274.375" r="4" fill="#225e9b"/>
+  <circle cx="243.75" cy="270.75" r="4" fill="#225e9b"/>
+  <circle cx="313.125" cy="263.5" r="4" fill="#225e9b"/>
+  <circle cx="382.5" cy="252.625" r="4" fill="#225e9b"/>
+  <circle cx="451.875" cy="238.125" r="4" fill="#225e9b"/>
+  <circle cx="521.25" cy="216.375" r="4" fill="#225e9b"/>
+  <circle cx="590.625" cy="183.75" r="4" fill="#225e9b"/>
+  <circle cx="660" cy="136.625" r="4" fill="#225e9b"/>
+  <polyline points="105,278 174.375,274.375 243.75,270.75 313.125,263.5 382.5,252.625 451.875,238.125 521.25,220 590.625,194.625 660,158.375" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="105" cy="278" r="4" fill="#0f766e"/>
+  <circle cx="174.375" cy="274.375" r="4" fill="#0f766e"/>
+  <circle cx="243.75" cy="270.75" r="4" fill="#0f766e"/>
+  <circle cx="313.125" cy="263.5" r="4" fill="#0f766e"/>
+  <circle cx="382.5" cy="252.625" r="4" fill="#0f766e"/>
+  <circle cx="451.875" cy="238.125" r="4" fill="#0f766e"/>
+  <circle cx="521.25" cy="220" r="4" fill="#0f766e"/>
+  <circle cx="590.625" cy="194.625" r="4" fill="#0f766e"/>
+  <circle cx="660" cy="158.375" r="4" fill="#0f766e"/>
+  <line x1="709" y1="149" x2="731" y2="149" stroke="#225e9b" stroke-width="3"/>
+  <text x="742" y="155" fill="#225e9b" font-size="17" font-weight="700">原题 39</text>
+  <line x1="709" y1="190" x2="731" y2="190" stroke="#0f766e" stroke-width="3"/>
+  <text x="742" y="196" fill="#0f766e" font-size="17" font-weight="700">变体 33</text>
+  <text x="709" y="244" fill="#465e72" font-size="15">左端为 5：</text>
+  <text x="709" y="270" fill="#172c3c" font-size="15">各减去 S(4)=7</text>
+  </g>
+</svg>

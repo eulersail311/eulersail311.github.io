@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">固定周长 14 时的面积变化</title>
+  <desc id="description">每移动一步，第一边加 1，第二边减 1。横轴只取整数。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">固定周长 14 时的面积变化</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">每移动一步，第一边加 1，第二边减 1。横轴只取整数。</text>
+  <line x1="90" y1="278" x2="705" y2="278" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="78" y="283" fill="#465e72" font-size="14" text-anchor="end">0</text>
+  <line x1="90" y1="241.75" x2="705" y2="241.75" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="78" y="246.75" fill="#465e72" font-size="14" text-anchor="end">3</text>
+  <line x1="90" y1="205.5" x2="705" y2="205.5" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="78" y="210.5" fill="#465e72" font-size="14" text-anchor="end">6</text>
+  <line x1="90" y1="169.25" x2="705" y2="169.25" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="78" y="174.25" fill="#465e72" font-size="14" text-anchor="end">9</text>
+  <line x1="90" y1="133" x2="705" y2="133" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="78" y="138" fill="#465e72" font-size="14" text-anchor="end">12</text>
+  <line x1="192.5" y1="278" x2="192.5" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="192.5" y="301" fill="#465e72" font-size="14" text-anchor="middle">1</text>
+  <line x1="295" y1="278" x2="295" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="295" y="301" fill="#465e72" font-size="14" text-anchor="middle">2</text>
+  <line x1="397.5" y1="278" x2="397.5" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="397.5" y="301" fill="#465e72" font-size="14" text-anchor="middle">3</text>
+  <line x1="500" y1="278" x2="500" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="500" y="301" fill="#465e72" font-size="14" text-anchor="middle">4</text>
+  <line x1="602.5" y1="278" x2="602.5" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="602.5" y="301" fill="#465e72" font-size="14" text-anchor="middle">5</text>
+  <line x1="705" y1="278" x2="705" y2="283" stroke="#465e72" stroke-width="1"/>
+  <text x="705" y="301" fill="#465e72" font-size="14" text-anchor="middle">6</text>
+  <line x1="90" y1="278" x2="705" y2="278" stroke="#465e72" stroke-width="1.5"/>
+  <line x1="90" y1="278" x2="90" y2="133" stroke="#465e72" stroke-width="1.5"/>
+  <text x="90" y="121" fill="#465e72" font-size="15">面积</text>
+  <text x="397.5" y="326" fill="#465e72" font-size="15" text-anchor="middle">第一边的长度</text>
+  <polyline points="192.5,205.5 295,157.16666666666669 397.5,133 500,133 602.5,157.16666666666669 705,205.5" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="192.5" cy="205.5" r="4" fill="#0f766e"/>
+  <circle cx="295" cy="157.16666666666669" r="4" fill="#0f766e"/>
+  <circle cx="397.5" cy="133" r="4" fill="#0f766e"/>
+  <circle cx="500" cy="133" r="4" fill="#0f766e"/>
+  <circle cx="602.5" cy="157.16666666666669" r="4" fill="#0f766e"/>
+  <circle cx="705" cy="205.5" r="4" fill="#0f766e"/>
+  <text x="733" y="145" fill="#0f766e" font-size="17" font-weight="700">3×4 与 4×3</text>
+  <text x="733" y="170" fill="#465e72" font-size="15">面积都是 12</text>
+  <text x="733" y="228" fill="#172c3c" font-size="17" font-weight="700">差为零的条件</text>
+  <text x="733" y="252" fill="#465e72" font-size="16">y = x + 1</text>
+  </g>
+</svg>

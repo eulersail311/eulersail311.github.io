@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title description">
+  <title id="title">两秒没有观测，加速度可以怎样相关</title>
+  <desc id="description">第 1 秒无位置读数。比较两种假设在第 2 秒末传播到的位置和速度误差。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="380" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">两秒没有观测，加速度可以怎样相关</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">第 1 秒无位置读数。比较两种假设在第 2 秒末传播到的位置和速度误差。</text>
+  <line x1="222" y1="125" x2="601" y2="125" stroke="#465e72" stroke-width="1.5"/>
+  <line x1="224" y1="118" x2="224" y2="133" stroke="#465e72" stroke-width="1.5"/>
+  <text x="224" y="154" fill="#465e72" font-size="16" text-anchor="middle">0 秒</text>
+  <line x1="411" y1="118" x2="411" y2="133" stroke="#465e72" stroke-width="1.5"/>
+  <text x="411" y="154" fill="#465e72" font-size="16" text-anchor="middle">1 秒</text>
+  <line x1="598" y1="118" x2="598" y2="133" stroke="#465e72" stroke-width="1.5"/>
+  <text x="598" y="154" fill="#465e72" font-size="16" text-anchor="middle">2 秒</text>
+  <text x="52" y="201" fill="#225e9b" font-size="17" font-weight="700">跨两秒共用</text>
+  <rect x="224" y="172" width="374" height="47" rx="6" fill="#e5eef9"/>
+  <text x="411" y="202" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">同一次 a</text>
+  <text x="643" y="189" fill="#172c3c" font-size="17" font-weight="700">位置 2a</text>
+  <text x="643" y="217" fill="#172c3c" font-size="17" font-weight="700">速度 2a</text>
+  <text x="52" y="286" fill="#0f766e" font-size="17" font-weight="700">每秒独立</text>
+  <rect x="224" y="257" width="184" height="47" rx="6" fill="#e2f1ec"/>
+  <rect x="411" y="257" width="187" height="47" rx="6" fill="#e2f1ec"/>
+  <text x="317" y="287" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">第一秒 a₁</text>
+  <text x="504" y="287" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">第二秒 a₂</text>
+  <text x="643" y="274" fill="#172c3c" font-size="17" font-weight="700">位置 (3a₁+a₂)/2</text>
+  <text x="643" y="302" fill="#172c3c" font-size="17" font-weight="700">速度 a₁+a₂</text>
+  <text x="52" y="350" fill="#465e72" font-size="16">第一秒产生的速度误差还会传播到第二秒的位置。</text>
+  </g>
+</svg>

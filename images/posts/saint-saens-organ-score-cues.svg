@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">顺着总谱复找两个入口</title>
+  <desc id="description">上方对应慢段，下方对应庄严终段。框的位置代表先后顺序。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">顺着总谱复找两个入口</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">上方对应慢段，下方对应庄严终段。框的位置代表先后顺序。</text>
+  <text x="55" y="137" fill="#225e9b" font-size="17" font-weight="700">印刷页 55</text>
+  <text x="55" y="163" fill="#465e72" font-size="17">Poco adagio</text>
+  <rect x="232" y="109" width="164" height="64" rx="9" fill="#e5eef9"/>
+  <text x="314" y="135" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">♩ = 60</text>
+  <text x="314" y="158" fill="#465e72" font-size="15" text-anchor="middle">找到速度标记</text>
+  <line x1="405" y1="141" x2="435" y2="141" stroke="#465e72" stroke-width="2"/>
+  <polyline points="428,137 435,141 428,145" fill="none" stroke="#465e72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="446" y="109" width="171" height="64" rx="9" fill="#e5eef9"/>
+  <text x="531.5" y="135" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">管风琴延音</text>
+  <text x="531.5" y="158" fill="#465e72" font-size="15" text-anchor="middle">先注意持续音</text>
+  <line x1="626" y1="141" x2="656" y2="141" stroke="#465e72" stroke-width="2"/>
+  <polyline points="649,137 656,141 649,145" fill="none" stroke="#465e72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="667" y="109" width="167" height="64" rx="9" fill="#e5eef9"/>
+  <text x="750.5" y="135" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">弦乐接入</text>
+  <text x="750.5" y="158" fill="#465e72" font-size="15" text-anchor="middle">再跟旋律句</text>
+  <line x1="51" y1="193" x2="850" y2="193" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="55" y="240" fill="#0f766e" font-size="17" font-weight="700">印刷页 124</text>
+  <text x="55" y="266" fill="#465e72" font-size="17">Maestoso</text>
+  <rect x="232" y="212" width="164" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="314" y="238" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">♩ = 96</text>
+  <text x="314" y="261" fill="#465e72" font-size="15" text-anchor="middle">找到 6/4</text>
+  <line x1="405" y1="244" x2="435" y2="244" stroke="#465e72" stroke-width="2"/>
+  <polyline points="428,240 435,244 428,248" fill="none" stroke="#465e72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="446" y="212" width="171" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="531.5" y="238" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">管风琴和弦</text>
+  <text x="531.5" y="261" fill="#465e72" font-size="15" text-anchor="middle">标记分界</text>
+  <line x1="626" y1="244" x2="656" y2="244" stroke="#465e72" stroke-width="2"/>
+  <polyline points="649,240 656,244 649,248" fill="none" stroke="#465e72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="667" y="212" width="167" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="750.5" y="238" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">听低弦</text>
+  <text x="750.5" y="261" fill="#465e72" font-size="15" text-anchor="middle">跟踪随后推进</text>
+  <text x="54" y="334" fill="#465e72" font-size="15">先看印刷页码，再用入口前几秒的声音在演出中定位。</text>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">给两个白块留一个隔间</title>
+  <desc id="description">W 占三格，R 占一格。先固定最短的隔开方式，再尝试放多余的红花。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">给两个白块留一个隔间</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">W 占三格，R 占一格。先固定最短的隔开方式，再尝试放多余的红花。</text>
+  <text x="55" y="154" fill="#172c3c" font-size="17" font-weight="700">6 格</text>
+  <rect x="212" y="127" width="128" height="40" rx="6" fill="#e5eef9"/>
+  <text x="276" y="153" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">W</text>
+  <rect x="344" y="127" width="128" height="40" rx="6" fill="#e5eef9"/>
+  <text x="408" y="153" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">W</text>
+  <text x="605" y="154" fill="#923f19" font-size="17">无红格，双白块不合法</text>
+  <text x="55" y="223" fill="#172c3c" font-size="17" font-weight="700">7 格</text>
+  <rect x="212" y="196" width="128" height="40" rx="6" fill="#e5eef9"/>
+  <text x="276" y="222" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">W</text>
+  <rect x="344" y="196" width="40" height="40" rx="6" fill="#f9eee2"/>
+  <text x="364" y="222" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">R</text>
+  <rect x="388" y="196" width="128" height="40" rx="6" fill="#e5eef9"/>
+  <text x="452" y="222" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">W</text>
+  <text x="605" y="223" fill="#0f766e" font-size="17">正好一格，只有 WRW</text>
+  <text x="55" y="292" fill="#172c3c" font-size="17" font-weight="700">8 格</text>
+  <rect x="212" y="265" width="128" height="40" rx="6" fill="#e5eef9"/>
+  <text x="276" y="291" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">W</text>
+  <rect x="344" y="265" width="40" height="40" rx="6" fill="#f9eee2"/>
+  <text x="364" y="291" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">R</text>
+  <rect x="388" y="265" width="128" height="40" rx="6" fill="#e5eef9"/>
+  <text x="452" y="291" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">W</text>
+  <rect x="520" y="265" width="40" height="40" rx="6" fill="#f9eee2"/>
+  <text x="540" y="291" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">R</text>
+  <text x="605" y="292" fill="#0f766e" font-size="17">额外红格可移到三处</text>
+  <text x="55" y="331" fill="#465e72" font-size="15">只统计恰好两个白块，完整计数还需加上零块和一块。</text>
+  </g>
+</svg>

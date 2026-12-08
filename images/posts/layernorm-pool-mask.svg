@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">用非对称样例检查掩码均值</title>
+  <desc id="description">固定 A=(1,3)，仅把有效词元 B 从 (4,2) 改为 (2,2)。图只画池化第一维。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">用非对称样例检查掩码均值</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">固定 A=(1,3)，仅把有效词元 B 从 (4,2) 改为 (2,2)。图只画池化第一维。</text>
+  <text x="327" y="118" fill="#465e72" font-size="17" font-weight="700">原例</text>
+  <text x="606" y="118" fill="#465e72" font-size="17" font-weight="700">修改 B 以后</text>
+  <text x="50" y="159" fill="#0f766e" font-size="17" font-weight="700">有效行均值</text>
+  <rect x="297" y="141" width="205" height="23" rx="4" fill="#edf1f4"/>
+  <rect x="570" y="141" width="205" height="23" rx="4" fill="#edf1f4"/>
+  <rect x="297" y="141" width="205" height="23" rx="4" fill="#0f766e"/>
+  <rect x="570" y="141" width="27.464792224190088" height="23" rx="4" fill="#0f766e"/>
+  <text x="514" y="159" fill="#0f766e" font-size="15">1.000</text>
+  <text x="787" y="159" fill="#0f766e" font-size="15">0.134</text>
+  <text x="50" y="219" fill="#225e9b" font-size="17" font-weight="700">三行普通均值</text>
+  <rect x="297" y="201" width="205" height="23" rx="4" fill="#edf1f4"/>
+  <rect x="570" y="201" width="205" height="23" rx="4" fill="#edf1f4"/>
+  <rect x="297" y="201" width="205" height="23" rx="4" fill="#225e9b"/>
+  <rect x="570" y="201" width="86.64319481612672" height="23" rx="4" fill="#225e9b"/>
+  <text x="514" y="219" fill="#225e9b" font-size="15">1.000</text>
+  <text x="787" y="219" fill="#225e9b" font-size="15">0.423</text>
+  <text x="50" y="279" fill="#923f19" font-size="17" font-weight="700">清零仍除以三</text>
+  <rect x="297" y="261" width="205" height="23" rx="4" fill="#edf1f4"/>
+  <rect x="570" y="261" width="205" height="23" rx="4" fill="#edf1f4"/>
+  <rect x="297" y="261" width="136.66666666666666" height="23" rx="4" fill="#923f19"/>
+  <rect x="570" y="261" width="18.309861482793394" height="23" rx="4" fill="#923f19"/>
+  <text x="514" y="279" fill="#923f19" font-size="15">0.667</text>
+  <text x="787" y="279" fill="#923f19" font-size="15">0.089</text>
+  <text x="49" y="333" fill="#465e72" font-size="15">前两种方法在原例都等于 1，改动一行就能识别分母错误。</text>
+  </g>
+</svg>

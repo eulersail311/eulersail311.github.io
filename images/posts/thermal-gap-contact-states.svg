@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">先闭合，再分配两段弹性压缩</title>
+  <desc id="description">两张图分别使用接触前、后的位移条件。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">先闭合，再分配两段弹性压缩</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">两张图分别使用接触前、后的位移条件。</text>
+  <text x="58" y="160" fill="#225e9b" font-size="17" font-weight="700">未接触</text>
+  <line x1="235" y1="130" x2="235" y2="179" stroke="#465e72" stroke-width="3"/>
+  <rect x="237" y="138" width="278" height="34" rx="3" fill="#e5eef9"/>
+  <polyline points="607,155 615,144 632.3333333333334,166 649.6666666666666,144 667,166 684.3333333333334,144 701.6666666666666,166 719,144 736.3333333333334,166 753.6666666666666,144 771,166 782,155" fill="none" stroke="#923f19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="785" y1="130" x2="785" y2="179" stroke="#465e72" stroke-width="3"/>
+  <line x1="607" y1="122" x2="607" y2="181" stroke="#465e72" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="515" y1="181" x2="607" y2="181" stroke="#225e9b" stroke-width="2"/>
+  <text x="561" y="203" fill="#225e9b" font-size="15" text-anchor="middle">尚有间隙</text>
+  <text x="58" y="253" fill="#0f766e" font-size="17" font-weight="700">已接触</text>
+  <line x1="235" y1="223" x2="235" y2="272" stroke="#465e72" stroke-width="3"/>
+  <rect x="237" y="231" width="409" height="34" rx="3" fill="#e2f1ec"/>
+  <polyline points="646,248 654,237 667,259 680,237 693,259 706,237 719,259 732,237 745,259 758,237 771,259 782,248" fill="none" stroke="#923f19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="785" y1="223" x2="785" y2="272" stroke="#465e72" stroke-width="3"/>
+  <line x1="607" y1="215" x2="607" y2="274" stroke="#465e72" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="646" y1="272" x2="607" y2="272" stroke="#0f766e" stroke-width="2"/>
+  <text x="626.5" y="293" fill="#0f766e" font-size="15" text-anchor="middle">弹簧压缩</text>
+  <text x="47" y="332" fill="#172c3c" font-size="16">接触后：自由热伸长 − 初始间隙 = 杆的弹性压缩 + 弹簧压缩。</text>
+  </g>
+</svg>

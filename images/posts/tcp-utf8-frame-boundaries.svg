@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">同一字节流上的三种边界</title>
+  <desc id="description">帧边界来自长度头，字符边界来自 UTF-8，读取边界可以出现在任意位置。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">同一字节流上的三种边界</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">帧边界来自长度头，字符边界来自 UTF-8，读取边界可以出现在任意位置。</text>
+  <rect x="49" y="113" width="397" height="31" rx="5" fill="#e5eef9"/>
+  <rect x="452" y="113" width="397" height="31" rx="5" fill="#e2f1ec"/>
+  <text x="248" y="135" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">第一帧：海A</text>
+  <text x="650" y="135" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">第二帧：🙂</text>
+  <rect x="49" y="157" width="62" height="40" rx="5" fill="#f9eee2"/>
+  <text x="80" y="183" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">00</text>
+  <rect x="116" y="157" width="62" height="40" rx="5" fill="#f9eee2"/>
+  <text x="147" y="183" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">04</text>
+  <rect x="183" y="157" width="62" height="40" rx="5" fill="#e5eef9"/>
+  <text x="214" y="183" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">E6</text>
+  <rect x="250" y="157" width="62" height="40" rx="5" fill="#e5eef9"/>
+  <text x="281" y="183" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">B5</text>
+  <rect x="317" y="157" width="62" height="40" rx="5" fill="#e5eef9"/>
+  <text x="348" y="183" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">B7</text>
+  <rect x="384" y="157" width="62" height="40" rx="5" fill="#e5eef9"/>
+  <text x="415" y="183" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">41</text>
+  <rect x="451" y="157" width="62" height="40" rx="5" fill="#f9eee2"/>
+  <text x="482" y="183" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">00</text>
+  <rect x="518" y="157" width="62" height="40" rx="5" fill="#f9eee2"/>
+  <text x="549" y="183" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">04</text>
+  <rect x="585" y="157" width="62" height="40" rx="5" fill="#e2f1ec"/>
+  <text x="616" y="183" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">F0</text>
+  <rect x="652" y="157" width="62" height="40" rx="5" fill="#e2f1ec"/>
+  <text x="683" y="183" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">9F</text>
+  <rect x="719" y="157" width="62" height="40" rx="5" fill="#e2f1ec"/>
+  <text x="750" y="183" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">99</text>
+  <rect x="786" y="157" width="62" height="40" rx="5" fill="#e2f1ec"/>
+  <text x="817" y="183" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">82</text>
+  <line x1="51" y1="216" x2="181" y2="216" stroke="#225e9b" stroke-width="2"/>
+  <text x="115" y="239" fill="#225e9b" font-size="15" text-anchor="middle">长度</text>
+  <line x1="185" y1="216" x2="382" y2="216" stroke="#225e9b" stroke-width="2"/>
+  <text x="282.5" y="239" fill="#225e9b" font-size="15" text-anchor="middle">海</text>
+  <line x1="386" y1="216" x2="449" y2="216" stroke="#225e9b" stroke-width="2"/>
+  <text x="416.5" y="239" fill="#225e9b" font-size="15" text-anchor="middle">A</text>
+  <line x1="453" y1="216" x2="583" y2="216" stroke="#225e9b" stroke-width="2"/>
+  <text x="517" y="239" fill="#225e9b" font-size="15" text-anchor="middle">长度</text>
+  <line x1="587" y1="216" x2="851" y2="216" stroke="#225e9b" stroke-width="2"/>
+  <text x="718" y="239" fill="#225e9b" font-size="15" text-anchor="middle">🙂</text>
+  <rect x="49" y="265" width="196" height="39" rx="5" fill="#edf1f4"/>
+  <text x="146.5" y="291" fill="#172c3c" font-size="16" text-anchor="middle" font-weight="700">读取 1</text>
+  <rect x="250" y="265" width="129" height="39" rx="5" fill="#edf1f4"/>
+  <text x="314" y="291" fill="#172c3c" font-size="16" text-anchor="middle" font-weight="700">读取 2</text>
+  <rect x="384" y="265" width="330" height="39" rx="5" fill="#edf1f4"/>
+  <text x="548.5" y="291" fill="#172c3c" font-size="16" text-anchor="middle" font-weight="700">读取 3</text>
+  <rect x="719" y="265" width="129" height="39" rx="5" fill="#edf1f4"/>
+  <text x="783" y="291" fill="#172c3c" font-size="16" text-anchor="middle" font-weight="700">读取 4</text>
+  <text x="49" y="337" fill="#465e72" font-size="15">读取 3 在提交第一帧后，还留下第二帧的完整头部与两个正文字节。</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title description">
+  <title id="title">观测噪声增大，两种修正都变小</title>
+  <desc id="description">使用同一位置残差，观察噪声方差从 R=1 增至 R=4 的结果。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="390" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">观测噪声增大，两种修正都变小</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">使用同一位置残差，观察噪声方差从 R=1 增至 R=4 的结果。</text>
+  <text x="139" y="114" fill="#172c3c" font-size="17" font-weight="700">更新位置 / m</text>
+  <text x="563" y="114" fill="#172c3c" font-size="17" font-weight="700">更新速度 / (m/s)</text>
+  <line x1="128" y1="285" x2="374" y2="285" stroke="#465e72" stroke-width="1.5"/>
+  <line x1="128" y1="137" x2="128" y2="285" stroke="#c4d2dd" stroke-width="1"/>
+  <line x1="165" y1="157.2307692307692" x2="327" y2="226.9230769230769" stroke="#225e9b" stroke-width="3"/>
+  <circle cx="165" cy="157.2307692307692" r="5" fill="#225e9b"/>
+  <circle cx="327" cy="226.9230769230769" r="5" fill="#225e9b"/>
+  <text x="152" y="162.2307692307692" fill="#225e9b" font-size="15" text-anchor="end">3.60</text>
+  <text x="340" y="231.9230769230769" fill="#225e9b" font-size="15">3.00</text>
+  <line x1="165" y1="177.14285714285717" x2="327" y2="253.7278106508876" stroke="#0f766e" stroke-width="3"/>
+  <circle cx="165" cy="177.14285714285717" r="5" fill="#0f766e"/>
+  <circle cx="327" cy="253.7278106508876" r="5" fill="#0f766e"/>
+  <text x="152" y="182.14285714285717" fill="#0f766e" font-size="15" text-anchor="end">3.43</text>
+  <text x="340" y="258.7278106508876" fill="#0f766e" font-size="15">2.77</text>
+  <text x="165" y="310" fill="#465e72" font-size="15" text-anchor="middle">R = 1</text>
+  <text x="327" y="310" fill="#465e72" font-size="15" text-anchor="middle">R = 4</text>
+  <line x1="549" y1="285" x2="795" y2="285" stroke="#465e72" stroke-width="1.5"/>
+  <line x1="549" y1="137" x2="549" y2="285" stroke="#c4d2dd" stroke-width="1"/>
+  <line x1="586" y1="155.57142857142856" x2="748" y2="220.28571428571428" stroke="#225e9b" stroke-width="3"/>
+  <circle cx="586" cy="155.57142857142856" r="5" fill="#225e9b"/>
+  <circle cx="748" cy="220.28571428571428" r="5" fill="#225e9b"/>
+  <text x="573" y="160.57142857142856" fill="#225e9b" font-size="15" text-anchor="end">2.60</text>
+  <text x="761" y="225.28571428571428" fill="#225e9b" font-size="15">2.00</text>
+  <line x1="586" y1="204.87755102040816" x2="748" y2="261.7692307692308" stroke="#0f766e" stroke-width="3"/>
+  <circle cx="586" cy="204.87755102040816" r="5" fill="#0f766e"/>
+  <circle cx="748" cy="261.7692307692308" r="5" fill="#0f766e"/>
+  <text x="573" y="209.87755102040816" fill="#0f766e" font-size="15" text-anchor="end">2.14</text>
+  <text x="761" y="266.7692307692308" fill="#0f766e" font-size="15">1.62</text>
+  <text x="586" y="310" fill="#465e72" font-size="15" text-anchor="middle">R = 1</text>
+  <text x="748" y="310" fill="#465e72" font-size="15" text-anchor="middle">R = 4</text>
+  <line x1="133" y1="350" x2="157" y2="350" stroke="#225e9b" stroke-width="3"/>
+  <text x="169" y="356" fill="#225e9b" font-size="16">跨两秒共用加速度</text>
+  <line x1="544" y1="350" x2="568" y2="350" stroke="#0f766e" stroke-width="3"/>
+  <text x="580" y="356" fill="#0f766e" font-size="16">每秒独立加速度</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">逆向补丁也有输入条件</title>
+  <desc id="description">对同一行预算变更，先看当前内容能否接上下一次撤销的逆向修改。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">逆向补丁也有输入条件</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">对同一行预算变更，先看当前内容能否接上下一次撤销的逆向修改。</text>
+  <text x="53" y="162" fill="#225e9b" font-size="17" font-weight="700">原修改</text>
+  <rect x="220" y="123" width="120" height="64" rx="9" fill="#e5eef9"/>
+  <text x="280" y="149" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">retry=1</text>
+  <text x="280" y="172" fill="#465e72" font-size="15" text-anchor="middle">A</text>
+  <rect x="425" y="123" width="120" height="64" rx="9" fill="#e5eef9"/>
+  <text x="485" y="149" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">retry=2</text>
+  <text x="485" y="172" fill="#465e72" font-size="15" text-anchor="middle">B 之后</text>
+  <rect x="630" y="123" width="120" height="64" rx="9" fill="#e5eef9"/>
+  <text x="690" y="149" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">retry=3</text>
+  <text x="690" y="172" fill="#465e72" font-size="15" text-anchor="middle">C 之后</text>
+  <line x1="348" y1="156" x2="416" y2="156" stroke="#225e9b" stroke-width="2"/>
+  <polyline points="409,152 416,156 409,160" fill="none" stroke="#225e9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="553" y1="156" x2="621" y2="156" stroke="#225e9b" stroke-width="2"/>
+  <polyline points="614,152 621,156 614,160" fill="none" stroke="#225e9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="53" y="267" fill="#0f766e" font-size="17" font-weight="700">两次撤销</text>
+  <rect x="220" y="227" width="120" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="280" y="253" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">retry=3</text>
+  <text x="280" y="276" fill="#465e72" font-size="15" text-anchor="middle">当前</text>
+  <rect x="425" y="227" width="120" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="485" y="253" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">retry=2</text>
+  <text x="485" y="276" fill="#465e72" font-size="15" text-anchor="middle">先反向处理 C</text>
+  <rect x="630" y="227" width="120" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="690" y="253" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">retry=1</text>
+  <text x="690" y="276" fill="#465e72" font-size="15" text-anchor="middle">再反向处理 B</text>
+  <line x1="348" y1="260" x2="416" y2="260" stroke="#0f766e" stroke-width="2"/>
+  <polyline points="409,256 416,260 409,264" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="553" y1="260" x2="621" y2="260" stroke="#0f766e" stroke-width="2"/>
+  <polyline points="614,256 621,260 614,264" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="53" y="334" fill="#923f19" font-size="15">当前是 3 时直接用 B 的逆向补丁，会与后来的同一行修改冲突。</text>
+  </g>
+</svg>

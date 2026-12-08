@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">把结束位置放在四个偏移上</title>
+  <desc id="description">坐标是已经收到的字节数，完整数据有两帧，每帧占六个字节。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">把结束位置放在四个偏移上</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">坐标是已经收到的字节数，完整数据有两帧，每帧占六个字节。</text>
+  <rect x="73" y="166" width="375" height="55" rx="7" fill="#e5eef9"/>
+  <rect x="451" y="166" width="375" height="55" rx="7" fill="#e2f1ec"/>
+  <text x="235" y="200" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">第一帧</text>
+  <text x="635" y="200" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">第二帧</text>
+  <line x1="73" y1="221" x2="73" y2="240" stroke="#465e72" stroke-width="1.5"/>
+  <text x="73" y="261" fill="#172c3c" font-size="17" text-anchor="middle" font-weight="700">0</text>
+  <line x1="449.5" y1="221" x2="449.5" y2="240" stroke="#465e72" stroke-width="1.5"/>
+  <text x="449.5" y="261" fill="#172c3c" font-size="17" text-anchor="middle" font-weight="700">6</text>
+  <line x1="512.25" y1="221" x2="512.25" y2="240" stroke="#465e72" stroke-width="1.5"/>
+  <text x="512.25" y="261" fill="#172c3c" font-size="17" text-anchor="middle" font-weight="700">7</text>
+  <line x1="700.5" y1="221" x2="700.5" y2="240" stroke="#465e72" stroke-width="1.5"/>
+  <text x="700.5" y="261" fill="#172c3c" font-size="17" text-anchor="middle" font-weight="700">10</text>
+  <line x1="826" y1="221" x2="826" y2="240" stroke="#465e72" stroke-width="1.5"/>
+  <text x="826" y="261" fill="#172c3c" font-size="17" text-anchor="middle" font-weight="700">12</text>
+  <line x1="449" y1="165" x2="449" y2="141" stroke="#225e9b" stroke-width="2"/>
+  <text x="449" y="134" fill="#225e9b" font-size="16" text-anchor="middle" font-weight="700">第一帧完成</text>
+  <line x1="826" y1="165" x2="826" y2="141" stroke="#0f766e" stroke-width="2"/>
+  <text x="826" y="134" fill="#0f766e" font-size="16" text-anchor="end" font-weight="700">两帧完成</text>
+  <line x1="512.25" y1="267" x2="512.25" y2="290" stroke="#923f19" stroke-width="2"/>
+  <text x="512.25" y="315" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">头部截断</text>
+  <line x1="700.5" y1="267" x2="700.5" y2="290" stroke="#923f19" stroke-width="2"/>
+  <text x="700.5" y="315" fill="#923f19" font-size="17" text-anchor="middle" font-weight="700">正文截断</text>
+  <text x="73" y="315" fill="#465e72" font-size="15">偏移以字节计</text>
+  </g>
+</svg>

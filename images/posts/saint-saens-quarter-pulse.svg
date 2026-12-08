@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">同样数六个四分音符</title>
+  <desc id="description">每一格间隔为一个四分音符时值，标尺单位为秒。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">同样数六个四分音符</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">每一格间隔为一个四分音符时值，标尺单位为秒。</text>
+  <text x="49" y="145" fill="#225e9b" font-size="17" font-weight="700">60 / 分</text>
+  <rect x="157" y="119" width="99" height="40" rx="4" fill="#e5eef9"/>
+  <text x="207.5" y="145" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">1</text>
+  <rect x="258" y="119" width="99" height="40" rx="4" fill="#e5eef9"/>
+  <text x="308.5" y="145" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">2</text>
+  <rect x="359" y="119" width="99" height="40" rx="4" fill="#e5eef9"/>
+  <text x="409.5" y="145" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">3</text>
+  <rect x="460" y="119" width="99" height="40" rx="4" fill="#e5eef9"/>
+  <text x="510.5" y="145" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">4</text>
+  <rect x="561" y="119" width="99" height="40" rx="4" fill="#e5eef9"/>
+  <text x="611.5" y="145" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">5</text>
+  <rect x="662" y="119" width="99" height="40" rx="4" fill="#e5eef9"/>
+  <text x="712.5" y="145" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">6</text>
+  <line x1="763" y1="114" x2="763" y2="161" stroke="#225e9b" stroke-width="2"/>
+  <text x="772" y="146" fill="#225e9b" font-size="17" font-weight="700">6 秒</text>
+  <text x="49" y="221" fill="#0f766e" font-size="17" font-weight="700">96 / 分</text>
+  <rect x="157" y="195" width="61.125" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="188.5625" y="221" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">1</text>
+  <rect x="220.125" y="195" width="61.125" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="251.6875" y="221" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">2</text>
+  <rect x="283.25" y="195" width="61.125" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="314.8125" y="221" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">3</text>
+  <rect x="346.375" y="195" width="61.125" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="377.9375" y="221" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">4</text>
+  <rect x="409.5" y="195" width="61.125" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="441.0625" y="221" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">5</text>
+  <rect x="472.625" y="195" width="61.125" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="504.1875" y="221" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">6</text>
+  <line x1="535.75" y1="190" x2="535.75" y2="237" stroke="#0f766e" stroke-width="2"/>
+  <text x="544.75" y="222" fill="#0f766e" font-size="17" font-weight="700">3.75 秒</text>
+  <line x1="157" y1="272" x2="763" y2="272" stroke="#465e72" stroke-width="1.5"/>
+  <line x1="157" y1="272" x2="157" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="157" y="301" fill="#465e72" font-size="15" text-anchor="middle">0</text>
+  <line x1="258" y1="272" x2="258" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="258" y="301" fill="#465e72" font-size="15" text-anchor="middle">1</text>
+  <line x1="359" y1="272" x2="359" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="359" y="301" fill="#465e72" font-size="15" text-anchor="middle">2</text>
+  <line x1="460" y1="272" x2="460" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="460" y="301" fill="#465e72" font-size="15" text-anchor="middle">3</text>
+  <line x1="561" y1="272" x2="561" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="561" y="301" fill="#465e72" font-size="15" text-anchor="middle">4</text>
+  <line x1="662" y1="272" x2="662" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="662" y="301" fill="#465e72" font-size="15" text-anchor="middle">5</text>
+  <line x1="763" y1="272" x2="763" y2="280" stroke="#465e72" stroke-width="1.5"/>
+  <text x="763" y="301" fill="#465e72" font-size="15" text-anchor="middle">6</text>
+  <text x="51" y="334" fill="#465e72" font-size="15">每行的第七个拍点在最后一格的右边界。</text>
+  </g>
+</svg>
