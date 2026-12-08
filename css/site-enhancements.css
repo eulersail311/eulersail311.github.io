@@ -2968,7 +2968,7 @@
 [data-theme='dark'] #post[data-reading-tone='materials'] { --article-accent: #e3c98b; --article-soft: #332f22; --article-rule: #6b5e39; }
 
 #post #article-container.reading-article { line-height: 2; letter-spacing: 0.012em; }
-#post #article-container.reading-article > p { max-width: 80ch; margin: 0 0 1.1em; line-height: 2; overflow-wrap: anywhere; }
+#post #article-container.reading-article > p { margin: 0 0 1.1em; line-height: 2; overflow-wrap: anywhere; }
 #post #article-container.reading-article > p:first-of-type { margin-bottom: 1.5em; color: var(--sail-reading-ink); font-size: 1.04em; font-weight: 500; }
 #post #article-container.reading-article > h2 {
   margin: 2.65em 0 1.1em;
