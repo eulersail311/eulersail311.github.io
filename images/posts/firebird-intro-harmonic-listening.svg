@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="388" viewBox="0 0 900 388" role="img" aria-labelledby="title desc">
+  <title id="title">引子的两处滑奏与各自的辨听线索</title>
+  <desc id="desc">从低弦短句，经竖琴短下滑，到排练号三后反复往返的弦乐泛音滑奏，最后听长笛交给双簧管。后一次滑奏下方有低音提琴长音。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1l5 3-5 3" fill="none" stroke="#655679" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#252138}
+      .title{font-size:30px;font-weight:700}
+      .subtitle{font-size:17px;fill:#514762}
+      .card-title{font-size:20px;font-weight:700}
+      .label{font-size:17px}
+      .cue{font-size:17px;font-weight:700;fill:#5e3a75}
+      .note{font-size:16px;fill:#514762}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="386" rx="24" fill="#fcf9ff" stroke="#d9cfe3" stroke-width="2"/>
+  <text class="title" x="34" y="52">引子里的两种滑奏</text>
+  <text class="subtitle" x="35" y="83">先听一次短促下滑，再听多组弦乐怎样在长音上方往返</text>
+  <g fill="none" stroke="#655679" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M224 145h24"/><path d="M443 145h24"/><path d="M662 145h24"/>
+  </g>
+  <rect x="34" y="107" width="188" height="215" rx="16" fill="#f6f1fa" stroke="#d7cae1"/>
+  <rect x="253" y="107" width="188" height="215" rx="16" fill="#fff3e9" stroke="#ebc7ac"/>
+  <rect x="472" y="107" width="188" height="215" rx="16" fill="#f0e6fa" stroke="#cfb7e2"/>
+  <rect x="691" y="107" width="175" height="215" rx="16" fill="#f6f1fa" stroke="#d7cae1"/>
+  <g text-anchor="middle">
+    <text class="card-title" x="128" y="142">最初的低音</text>
+    <text class="card-title" x="347" y="142">竖琴滑奏</text>
+    <text class="card-title" x="566" y="142">弦乐泛音滑奏</text>
+    <text class="card-title" x="778" y="142">管乐接过线条</text>
+    <text class="label" x="128" y="182">大提琴与低音提琴</text>
+    <text class="label" x="347" y="182">很快回到休止</text>
+    <text class="label" x="566" y="182">排练号 3 下一小节</text>
+    <text class="label" x="778" y="182">长笛接双簧管</text>
+    <text class="cue" x="128" y="295">跟住低音短句</text>
+    <text class="cue" x="347" y="295">标出下滑的末尾</text>
+    <text class="cue" x="566" y="295">听下面的长音</text>
+    <text class="cue" x="778" y="295">试哼新线开端</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 237l12-8 13 13 12-11 12 5m23 1 12-8 13 13 12-11 12 5" stroke="#684984" stroke-width="3.5"/>
+    <path d="M287 226l26 5 25 12 24 11" stroke="#a3562b" stroke-width="3.5"/>
+    <circle cx="362" cy="254" r="4.5" fill="#a3562b"/>
+    <path d="M485 238l15-17 15 17 15-17 15 17 15-17 15 17 15-17 15 17 15-17 15 17" stroke="#694084" stroke-width="3.5"/>
+    <path d="M487 256h150" stroke="#365a56" stroke-width="4"/>
+    <path d="M709 246q14-23 29-14t26-1" stroke="#684984" stroke-width="3.5"/>
+    <path d="M770 231q17-13 30 3t47 6" stroke="#365a56" stroke-width="3.5"/>
+  </g>
+  <text class="note" x="35" y="356">线条只提示辨听形状和先后顺序。谱位以 1919 年组曲总谱为准。</text>
+</svg>

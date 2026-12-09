@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+  <title id="title">用次数条件区分显示值相同的终点</title>
+  <desc id="desc">从四到六须用两次翻倍，第二层的六只翻倍一次，第五层才合格。从二到二须翻倍一次，从起点出发两步回到显示二。</desc>
+  <rect width="900" height="380" rx="20" fill="#f4f8f6"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#243c48">
+    <text x="35" y="43" font-size="26" font-weight="700">先核对使用次数，再决定是否结束</text>
+    <text x="35" y="71" font-size="17" fill="#4a6370">括号中依次写显示值与已经执行的翻倍次数。</text>
+    <rect x="35" y="94" width="830" height="100" rx="11" fill="#ffffff" stroke="#c6dbd4"/>
+    <text x="55" y="124" font-size="19" font-weight="700">从 4 到 6，恰好翻倍两次</text>
+    <rect x="55" y="138" width="369" height="39" rx="7" fill="#f5eade"/>
+    <rect x="457" y="138" width="385" height="39" rx="7" fill="#e2f0e9"/>
+    <text x="239" y="163" text-anchor="middle" font-weight="700" font-size="17">第 2 层 (6,1)，继续搜索</text>
+    <text x="650" y="163" text-anchor="middle" font-weight="700" font-size="17">第 5 层 (6,2)，结束</text>
+    <rect x="35" y="210" width="830" height="115" rx="11" fill="#ffffff" stroke="#c6dbd4"/>
+    <text x="55" y="240" font-size="19" font-weight="700">从 2 到 2，恰好翻倍一次</text>
+    <g text-anchor="middle" font-size="17">
+      <text x="168" y="278">起点 (2,0)</text>
+      <text x="450" y="278">(1,0)</text>
+      <text x="730" y="278">终点 (2,1)</text>
+      <text x="301" y="278">减一 →</text>
+      <text x="589" y="278">翻倍 →</text>
+      <text x="168" y="305" fill="#4a6370">须继续</text>
+      <text x="730" y="305" fill="#4a6370">两步到达</text>
+    </g>
+    <text x="450" y="354" text-anchor="middle" font-size="17" fill="#4a6370">若后一个例子只要求至多一次翻倍，起点便合格。</text>
+  </g>
+</svg>

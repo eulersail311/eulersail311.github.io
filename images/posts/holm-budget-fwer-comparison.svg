@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="355" viewBox="0 0 900 355" role="img" aria-labelledby="title desc">
+  <title id="title">整份报告至少错拒一次的概率</title>
+  <desc id="desc">全组为真、p 值独立均匀时，四项合并约 4.91%，预分配约 4.92%，两组各用 0.05 时约 9.63%。</desc>
+  <rect width="900" height="355" rx="20" fill="#f8f8f5"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#273b4d">
+    <text x="35" y="43" font-size="26" font-weight="700">两组各用 0.05，整份报告会超出 5%</text>
+    <text x="35" y="70" font-size="17" fill="#4c6375">演示假设四个零假设都为真，p 值独立且连续均匀。</text>
+    <rect x="264" y="94" width="556" height="181" rx="9" fill="#ffffff" stroke="#cfdbe3"/>
+    <path d="M278 94V275M393 94V275M508 94V275M623 94V275M738 94V275" stroke="#dce5eb"/>
+    <path d="M508 94V275" stroke="#805332" stroke-width="2" stroke-dasharray="5 5"/>
+    <g font-size="18" font-weight="700">
+      <text x="38" y="134">四项合并</text><text x="38" y="189">预分 0.04 和 0.01</text><text x="38" y="244">两组各用 0.05</text>
+    </g>
+    <rect x="278" y="112" width="225.723325" height="31" rx="4" fill="#326878"/>
+    <rect x="278" y="167" width="226.227954" height="31" rx="4" fill="#326878"/>
+    <rect x="278" y="222" width="443.035703" height="31" rx="4" fill="#a1603a"/>
+    <g font-size="18" font-weight="700">
+      <text x="525" y="134">4.91%</text><text x="525" y="189">4.92%</text><text x="734" y="244">9.63%</text>
+    </g>
+    <path d="M264 275H820" stroke="#4c6375" stroke-width="1.6"/>
+    <g text-anchor="middle" font-size="16" fill="#4c6375">
+      <text x="278" y="299">0%</text><text x="393" y="299">2.5%</text><text x="508" y="299">5%</text>
+      <text x="623" y="299">7.5%</text><text x="738" y="299">10%</text>
+      <text x="540" y="327" font-size="17">至少错拒一次的概率，虚线标出 5% 目标</text>
+    </g>
+  </g>
+</svg>

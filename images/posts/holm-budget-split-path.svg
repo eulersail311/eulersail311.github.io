@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">同一预算下整组和预先拆分的 Holm 决策</title>
+  <desc id="desc">四项一起使用水平 0.05 时，第一步未通过。预先给主要组 0.04、诊断组 0.01 时，主要组两项拒绝，诊断组第一步停止。</desc>
+  <rect width="900" height="390" rx="20" fill="#f2f7fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#283d52">
+    <text x="35" y="43" font-size="26" font-weight="700">把四项合并，或先分成主要组与诊断组</text>
+    <text x="35" y="71" font-size="17" fill="#4b657a">两种计划共用四个 p 值和总水平 0.05，各组按自己的门槛逐步停止。</text>
+    <rect x="35" y="92" width="830" height="70" rx="11" fill="#ffffff" stroke="#ccdce8"/>
+    <text x="55" y="132" font-size="20" font-weight="700">四项合并</text>
+    <text x="235" y="132" font-size="18">首步 0.014 对 0.0125</text>
+    <rect x="571" y="111" width="270" height="33" rx="7" fill="#f5e9df"/>
+    <text x="706" y="133" font-size="18" text-anchor="middle" font-weight="700" fill="#824f2e">首步停止，四项保留</text>
+    <text x="35" y="198" font-size="20" font-weight="700">事先拆分 0.04 + 0.01</text>
+    <rect x="35" y="213" width="399" height="125" rx="11" fill="#e7f3ed" stroke="#a6cdbb"/>
+    <rect x="466" y="213" width="399" height="125" rx="11" fill="#fbf2e7" stroke="#d7c0a7"/>
+    <text x="55" y="245" font-size="19" font-weight="700">主要组分到 0.04</text>
+    <text x="486" y="245" font-size="19" font-weight="700">诊断组分到 0.01</text>
+    <g font-size="17">
+      <text x="55" y="279">P₁：0.014 不超过 0.020，拒绝</text>
+      <text x="55" y="309">P₂：0.017 不超过 0.040，拒绝</text>
+      <text x="486" y="279">D₁：0.019 超过 0.005，停止</text>
+      <text x="486" y="309">D₂：0.070，按停止规则保留</text>
+    </g>
+    <text x="450" y="369" font-size="17" text-anchor="middle" fill="#4b657a">两组的水平相加仍为 0.05，须在看到 p 值之前选定安排。</text>
+  </g>
+</svg>

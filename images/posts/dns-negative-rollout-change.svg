@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="385" viewBox="0 0 900 385" role="img" aria-labelledby="title desc">
+  <title id="title">新的较短否定 TTL 只进入新条目</title>
+  <desc id="desc">第 110 秒调低否定 TTL。收到旧响应的东、西仍在 120、125 秒到期，第 110 秒收到新否定响应的第三台在 115 秒到期。</desc>
+  <rect width="900" height="385" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="46" font-size="28" font-weight="700">缩短否定 TTL 后，旧条目照原时钟倒数</text>
+    <text x="32" y="79" font-size="16" fill="#465e77">110 秒缩短否定寿命，111 秒发布 AAAA</text>
+    <path d="M173 118V310 M283 118V310 M393 118V310 M503 118V310 M613 118V310 M723 118V310 M833 118V310 M173 310H833" fill="none" stroke="#d4deea"/>
+    <g font-size="17" font-weight="700">
+      <text x="32" y="151">东侧旧条目</text>
+      <text x="32" y="209">西侧旧条目</text>
+      <text x="32" y="267">第三台新条目</text>
+    </g>
+    <rect x="173" y="129" width="440" height="34" rx="5" fill="#216982"/>
+    <rect x="283" y="187" width="440" height="34" rx="5" fill="#40768b"/>
+    <rect x="393" y="245" width="110" height="34" rx="5" fill="#256a54"/>
+    <path d="M393 116V309" stroke="#9b5726" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="407" y="111" font-size="15" fill="#794222" font-weight="700">110 秒调整</text>
+    <g font-size="16" font-weight="700">
+      <text x="195" y="151" fill="#fff">旧 TTL 20 秒</text>
+      <text x="421" y="209" fill="#fff">旧 TTL 20 秒</text>
+      <text x="419" y="267" fill="#fff">5 秒</text>
+      <text x="624" y="151">120 到期</text>
+      <text x="734" y="209">125 到期</text>
+      <text x="514" y="267">115 到期</text>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#465e77">
+      <text x="173" y="335">100</text><text x="283" y="335">105</text><text x="393" y="335">110</text><text x="503" y="335">115</text>
+      <text x="613" y="335">120</text><text x="723" y="335">125</text><text x="833" y="335">130</text>
+    </g>
+    <text x="32" y="366" font-size="15" fill="#465e77">横轴是相对时间（秒），三条都从各自收下否定回答的时刻开始。</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">第二个标注名额的两种用法</title>
+  <desc id="desc">八个等先验候选经甲一筛到四个。再查甲二仍剩四个，改查另一组乙则剩两个。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#61778e"/>
+    </marker>
+  </defs>
+  <rect width="900" height="365" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172c44">
+    <text x="32" y="47" font-size="28" font-weight="700">两个标注名额可以覆盖不同的信息</text>
+    <text x="32" y="79" font-size="16" fill="#455e78">八个等先验候选，第一条正确标签将候选减半</text>
+    <rect x="251" y="106" width="398" height="58" rx="10" fill="#e9eff8" stroke="#b1c1d4"/>
+    <text x="450" y="142" font-size="19" text-anchor="middle" font-weight="700">查询甲一：8 个缩小到 4 个</text>
+    <path d="M450 165V190H237V221" fill="none" stroke="#61778e" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M450 190H663V221" fill="none" stroke="#61778e" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="32" y="228" width="410" height="97" rx="12" fill="#f8ede2" stroke="#d0ab87"/>
+    <rect x="458" y="228" width="410" height="97" rx="12" fill="#e1f2eb" stroke="#93baac"/>
+    <g font-size="18" font-weight="700">
+      <text x="52" y="259" fill="#794727">仍问甲二 · 读同一开关 u</text>
+      <text x="478" y="259" fill="#205c4a">改问乙 · 读另一个开关 v</text>
+    </g>
+    <g font-size="16" fill="#455e78">
+      <text x="52" y="294">结果已知，仍剩 4 个候选</text>
+      <text x="478" y="294">再排除一半，剩 2 个候选</text>
+    </g>
+    <text x="32" y="348" font-size="15" fill="#455e78">前者共获得 1 比特，后者共获得 2 比特。</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">发布后两处否定缓存各自到期</title>
+  <desc id="desc">东侧从 100 到 120 秒复用旧否定，西侧从 105 到 125 秒复用。权威发布发生在 111 秒，发布不立即改变已有缓存。</desc>
+  <rect width="900" height="360" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="47" font-size="28" font-weight="700">两处否定缓存有不同的截止时间</text>
+    <text x="32" y="80" font-size="16" fill="#465e77">横轴为相对秒，色带表示旧 NODATA 仍可复用的时间</text>
+    <path d="M173 117V281 M283 117V281 M393 117V281 M503 117V281 M613 117V281 M723 117V281 M833 117V281" fill="none" stroke="#d4deea"/>
+    <path d="M173 281H833" stroke="#72889e" fill="none"/>
+    <text x="32" y="160" font-size="18" font-weight="700">东侧</text>
+    <text x="32" y="236" font-size="18" font-weight="700">西侧</text>
+    <rect x="173" y="135" width="440" height="40" rx="5" fill="#216982"/>
+    <rect x="283" y="211" width="440" height="40" rx="5" fill="#40768b"/>
+    <path d="M415 118V281" stroke="#9b5726" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="431" y="97" width="157" height="30" rx="5" fill="#fae7ce"/>
+    <text x="445" y="118" font-size="15" fill="#794222" font-weight="700">111 秒发布 AAAA</text>
+    <g font-size="16" font-weight="700">
+      <text x="195" y="161" fill="#fff">100 秒收到，TTL 20 秒</text>
+      <text x="455" y="237" fill="#fff">105 秒收到，TTL 20 秒</text>
+      <text x="624" y="161" fill="#172b43">120 到期</text>
+      <text x="734" y="237" fill="#172b43">125 到期</text>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#465e77">
+      <text x="173" y="307">100</text><text x="283" y="307">105</text><text x="393" y="307">110</text><text x="503" y="307">115</text>
+      <text x="613" y="307">120</text><text x="723" y="307">125</text><text x="833" y="307">130</text>
+    </g>
+    <text x="32" y="339" font-size="15" fill="#465e77">到期后有新查询，解析器才重新获取对应类型的回答。</text>
+  </g>
+</svg>
