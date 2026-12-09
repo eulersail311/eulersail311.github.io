@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img" aria-labelledby="title desc">
+  <title id="title">构成变化和组内提速对整体平均的影响</title>
+  <desc id="desc">原窗口平均 2 秒。保留旧时长并改成新请求构成，平均增加 1 秒到 3 秒。再换入新时长，平均下降 0.3 秒至 2.7 秒。</desc>
+  <rect width="900" height="405" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="33" y="48" font-size="28" font-weight="700">从 2.0 秒到 2.7 秒，变化来自哪里？</text>
+    <text x="148" y="79" font-size="16" fill="#435a74">纵轴为合并平均时长（秒），每步只换一个条件</text>
+    <path d="M145 320H810 M145 250H810 M145 180H810 M145 110H810" stroke="#d0dce8" fill="none"/>
+    <path d="M145 103V320H810" stroke="#758ca4" fill="none"/>
+    <g font-size="14" fill="#435a74" text-anchor="end">
+      <text x="133" y="325">0</text>
+      <text x="133" y="255">1</text>
+      <text x="133" y="185">2</text>
+      <text x="133" y="115">3</text>
+    </g>
+    <path d="M310 180H364 M474 110H528 M638 131H692" stroke="#71849a" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+    <rect x="200" y="180" width="110" height="140" fill="#19667a"/>
+    <rect x="364" y="110" width="110" height="70" fill="#f3d2ac" stroke="#a9713c"/>
+    <rect x="528" y="110" width="110" height="21" fill="#dbe9f6" stroke="#6f96b7"/>
+    <rect x="692" y="131" width="110" height="189" fill="#19667a"/>
+    <g text-anchor="middle" font-size="18" font-weight="700">
+      <text x="255" y="207" fill="#fff">2.0</text>
+      <text x="419" y="143" fill="#6b3d18">+1.0</text>
+      <text x="583" y="160" fill="#344f71">−0.3</text>
+      <text x="747" y="159" fill="#fff">2.7</text>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="700">
+      <text x="255" y="348">旧窗口</text>
+      <text x="419" y="348">换请求构成</text>
+      <text x="583" y="348">换组内时长</text>
+      <text x="747" y="348">新窗口</text>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#435a74">
+      <text x="255" y="376">缩略图 8，文档 2</text>
+      <text x="419" y="376">缩略图 6，文档 4</text>
+      <text x="583" y="376">两组各快 10%</text>
+      <text x="747" y="376">合计仍为 10 条</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="355" viewBox="0 0 900 355" role="img" aria-labelledby="title desc">
+  <title id="title">文档的请求条数与停留面积占比</title>
+  <desc id="desc">缩略图占请求数 80%，占总停留时间 40%。文档占请求数 20%，占总停留时间 60%。两行分母分别为 10 条和 20 请求秒。</desc>
+  <defs>
+    <pattern id="doc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f8dfc6"/>
+      <path d="M0 0V8" stroke="#ad7442" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="355" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="33" y="48" font-size="28" font-weight="700">两成文档请求，占六成停留面积</text>
+    <text x="33" y="80" font-size="16" fill="#435a74">同一窗口，把条数和停留总和分别换成占比</text>
+    <rect x="541" y="65" width="20" height="15" fill="#19667a"/>
+    <text x="568" y="79" font-size="15">缩略图</text>
+    <rect x="647" y="65" width="20" height="15" fill="url(#doc)" stroke="#a76e3c"/>
+    <text x="674" y="79" font-size="15">文档</text>
+    <g font-size="17" font-weight="700">
+      <text x="33" y="146">请求条数</text>
+      <text x="33" y="216">停留总和</text>
+    </g>
+    <g font-size="14" fill="#435a74">
+      <text x="33" y="170">合计 10 条</text>
+      <text x="33" y="240">合计 20 请求·秒</text>
+    </g>
+    <rect x="172" y="133" width="512" height="46" fill="#19667a"/>
+    <rect x="684" y="133" width="128" height="46" fill="url(#doc)" stroke="#a76e3c"/>
+    <rect x="172" y="203" width="256" height="46" fill="#19667a"/>
+    <rect x="428" y="203" width="384" height="46" fill="url(#doc)" stroke="#a76e3c"/>
+    <g font-size="18" font-weight="700" text-anchor="middle">
+      <text x="428" y="162" fill="#fff">80%</text>
+      <text x="748" y="162" fill="#432814">20%</text>
+      <text x="300" y="232" fill="#fff">40%</text>
+      <text x="620" y="232" fill="#432814">60%</text>
+    </g>
+    <path d="M172 276H812 M172 272V280 M300 272V280 M428 272V280 M556 272V280 M684 272V280 M812 272V280" stroke="#76899f" fill="none"/>
+    <g font-size="14" text-anchor="middle" fill="#435a74">
+      <text x="172" y="299">0%</text>
+      <text x="300" y="299">20%</text>
+      <text x="428" y="299">40%</text>
+      <text x="556" y="299">60%</text>
+      <text x="684" y="299">80%</text>
+      <text x="812" y="299">100%</text>
+    </g>
+    <text x="33" y="335" font-size="15" fill="#435a74">两条都归一到 100%。计算整体延迟时，权重来自第一行的请求条数。</text>
+  </g>
+</svg>

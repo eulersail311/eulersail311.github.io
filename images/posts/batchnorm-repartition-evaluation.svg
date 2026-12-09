@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">固定评估输入，改变此前两批的顺序</title>
+  <desc id="description">四次评估均输入 5，γ=1、β=0、ε=0.25。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">固定评估输入，改变此前两批的顺序</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">四次评估均输入 5，γ=1、β=0、ε=0.25。</text>
+  <text x="48" y="139" fill="#225e9b" font-size="17" font-weight="700">按大小，正序</text>
+  <rect x="238" y="121" width="525" height="22" rx="5" fill="#eaf0f5"/>
+  <rect x="238" y="121" width="54.093668761800004" height="22" rx="5" fill="#225e9b"/>
+  <text x="305.0936687618" y="138" fill="#225e9b" font-size="15" font-weight="700">0.177</text>
+  <text x="48" y="180" fill="#225e9b" font-size="17" font-weight="700">按大小，反序</text>
+  <rect x="238" y="162" width="525" height="22" rx="5" fill="#eaf0f5"/>
+  <rect x="238" y="162" width="486.8430188562" height="22" rx="5" fill="#225e9b"/>
+  <text x="737.8430188561999" y="179" fill="#225e9b" font-size="15" font-weight="700">1.591</text>
+  <text x="48" y="221" fill="#0f766e" font-size="17" font-weight="700">交错，正序</text>
+  <rect x="238" y="203" width="525" height="22" rx="5" fill="#eaf0f5"/>
+  <rect x="238" y="203" width="61.8213357234" height="22" rx="5" fill="#0f766e"/>
+  <text x="312.8213357234" y="220" fill="#0f766e" font-size="15" font-weight="700">0.202</text>
+  <text x="48" y="262" fill="#0f766e" font-size="17" font-weight="700">交错，反序</text>
+  <rect x="238" y="244" width="525" height="22" rx="5" fill="#eaf0f5"/>
+  <rect x="238" y="244" width="92.7320036004" height="22" rx="5" fill="#0f766e"/>
+  <text x="343.7320036004" y="261" fill="#0f766e" font-size="15" font-weight="700">0.303</text>
+  <line x1="238" y1="289" x2="763" y2="289" stroke="#465e72" stroke-width="1.4"/>
+  <line x1="238" y1="289" x2="238" y2="295" stroke="#465e72" stroke-width="1"/>
+  <text x="238" y="314" fill="#465e72" font-size="14" text-anchor="middle">0.0</text>
+  <line x1="360.4" y1="289" x2="360.4" y2="295" stroke="#465e72" stroke-width="1"/>
+  <text x="360.4" y="314" fill="#465e72" font-size="14" text-anchor="middle">0.4</text>
+  <line x1="482.8" y1="289" x2="482.8" y2="295" stroke="#465e72" stroke-width="1"/>
+  <text x="482.8" y="314" fill="#465e72" font-size="14" text-anchor="middle">0.8</text>
+  <line x1="605.2" y1="289" x2="605.2" y2="295" stroke="#465e72" stroke-width="1"/>
+  <text x="605.2" y="314" fill="#465e72" font-size="14" text-anchor="middle">1.2</text>
+  <line x1="727.6" y1="289" x2="727.6" y2="295" stroke="#465e72" stroke-width="1"/>
+  <text x="727.6" y="314" fill="#465e72" font-size="14" text-anchor="middle">1.6</text>
+  <text x="48" y="336" fill="#465e72" font-size="15">同样的两批互换顺序会改变运行均值。</text>
+  </g>
+</svg>

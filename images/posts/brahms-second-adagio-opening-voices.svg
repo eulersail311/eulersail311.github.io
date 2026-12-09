@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title description">
+  <title id="title">慢乐章开头的三条听觉线索</title>
+  <desc id="description">从大提琴开头的长句进入。第一、第二巴松同奏，可以另跟一次。第十二小节后段听小提琴加入。</desc>
+  <rect width="900" height="350" rx="18" fill="#f8fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#233247">
+    <text x="34" y="47" font-size="29" font-weight="700">慢乐章开头的三条听觉线索</text>
+    <text x="34" y="76" font-size="17" fill="#49596e">勃拉姆斯第二交响曲 · Hans Gál 编校总谱第 115 页</text>
+    <g font-size="17" font-weight="700">
+      <text x="34" y="137" fill="#305b79">开头的主线</text>
+      <text x="34" y="203" fill="#376454">同一时刻</text>
+      <text x="34" y="269" fill="#774752">第 12 小节后段</text>
+    </g>
+    <rect x="230" y="107" width="630" height="52" rx="10" fill="#e4edf5"/>
+    <rect x="230" y="173" width="630" height="52" rx="10" fill="#e3efe9"/>
+    <rect x="230" y="239" width="630" height="52" rx="10" fill="#f1e7ec"/>
+    <g font-size="19">
+      <text x="250" y="139"><tspan font-weight="700">大提琴</tspan>　先跟随连续的弓弦长句</text>
+      <text x="250" y="205"><tspan font-weight="700">两支巴松</tspan>　听可分辨的短起音和轮廓</text>
+      <text x="250" y="271"><tspan font-weight="700">第一、第二小提琴</tspan>　比较加入后哪条线更醒目</text>
+    </g>
+    <text x="34" y="329" font-size="16" fill="#49596e">前两行可以同时听见。低处还有提供支撑的其他弦乐，图中只挑三处复听。</text>
+  </g>
+</svg>

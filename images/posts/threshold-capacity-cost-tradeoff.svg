@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">补位划算与否取决于误报和漏报成本</title>
+  <desc id="desc">误报成本一漏报四时，只复核 A 为十二，随机多复核一条是十点五。交换误报漏报成本后，只复核 A 为三，随机补位为四点五。</desc>
+  <defs>
+    <pattern id="random-bar" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#a65a36"/>
+      <path d="M-5 5L5 -5M0 10L10 0M5 15L15 5" stroke="#d4a387" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="365" rx="20" fill="#f9f8f3"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#2a3b47">
+    <text x="35" y="43" font-size="26" font-weight="700">同样剩一个名额，两套成本给出不同选择</text>
+    <text x="35" y="71" font-size="17" fill="#506374">随机补位从同分的 B、C 里等概率选一条。</text>
+    <rect x="251" y="92" width="561" height="211" rx="9" fill="#ffffff" stroke="#d7dce0"/>
+    <path d="M284 92V303M398 92V303M512 92V303M626 92V303M740 92V303" stroke="#dbe4e7"/>
+    <path d="M251 195H812" stroke="#cbd6db" stroke-dasharray="4 4"/>
+    <g font-weight="700" font-size="18">
+      <text x="37" y="122">误报 1、漏报 4</text><text x="37" y="229">误报 4、漏报 1</text>
+    </g>
+    <g font-size="16" fill="#506374">
+      <text x="119" y="150">只复核 A</text><text x="119" y="180">随机补位</text>
+      <text x="119" y="257">只复核 A</text><text x="119" y="287">随机补位</text>
+    </g>
+    <g fill="#28645e">
+      <rect x="284" y="133" width="456" height="21" rx="3"/>
+      <rect x="284" y="240" width="114" height="21" rx="3"/>
+    </g>
+    <g fill="url(#random-bar)">
+      <rect x="284" y="163" width="399" height="21" rx="3"/>
+      <rect x="284" y="270" width="171" height="21" rx="3"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="750" y="150">12</text><text x="694" y="180">10.5</text>
+      <text x="408" y="257">3</text><text x="465" y="287">4.5</text>
+    </g>
+    <path d="M251 303H812" stroke="#455f74" stroke-width="1.6"/>
+    <g text-anchor="middle" font-size="16" fill="#506374">
+      <text x="284" y="326">0</text><text x="398" y="326">3</text><text x="512" y="326">6</text>
+      <text x="626" y="326">9</text><text x="740" y="326">12</text>
+      <text x="512" y="351">期望成本</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title description">
+  <title id="title">用不同颜色标出三种答案</title>
+  <desc id="description">少走路段是 AD 一段；走得最快是 AC 加 CD 共五分钟；全厅连通选 AC、BC、CD 共六工时。</desc>
+  <rect width="900" height="350" rx="18" fill="#f8fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#233247">
+    <text x="34" y="47" font-size="29" font-weight="700">用不同颜色标出三种答案</text>
+    <text x="34" y="76" font-size="17" fill="#49596e">灰线保留原来的候选边，彩线表示每道题真正选中的边。</text>
+    <g>
+      <rect x="34" y="93" width="260" height="218" rx="14" fill="#ebf0f4"/>
+      <text x="51" y="120" font-size="17" font-weight="700" fill="#465a92">路段最少</text>
+      <g fill="none" stroke="#aab7c4" stroke-width="2.2">
+        <path d="M86 142H241"/>
+        <path d="M86 142V232"/>
+        <path d="M86 142L241 232"/>
+        <path d="M241 142L86 232"/>
+        <path d="M241 142V232"/>
+        <path d="M86 232H241"/>
+      </g>
+      <g fill="none" stroke="#465a92" stroke-width="5" stroke-linecap="round">
+        <path data-chosen="AD" d="M86 142L241 232"/>
+      </g>
+      <g fill="#fff" stroke="#465a92" stroke-width="2">
+        <circle cx="86" cy="142" r="15"/><circle cx="241" cy="142" r="15"/>
+        <circle cx="86" cy="232" r="15"/><circle cx="241" cy="232" r="15"/>
+      </g>
+      <g text-anchor="middle" font-size="15" font-weight="700">
+        <text x="86" y="147">A</text><text x="241" y="147">B</text>
+        <text x="86" y="237">C</text><text x="241" y="237">D</text>
+      </g>
+      <text x="51" y="290" font-size="19" font-weight="700" fill="#465a92">A 到 D · 1 段</text>
+    </g>
+    <g>
+      <rect x="320" y="93" width="260" height="218" rx="14" fill="#ebf0f4"/>
+      <text x="337" y="120" font-size="17" font-weight="700" fill="#266450">走得最快</text>
+      <g fill="none" stroke="#aab7c4" stroke-width="2.2">
+        <path d="M372 142H527"/>
+        <path d="M372 142V232"/>
+        <path d="M372 142L527 232"/>
+        <path d="M527 142L372 232"/>
+        <path d="M527 142V232"/>
+        <path d="M372 232H527"/>
+      </g>
+      <g fill="none" stroke="#266450" stroke-width="5" stroke-linecap="round">
+        <path data-chosen="AC" d="M372 142V232"/>
+        <path data-chosen="CD" d="M372 232H527"/>
+      </g>
+      <g fill="#fff" stroke="#266450" stroke-width="2">
+        <circle cx="372" cy="142" r="15"/><circle cx="527" cy="142" r="15"/>
+        <circle cx="372" cy="232" r="15"/><circle cx="527" cy="232" r="15"/>
+      </g>
+      <g text-anchor="middle" font-size="15" font-weight="700">
+        <text x="372" y="147">A</text><text x="527" y="147">B</text>
+        <text x="372" y="237">C</text><text x="527" y="237">D</text>
+      </g>
+      <text x="337" y="290" font-size="19" font-weight="700" fill="#266450">A 到 D · 5 分钟</text>
+    </g>
+    <g>
+      <rect x="606" y="93" width="260" height="218" rx="14" fill="#ebf0f4"/>
+      <text x="623" y="120" font-size="17" font-weight="700" fill="#805031">全厅连通</text>
+      <g fill="none" stroke="#aab7c4" stroke-width="2.2">
+        <path d="M658 142H813"/>
+        <path d="M658 142V232"/>
+        <path d="M658 142L813 232"/>
+        <path d="M813 142L658 232"/>
+        <path d="M813 142V232"/>
+        <path d="M658 232H813"/>
+      </g>
+      <g fill="none" stroke="#805031" stroke-width="5" stroke-linecap="round">
+        <path data-chosen="AC" d="M658 142V232"/>
+        <path data-chosen="BC" d="M813 142L658 232"/>
+        <path data-chosen="CD" d="M658 232H813"/>
+      </g>
+      <g fill="#fff" stroke="#805031" stroke-width="2">
+        <circle cx="658" cy="142" r="15"/><circle cx="813" cy="142" r="15"/>
+        <circle cx="658" cy="232" r="15"/><circle cx="813" cy="232" r="15"/>
+      </g>
+      <g text-anchor="middle" font-size="15" font-weight="700">
+        <text x="658" y="147">A</text><text x="813" y="147">B</text>
+        <text x="658" y="237">C</text><text x="813" y="237">D</text>
+      </g>
+      <text x="623" y="290" font-size="19" font-weight="700" fill="#805031">覆盖四厅 · 6 工时</text>
+    </g>
+    <text x="34" y="334" font-size="16" fill="#49596e">这张图上的最快路线漏了 B，无法完成让四厅相通的任务。</text>
+  </g>
+</svg>

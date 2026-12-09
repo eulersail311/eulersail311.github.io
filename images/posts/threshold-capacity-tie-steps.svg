@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="385" viewBox="0 0 900 385" role="img" aria-labelledby="title desc">
+  <title id="title">两个复核名额夹在相邻的确定阈值之间</title>
+  <desc id="desc">无人判正至阈值降到零点一，八个操作点的复核条数依次为零一三四五六七八。容量为二时，确定阈值只能纳入最高分的一条。</desc>
+  <rect width="900" height="385" rx="20" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263d51">
+    <text x="35" y="44" font-size="26" font-weight="700">降到同分阈值，复核量从 1 跳到 3</text>
+    <text x="35" y="72" font-size="17" fill="#455f74">B 和 C 同为 0.8，确定阈值下同时进出。</text>
+    <rect x="120" y="90" width="689" height="202" rx="10" fill="#ffffff" stroke="#cbdbe8"/>
+    <path d="M120 116H809M120 160H809M120 204H809M120 248H809" stroke="#d3e0eb"/>
+    <path d="M120 90V292H809" fill="none" stroke="#38566d" stroke-width="1.6"/>
+    <text x="36" y="104" font-size="15" fill="#455f74">复核条数</text>
+    <g font-size="16" text-anchor="end" fill="#455f74">
+      <text x="109" y="121">8</text><text x="109" y="165">6</text><text x="109" y="209">4</text>
+      <text x="109" y="253">2</text><text x="109" y="297">0</text>
+    </g>
+    <path d="M120 248H809" stroke="#9a5b33" stroke-width="2" stroke-dasharray="7 5"/>
+    <rect x="798" y="235" width="83" height="27" rx="5" fill="#8f4d26"/>
+    <text x="839" y="254" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">容量 2 条</text>
+    <path d="M155 292H243V270H331V226H419V204H507V182H595V160H683V138H771V116"
+          fill="none" stroke="#285a81" stroke-width="3"/>
+    <g fill="#285a81">
+      <circle cx="155" cy="292" r="5"/><circle cx="243" cy="270" r="5"/><circle cx="331" cy="226" r="5"/><circle cx="419" cy="204" r="5"/>
+      <circle cx="507" cy="182" r="5"/><circle cx="595" cy="160" r="5"/><circle cx="683" cy="138" r="5"/><circle cx="771" cy="116" r="5"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="700" fill="#284d70">
+      <text x="155" y="282">0</text><text x="259" y="289">1</text><text x="331" y="215">3</text><text x="419" y="193">4</text>
+      <text x="507" y="171">5</text><text x="595" y="149">6</text><text x="683" y="127">7</text><text x="771" y="105">8</text>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#455f74">
+      <text x="155" y="318">无人进入</text><text x="243" y="318">0.9</text><text x="331" y="318">0.8</text><text x="419" y="318">0.6</text>
+      <text x="507" y="318">0.4</text><text x="595" y="318">0.3</text><text x="683" y="318">0.2</text><text x="771" y="318">0.1</text>
+      <text x="451" y="357" font-size="17">阈值从高到低排列</text>
+    </g>
+  </g>
+</svg>

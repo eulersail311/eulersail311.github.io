@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">三次赋值后的逐条读取与批末读取</title>
+  <desc id="desc">逐条读取返回三、三、一，合并九次。批末读取只返回最后的一，合并五次。</desc>
+  <rect width="900" height="390" rx="20" fill="#f7f8fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#28394e">
+    <text x="35" y="43" font-size="26" font-weight="700">逐条读取要留下两个中间结果</text>
+    <text x="35" y="71" font-size="17" fill="#4a6278">三个赋值的顺序保持一致，区别在于调用者何时读取根。</text>
+    <g font-size="18" text-anchor="middle" font-weight="700">
+      <text x="330" y="116">位置 3 ← 1</text><text x="515" y="116">位置 4 ← 2</text><text x="700" y="116">位置 7 ← 0</text>
+    </g>
+    <g fill="#ffffff" stroke="#c9d6e5">
+      <rect x="35" y="135" width="830" height="72" rx="10"/>
+      <rect x="35" y="226" width="830" height="72" rx="10"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="55" y="166">逐条读取</text>
+      <text x="55" y="257">批次末读取</text>
+    </g>
+    <g font-size="16" fill="#4a6278">
+      <text x="55" y="192">共合并 9 次</text>
+      <text x="55" y="283">共合并 5 次</text>
+    </g>
+    <g fill="#e1eaf7">
+      <rect x="270" y="149" width="120" height="44" rx="7"/>
+      <rect x="455" y="149" width="120" height="44" rx="7"/>
+      <rect x="640" y="149" width="120" height="44" rx="7"/>
+    </g>
+    <rect x="640" y="240" width="120" height="44" rx="7" fill="#deefe8"/>
+    <g fill="#f4f6fb" stroke="#afbccb" stroke-dasharray="6 4">
+      <rect x="270" y="240" width="120" height="44" rx="7"/>
+      <rect x="455" y="240" width="120" height="44" rx="7"/>
+    </g>
+    <g font-size="22" text-anchor="middle" font-weight="700">
+      <text x="330" y="179">3</text><text x="515" y="179">3</text><text x="700" y="179">1</text>
+      <text x="700" y="270">1</text>
+    </g>
+    <g font-size="17" text-anchor="middle" fill="#4a6278">
+      <text x="330" y="269">未读取</text><text x="515" y="269">未读取</text>
+      <text x="450" y="338">每次赋值后读取，都要用当时的树；只在最后读取，可以合并重叠路径。</text>
+    </g>
+  </g>
+</svg>

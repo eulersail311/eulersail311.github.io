@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="345" viewBox="0 0 900 345" role="img" aria-labelledby="title description">
+  <title id="title">到了排练记号 B，大提琴换了职责</title>
+  <desc id="description">开头由大提琴承担弓弦长句。到排练记号 B，先听长笛和双簧管，把拨弦的大提琴分开。第 37 小节附近听第一小提琴的长句。</desc>
+  <rect width="900" height="345" rx="18" fill="#f8fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#233247">
+    <text x="34" y="47" font-size="29" font-weight="700">到了排练记号 B，大提琴换了职责</text>
+    <text x="34" y="76" font-size="17" fill="#49596e">慢乐章开头与第 33 小节起的比较</text>
+    <rect x="34" y="100" width="400" height="199" rx="14" fill="#e9edf6"/>
+    <rect x="466" y="100" width="400" height="199" rx="14" fill="#e3eeea"/>
+    <text x="55" y="133" font-size="19" font-weight="700" fill="#3d5681">开头 · 从大提琴长句进入</text>
+    <text x="487" y="133" font-size="19" font-weight="700" fill="#275f4e">B 附近 · 把上下两层分开</text>
+    <path d="M60 188C144 148 238 220 408 174" fill="none" stroke="#426597" stroke-width="5" stroke-linecap="round"/>
+    <path d="M491 185C548 154 645 212 837 167" fill="none" stroke="#37795b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M495 226H836" stroke="#9a5a46" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 25"/>
+    <text x="55" y="220" font-size="17">先把连贯弓声记为一整句。</text>
+    <text x="487" y="207" font-size="16">长笛与双簧管在上方</text>
+    <text x="487" y="256" font-size="17">大提琴在下方拨弦。</text>
+    <text x="487" y="280" font-size="16">第 37 小节附近再听第一小提琴。</text>
+    <text x="34" y="326" font-size="16" fill="#49596e">曲线和点表示长句与短音的听法，图中未转录实际音高与节奏。</text>
+  </g>
+</svg>

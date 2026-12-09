@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+  <title id="title">三处叶子修改共用五个内部祖先</title>
+  <desc id="desc">树编号十、十一和十四被修改。自底向上重算五、七，再重算二、三，最后重算一。新根为一。</desc>
+  <rect width="900" height="430" rx="20" fill="#f3f7fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263948">
+    <text x="35" y="43" font-size="26" font-weight="700">叶子 10、11、14 写完后再重算祖先</text>
+    <text x="35" y="71" font-size="17" fill="#496176">每格先写节点编号，再写归约值。箭头表示值的变化。</text>
+    <g font-size="17" font-weight="700" fill="#496176">
+      <text x="38" y="121">根层 OR</text>
+      <text x="38" y="198">中层 XOR</text>
+      <text x="38" y="275">底层 OR</text>
+      <text x="38" y="356">叶子</text>
+    </g>
+    <path d="M346 217L262 244 M682 217L598 244 M262 294L220 325 M262 294L304 325 M598 294L556 325 M598 294L640 325 M766 294L808 325" fill="none" stroke="#a8bac8" stroke-width="1.6"/>
+    <path d="M514 141L346 167 M514 141L682 167 M346 217L430 244 M682 217L766 244 M430 294L388 325 M430 294L472 325 M766 294L724 325" fill="none" stroke="#276b65" stroke-width="2.8"/>
+    <g fill="#edf2f6" stroke="#a8bac8" stroke-width="1.4">
+      <rect x="229" y="244" width="66" height="50" rx="8"/>
+      <rect x="565" y="244" width="66" height="50" rx="8"/>
+      <rect x="187" y="325" width="66" height="50" rx="8"/>
+      <rect x="271" y="325" width="66" height="50" rx="8"/>
+      <rect x="523" y="325" width="66" height="50" rx="8"/>
+      <rect x="607" y="325" width="66" height="50" rx="8"/>
+      <rect x="775" y="325" width="66" height="50" rx="8"/>
+    </g>
+    <g fill="#daeee8" stroke="#276b65" stroke-width="2.3">
+      <rect x="481" y="91" width="66" height="50" rx="8"/>
+      <rect x="313" y="167" width="66" height="50" rx="8"/>
+      <rect x="649" y="167" width="66" height="50" rx="8"/>
+      <rect x="397" y="244" width="66" height="50" rx="8"/>
+      <rect x="733" y="244" width="66" height="50" rx="8"/>
+      <rect x="355" y="325" width="66" height="50" rx="8"/>
+      <rect x="439" y="325" width="66" height="50" rx="8"/>
+      <rect x="691" y="325" width="66" height="50" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="514" y="111">1</text><text x="514" y="132" font-weight="700">7 → 1</text>
+      <text x="346" y="187">2</text><text x="346" y="208" font-weight="700">7 → 0</text>
+      <text x="682" y="187">3</text><text x="682" y="208" font-weight="700">3 → 1</text>
+      <text x="262" y="264">4</text><text x="262" y="285" font-weight="700">3</text>
+      <text x="430" y="264">5</text><text x="430" y="285" font-weight="700">4 → 3</text>
+      <text x="598" y="264">6</text><text x="598" y="285" font-weight="700">1</text>
+      <text x="766" y="264">7</text><text x="766" y="285" font-weight="700">2 → 0</text>
+      <text x="220" y="345">8</text><text x="220" y="366" font-weight="700">1</text>
+      <text x="304" y="345">9</text><text x="304" y="366" font-weight="700">2</text>
+      <text x="388" y="345">10</text><text x="388" y="366" font-weight="700">4 → 1</text>
+      <text x="472" y="345">11</text><text x="472" y="366" font-weight="700">0 → 2</text>
+      <text x="556" y="345">12</text><text x="556" y="366" font-weight="700">1</text>
+      <text x="640" y="345">13</text><text x="640" y="366" font-weight="700">0</text>
+      <text x="724" y="345">14</text><text x="724" y="366" font-weight="700">2 → 0</text>
+      <text x="808" y="345">15</text><text x="808" y="366" font-weight="700">0</text>
+    </g>
+    <text x="449" y="409" text-anchor="middle" font-size="17" fill="#496176">2 个底层 OR、2 个中层 XOR、1 个根层 OR，共 5 次合并。</text>
+  </g>
+</svg>

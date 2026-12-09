@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">同样四个值，分法决定组内离散程度</title>
+  <desc id="description">每条短线连接一批的两个值，横轴是训练时这一通道的激活值。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">同样四个值，分法决定组内离散程度</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">每条短线连接一批的两个值，横轴是训练时这一通道的激活值。</text>
+  <text x="50" y="131" fill="#225e9b" font-size="17" font-weight="700">按大小分批</text>
+  <text x="50" y="227" fill="#0f766e" font-size="17" font-weight="700">交错分批</text>
+  <line x1="219" y1="139" x2="315" y2="139" stroke="#225e9b" stroke-width="4"/>
+  <circle cx="219" cy="139" r="5" fill="#225e9b"/>
+  <circle cx="315" cy="139" r="5" fill="#225e9b"/>
+  <line x1="603" y1="163" x2="699" y2="163" stroke="#225e9b" stroke-width="4"/>
+  <circle cx="603" cy="163" r="5" fill="#225e9b"/>
+  <circle cx="699" cy="163" r="5" fill="#225e9b"/>
+  <line x1="219" y1="222" x2="603" y2="222" stroke="#0f766e" stroke-width="4"/>
+  <circle cx="219" cy="222" r="5" fill="#0f766e"/>
+  <circle cx="603" cy="222" r="5" fill="#0f766e"/>
+  <line x1="315" y1="246" x2="699" y2="246" stroke="#0f766e" stroke-width="4"/>
+  <circle cx="315" cy="246" r="5" fill="#0f766e"/>
+  <circle cx="699" cy="246" r="5" fill="#0f766e"/>
+  <text x="733" y="154" fill="#225e9b" font-size="16" font-weight="700">校正方差 2</text>
+  <text x="733" y="238" fill="#0f766e" font-size="16" font-weight="700">校正方差 32</text>
+  <line x1="219" y1="276" x2="699" y2="276" stroke="#465e72" stroke-width="1.4"/>
+  <line x1="219" y1="276" x2="219" y2="282" stroke="#465e72" stroke-width="1"/>
+  <text x="219" y="302" fill="#465e72" font-size="15" text-anchor="middle">0</text>
+  <line x1="315" y1="276" x2="315" y2="282" stroke="#465e72" stroke-width="1"/>
+  <text x="315" y="302" fill="#465e72" font-size="15" text-anchor="middle">2</text>
+  <line x1="411" y1="276" x2="411" y2="282" stroke="#465e72" stroke-width="1"/>
+  <text x="411" y="302" fill="#465e72" font-size="15" text-anchor="middle">4</text>
+  <line x1="507" y1="276" x2="507" y2="282" stroke="#465e72" stroke-width="1"/>
+  <text x="507" y="302" fill="#465e72" font-size="15" text-anchor="middle">6</text>
+  <line x1="603" y1="276" x2="603" y2="282" stroke="#465e72" stroke-width="1"/>
+  <text x="603" y="302" fill="#465e72" font-size="15" text-anchor="middle">8</text>
+  <line x1="699" y1="276" x2="699" y2="282" stroke="#465e72" stroke-width="1"/>
+  <text x="699" y="302" fill="#465e72" font-size="15" text-anchor="middle">10</text>
+  <text x="48" y="337" fill="#465e72" font-size="15">合并两批后样本集合仍为 0、2、8、10，全样本均值为 5。</text>
+  </g>
+</svg>
