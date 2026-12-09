@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="345" viewBox="0 0 900 345" role="img" aria-labelledby="title description">
+  <title id="title">带着四次长起音进入尾声</title>
+  <desc id="description">终曲开头第一小提琴第 1 至 4 小节依次为 C、D、F、E。尾声第 384 至 387 小节，第一小提琴再次奏出四个长音，可以依次定位。此图只显示这一条声部。</desc>
+  <rect width="900" height="345" rx="18" fill="#f8fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#24334a">
+    <text x="34" y="47" font-size="29" font-weight="700">带着四次长起音进入尾声</text>
+    <text x="34" y="77" font-size="17" fill="#4d5c71">莫扎特 K.551 终曲 · 第一小提琴</text>
+    <rect x="218" y="100" width="640" height="102" rx="12" fill="#e5eef6"/>
+    <rect x="218" y="230" width="640" height="62" rx="12" fill="#e4efea"/>
+    <path d="M378 105v91m160-91v91m160-91v91M378 235v52m160-52v52m160-52v52" stroke="#9aa9ba"/>
+    <path d="M298 169l160-10 160-23 160 11" fill="none" stroke="#46688d" stroke-width="2.4"/>
+    <g fill="#46688d">
+      <circle cx="298" cy="169" r="4.5"/><circle cx="458" cy="159" r="4.5"/>
+      <circle cx="618" cy="136" r="4.5"/><circle cx="778" cy="147" r="4.5"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="34" y="141">开头</text>
+      <text x="34" y="254">尾声</text>
+    </g>
+    <g font-size="16" fill="#4d5c71">
+      <text x="34" y="170">先认识轮廓</text>
+      <text x="34" y="280">重找四个长音</text>
+    </g>
+    <g text-anchor="middle" font-size="18" font-weight="700" fill="#315473">
+      <text x="298" y="154">C</text><text x="458" y="144">D</text>
+      <text x="618" y="122">F</text><text x="778" y="133">E</text>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#4d5c71">
+      <text x="298" y="191">第 1 小节</text><text x="458" y="191">第 2 小节</text>
+      <text x="618" y="191">第 3 小节</text><text x="778" y="191">第 4 小节</text>
+    </g>
+    <path d="M298 208v16m160-16v16m160-16v16m160-16v16" stroke="#6c8390" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <g text-anchor="middle" font-size="17" font-weight="650" fill="#305d4f">
+      <text x="298" y="269">第 384 小节</text><text x="458" y="269">第 385 小节</text>
+      <text x="618" y="269">第 386 小节</text><text x="778" y="269">第 387 小节</text>
+    </g>
+    <text x="34" y="323" font-size="16" fill="#4d5c71">两行是相隔很远的乐谱位置，圆点高度只提示开头四音的大致方向。</text>
+  </g>
+</svg>

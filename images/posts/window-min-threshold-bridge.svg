@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">中间一个位置激活前后的连续段</title>
+  <desc id="desc">阈值固定为二。下标二原来为一，两段无法连接。抬成二后两个相邻段同时连接，最长段从五增到八。</desc>
+  <rect width="900" height="365" rx="20" fill="#f4f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263c49">
+    <text x="35" y="43" font-size="26" font-weight="700">把下标 2 从 1 抬到 2</text>
+    <text x="35" y="70" font-size="17" fill="#4c6371">两行共用阈值 2，橙色描边标出发生修改的格。</text>
+    <text x="50" y="120" font-size="16" fill="#4c6371">数组下标</text>
+    <text x="816" y="120" text-anchor="middle" font-size="16" fill="#4c6371">最长段</text>
+    <text x="253.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">0</text>
+    <text x="320.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">1</text>
+    <text x="387.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">2</text>
+    <text x="454.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">3</text>
+    <text x="521.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">4</text>
+    <text x="588.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">5</text>
+    <text x="655.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">6</text>
+    <text x="722.5" y="120" text-anchor="middle" font-size="16" fill="#4c6277">7</text>
+    <rect x="34" y="134" width="832" height="64" rx="10" fill="#ffffff" stroke="#cbdcd8"/>
+    <rect x="34" y="216" width="832" height="64" rx="10" fill="#ffffff" stroke="#cbdcd8"/>
+    <rect x="226" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="253.5" y="169" text-anchor="middle" font-size="18" font-weight="700">3</text>
+    <rect x="293" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="320.5" y="169" text-anchor="middle" font-size="18" font-weight="700">3</text>
+    <rect x="360" y="145" width="55" height="36" rx="6" fill="#eef1f5" stroke="#986238" stroke-width="2.5"/>
+    <text x="387.5" y="169" text-anchor="middle" font-size="18" font-weight="400">1</text>
+    <rect x="427" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="454.5" y="169" text-anchor="middle" font-size="18" font-weight="700">4</text>
+    <rect x="494" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="521.5" y="169" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <rect x="561" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="588.5" y="169" text-anchor="middle" font-size="18" font-weight="700">4</text>
+    <rect x="628" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="655.5" y="169" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <rect x="695" y="145" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="722.5" y="169" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <path d="M430 185V188H747V185" fill="none" stroke="#277063" stroke-width="2.2"/>
+    <text x="50" y="170" font-size="16" font-weight="700">修改前</text>
+    <text x="816" y="170" text-anchor="middle" font-size="18" font-weight="700">5 格</text>
+    <rect x="226" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="253.5" y="251" text-anchor="middle" font-size="18" font-weight="700">3</text>
+    <rect x="293" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="320.5" y="251" text-anchor="middle" font-size="18" font-weight="700">3</text>
+    <rect x="360" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#986238" stroke-width="2.5"/>
+    <text x="387.5" y="251" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <rect x="427" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="454.5" y="251" text-anchor="middle" font-size="18" font-weight="700">4</text>
+    <rect x="494" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="521.5" y="251" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <rect x="561" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="588.5" y="251" text-anchor="middle" font-size="18" font-weight="700">4</text>
+    <rect x="628" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="655.5" y="251" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <rect x="695" y="227" width="55" height="36" rx="6" fill="#dbefe8" stroke="#649486" stroke-width="1.2"/>
+    <text x="722.5" y="251" text-anchor="middle" font-size="18" font-weight="700">2</text>
+    <path d="M229 267V270H747V267" fill="none" stroke="#277063" stroke-width="2.2"/>
+    <text x="50" y="252" font-size="16" font-weight="700">修改后</text>
+    <text x="816" y="252" text-anchor="middle" font-size="18" font-weight="700">8 格</text>
+    <text x="450" y="320" text-anchor="middle" font-size="17" fill="#4c6371">修改后可从下标 0 起取六格，最小值为 2。</text>
+    <text x="450" y="346" text-anchor="middle" font-size="17" fill="#4c6371">阈值 3 时仍然只有最长两格，因此六格的答案不会再升高。</text>
+  </g>
+</svg>

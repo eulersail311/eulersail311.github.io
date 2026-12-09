@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="363" viewBox="0 0 900 363" role="img" aria-labelledby="title desc">
+  <title id="title">汇总和裁剪先后顺序的数值对照</title>
+  <desc id="desc">先汇总得负 3，再裁剪为负 2，更新后 w 为 1.2。先分别裁剪均值为 0 和负 2，再汇总得负 1.2，更新后 w 为 1.12。</desc>
+  <rect width="900" height="363" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#182b44">
+    <text x="32" y="47" font-size="28" font-weight="700">同一个阈值，裁剪顺序改变更新量</text>
+    <text x="32" y="80" font-size="16" fill="#465e77">初始 w=1，学习率 0.1，范数阈值 2</text>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="339" y="122">第一步</text><text x="555" y="122">第二步</text><text x="769" y="122">更新结果</text>
+    </g>
+    <rect x="32" y="142" width="836" height="73" rx="10" fill="#e4f3ed"/>
+    <rect x="32" y="231" width="836" height="73" rx="10" fill="#f7ebe0"/>
+    <path d="M227 142V304 M450 142V304 M660 142V304" stroke="#b5c5d7" fill="none" stroke-dasharray="4 4"/>
+    <g font-size="17" font-weight="700">
+      <text x="51" y="184" fill="#1d5e4e">先汇总</text>
+      <text x="51" y="273" fill="#754b2b">先裁剪小批</text>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="339" y="173">汇总后 −3</text><text x="339" y="262">甲 0，乙 −2</text>
+      <text x="555" y="173">裁剪后 −2</text><text x="555" y="262">汇总后 −1.2</text>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#465e77">
+      <text x="339" y="197">五条同权</text><text x="339" y="286">先改局部均值</text>
+      <text x="555" y="197">限制整批范数</text><text x="555" y="286">按样本数合并</text>
+    </g>
+    <g font-size="20" text-anchor="middle" font-weight="700">
+      <text x="769" y="184" fill="#1d5e4e">w = 1.2</text>
+      <text x="769" y="273" fill="#754b2b">w = 1.12</text>
+    </g>
+    <text x="32" y="339" font-size="15" fill="#465e77">要限制这次整批更新，就对汇总后的梯度使用阈值。</text>
+  </g>
+</svg>

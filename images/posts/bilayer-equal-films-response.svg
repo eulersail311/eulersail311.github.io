@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">两侧换热相同时，换序改变了前面温度</title>
+  <desc id="description">同为 24 小时周期，两侧 h = 5 W/(m²·K)。数字是各节点的温度振幅。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">两侧换热相同时，换序改变了前面温度</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">同为 24 小时周期，两侧 h = 5 W/(m²·K)。数字是各节点的温度振幅。</text>
+  <text x="55" y="123" fill="#465e72" font-size="16" font-weight="700">前侧空气</text>
+  <text x="335" y="124" fill="#465e72" font-size="16" text-anchor="middle" font-weight="700">前表面</text>
+  <text x="702" y="124" fill="#465e72" font-size="16" text-anchor="middle" font-weight="700">背表面</text>
+  <rect x="51" y="146" width="119" height="64" rx="9" fill="#eaf0f5"/>
+  <text x="110.5" y="172" fill="#465e72" font-size="18" text-anchor="middle" font-weight="700">8.000 K</text>
+  <text x="110.5" y="195" fill="#465e72" font-size="15" text-anchor="middle">空气输入</text>
+  <line x1="178" y1="178" x2="247" y2="178" stroke="#0f766e" stroke-width="2"/>
+  <polyline points="240,174 247,178 240,182" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="257" y="146" width="152" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="333" y="172" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">6.736 K</text>
+  <text x="333" y="195" fill="#465e72" font-size="15" text-anchor="middle">固体外表面</text>
+  <rect x="410" y="158" width="94" height="40" rx="4" fill="#e5eef9"/>
+  <text x="458" y="184" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">A</text>
+  <rect x="506" y="158" width="123" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="568.5" y="184" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">B</text>
+  <rect x="632" y="146" width="143" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="703.5" y="172" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">0.337 K</text>
+  <text x="703.5" y="195" fill="#465e72" font-size="15" text-anchor="middle">固体内表面</text>
+  <line x1="783" y1="178" x2="843" y2="178" stroke="#465e72" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="51" y="226" width="119" height="64" rx="9" fill="#eaf0f5"/>
+  <text x="110.5" y="252" fill="#465e72" font-size="18" text-anchor="middle" font-weight="700">8.000 K</text>
+  <text x="110.5" y="275" fill="#465e72" font-size="15" text-anchor="middle">空气输入</text>
+  <line x1="178" y1="258" x2="247" y2="258" stroke="#225e9b" stroke-width="2"/>
+  <polyline points="240,254 247,258 240,262" fill="none" stroke="#225e9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="257" y="226" width="152" height="64" rx="9" fill="#e5eef9"/>
+  <text x="333" y="252" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">2.896 K</text>
+  <text x="333" y="275" fill="#465e72" font-size="15" text-anchor="middle">固体外表面</text>
+  <rect x="410" y="238" width="123" height="40" rx="4" fill="#e2f1ec"/>
+  <text x="472.5" y="264" fill="#0f766e" font-size="17" text-anchor="middle" font-weight="700">B</text>
+  <rect x="535" y="238" width="94" height="40" rx="4" fill="#e5eef9"/>
+  <text x="583" y="264" fill="#225e9b" font-size="17" text-anchor="middle" font-weight="700">A</text>
+  <rect x="632" y="226" width="143" height="64" rx="9" fill="#e5eef9"/>
+  <text x="703.5" y="252" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">0.337 K</text>
+  <text x="703.5" y="275" fill="#465e72" font-size="15" text-anchor="middle">固体内表面</text>
+  <line x1="783" y1="258" x2="843" y2="258" stroke="#465e72" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="53" y="333" fill="#465e72" font-size="15">两块墙的背面峰值同在输入峰之后约 6.04 小时。</text>
+  </g>
+</svg>

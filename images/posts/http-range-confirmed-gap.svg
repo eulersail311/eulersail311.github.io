@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="372" viewBox="0 0 900 372" role="img" aria-labelledby="title desc">
+  <title id="title">收到 E 和 F，恢复时只确认 E</title>
+  <desc id="desc">补缝响应的 E 和 F 都到达。中断后可确认位置 4 的 E 已持久保存，位置 5 的 F 尚无证据。下一次仅补位置 5。</desc>
+  <rect width="900" height="372" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="48" font-size="28" font-weight="700">收到的字节与确认保存的字节</text>
+    <text x="32" y="81" font-size="16" fill="#465d76">另一个缺口 14–15 已保存，这里只看偏移 4 和 5</text>
+    <g font-size="17" text-anchor="middle" font-weight="700">
+      <text x="410" y="124">偏移 4</text>
+      <text x="628" y="124">偏移 5</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="32" y="168">响应已到达</text>
+      <text x="32" y="236">恢复后可确认</text>
+      <text x="32" y="304">下一次请求</text>
+    </g>
+    <rect x="301" y="140" width="218" height="47" rx="7" fill="#e4eef7"/>
+    <rect x="519" y="140" width="218" height="47" rx="7" fill="#e4eef7"/>
+    <rect x="301" y="208" width="218" height="47" rx="7" fill="#dff0e9" stroke="#96baae"/>
+    <rect x="519" y="208" width="218" height="47" rx="7" fill="#f8e5d4" stroke="#be926b" stroke-dasharray="4 3"/>
+    <rect x="519" y="276" width="218" height="47" rx="7" fill="#dff0e9" stroke="#96baae"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="410" y="170">E 已收到</text><text x="628" y="170">F 已收到</text>
+      <text x="410" y="238">E 已保存</text><text x="628" y="238" fill="#703e20">F 未确认</text>
+      <text x="628" y="306" font-weight="700" fill="#215b4c">bytes=5-5</text>
+    </g>
+    <text x="32" y="348" font-size="15" fill="#465d76">补完并确认位置 5 后，持久覆盖才能从 15 增到 16。</text>
+  </g>
+</svg>

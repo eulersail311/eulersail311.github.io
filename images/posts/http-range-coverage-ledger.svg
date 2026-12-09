@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">已接收十六字节，唯一覆盖十二个位置</title>
+  <desc id="desc">三段范围为 6–11、0–3 和 8–13。同一偏移轴上，8–11 重复。合并区间 0–3 和 6–13 覆盖十二个位置，4–5 及 14–15 未覆盖。</desc>
+  <defs>
+    <pattern id="overlap" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#fae2c4"/>
+      <path d="M0 0V7" stroke="#aa773e" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="390" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172b43">
+    <text x="32" y="46" font-size="28" font-weight="700">收到 16 字节，只覆盖 12 个位置</text>
+    <text x="32" y="77" font-size="16" fill="#465d76">三个 206 响应分别按自己的字节偏移放置</text>
+    <g font-size="14" text-anchor="middle" fill="#465d76">
+      <text x="185" y="114">0</text><text x="225" y="114">1</text><text x="265" y="114">2</text><text x="305" y="114">3</text>
+      <text x="345" y="114">4</text><text x="385" y="114">5</text><text x="425" y="114">6</text><text x="465" y="114">7</text>
+      <text x="505" y="114">8</text><text x="545" y="114">9</text><text x="585" y="114">10</text><text x="625" y="114">11</text>
+      <text x="665" y="114">12</text><text x="705" y="114">13</text><text x="745" y="114">14</text><text x="785" y="114">15</text>
+    </g>
+    <path d="M165 122V334 M205 122V334 M245 122V334 M285 122V334 M325 122V334 M365 122V334 M405 122V334 M445 122V334 M485 122V334 M525 122V334 M565 122V334 M605 122V334 M645 122V334 M685 122V334 M725 122V334 M765 122V334 M805 122V334" stroke="#d3deeb" fill="none"/>
+    <g font-size="17" font-weight="700">
+      <text x="32" y="152">第 1 段</text><text x="32" y="207">第 2 段</text><text x="32" y="262">第 3 段</text>
+      <text x="32" y="317">合并范围</text>
+    </g>
+    <rect x="405" y="130" width="240" height="32" rx="4" fill="#326889"/>
+    <rect x="165" y="185" width="160" height="32" rx="4" fill="#326889"/>
+    <rect x="485" y="240" width="160" height="32" rx="4" fill="url(#overlap)" stroke="#b27d47"/>
+    <rect x="645" y="240" width="80" height="32" rx="4" fill="#326889"/>
+    <rect x="165" y="295" width="160" height="32" rx="4" fill="#236b60"/>
+    <rect x="405" y="295" width="320" height="32" rx="4" fill="#236b60"/>
+    <g font-size="15" font-weight="700" text-anchor="middle" fill="#fff">
+      <text x="525" y="151">6–11</text><text x="245" y="206">0–3</text><text x="685" y="261">12–13</text>
+      <text x="245" y="316">0–3</text><text x="565" y="316">6–13</text>
+    </g>
+    <text x="565" y="261" font-size="15" text-anchor="middle" font-weight="700" fill="#703e20">8–11 重复</text>
+    <path d="M325 342V352H405V342 M725 342V352H805V342" stroke="#9e532c" stroke-width="2" fill="none"/>
+    <g font-size="14" text-anchor="middle" fill="#703e20">
+      <text x="365" y="373">缺 4–5</text><text x="765" y="373">缺 14–15</text>
+    </g>
+  </g>
+</svg>

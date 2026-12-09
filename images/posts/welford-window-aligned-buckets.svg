@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">对齐桶和切开边缘的两个时间窗口</title>
+  <desc id="desc">A 是零到四分钟，B 是四到八，C 是八到十二。窗口四到十二包含完整 B、C。窗口五到十一切开 B 与 C。右端不计。</desc>
+  <rect width="900" height="390" rx="20" fill="#f2f7fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#253a4e">
+    <text x="35" y="43" font-size="26" font-weight="700">先把窗口边界与原来的桶边界放在一起看</text>
+    <text x="35" y="70" font-size="17" fill="#4c6377">圆点对应一次延迟读数。分钟 6、7 没有新增记录。</text>
+    <rect x="157" y="98" width="208" height="41" rx="7" fill="#e0ebf7" stroke="#b1c4d8"/>
+    <rect x="365" y="98" width="208" height="41" rx="7" fill="#e3f1e9" stroke="#b0cabe"/>
+    <rect x="573" y="98" width="208" height="41" rx="7" fill="#eae7f4" stroke="#c6bddb"/>
+    <g font-weight="700" font-size="18" text-anchor="middle">
+      <text x="261" y="125">A 桶</text><text x="469" y="125">B 桶</text><text x="677" y="125">C 桶</text>
+    </g>
+    <path d="M157 147V344M365 147V344M573 147V344M781 147V344" fill="none" stroke="#cbd8e4" stroke-dasharray="4 5"/>
+    <path d="M157 190H781" stroke="#718a9c" stroke-width="1.5"/>
+    <g fill="#376177">
+      <circle cx="157" cy="190" r="4.5"/><circle cx="209" cy="190" r="4.5"/><circle cx="261" cy="190" r="4.5"/>
+      <circle cx="313" cy="190" r="4.5"/><circle cx="365" cy="190" r="4.5"/><circle cx="417" cy="190" r="4.5"/>
+      <circle cx="573" cy="190" r="4.5"/><circle cx="625" cy="190" r="4.5"/><circle cx="677" cy="190" r="4.5"/><circle cx="729" cy="190" r="4.5"/>
+    </g>
+    <text x="35" y="174" font-size="16" fill="#4c6377">读数（ms）</text>
+    <text x="35" y="222" font-size="16" fill="#4c6377">时间（分钟）</text>
+    <g text-anchor="middle" font-size="17">
+      <text x="157" y="175">2</text><text x="209" y="175">4</text><text x="261" y="175">6</text><text x="313" y="175">8</text>
+      <text x="365" y="175">10</text><text x="417" y="175">14</text><text x="573" y="175">8</text>
+      <text x="625" y="175">12</text><text x="677" y="175">16</text><text x="729" y="175">20</text>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#4c6377">
+      <text x="157" y="222">0</text><text x="209" y="222">1</text><text x="261" y="222">2</text><text x="313" y="222">3</text>
+      <text x="365" y="222">4</text><text x="417" y="222">5</text><text x="469" y="222">6</text><text x="521" y="222">7</text>
+      <text x="573" y="222">8</text><text x="625" y="222">9</text><text x="677" y="222">10</text><text x="729" y="222">11</text><text x="781" y="222">12</text>
+    </g>
+    <text x="35" y="275" font-size="17" font-weight="700">整桶查询</text>
+    <text x="35" y="321" font-size="17" font-weight="700">切开边缘</text>
+    <rect x="365" y="253" width="416" height="31" rx="5" fill="#e3f1e9" stroke="#447b69"/>
+    <rect x="417" y="299" width="312" height="31" rx="5" fill="#f8ebdc" stroke="#9e5b30"/>
+    <circle cx="365" cy="268.5" r="4" fill="#447b69"/><circle cx="781" cy="268.5" r="4" fill="#ffffff" stroke="#447b69" stroke-width="2"/>
+    <circle cx="417" cy="314.5" r="4" fill="#9e5b30"/><circle cx="729" cy="314.5" r="4" fill="#ffffff" stroke="#9e5b30" stroke-width="2"/>
+    <g text-anchor="middle" font-size="17" font-weight="700">
+      <text x="573" y="275">[4,12)，合并完整 B 与 C</text>
+      <text x="573" y="321">[5,11)，只收窗口内读数</text>
+    </g>
+    <text x="450" y="366" text-anchor="middle" font-size="17" fill="#4c6377">两条窗口线都含左端，空心圆所示的右端不计。</text>
+  </g>
+</svg>

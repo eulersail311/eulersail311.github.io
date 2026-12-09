@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">同样的整桶摘要，部分窗口有两个答案</title>
+  <desc id="desc">C 原顺序八十二十六二十换成八二十十六十二，整桶的数量、均值和中心平方和相同。五到十一分钟窗口的描述方差分别为八点七五和十八点七五。</desc>
+  <rect width="900" height="365" rx="20" fill="#f3f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#273b4c">
+    <text x="35" y="43" font-size="26" font-weight="700">两个读数调换时间，窗口结果随之改变</text>
+    <text x="35" y="70" font-size="17" fill="#4c6472">左端含第 5 分钟，第 11 分钟的读数已在窗口外。</text>
+    <g text-anchor="middle" font-size="17" fill="#4c6472">
+      <text x="255" y="111">5 分钟</text><text x="332" y="111">8 分钟</text><text x="409" y="111">9 分钟</text>
+      <text x="486" y="111">10 分钟</text><text x="563" y="111">11 分钟</text>
+      <text x="738" y="111">描述方差（ms²）</text>
+    </g>
+    <g fill="#ffffff" stroke="#cbdcd9">
+      <rect x="35" y="125" width="830" height="65" rx="10"/>
+      <rect x="35" y="209" width="830" height="65" rx="10"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="55" y="163">C 按原顺序</text>
+      <text x="55" y="247">C 调换两条</text>
+    </g>
+    <g fill="#dcefe9">
+      <rect x="226" y="138" width="58" height="38" rx="5"/><rect x="303" y="138" width="58" height="38" rx="5"/>
+      <rect x="380" y="138" width="58" height="38" rx="5"/><rect x="457" y="138" width="58" height="38" rx="5"/>
+      <rect x="226" y="222" width="58" height="38" rx="5"/><rect x="303" y="222" width="58" height="38" rx="5"/>
+      <rect x="380" y="222" width="58" height="38" rx="5"/><rect x="457" y="222" width="58" height="38" rx="5"/>
+    </g>
+    <g fill="#f9f4ea" stroke="#a97e58" stroke-dasharray="5 4">
+      <rect x="534" y="138" width="58" height="38" rx="5"/><rect x="534" y="222" width="58" height="38" rx="5"/>
+    </g>
+    <g text-anchor="middle" font-size="19" font-weight="700">
+      <text x="255" y="164">14</text><text x="332" y="164">8</text><text x="409" y="164">12</text><text x="486" y="164">16</text><text x="563" y="164">20</text>
+      <text x="255" y="248">14</text><text x="332" y="248">8</text><text x="409" y="248">20</text><text x="486" y="248">16</text><text x="563" y="248">12</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="659" y="155">8.75</text><text x="659" y="239">18.75</text>
+    </g>
+    <path d="M659 170H812M659 254H812" stroke="#d6e3e2" stroke-width="7"/>
+    <path d="M659 170H720.25M659 254H790.25" stroke="#276956" stroke-width="7"/>
+    <text x="450" y="310" font-size="17" text-anchor="middle" fill="#4c6472">方差条共用零基线。两行的 C 桶均为 4 条、均值 14、M₂ 为 80。</text>
+    <text x="450" y="338" font-size="17" text-anchor="middle" fill="#4c6472">只保留这三个数，无法还原边缘桶的时间顺序。</text>
+  </g>
+</svg>

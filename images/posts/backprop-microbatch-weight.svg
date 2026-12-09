@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">按样本数汇总小批的梯度均值</title>
+  <desc id="desc">甲的两个样本分别贡献 1 和负 1，局部均值为 0，权重为 2/5。乙的三个样本分别贡献负 3、负 5、负 7，局部均值为负 5，权重为 3/5。两项加权合计为负 3。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#61768c"/>
+    </marker>
+  </defs>
+  <rect width="900" height="370" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#182b44">
+    <text x="32" y="47" font-size="28" font-weight="700">小批大小不同，整批仍是五条等权样本</text>
+    <text x="32" y="79" font-size="16" fill="#465e77">同一个参数 w=1，每条样本的梯度贡献是 w−y</text>
+    <rect x="32" y="104" width="402" height="136" rx="11" fill="#e8eff9" stroke="#aec0d6"/>
+    <rect x="466" y="104" width="402" height="136" rx="11" fill="#e4f3ee" stroke="#a1c4b6"/>
+    <g font-size="18" font-weight="700">
+      <text x="52" y="136">甲小批 · 两条样本</text>
+      <text x="486" y="136">乙小批 · 三条样本</text>
+    </g>
+    <g font-size="17" fill="#465e77">
+      <text x="52" y="172">单条贡献：1，−1</text>
+      <text x="486" y="172">单条贡献：−3，−5，−7</text>
+      <text x="52" y="208">小批均值 0，整批权重 2/5</text>
+      <text x="486" y="208">小批均值 −5，整批权重 3/5</text>
+    </g>
+    <path d="M233 241V260H437V279" stroke="#61768c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M667 241V260H463V279" stroke="#61768c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <rect x="192" y="286" width="516" height="54" rx="9" fill="#216955"/>
+    <text x="450" y="319" font-size="21" text-anchor="middle" font-weight="700" fill="#fff">整批梯度：2/5 × 0 + 3/5 × (−5) = −3</text>
+  </g>
+</svg>

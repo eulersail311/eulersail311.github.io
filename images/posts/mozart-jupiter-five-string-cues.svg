@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="373" viewBox="0 0 900 373" role="img" aria-labelledby="title description">
+  <title id="title">一小节内，五条弦乐各怎样继续</title>
+  <desc id="description">莫扎特第四十一终曲第 385 小节。第一小提琴是长音，第二小提琴有颤音，中提琴以几个短起音继续，大提琴先延续后有短音，低音提琴连续走过八个八分音符。</desc>
+  <rect width="900" height="373" rx="18" fill="#f9fafb"/>
+  <g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#24334a">
+    <text x="34" y="47" font-size="29" font-weight="700">一小节内，五条弦乐各怎样继续</text>
+    <text x="34" y="77" font-size="17" fill="#4b5a6f">K.551 终曲第 385 小节 · NMA 总谱第 263 页</text>
+    <path d="M230 96v236m373-236v236" stroke="#9ba9ba" stroke-width="1.4"/>
+    <g fill="#e8eef3">
+      <rect x="230" y="103" width="373" height="35" rx="6"/>
+      <rect x="230" y="147" width="373" height="35" rx="6"/>
+      <rect x="230" y="191" width="373" height="35" rx="6"/>
+      <rect x="230" y="235" width="373" height="35" rx="6"/>
+      <rect x="230" y="279" width="373" height="35" rx="6"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="34" y="127">第一小提琴</text>
+      <text x="34" y="171">第二小提琴</text>
+      <text x="34" y="215">中提琴</text>
+      <text x="34" y="259">大提琴</text>
+      <text x="34" y="303">低音提琴</text>
+    </g>
+    <path d="M240 121H592" fill="none" stroke="#45688d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M250 165q9-14 18 0t18 0t18 0t18 0t18 0" fill="none" stroke="#76548b" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M325 208h1m50 0h1m50 0h1" fill="none" stroke="#376b60" stroke-width="11" stroke-linecap="round"/>
+    <path d="M248 252h211m35 0h10m35 0h10" fill="none" stroke="#805c39" stroke-width="7" stroke-linecap="round"/>
+    <g id="bass-eighths" fill="#2a5c71">
+      <circle cx="240" cy="296" r="5"/><circle cx="286" cy="296" r="5"/>
+      <circle cx="332" cy="296" r="5"/><circle cx="378" cy="296" r="5"/>
+      <circle cx="424" cy="296" r="5"/><circle cx="470" cy="296" r="5"/>
+      <circle cx="516" cy="296" r="5"/><circle cx="562" cy="296" r="5"/>
+    </g>
+    <g font-size="17" fill="#4b5a6f">
+      <text x="627" y="127">一个全音符</text>
+      <text x="627" y="171">开头有颤音</text>
+      <text x="627" y="215">较短的起音</text>
+      <text x="627" y="259">先延续，再接短音</text>
+      <text x="627" y="303">八个连续八分音符</text>
+    </g>
+    <text x="34" y="353" font-size="16" fill="#4b5a6f">除最低一行的八个等距起音外，符号只提示声部特点。</text>
+  </g>
+</svg>
