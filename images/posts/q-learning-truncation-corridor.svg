@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">走廊结束采集时的下一格与重置格</title>
+  <desc id="description">实线箭头从格 3 指向实际到达的格 4，虚线表示之后可继续向右到终点，下一段从格 3 开始。</desc>
+  <rect width="900" height="360" rx="20" fill="#f3f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15384d">
+    <text x="40" y="48" font-size="28" font-weight="700">走廊中的最后一条采集记录</text>
+    <text x="40" y="80" font-size="16">先保存实际到达的位置，再开始下一段采集。</text>
+    <g stroke="#adc8d4" stroke-width="1">
+      <rect x="39" y="155" width="99" height="69" rx="10" fill="#e8e8ed"/>
+      <rect x="159" y="155" width="99" height="69" rx="10" fill="#fff"/>
+      <rect x="279" y="155" width="99" height="69" rx="10" fill="#fff"/>
+      <rect x="399" y="155" width="99" height="69" rx="10" fill="#e4eef9"/>
+      <rect x="519" y="155" width="99" height="69" rx="10" fill="#dbeee7" stroke="#428779" stroke-width="2"/>
+      <rect x="639" y="155" width="99" height="69" rx="10" fill="#fff"/>
+      <rect x="759" y="155" width="99" height="69" rx="10" fill="#e8e8ed"/>
+    </g>
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="89" y="196">0</text>
+      <text x="209" y="196">1</text>
+      <text x="329" y="196">2</text>
+      <text x="449" y="196">3</text>
+      <text x="569" y="196">4</text>
+      <text x="689" y="196">5</text>
+      <text x="809" y="196">6</text>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M448 151v-15h119m-8-7 8 7-8 7" stroke="#195c92" stroke-width="3"/>
+      <path d="M572 151v-15h235m-8-7 8 7-8 7" stroke="#187468" stroke-width="3" stroke-dasharray="6 6"/>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="504" y="119" fill="#195c92" font-weight="700">走一步 −0.02</text>
+      <text x="700" y="119" fill="#166459" font-weight="700">若继续走，先 −0.02 再 +1</text>
+      <text x="89" y="253">左端</text>
+      <text x="449" y="253">下段重置点</text>
+      <text x="569" y="253" fill="#166459" font-weight="700">实际下一格</text>
+      <text x="809" y="253">右端</text>
+    </g>
+    <rect x="40" y="283" width="818" height="47" rx="9" fill="#dfece8"/>
+    <text x="61" y="312" font-size="17">从格 4 沿右行路径的回报为 −0.02 + 0.95 × 1 = 0.93。</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="372" viewBox="0 0 900 372" role="img" aria-labelledby="title desc">
+  <title id="title">莫扎特 K. 545 第一乐章的三组复听位置</title>
+  <desc id="desc">并列三组按功能对齐的乐谱位置，比较呈示部和再现部的主部入口、副部左手起点及后段收束。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #233846; }
+    .title { font-size: 27px; font-weight: 700; fill: #203545; }
+    .subtitle { font-size: 16px; fill: #435d6e; }
+    .heading { font-size: 18px; font-weight: 700; text-anchor: middle; }
+    .measure { font-size: 17px; font-weight: 700; }
+    .detail { font-size: 17px; }
+    .blue { fill: #155b84; }
+    .brown { fill: #805322; }
+  </style>
+  <rect width="900" height="372" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="27" width="5" height="29" rx="2.5" fill="#177561"/>
+  <text class="title" x="47" y="51">对照三处入口，听见两条线</text>
+  <text class="subtitle" x="47" y="83">莫扎特 K. 545 第一乐章。各列按功能配对，格宽不代表长度。</text>
+  <g class="heading">
+    <text x="277" y="127">主部入口</text>
+    <text x="519" y="127">副部的左手先进入</text>
+    <text x="761" y="127">后段收束</text>
+  </g>
+  <g fill="#e4eef6">
+    <rect x="160" y="144" width="234" height="76" rx="11"/>
+    <rect x="402" y="144" width="234" height="76" rx="11"/>
+    <rect x="644" y="144" width="234" height="76" rx="11"/>
+  </g>
+  <g fill="#f5ece1">
+    <rect x="160" y="232" width="234" height="76" rx="11"/>
+    <rect x="402" y="232" width="234" height="76" rx="11"/>
+    <rect x="644" y="232" width="234" height="76" rx="11"/>
+  </g>
+  <text x="47" y="184" class="measure blue">呈示部</text>
+  <text x="47" y="272" class="measure brown">再现部</text>
+  <g class="measure blue">
+    <text x="176" y="173">第 1 小节</text>
+    <text x="418" y="173">第 13 小节</text>
+    <text x="660" y="173">第 25–26 小节</text>
+  </g>
+  <g class="measure brown">
+    <text x="176" y="261">第 42 小节</text>
+    <text x="418" y="261">第 58 小节</text>
+    <text x="660" y="261">第 70–71 小节</text>
+  </g>
+  <g class="detail">
+    <text x="176" y="201">C–E–G · C 大调</text>
+    <text x="418" y="201">升 C 与 D 摆动</text>
+    <text x="660" y="201">低音 D→G</text>
+    <text x="176" y="289">F–A–C · F 大调</text>
+    <text x="418" y="289">升 F 与 G 摆动</text>
+    <text x="660" y="289">低音 G→C</text>
+  </g>
+  <text class="subtitle" x="47" y="343">在第一列记下主部回归，用第三列的终止核对副部后段的调性。</text>
+</svg>

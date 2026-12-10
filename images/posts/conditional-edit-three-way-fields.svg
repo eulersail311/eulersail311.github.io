@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">活动表三份快照的逐字段合并</title>
+  <desc id="description">基线、草稿与最新版中，场地只在服务器改变，座位只在草稿改变，开场两边的值不相同。</desc>
+  <rect width="900" height="360" rx="20" fill="#f4f8fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17364c">
+    <text x="42" y="47" font-size="28" font-weight="700">三份快照摆在一起，逐字段比较</text>
+    <text x="42" y="79" font-size="16">先记下相对同一基线的改动，再填写这一轮的取值。</text>
+    <g fill="#e3edf6">
+      <rect x="42" y="109" width="816" height="41" rx="8"/>
+      <rect x="42" y="156" width="816" height="47" rx="8"/>
+      <rect x="42" y="209" width="816" height="47" rx="8"/>
+      <rect x="42" y="262" width="816" height="47" rx="8"/>
+    </g>
+    <g fill="#fff">
+      <rect x="156" y="158" width="487" height="43" rx="7"/>
+      <rect x="156" y="211" width="487" height="43" rx="7"/>
+      <rect x="156" y="264" width="487" height="43" rx="7"/>
+    </g>
+    <g fill="#dff0e9">
+      <rect x="475" y="163" width="155" height="34" rx="6"/>
+      <rect x="665" y="163" width="174" height="34" rx="6"/>
+      <rect x="316" y="269" width="155" height="34" rx="6"/>
+      <rect x="665" y="269" width="174" height="34" rx="6"/>
+    </g>
+    <g fill="#f7e5d1">
+      <rect x="316" y="216" width="155" height="34" rx="6"/>
+      <rect x="475" y="216" width="155" height="34" rx="6"/>
+      <rect x="665" y="216" width="174" height="34" rx="6"/>
+    </g>
+    <g font-size="17" text-anchor="middle">
+      <g font-weight="700">
+        <text x="94" y="135">字段</text>
+        <text x="233" y="135">基线</text>
+        <text x="393" y="135">草稿</text>
+        <text x="553" y="135">最新版</text>
+        <text x="752" y="135">候选安排</text>
+        <text x="94" y="185">场地</text>
+        <text x="94" y="238">开场</text>
+        <text x="94" y="291">座位</text>
+      </g>
+      <text x="233" y="185">小厅</text>
+      <text x="393" y="185">小厅</text>
+      <text x="553" y="185">大教室</text>
+      <text x="752" y="185">取大教室</text>
+      <text x="233" y="238">18:30</text>
+      <text x="393" y="238">19:00</text>
+      <text x="553" y="238">18:45</text>
+      <text x="752" y="238" fill="#78370f" font-weight="700">请双方确认</text>
+      <text x="233" y="291">24 席</text>
+      <text x="393" y="291">30 席</text>
+      <text x="553" y="291">24 席</text>
+      <text x="752" y="291">暂取 30 席</text>
+    </g>
+    <text x="42" y="337" font-size="16">确认时间后，再检查场地容量与报名名额是否相容。</text>
+  </g>
+</svg>

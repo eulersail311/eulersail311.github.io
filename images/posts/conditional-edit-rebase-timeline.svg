@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">活动安排两次提交失败后的比较基线</title>
+  <desc id="description">先用 r-a 和 r-b 比较时间分歧，再用 r-b 和 r-c 比较座位分歧，最后基于 r-c 提交确认后的候选。</desc>
+  <rect width="900" height="360" rx="20" fill="#f1f7f6"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17364c">
+    <text x="40" y="47" font-size="28" font-weight="700">重试要带上候选实际依据的版本</text>
+    <text x="40" y="78" font-size="16">每一轮都从那份基线查看双方做过哪些变动。</text>
+    <g fill="#fff" stroke="#bbd2d2">
+      <rect x="40" y="108" width="241" height="192" rx="14"/>
+      <rect x="329" y="108" width="241" height="192" rx="14"/>
+      <rect x="618" y="108" width="241" height="192" rx="14"/>
+    </g>
+    <g fill="none" stroke="#287c75" stroke-width="3">
+      <path d="M288 205h31m-9-8 9 8-9 8"/>
+      <path d="M577 205h31m-9-8 9 8-9 8"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="61" y="145">第一次提交</text>
+      <text x="350" y="145">候选合并后再提交</text>
+      <text x="639" y="145">双方确认后保存</text>
+    </g>
+    <g font-size="16">
+      <text x="61" y="181">送出 r-a，当前 r-b</text>
+      <text x="350" y="181">送出 r-b，当前 r-c</text>
+      <text x="639" y="181">送出 r-c，当前 r-c</text>
+      <text x="61" y="211">412，比较 r-a 与 r-b</text>
+      <text x="350" y="211">412，比较 r-b 与 r-c</text>
+      <text x="639" y="211">接受，形成新版本</text>
+      <text x="61" y="258" fill="#78370f" font-weight="700">确认开场 19:00</text>
+      <text x="350" y="258" fill="#78370f" font-weight="700">确认座位 28 席</text>
+      <text x="639" y="251" fill="#14675b" font-weight="700">读回大教室</text>
+      <text x="639" y="275" fill="#14675b" font-weight="700">19:00，28 席</text>
+    </g>
+    <text x="40" y="335" font-size="16">第二轮沿用已经确认的 19:00，这次变化出在座位数。</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">比较多个零入度字母与环阻塞的剩余字母</title>
+  <desc id="desc">原图去掉 a 后 b 和 c 都就绪。加上一条 c 到 a 的边后，a 和 c 成环，b 因等前驱而一同留在残图。</desc>
+  <defs>
+    <marker id="blue-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 4.5 0 9Z" fill="#2f6594"/></marker>
+    <marker id="rust-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 4.5 0 9Z" fill="#994c26"/></marker>
+  </defs>
+  <rect width="900" height="365" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">同时可选与同时卡住是两回事</text>
+    <text x="35" y="77" font-size="16" fill="#456079">只画与 a、b、c 有关的边。另一条链可以独立移除。</text>
+    <rect x="35" y="100" width="399" height="203" rx="16" fill="#fff" stroke="#cadceb"/>
+    <rect x="465" y="100" width="400" height="203" rx="16" fill="#fff" stroke="#cadceb"/>
+    <text x="58" y="131" font-size="19" font-weight="700" fill="#135d69">原目录</text>
+    <text x="489" y="131" font-size="19" font-weight="700" fill="#84421d">末尾加上 rc、ra、rb</text>
+    <g stroke="#2f6594" stroke-width="3" fill="none">
+      <path d="M144 205L234 183" marker-end="url(#blue-arrow)"/>
+      <path d="M144 215L234 239" marker-end="url(#blue-arrow)"/>
+      <path d="M546 217V233" marker-end="url(#blue-arrow)"/>
+    </g>
+    <g stroke="#994c26" stroke-width="3" fill="none">
+      <path d="M561 177C606 142 687 142 727 177" marker-end="url(#rust-arrow)"/>
+      <path d="M727 209C687 237 606 235 563 209" marker-end="url(#rust-arrow)"/>
+    </g>
+    <g fill="#e3eef7" stroke="#9bbbd7" stroke-width="1.5">
+      <circle cx="122" cy="211" r="23"/><circle cx="258" cy="178" r="23"/><circle cx="258" cy="244" r="23"/>
+      <circle cx="546" cy="253" r="19"/>
+    </g>
+    <g fill="#faeade" stroke="#d3aa8e" stroke-width="1.5">
+      <circle cx="546" cy="194" r="23"/><circle cx="744" cy="194" r="23"/>
+    </g>
+    <g text-anchor="middle" font-size="20" font-weight="700">
+      <text x="122" y="217">a</text><text x="258" y="184">b</text><text x="258" y="250">c</text>
+      <text x="546" y="200">a</text><text x="744" y="200">c</text><text x="546" y="259">b</text>
+    </g>
+    <g font-size="15" fill="#456079">
+      <text x="296" y="184">可先取</text><text x="296" y="250">也可先取</text>
+      <text x="58" y="286">取出 a 后再从 b、c 中任选。</text>
+      <text x="489" y="292">环为 a → c → a，b 只是等待 a。</text>
+    </g>
+    <text x="35" y="338" font-size="17" fill="#456079">要给出无解证据，沿实际的环回到对应相邻词对。</text>
+  </g>
+</svg>

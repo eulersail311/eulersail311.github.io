@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="402" viewBox="0 0 900 402" role="img" aria-labelledby="title desc">
+  <title id="title">同一条三小节旋律的两种落点</title>
+  <desc id="desc">原创键盘练习。第一排为 C 大调，第二排为 F 大调。第二排每个音都比第一排高五个半音，保持相同节奏。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #213946; }
+    .title { font-size: 27px; font-weight: 700; fill: #1b3243; }
+    .subtitle { font-size: 16px; fill: #385368; }
+    .heading { font-size: 17px; font-weight: 700; }
+    .note { font-size: 20px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+    .bass { font-size: 17px; text-anchor: middle; fill: #3c5667; }
+    .blue { fill: #155e84; }
+    .green { fill: #146859; }
+  </style>
+  <rect width="900" height="402" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="27" width="5" height="29" rx="2.5" fill="#177561"/>
+  <text class="title" x="47" y="51">同一条三小节旋律的两种落点</text>
+  <text class="subtitle" x="47" y="83">每小节四拍。右手前两节逐拍弹，末尾长音和每个低音保持四拍。</text>
+  <g class="heading" text-anchor="middle">
+    <text x="289" y="126">第 1 小节</text>
+    <text x="539" y="126">第 2 小节</text>
+    <text x="758" y="126">第 3 小节</text>
+  </g>
+  <rect x="46" y="144" width="807" height="84" rx="12" fill="#e2eef5"/>
+  <rect x="46" y="246" width="807" height="84" rx="12" fill="#e1f1e9"/>
+  <g stroke="#b0c5cf" stroke-width="1">
+    <path d="M161 153v66m252-66v66m250-66v66"/>
+    <path d="M161 255v66m252-66v66m250-66v66"/>
+    <path d="M180 191h657m-657 102h657"/>
+  </g>
+  <text x="64" y="184" class="heading blue">C 大调</text>
+  <text x="64" y="211" class="subtitle">右手／左手</text>
+  <text x="64" y="286" class="heading green">F 大调</text>
+  <text x="64" y="313" class="subtitle">右手／左手</text>
+  <g class="note">
+    <text x="202" y="182">C5</text>
+    <text x="260" y="182">E5</text>
+    <text x="318" y="182">G5</text>
+    <text x="376" y="182">E5</text>
+    <text x="452" y="182">D5</text>
+    <text x="510" y="182">F5</text>
+    <text x="568" y="182">B4</text>
+    <text x="626" y="182">D5</text>
+    <text x="758" y="182" class="blue">C5</text>
+    <text x="202" y="284">F5</text>
+    <text x="260" y="284">A5</text>
+    <text x="318" y="284">C6</text>
+    <text x="376" y="284">A5</text>
+    <text x="452" y="284">G5</text>
+    <text x="510" y="284">B♭5</text>
+    <text x="568" y="284">E5</text>
+    <text x="626" y="284">G5</text>
+    <text x="758" y="284" class="green">F5</text>
+  </g>
+  <g class="bass">
+    <text x="289" y="215">C3</text>
+    <text x="539" y="215">G2</text>
+    <text x="758" y="215">C3</text>
+    <text x="289" y="317">F3</text>
+    <text x="539" y="317">C3</text>
+    <text x="758" y="317">F3</text>
+  </g>
+  <text x="47" y="372" class="subtitle">验证移调：第二排的每个音都比第一排高五个半音，节奏保持一致。</text>
+</svg>

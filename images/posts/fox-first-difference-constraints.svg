@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="402" viewBox="0 0 900 402" role="img" aria-labelledby="title desc">
+  <title id="title">相邻名称的首个分歧决定字母约束</title>
+  <desc id="desc">四对名称依次得到 a 到 b、a 到 c、重复的 a 到 b，以及 p 到 q。第二对第三位 b 和 a 不参与约束。</desc>
+  <rect width="900" height="402" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="28" font-weight="700">从四对相邻名称抄出三条边</text>
+    <text x="35" y="75" font-size="16" fill="#456079">方框标记首个不同字符，下一列把它们写成有向边。</text>
+    <rect x="35" y="95" width="830" height="239" rx="16" fill="#fff" stroke="#ccdbea"/>
+    <path d="M35 135H865M35 183H865M35 230H865M35 277H865" stroke="#dce7ef"/>
+    <g font-size="17" font-weight="700">
+      <text x="65" y="122">前一名称</text><text x="258" y="122">后一名称</text>
+      <text x="446" y="122">必须满足</text><text x="649" y="122">入度记录</text>
+    </g>
+    <g fill="#dceee9" stroke="#a9cdc3">
+      <rect x="132" y="145" width="29" height="27" rx="5"/><rect x="325" y="145" width="29" height="27" rx="5"/>
+      <rect x="95" y="192" width="29" height="27" rx="5"/><rect x="288" y="192" width="29" height="27" rx="5"/>
+      <rect x="132" y="239" width="29" height="27" rx="5"/><rect x="325" y="239" width="29" height="27" rx="5"/>
+      <rect x="58" y="286" width="29" height="27" rx="5"/><rect x="251" y="286" width="29" height="27" rx="5"/>
+    </g>
+    <g font-family="Consolas, monospace" text-anchor="middle" font-size="22">
+      <text x="72" y="166">p</text><text x="109" y="166">a</text><text x="146" y="166">a</text>
+      <text x="265" y="166">p</text><text x="302" y="166">a</text><text x="339" y="166">b</text>
+      <text x="72" y="213">p</text><text x="109" y="213">a</text><text x="146" y="213" fill="#667786">b</text>
+      <text x="265" y="213">p</text><text x="302" y="213">c</text><text x="339" y="213" fill="#667786">a</text>
+      <text x="72" y="260">p</text><text x="109" y="260">c</text><text x="146" y="260">a</text>
+      <text x="265" y="260">p</text><text x="302" y="260">c</text><text x="339" y="260">b</text>
+      <text x="72" y="307">p</text><text x="109" y="307">c</text><text x="146" y="307">b</text>
+      <text x="265" y="307">q</text><text x="302" y="307">a</text><text x="339" y="307">a</text>
+    </g>
+    <g font-size="21" fill="#096458" font-weight="700">
+      <text x="458" y="166">a → b</text><text x="458" y="213">a → c</text>
+      <text x="458" y="260">a → b</text><text x="458" y="307">p → q</text>
+    </g>
+    <g font-size="18">
+      <text x="649" y="166">b 增加 1</text><text x="649" y="213">c 增加 1</text>
+      <text x="649" y="260" fill="#84501f">重复，无需再加</text><text x="649" y="307">q 增加 1</text>
+    </g>
+    <text x="35" y="371" font-size="17" fill="#456079">第二对在第二位已判定，第三位的 b 与 a 不产生额外的边。</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">外部截断的三个更新位置对照</title>
+  <desc id="description">从相同的旧值 0.40 出发，使用实际下一格更新到 0.63175，误当终止更新到 0.19，误用重置格更新到 0.38。</desc>
+  <rect width="900" height="360" rx="20" fill="#f3f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15384d">
+    <text x="40" y="47" font-size="28" font-weight="700">同一个初值，三个不同的更新落点</text>
+    <text x="40" y="80" font-size="16">虚线为共同旧值 0.40，彩色圆点为一次更新后的值。</text>
+    <g fill="#e5edf3">
+      <rect x="211" y="123" width="575" height="41" rx="7"/>
+      <rect x="211" y="178" width="575" height="41" rx="7"/>
+      <rect x="211" y="233" width="575" height="41" rx="7"/>
+    </g>
+    <path d="M539.6 114v166" stroke="#687d92" stroke-width="2" stroke-dasharray="5 5"/>
+    <g font-size="17" font-weight="700">
+      <text x="41" y="149">用实际下一格</text>
+      <text x="41" y="204">误当终止</text>
+      <text x="41" y="259">误用重置格</text>
+    </g>
+    <g stroke-linecap="round" stroke-width="4">
+      <path d="M539.6 143h190.36" stroke="#1b7a67"/>
+      <path d="M539.6 198H367.07" stroke="#a74f18"/>
+      <path d="M539.6 253h-16.43" stroke="#445b94"/>
+    </g>
+    <circle cx="729.96" cy="143" r="7" fill="#1b7a67"/>
+    <circle cx="367.07" cy="198" r="7" fill="#a74f18"/>
+    <circle cx="523.17" cy="253" r="7" fill="#445b94"/>
+    <g font-size="18" font-weight="700" text-anchor="end">
+      <text x="860" y="149" fill="#14675a">0.63175</text>
+      <text x="860" y="204" fill="#8d3f1b">0.19</text>
+      <text x="860" y="259" fill="#3f5489">0.38</text>
+    </g>
+    <path d="M211 291h575m-575-5v10m164.29-10v10m164.31-10v10m164.27-10v10" fill="none" stroke="#687d92" stroke-width="2"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="211" y="320">0</text>
+      <text x="375.29" y="320">0.20</text>
+      <text x="539.6" y="320">0.40</text>
+      <text x="703.87" y="320">0.60</text>
+    </g>
+    <text x="40" y="320" font-size="15">动作价值</text>
+  </g>
+</svg>
