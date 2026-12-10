@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="418" viewBox="0 0 900 418" role="img" aria-labelledby="title description">
+  <title id="title">从同一个属七和弦弹三种句尾</title>
+  <desc id="description">每列从下往上读音名，都是低音到高音。乙、丙各只改甲的一个音。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="418" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">从同一个属七和弦弹三种句尾</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">每列从下往上读音名，都是低音到高音。乙、丙各只改甲的一个音。</text>
+  <text x="224" y="136" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">共同的属七</text>
+  <text x="387" y="136" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">甲</text>
+  <text x="548" y="136" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">乙</text>
+  <text x="710" y="136" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">丙</text>
+  <text x="44" y="181" fill="#465e72" font-size="16">高声部</text>
+  <rect x="163" y="152" width="122" height="37" rx="6" fill="#e5eef9"/>
+  <text x="224" y="178" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">D4</text>
+  <rect x="326" y="152" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="387" y="178" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C4</text>
+  <rect x="487" y="152" width="122" height="37" rx="6" fill="#f9eee2"/>
+  <text x="548" y="178" fill="#923f19" font-size="18" text-anchor="middle" font-weight="700">E4</text>
+  <rect x="649" y="152" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="710" y="178" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C4</text>
+  <text x="44" y="230" fill="#465e72" font-size="16">内声部</text>
+  <rect x="163" y="201" width="122" height="37" rx="6" fill="#e5eef9"/>
+  <text x="224" y="227" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">F3</text>
+  <rect x="326" y="201" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="387" y="227" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">E3</text>
+  <rect x="487" y="201" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="548" y="227" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">E3</text>
+  <rect x="649" y="201" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="710" y="227" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">E3</text>
+  <text x="44" y="279" fill="#465e72" font-size="16">内声部</text>
+  <rect x="163" y="250" width="122" height="37" rx="6" fill="#e5eef9"/>
+  <text x="224" y="276" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">B2</text>
+  <rect x="326" y="250" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="387" y="276" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C3</text>
+  <rect x="487" y="250" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="548" y="276" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C3</text>
+  <rect x="649" y="250" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="710" y="276" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C3</text>
+  <text x="44" y="328" fill="#465e72" font-size="16">低声部</text>
+  <rect x="163" y="299" width="122" height="37" rx="6" fill="#e5eef9"/>
+  <text x="224" y="325" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">G2</text>
+  <rect x="326" y="299" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="387" y="325" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C2</text>
+  <rect x="487" y="299" width="122" height="37" rx="6" fill="#e2f1ec"/>
+  <text x="548" y="325" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">C2</text>
+  <rect x="649" y="299" width="122" height="37" rx="6" fill="#f9eee2"/>
+  <text x="710" y="325" fill="#923f19" font-size="18" text-anchor="middle" font-weight="700">E2</text>
+  <text x="53" y="383" fill="#465e72" font-size="16">乙把最高音从 C4 提至 E4，丙把最低音从 C2 提至 E2。</text>
+  </g>
+</svg>

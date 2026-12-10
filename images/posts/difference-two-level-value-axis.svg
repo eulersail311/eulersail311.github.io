@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">元素轴差分在撤回前后的变化</title>
+  <desc id="desc">保留三个请求时，元素结果是十二、三十一、四十一、五十四、六十四。撤回第三个请求后，元素二至五各减三。</desc>
+  <rect width="900" height="420" rx="20" fill="#f3f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263d4a">
+    <text x="35" y="43" font-size="26" font-weight="700">撤回第三个请求，元素 2 到 5 各少 3</text>
+    <text x="35" y="71" font-size="17" fill="#4a6372">第二层写入总增量的边界，再沿元素轴累加。</text>
+    <text x="54" y="113" font-size="17" font-weight="700">元素位置</text>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+    <text x="240" y="113">1</text>
+    <text x="350" y="113">2</text>
+    <text x="460" y="113">3</text>
+    <text x="570" y="113">4</text>
+    <text x="680" y="113">5</text>
+    <text x="790" y="113">6（哨兵）</text>
+    </g>
+    <rect x="35" y="126" width="830" height="118" rx="11" fill="#ffffff" stroke="#c9dcd8"/>
+    <rect x="35" y="256" width="830" height="118" rx="11" fill="#ffffff" stroke="#c9dcd8"/>
+    <g font-weight="700" font-size="18">
+      <text x="54" y="155">三个请求都保留</text>
+      <text x="54" y="285">撤回最后一个</text>
+    </g>
+    <g font-size="16" fill="#4a6372">
+      <text x="54" y="188">差分标记</text><text x="54" y="223">最终数组</text>
+      <text x="54" y="318">差分标记</text><text x="54" y="353">最终数组</text>
+    </g>
+    <rect x="206" y="169" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="316" y="169" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="426" y="169" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="536" y="169" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="646" y="169" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="756" y="169" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="206" y="204" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="316" y="204" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="426" y="204" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="536" y="204" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="646" y="204" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="206" y="299" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="316" y="299" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="426" y="299" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="536" y="299" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="646" y="299" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="756" y="299" width="68" height="29" rx="5" fill="#edf2f5"/>
+    <rect x="206" y="334" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="316" y="334" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="426" y="334" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="536" y="334" width="68" height="29" rx="5" fill="#dceee8"/>
+    <rect x="646" y="334" width="68" height="29" rx="5" fill="#dceee8"/>
+    <g font-size="17" text-anchor="middle">
+    <text x="240" y="189">2</text>
+    <text x="350" y="189">9</text>
+    <text x="460" y="189">0</text>
+    <text x="570" y="189">3</text>
+    <text x="680" y="189">0</text>
+    <text x="790" y="189">−14</text>
+    <text x="240" y="319">2</text>
+    <text x="350" y="319">6</text>
+    <text x="460" y="319">0</text>
+    <text x="570" y="319">3</text>
+    <text x="680" y="319">0</text>
+    <text x="790" y="319">−11</text>
+    </g>
+    <g font-size="18" font-weight="700" text-anchor="middle">
+    <text x="240" y="225">12</text>
+    <text x="350" y="225">31</text>
+    <text x="460" y="225">41</text>
+    <text x="570" y="225">54</text>
+    <text x="680" y="225">64</text>
+    <text x="240" y="355">12</text>
+    <text x="350" y="355">28</text>
+    <text x="460" y="355">38</text>
+    <text x="570" y="355">51</text>
+    <text x="680" y="355">61</text>
+    </g>
+    <text x="450" y="405" font-size="17" text-anchor="middle" fill="#4a6372">两行最终数组都沿用同一个原数组 [10,20,30,40,50]。</text>
+  </g>
+</svg>

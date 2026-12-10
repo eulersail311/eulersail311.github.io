@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">按时钟合并三路测量</title>
+  <desc id="description">流体骤降到 20 °C 的时刻是三条测量记录共同的零点。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="360" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">按时钟合并三路测量</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">流体骤降到 20 °C 的时刻是三条测量记录共同的零点。</text>
+  <text x="48" y="153" fill="#225e9b" font-size="17" font-weight="700">800 s</text>
+  <rect x="152" y="111" width="158" height="64" rx="9" fill="#e5eef9"/>
+  <text x="231" y="137" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">32.3138 °C</text>
+  <text x="231" y="160" fill="#465e72" font-size="15" text-anchor="middle">表面温度</text>
+  <rect x="332" y="111" width="177" height="64" rx="9" fill="#e5eef9"/>
+  <text x="420.5" y="137" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">246.28 W/m²</text>
+  <text x="420.5" y="160" fill="#465e72" font-size="15" text-anchor="middle">同步向外热流</text>
+  <line x1="524" y1="142" x2="600" y2="142" stroke="#225e9b" stroke-width="2"/>
+  <polyline points="593,138 600,142 593,146" fill="none" stroke="#225e9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="619" y="111" width="228" height="64" rx="9" fill="#e5eef9"/>
+  <text x="733" y="137" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">h ≈ 20.00 W/(m²·K)</text>
+  <text x="733" y="160" fill="#465e72" font-size="15" text-anchor="middle">热流除以表面温差</text>
+  <line x1="48" y1="198" x2="847" y2="198" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="48" y="256" fill="#0f766e" font-size="17" font-weight="700">3200 s</text>
+  <rect x="152" y="214" width="158" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="231" y="240" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">32.4373 °C</text>
+  <text x="231" y="263" fill="#465e72" font-size="15" text-anchor="middle">2 cm 埋点温度</text>
+  <rect x="332" y="214" width="177" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="420.5" y="240" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">β = 1</text>
+  <text x="420.5" y="263" fill="#465e72" font-size="15" text-anchor="middle">由时间平方根换算</text>
+  <line x1="524" y1="245" x2="600" y2="245" stroke="#0f766e" stroke-width="2"/>
+  <polyline points="593,241 600,245 593,249" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="619" y="214" width="228" height="64" rx="9" fill="#e2f1ec"/>
+  <text x="733" y="240" fill="#0f766e" font-size="18" text-anchor="middle" font-weight="700">α ≈ 5×10⁻⁷ m²/s</text>
+  <text x="733" y="263" fill="#465e72" font-size="15" text-anchor="middle">用埋深与求得的 η 换算</text>
+  <text x="49" y="330" fill="#465e72" font-size="15">同步配对用于求 h，后一条埋点记录用于求材料的热扩散率。</text>
+  </g>
+</svg>

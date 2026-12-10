@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="393" viewBox="0 0 900 393" role="img" aria-labelledby="title description">
+  <title id="title">第三次梯度相同，两条更新轨迹仍然不同</title>
+  <desc id="description">参数起点是 2，第二次分别给 None 和零。第三次都给梯度 1。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="393" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">第三次梯度相同，两条更新轨迹仍然不同</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">参数起点是 2，第二次分别给 None 和零。第三次都给梯度 1。</text>
+  <line x1="98" y1="304" x2="650" y2="304" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="85" y="309" fill="#465e72" font-size="14" text-anchor="end">1.65</text>
+  <line x1="98" y1="280.5" x2="650" y2="280.5" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="85" y="285.5" fill="#465e72" font-size="14" text-anchor="end">1.70</text>
+  <line x1="98" y1="233.49999999999994" x2="650" y2="233.49999999999994" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="85" y="238.49999999999994" fill="#465e72" font-size="14" text-anchor="end">1.80</text>
+  <line x1="98" y1="186.5" x2="650" y2="186.5" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="85" y="191.5" fill="#465e72" font-size="14" text-anchor="end">1.90</text>
+  <line x1="98" y1="139.49999999999997" x2="650" y2="139.49999999999997" stroke="#c4d2dd" stroke-width="1"/>
+  <text x="85" y="144.49999999999997" fill="#465e72" font-size="14" text-anchor="end">2.00</text>
+  <line x1="98" y1="126" x2="98" y2="304" stroke="#465e72" stroke-width="1.4"/>
+  <line x1="98" y1="304" x2="650" y2="304" stroke="#465e72" stroke-width="1.4"/>
+  <text x="98" y="118" fill="#465e72" font-size="15">参数 θ</text>
+  <line x1="98" y1="304" x2="98" y2="309" stroke="#465e72" stroke-width="1.2"/>
+  <text x="98" y="329" fill="#465e72" font-size="15" text-anchor="middle">0</text>
+  <line x1="282" y1="304" x2="282" y2="309" stroke="#465e72" stroke-width="1.2"/>
+  <text x="282" y="329" fill="#465e72" font-size="15" text-anchor="middle">1</text>
+  <line x1="466" y1="304" x2="466" y2="309" stroke="#465e72" stroke-width="1.2"/>
+  <text x="466" y="329" fill="#465e72" font-size="15" text-anchor="middle">2</text>
+  <line x1="650" y1="304" x2="650" y2="309" stroke="#465e72" stroke-width="1.2"/>
+  <text x="650" y="329" fill="#465e72" font-size="15" text-anchor="middle">3</text>
+  <text x="374" y="358" fill="#465e72" font-size="15" text-anchor="middle">优化器调用次数</text>
+  <polyline points="98,139.49999999999997 282,195.9 466,195.9 650,246.30955232878898" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="139.49999999999997" r="4.8" fill="#225e9b"/>
+  <circle cx="282" cy="195.9" r="4.8" fill="#225e9b"/>
+  <circle cx="466" cy="195.9" r="4.8" fill="#0f766e"/>
+  <circle cx="650" cy="246.30955232878898" r="4.8" fill="#0f766e"/>
+  <polyline points="98,139.49999999999997 282,195.9 466,232.50795403312304 650,275.12310389281487" fill="none" stroke="#923f19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="139.49999999999997" r="4.8" fill="#225e9b"/>
+  <circle cx="282" cy="195.9" r="4.8" fill="#225e9b"/>
+  <circle cx="466" cy="232.50795403312304" r="4.8" fill="#923f19"/>
+  <circle cx="650" cy="275.12310389281487" r="4.8" fill="#923f19"/>
+  <text x="414" y="183.9" fill="#0f766e" font-size="15" font-weight="700">1.8800</text>
+  <text x="420" y="255.5082999999999" fill="#923f19" font-size="15" font-weight="700">1.8021</text>
+  <line x1="682" y1="155" x2="705" y2="155" stroke="#0f766e" stroke-width="3"/>
+  <text x="716" y="160" fill="#0f766e" font-size="16" font-weight="700">第二次缺梯度</text>
+  <line x1="682" y1="193" x2="705" y2="193" stroke="#923f19" stroke-width="3"/>
+  <text x="716" y="198" fill="#923f19" font-size="16" font-weight="700">第二次零梯度</text>
+  <text x="681" y="251.30955232878898" fill="#0f766e" font-size="16" font-weight="700">1.7727</text>
+  <text x="681" y="280.12310389281487" fill="#923f19" font-size="16" font-weight="700">1.7114</text>
+  </g>
+</svg>

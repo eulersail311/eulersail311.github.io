@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">写入已提交三帧，检查点先推进到第一帧</title>
+  <desc id="desc">WAL 中同一个页有三个提交版本。读者停在第一帧时，部分检查点只推进到第一帧。读事务结束后，检查点推进到第三帧。</desc>
+  <rect width="900" height="370" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172c44">
+    <text x="32" y="47" font-size="28" font-weight="700">提交已走到第 3 帧，回填先走到第 1 帧</text>
+    <text x="32" y="79" font-size="16" fill="#465e78">每一列是同一个数据页的一次写入，列顺序代表帧顺序</text>
+    <g font-size="17" text-anchor="middle" font-weight="700">
+      <text x="314" y="120">帧 1</text><text x="524" y="120">帧 2</text><text x="734" y="120">帧 3</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="32" y="162">WAL 的已提交帧</text>
+      <text x="32" y="229">A 仍持有旧读</text>
+      <text x="32" y="296">A 结束旧读后</text>
+    </g>
+    <g fill="#e9eff8" stroke="#a7bbcf">
+      <rect x="218" y="132" width="192" height="46" rx="7"/>
+      <rect x="428" y="132" width="192" height="46" rx="7"/>
+      <rect x="638" y="132" width="192" height="46" rx="7"/>
+    </g>
+    <g fill="#226c80">
+      <rect x="218" y="199" width="192" height="46" rx="7"/>
+      <rect x="218" y="266" width="612" height="46" rx="7"/>
+    </g>
+    <g fill="#f9eadd" stroke="#c69f7b" stroke-dasharray="4 3">
+      <rect x="428" y="199" width="192" height="46" rx="7"/>
+      <rect x="638" y="199" width="192" height="46" rx="7"/>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="314" y="161">值为 1</text><text x="524" y="161">值为 2</text><text x="734" y="161">值为 3</text>
+      <text x="314" y="228" fill="#fff" font-weight="700">回填推进到这里</text>
+      <text x="524" y="228" fill="#754828">尚未推进</text><text x="734" y="228" fill="#754828">尚未推进</text>
+      <text x="524" y="296" fill="#fff" font-weight="700">检查点推进到第 3 帧</text>
+    </g>
+    <text x="32" y="345" font-size="15" fill="#465e78">被动检查点在两次调用里分别报告 (0, 3, 1) 和 (0, 3, 3)。</text>
+  </g>
+</svg>

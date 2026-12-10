@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img" aria-labelledby="title desc">
+  <title id="title">来源构成改变后 Brier 分数及各分量</title>
+  <desc id="desc">A 与 B 比从一比一改为三比一。可靠性误差增加一格，不确定性减少一格，分辨率和 Brier 总分不变。每格六十四分之一。</desc>
+  <rect width="900" height="405" rx="20" fill="#f3f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263c4b">
+    <text x="35" y="43" font-size="26" font-weight="700">来源构成变了，Brier 总分保持不变</text>
+    <text x="35" y="71" font-size="17" fill="#4a6573">四行共用零基线，条长按 1/64 的倍数显示。</text>
+    <text x="230" y="109" font-size="19" font-weight="700">A 与 B 等量</text>
+    <text x="550" y="109" font-size="19" font-weight="700">A 与 B 为 3:1</text>
+    <g fill="#ffffff" stroke="#cbdcd8">
+      <rect x="35" y="124" width="830" height="50" rx="8"/>
+      <rect x="35" y="184" width="830" height="50" rx="8"/>
+      <rect x="35" y="244" width="830" height="50" rx="8"/>
+      <rect x="35" y="304" width="830" height="50" rx="8"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="53" y="155">可靠性误差</text><text x="53" y="215">分辨率</text>
+      <text x="53" y="275">不确定性</text><text x="53" y="335">Brier 总分</text>
+    </g>
+    <path d="M230 137V162M550 137V162M230 197V222M550 197V222M230 257V282M550 257V282M230 317V342M550 317V342" stroke="#afc1c8"/>
+    <rect x="550" y="140" width="12" height="20" rx="3" fill="#955b36"/>
+    <g fill="#5676a1">
+      <rect x="230" y="200" width="48" height="20" rx="3"/><rect x="550" y="200" width="48" height="20" rx="3"/>
+    </g>
+    <g fill="#567b83">
+      <rect x="230" y="260" width="192" height="20" rx="3"/><rect x="550" y="260" width="180" height="20" rx="3"/>
+    </g>
+    <g fill="#256651">
+      <rect x="230" y="320" width="144" height="20" rx="3"/><rect x="550" y="320" width="144" height="20" rx="3"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="438" y="155">0</text><text x="758" y="155">1/64</text>
+      <text x="438" y="215">4/64</text><text x="758" y="215">4/64</text>
+      <text x="438" y="275">16/64</text><text x="758" y="275">15/64</text>
+      <text x="438" y="335">12/64</text><text x="758" y="335">12/64</text>
+    </g>
+    <text x="450" y="385" text-anchor="middle" font-size="17" fill="#4a6573">计算总分时，从可靠性误差与不确定性之和中扣掉分辨率。</text>
+  </g>
+</svg>

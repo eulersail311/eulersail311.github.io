@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">相同的 BEGIN，不同的首次读取时间</title>
+  <desc id="desc">早读从 BEGIN 走到 A 读出 1，再由 B 两次提交与检查点，检查点进度仍为一帧。晚读让 A 在 B 两次提交和检查点后才首次读，结果为 3。</desc>
+  <rect width="900" height="370" rx="18" fill="#f6f8fc"/>
+  <g font-family="'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172c44">
+    <text x="32" y="47" font-size="28" font-weight="700">只移动首次读取，两条时间线就不同</text>
+    <text x="32" y="80" font-size="16" fill="#465e78">两边都在 B 提交值 1 后开始，事件从左向右发生</text>
+    <rect x="32" y="112" width="836" height="92" rx="12" fill="#f7ece0"/>
+    <rect x="32" y="220" width="836" height="92" rx="12" fill="#e1f2eb"/>
+    <path d="M139 112V312 M316 112V312 M499 112V312 M677 112V312" fill="none" stroke="#b4c4d6" stroke-dasharray="4 4"/>
+    <g font-size="18" font-weight="700">
+      <text x="53" y="161" fill="#784827">早读</text><text x="53" y="269" fill="#205c4c">晚读</text>
+    </g>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="226" y="149">A：BEGIN</text><text x="408" y="149">A：读取 1</text>
+      <text x="588" y="149">B：提交 2、3</text><text x="774" y="149">B：被动检查点</text>
+      <text x="226" y="257">A：BEGIN</text><text x="408" y="257">B：提交 2、3</text>
+      <text x="588" y="257">B：被动检查点</text><text x="774" y="257">A：读取 3</text>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#465e78">
+      <text x="408" y="178">取得旧快照</text>
+      <text x="774" y="178">只推进到第 1 帧</text>
+      <text x="408" y="286">A 尚无读快照</text>
+      <text x="588" y="286">推进到第 3 帧</text>
+      <text x="774" y="286">首次取得快照</text>
+    </g>
+    <text x="32" y="347" font-size="15" fill="#465e78">在这个调度中，普通 BEGIN 之后要等首次访问数据才取得读快照。</text>
+  </g>
+</svg>

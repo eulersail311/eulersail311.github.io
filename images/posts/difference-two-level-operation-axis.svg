@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="395" viewBox="0 0 900 395" role="img" aria-labelledby="title desc">
+  <title id="title">第一层差分在操作编号轴上计数</title>
+  <desc id="desc">三个请求覆盖操作一、二，二、三，以及二。差分为一、二、负二、负一，前缀和为一、三、一、零。</desc>
+  <rect width="900" height="395" rx="20" fill="#f3f7fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#263b50">
+    <text x="35" y="43" font-size="26" font-weight="700">先把请求覆盖画在操作编号上</text>
+    <text x="35" y="71" font-size="17" fill="#4b647a">蓝条覆盖请求区间。右端的下一格写结束标记。</text>
+    <rect x="35" y="92" width="830" height="260" rx="10" fill="#ffffff" stroke="#cadbe8"/>
+    <text x="54" y="121" font-size="17" font-weight="700">操作编号</text>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <text x="305" y="121">1</text><text x="455" y="121">2</text>
+      <text x="605" y="121">3</text><text x="755" y="121">4（哨兵）</text>
+    </g>
+    <path d="M230 130V341M380 130V341M530 130V341M680 130V341M830 130V341" fill="none" stroke="#d9e5ed"/>
+    <path d="M230 265H830M230 305H830" fill="none" stroke="#d9e5ed"/>
+    <g font-size="17" fill="#4b647a">
+      <text x="54" y="164">请求 [1,2]</text><text x="54" y="205">请求 [2,3]</text><text x="54" y="246">请求 [2,2]</text>
+    </g>
+    <g fill="#dcebf7" stroke="#6992b1">
+      <rect x="234" y="143" width="292" height="27" rx="6"/>
+      <rect x="384" y="184" width="292" height="27" rx="6"/>
+      <rect x="384" y="225" width="142" height="27" rx="6"/>
+    </g>
+    <g font-size="17" text-anchor="middle" font-weight="700">
+      <text x="305" y="163">+1</text><text x="605" y="163">−1</text>
+      <text x="455" y="204">+1</text><text x="755" y="204">−1</text>
+      <text x="455" y="245">+1</text><text x="605" y="245">−1</text>
+    </g>
+    <text x="54" y="291" font-size="17" font-weight="700">差分标记</text>
+    <text x="54" y="333" font-size="17" font-weight="700">执行次数</text>
+    <g text-anchor="middle" font-size="18" font-weight="700">
+      <text x="305" y="291">1</text><text x="455" y="291">2</text><text x="605" y="291">−2</text><text x="755" y="291">−1</text>
+      <text x="305" y="333" fill="#236758">1</text><text x="455" y="333" fill="#236758">3</text><text x="605" y="333" fill="#236758">1</text>
+      <text x="755" y="333" fill="#4b647a">0</text>
+    </g>
+    <text x="450" y="378" font-size="17" text-anchor="middle" fill="#4b647a">读完前三个执行次数即可，第四格验证前缀和回到 0。</text>
+  </g>
+</svg>

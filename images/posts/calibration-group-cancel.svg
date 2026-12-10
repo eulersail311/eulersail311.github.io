@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+  <title id="title">分开看来源 A 与 B 的可靠性图</title>
+  <desc id="desc">预测零点二五和零点七五时，A 的经验正例率分别是零和零点五，B 分别是零点五和一。等量合并时恰好落在对角线上。</desc>
+  <rect width="900" height="440" rx="20" fill="#f3f8fc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#253b50">
+    <text x="35" y="43" font-size="26" font-weight="700">两组偏差相互抵消，汇总点落在对角线上</text>
+    <text x="35" y="71" font-size="17" fill="#4a6378">每个预测值下，来源 A、B 分别有 4 条记录。</text>
+    <rect x="141" y="119" width="260" height="260" fill="#ffffff" stroke="#cbdbe8"/>
+    <path d="M141 184H401M141 249H401M141 314H401M206 119V379M271 119V379M336 119V379" stroke="#dce7ee"/>
+    <path d="M141 379L401 119" stroke="#7790a2" stroke-width="1.7" stroke-dasharray="6 5"/>
+    <path d="M141 119V379H401" stroke="#3d596d" stroke-width="1.6" fill="none"/>
+    <text x="35" y="105" font-size="16" fill="#4a6378">经验正例率</text>
+    <g font-size="16" text-anchor="end" fill="#4a6378">
+      <text x="128" y="124">1</text><text x="128" y="189">0.75</text><text x="128" y="254">0.50</text>
+      <text x="128" y="319">0.25</text><text x="128" y="384">0</text>
+    </g>
+    <g font-size="16" text-anchor="middle" fill="#4a6378">
+      <text x="141" y="407">0</text><text x="206" y="407">0.25</text><text x="271" y="407">0.50</text>
+      <text x="336" y="407">0.75</text><text x="401" y="407">1</text>
+      <text x="271" y="430">预测概率</text>
+    </g>
+    <g fill="#956138">
+      <rect x="200" y="373" width="12" height="12" rx="1"/>
+      <rect x="330" y="243" width="12" height="12" rx="1"/>
+    </g>
+    <g fill="#326b86">
+      <path d="M206 241l8 14h-16Z"/>
+      <path d="M336 111l8 14h-16Z"/>
+    </g>
+    <g fill="#246651">
+      <circle cx="206" cy="314" r="6"/><circle cx="336" cy="184" r="6"/>
+    </g>
+    <rect x="471" y="119" width="395" height="260" rx="11" fill="#ffffff" stroke="#cbdbe8"/>
+    <rect x="495" y="155" width="12" height="12" rx="1" fill="#956138"/>
+    <path d="M501 223l8 14h-16Z" fill="#326b86"/>
+    <circle cx="501" cy="297" r="6" fill="#246651"/>
+    <g font-size="19" font-weight="700">
+      <text x="524" y="166">A 比预测低 0.25</text>
+      <text x="524" y="236">B 比预测高 0.25</text>
+      <text x="524" y="303">等量合并与预测一致</text>
+    </g>
+    <g font-size="17" fill="#4a6378">
+      <text x="524" y="192">两个观察比例为 0、0.50</text>
+      <text x="524" y="262">两个观察比例为 0.50、1</text>
+      <text x="524" y="329">两个汇总比例为 0.25、0.75</text>
+    </g>
+  </g>
+</svg>

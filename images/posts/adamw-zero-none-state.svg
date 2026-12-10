@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="361" viewBox="0 0 900 361" role="img" aria-labelledby="title description">
+  <title id="title">第二次调用把同一状态分成两条轨迹</title>
+  <desc id="description">首次梯度为 2，两次实验到达相同的参数、矩与步数。</desc>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="900" height="361" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="27" width="5" height="28" rx="2" fill="#0f766e"/>
+  <text x="47" y="51" fill="#172c3c" font-size="25" font-weight="700">第二次调用把同一状态分成两条轨迹</text>
+  <text x="47" y="81" fill="#465e72" font-size="16">首次梯度为 2，两次实验到达相同的参数、矩与步数。</text>
+  <rect x="47" y="152" width="195" height="64" rx="9" fill="#e5eef9"/>
+  <text x="144.5" y="178" fill="#225e9b" font-size="18" text-anchor="middle" font-weight="700">共同状态</text>
+  <text x="144.5" y="201" fill="#465e72" font-size="15" text-anchor="middle">第 1 步，θ = 1.88</text>
+  <text x="58" y="249" fill="#465e72" font-size="16">m = 1，v = 2</text>
+  <polyline points="245,183 275,183 307,134 343,134" fill="none" stroke="#465e72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="245,183 275,183 307,247 343,247" fill="none" stroke="#465e72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="337" y1="134" x2="373" y2="134" stroke="#0f766e" stroke-width="2"/>
+  <polyline points="366,130 373,134 366,138" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="337" y1="247" x2="373" y2="247" stroke="#923f19" stroke-width="2"/>
+  <polyline points="366,243 373,247 366,251" fill="none" stroke="#923f19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="384" y="107" width="462" height="80" rx="9" fill="#e2f1ec"/>
+  <text x="406" y="133" fill="#0f766e" font-size="17" font-weight="700">grad = None</text>
+  <text x="406" y="161" fill="#172c3c" font-size="16">步数仍为 1，m = 1，v = 2，θ = 1.880000</text>
+  <rect x="384" y="216" width="462" height="80" rx="9" fill="#f9eee2"/>
+  <text x="406" y="242" fill="#923f19" font-size="17" font-weight="700">grad = 0</text>
+  <text x="406" y="271" fill="#172c3c" font-size="16">步数变为 2，m = 0.5，v = 1，θ ≈ 1.802111</text>
+  <text x="47" y="339" fill="#465e72" font-size="15">每条轨迹都记录优化器调用与这一参数实际执行的步数。</text>
+  </g>
+</svg>
