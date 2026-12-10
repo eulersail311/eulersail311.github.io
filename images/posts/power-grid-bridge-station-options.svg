@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="388" viewBox="0 0 900 388" role="img" aria-labelledby="title desc">
+  <title id="title">四城右组接入的最后一条边</title>
+  <desc id="desc">第 1、2 城由费用 2 的电线连通，第 3、4 城也一样，第 1 城建站费用 5。建站在第 3 城追加 s，或通过第 2、3 城之间的线追加 6。</desc>
+  <rect width="900" height="388" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">前三条边相同，只比较最后一笔钱</text>
+    <text x="35" y="76" font-size="16" fill="#456079">蓝线是两案共同的已选边，0 表示虚拟电源。</text>
+    <g transform="translate(0 0)">
+      <rect x="35" y="99" width="400" height="226" rx="16" fill="#fff" stroke="#c8d9e9"/>
+      <text x="57" y="129" font-size="19" fill="#0b6054" font-weight="700">右组在第 3 城建站</text>
+      <path d="M219 174L92 232M106 250H155M303 250H352" stroke="#4479a6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M239 177L275 230" stroke="#0e7466" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="229" cy="162" r="18" fill="#deebf7" stroke="#8cb3d7" stroke-width="1.5"/>
+      <g fill="#eef5fb" stroke="#8cb3d7" stroke-width="1.5">
+        <circle cx="85" cy="250" r="19"/><circle cx="174" cy="250" r="19"/><circle cx="284" cy="250" r="19"/><circle cx="373" cy="250" r="19"/>
+      </g>
+      <g text-anchor="middle" font-size="16" font-weight="700">
+        <text x="229" y="168">0</text><text x="85" y="256">1</text><text x="174" y="256">2</text><text x="284" y="256">3</text><text x="373" y="256">4</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="145" y="196" fill="#2d5c83">5</text><text x="129" y="232" fill="#2d5c83">2</text><text x="329" y="232" fill="#2d5c83">2</text>
+        <text x="280" y="206" fill="#0b6054" font-size="18" font-weight="700">s</text>
+      </g>
+      <text x="57" y="298" font-size="16" fill="#456079">总费用 9 + s</text>
+    </g>
+    <g transform="translate(430 0)">
+      <rect x="35" y="99" width="400" height="226" rx="16" fill="#fff" stroke="#c8d9e9"/>
+      <text x="57" y="129" font-size="19" fill="#8e471e" font-weight="700">右组从第 2 城接电</text>
+      <path d="M219 174L92 232M106 250H155M303 250H352" stroke="#4479a6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M194 250H264" stroke="#ac5b29" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="229" cy="162" r="18" fill="#deebf7" stroke="#8cb3d7" stroke-width="1.5"/>
+      <g fill="#eef5fb" stroke="#8cb3d7" stroke-width="1.5">
+        <circle cx="85" cy="250" r="19"/><circle cx="174" cy="250" r="19"/><circle cx="284" cy="250" r="19"/><circle cx="373" cy="250" r="19"/>
+      </g>
+      <g text-anchor="middle" font-size="16" font-weight="700">
+        <text x="229" y="168">0</text><text x="85" y="256">1</text><text x="174" y="256">2</text><text x="284" y="256">3</text><text x="373" y="256">4</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="145" y="196" fill="#2d5c83">5</text><text x="129" y="232" fill="#2d5c83">2</text><text x="329" y="232" fill="#2d5c83">2</text>
+        <text x="229" y="232" fill="#8e471e" font-size="18" font-weight="700">6</text>
+      </g>
+      <text x="57" y="298" font-size="16" fill="#456079">总费用 9 + 6</text>
+    </g>
+    <text x="35" y="359" font-size="17" fill="#456079">第 3 城报价恰为 6 时，两种接法都达到最优。</text>
+  </g>
+</svg>

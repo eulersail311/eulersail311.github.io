@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">枚举八册箱后核对六十五册书的最少箱数</title>
+  <desc id="description">八册箱 0 和 5 个时，剩余书数可被 5 整除，合计 13 和 10 个箱。其余七种数量没有可行解。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17374d">
+    <text x="42" y="47" font-size="28" font-weight="700">从八册箱的数量重算所有可行解</text>
+    <text x="42" y="80" font-size="16">给定 65 册，扣除八册箱已放的书，剩余册数需要能整除 5。</text>
+    <g fill="#e3edf4">
+      <rect x="42" y="112" width="816" height="40" rx="8"/>
+      <rect x="42" y="158" width="816" height="40" rx="8"/>
+      <rect x="42" y="204" width="816" height="40" rx="8"/>
+    </g>
+    <rect x="241" y="112" width="58" height="132" rx="7" fill="#dcefe7"/>
+    <rect x="601" y="112" width="58" height="132" rx="7" fill="#dcefe7"/>
+    <g font-size="16" font-weight="700">
+      <text x="59" y="138">八册箱数</text>
+      <text x="59" y="184">剩余册数</text>
+      <text x="59" y="230">总箱数</text>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <text x="270" y="138">0</text><text x="342" y="138">1</text><text x="414" y="138">2</text>
+      <text x="486" y="138">3</text><text x="558" y="138">4</text><text x="630" y="138">5</text>
+      <text x="702" y="138">6</text><text x="774" y="138">7</text><text x="846" y="138">8</text>
+      <text x="270" y="184" font-weight="700">65</text><text x="342" y="184">57</text><text x="414" y="184">49</text>
+      <text x="486" y="184">41</text><text x="558" y="184">33</text><text x="630" y="184" font-weight="700">25</text>
+      <text x="702" y="184">17</text><text x="774" y="184">9</text><text x="846" y="184">1</text>
+      <text x="270" y="230" font-weight="700" fill="#176458">13</text>
+      <text x="342" y="230">–</text><text x="414" y="230">–</text><text x="486" y="230">–</text>
+      <text x="558" y="230">–</text><text x="630" y="230" font-weight="700" fill="#176458">10</text>
+      <text x="702" y="230">–</text><text x="774" y="230">–</text><text x="846" y="230">–</text>
+    </g>
+    <text x="42" y="278" font-size="16">短横表示剩余书不能全部放入五册箱。</text>
+    <rect x="42" y="296" width="816" height="39" rx="7" fill="#dcefe7"/>
+    <text x="58" y="321" font-size="16" font-weight="700">可行解仅两组。最少用 10 箱，两种箱型各用 5 个。</text>
+  </g>
+</svg>

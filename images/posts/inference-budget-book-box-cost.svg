@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">装书候选的生成成本、检查成本与算力券预算</title>
+  <desc id="description">四份初筛、前三份完整检查和四份完整检查分别用 148、136、164 张券，固定预算为 150 券。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17374d">
+    <text x="42" y="47" font-size="28" font-weight="700">同一份预算，生成和检查要一起记账</text>
+    <rect x="44" y="69" width="14" height="14" fill="#31699b"/>
+    <text x="68" y="82" font-size="16">生成</text>
+    <rect x="129" y="69" width="14" height="14" fill="#e5a768"/>
+    <text x="153" y="82" font-size="16">检查</text>
+    <text x="715" y="111" font-size="16" text-anchor="middle" font-weight="700">预算 150 券</text>
+    <g font-size="17" font-weight="700">
+      <text x="42" y="165">生成四张 · 初筛</text>
+      <text x="42" y="214">生成前三张 · 完整检查</text>
+      <text x="42" y="263">生成四张 · 完整检查</text>
+    </g>
+    <g fill="#31699b">
+      <rect x="280" y="143" width="406" height="31"/>
+      <rect x="280" y="192" width="342.2" height="31"/>
+      <rect x="280" y="241" width="406" height="31"/>
+    </g>
+    <g fill="#e5a768">
+      <rect x="686" y="143" width="23.2" height="31"/>
+      <rect x="622.2" y="192" width="52.2" height="31"/>
+      <rect x="686" y="241" width="69.6" height="31"/>
+    </g>
+    <path d="M715 120v168" fill="none" stroke="#864010" stroke-width="2" stroke-dasharray="5 5"/>
+    <g font-size="18" font-weight="700" text-anchor="end">
+      <text x="858" y="165">148 券</text>
+      <text x="858" y="214" fill="#176458">136 券</text>
+      <text x="858" y="263" fill="#864010">164 券</text>
+    </g>
+    <path d="M280 293h493m-493-4v8m145-8v8m145-8v8m145-8v8" fill="none" stroke="#667f8d" stroke-width="1.5"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="280" y="320">0</text>
+      <text x="425" y="320">50</text>
+      <text x="570" y="320">100</text>
+      <text x="715" y="320">150</text>
+    </g>
+    <text x="42" y="320" font-size="15">累计算力券</text>
+  </g>
+</svg>

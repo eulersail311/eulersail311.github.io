@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">从八键、九键到环上全满的查找与插入</title>
+  <desc id="description">先插入坐标 95 的 x，集中版探测 5 桶、分散版探测 3 桶。两版各剩一个空位，都在 E。再放入坐标 75 的 y 后全满。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17374d">
+    <text x="42" y="47" font-size="28" font-weight="700">剩余槽位从两席变成零席</text>
+    <text x="42" y="80" font-size="16">每个桶最多两席。新键 x 和 y 按先后顺序放。</text>
+    <g fill="#fff" stroke="#c4d2dc">
+      <rect x="42" y="111" width="248" height="190" rx="14"/>
+      <rect x="326" y="111" width="248" height="190" rx="14"/>
+      <rect x="610" y="111" width="248" height="190" rx="14"/>
+    </g>
+    <path d="M298 210h20m-7-6 7 6-7 6m271-6h20m-7-6 7 6-7 6" fill="none" stroke="#4c6c7f" stroke-width="2"/>
+    <g font-size="18" font-weight="700">
+      <text x="62" y="148">八键 · 尝试放 x</text>
+      <text x="346" y="148">九键 · 再放 y</text>
+      <text x="630" y="148">十键 · 查缺失键</text>
+    </g>
+    <g font-size="16">
+      <text x="62" y="184">x 从坐标 95 绕回 A</text>
+      <text x="62" y="219">集中版走 5 桶，落在 E</text>
+      <text x="62" y="253">分散版走 3 桶，落在 C</text>
+      <text x="346" y="184">现在都只在 E 留一席</text>
+      <text x="346" y="219">y 的首选就是 E</text>
+      <text x="346" y="253" font-weight="700" fill="#19685e">查 1 桶便可放下</text>
+      <text x="630" y="184">两版都无空位</text>
+      <text x="630" y="219">按顺序访问五个桶</text>
+      <text x="630" y="253" font-weight="700" fill="#89440f">一圈未命中，应停止</text>
+    </g>
+    <text x="42" y="335" font-size="16">有空位靠停桶判断缺失。全满时须用环长限制探测次数。</text>
+  </g>
+</svg>

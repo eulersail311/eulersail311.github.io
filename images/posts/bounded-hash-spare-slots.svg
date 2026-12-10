@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">五桶的两种空位布局与查找终点</title>
+  <desc id="description">集中版从 A 检查五个桶在 E 停，分散版从 A 检查三个桶在 C 停。两版一共有两个空位。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17374d">
+    <text x="40" y="47" font-size="28" font-weight="700">八个键摆在同一环上，缺失查询有两个终点</text>
+    <text x="40" y="80" font-size="16">实心圆为已占槽位，空心圆为可用槽位。例中两次都从 A 开始。</text>
+    <g text-anchor="middle" font-size="17" font-weight="700">
+      <text x="265" y="120">A</text>
+      <text x="392" y="120">B</text>
+      <text x="519" y="120">C</text>
+      <text x="646" y="120">D</text>
+      <text x="773" y="120">E</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="40" y="160">空位集中</text>
+      <text x="40" y="251">空位分散</text>
+    </g>
+    <g fill="#225d85">
+      <circle cx="251" cy="155" r="10"/><circle cx="279" cy="155" r="10"/>
+      <circle cx="378" cy="155" r="10"/><circle cx="406" cy="155" r="10"/>
+      <circle cx="505" cy="155" r="10"/><circle cx="533" cy="155" r="10"/>
+      <circle cx="632" cy="155" r="10"/><circle cx="660" cy="155" r="10"/>
+      <circle cx="251" cy="246" r="10"/><circle cx="279" cy="246" r="10"/>
+      <circle cx="378" cy="246" r="10"/><circle cx="406" cy="246" r="10"/>
+      <circle cx="505" cy="246" r="10"/>
+      <circle cx="632" cy="246" r="10"/><circle cx="660" cy="246" r="10"/>
+      <circle cx="759" cy="246" r="10"/>
+    </g>
+    <g fill="none" stroke="#3e8277" stroke-width="2">
+      <circle cx="759" cy="155" r="10"/><circle cx="787" cy="155" r="10"/>
+      <circle cx="533" cy="246" r="10"/><circle cx="787" cy="246" r="10"/>
+    </g>
+    <path d="M265 182v9h508m-8-7 8 7-8 7M265 273v9h254m-8-7 8 7-8 7" fill="none" stroke="#26786d" stroke-width="3"/>
+    <text x="783" y="197" font-size="15" font-weight="700" fill="#176458">停在 E</text>
+    <text x="529" y="288" font-size="15" font-weight="700" fill="#176458">停在 C</text>
+    <text x="40" y="332" font-size="16">比较的量是路径上检查过的桶数，含最后停下的桶。</text>
+  </g>
+</svg>

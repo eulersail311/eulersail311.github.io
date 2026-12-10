@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="448" viewBox="0 0 900 448" role="img" aria-labelledby="title desc">
+  <title id="title">用同一条旋律比较三种低音</title>
+  <desc id="desc">上行是海顿终曲第 3–4 小节的小提琴旋律，下方比较按住 D3、每拍重弹 D3、第二小节换成 A2。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #233746; }
+    .title { font-size: 28px; font-weight: 700; }
+    .detail { font-size: 16px; fill: #3c586b; }
+    .row { font-size: 17px; font-weight: 700; }
+    .center { text-anchor: middle; }
+    .note { font-size: 18px; text-anchor: middle; font-weight: 700; }
+    .white { fill: #fff; }
+  </style>
+  <rect width="900" height="448" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="26" width="5" height="30" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">用同一条旋律比较三种低音</text>
+  <text x="47" y="83" class="detail">每格一个四分音符。条块左缘标出起音，条长表示时值。</text>
+  <g class="row center">
+    <text x="372" y="117">谱面第 3 小节</text>
+    <text x="692" y="117">谱面第 4 小节</text>
+  </g>
+  <g class="detail center">
+    <text x="252" y="143">1</text>
+    <text x="332" y="143">2</text>
+    <text x="412" y="143">3</text>
+    <text x="492" y="143">4</text>
+    <text x="572" y="143">1</text>
+    <text x="652" y="143">2</text>
+    <text x="732" y="143">3</text>
+    <text x="812" y="143">4</text>
+  </g>
+  <g fill="#fcfdfe" stroke="#cedde4">
+    <rect x="212" y="156" width="640" height="48" rx="7"/>
+    <rect x="212" y="222" width="640" height="48" rx="7"/>
+    <rect x="212" y="288" width="640" height="48" rx="7"/>
+    <rect x="212" y="354" width="640" height="48" rx="7"/>
+  </g>
+  <g class="row">
+    <text x="47" y="186">右手旋律</text>
+    <text x="47" y="252">低音按住</text>
+    <text x="47" y="318">低音每拍重弹</text>
+    <text x="47" y="384">第二小节换音</text>
+  </g>
+  <g fill="#dcebf4">
+    <rect x="216" y="161" width="72" height="38" rx="5"/>
+    <rect x="296" y="161" width="72" height="38" rx="5"/>
+    <rect x="376" y="161" width="152" height="38" rx="5"/>
+    <rect x="536" y="161" width="72" height="38" rx="5"/>
+    <rect x="616" y="161" width="72" height="38" rx="5"/>
+    <rect x="696" y="161" width="152" height="38" rx="5"/>
+  </g>
+  <rect x="216" y="227" width="632" height="38" rx="5" fill="#176b59"/>
+  <g fill="#dceddf">
+    <rect x="216" y="293" width="72" height="38" rx="5"/>
+    <rect x="296" y="293" width="72" height="38" rx="5"/>
+    <rect x="376" y="293" width="72" height="38" rx="5"/>
+    <rect x="456" y="293" width="72" height="38" rx="5"/>
+    <rect x="536" y="293" width="72" height="38" rx="5"/>
+    <rect x="616" y="293" width="72" height="38" rx="5"/>
+    <rect x="696" y="293" width="72" height="38" rx="5"/>
+    <rect x="776" y="293" width="72" height="38" rx="5"/>
+  </g>
+  <rect x="216" y="359" width="312" height="38" rx="5" fill="#176b59"/>
+  <rect x="536" y="359" width="312" height="38" rx="5" fill="#85511e"/>
+  <g class="note">
+    <text x="252" y="187">A4</text>
+    <text x="332" y="187">G4</text>
+    <text x="452" y="187">E4</text>
+    <text x="572" y="187">G4</text>
+    <text x="652" y="187">F♯4</text>
+    <text x="772" y="187">D4</text>
+    <text x="532" y="253" class="white">D3</text>
+    <text x="252" y="319">D3</text>
+    <text x="332" y="319">D3</text>
+    <text x="412" y="319">D3</text>
+    <text x="492" y="319">D3</text>
+    <text x="572" y="319">D3</text>
+    <text x="652" y="319">D3</text>
+    <text x="732" y="319">D3</text>
+    <text x="812" y="319">D3</text>
+    <text x="372" y="385" class="white">D3</text>
+    <text x="692" y="385" class="white">A2</text>
+  </g>
+  <text x="47" y="430" class="detail">右手起音始终六次。左手分别起音一次、八次和两次。</text>
+</svg>

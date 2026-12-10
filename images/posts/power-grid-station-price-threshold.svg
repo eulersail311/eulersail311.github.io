@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="408" viewBox="0 0 900 408" role="img" aria-labelledby="title desc">
+  <title id="title">第 2 城铺线系数和第 3 城建站费对最优总费用的影响</title>
+  <desc id="desc">原系数下折线为 9 加上建站费与 6 的较小值。更新系数后折线为 11 加上建站费与 8 的较小值，两处转折分别为 6 和 8。</desc>
+  <rect width="900" height="408" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">换桥以后，建站临界价也跟着变</text>
+    <text x="35" y="77" font-size="16" fill="#456079">每条折线都在右组建站和接桥两案中取较低的总费用。</text>
+    <text x="90" y="106" font-size="15" fill="#456079">最优总费用</text>
+    <g text-anchor="end" font-size="14" fill="#456079">
+    <path d="M90 330H585" stroke="#d8e5ef"/><text x="77" y="334">10</text>
+    <path d="M90 290H585" stroke="#d8e5ef"/><text x="77" y="294">12</text>
+    <path d="M90 250H585" stroke="#d8e5ef"/><text x="77" y="254">14</text>
+    <path d="M90 210H585" stroke="#d8e5ef"/><text x="77" y="214">16</text>
+    <path d="M90 170H585" stroke="#d8e5ef"/><text x="77" y="174">18</text>
+    <path d="M90 130H585" stroke="#d8e5ef"/><text x="77" y="134">20</text>
+    </g>
+    <path d="M90 125V330H585" fill="none" stroke="#7891ab" stroke-width="1.4"/>
+    <path d="M365 230V330M475 150V330" stroke="#819ab2" stroke-dasharray="5 4" fill="none"/>
+    <path d="M90 330L365 230H585" fill="none" stroke="#216b9e" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M90 290L475 150H585" fill="none" stroke="#a95226" stroke-width="3.6" stroke-linejoin="round"/>
+    <circle cx="365" cy="230" r="6" fill="#216b9e" stroke="#fff" stroke-width="2"/>
+    <circle cx="475" cy="150" r="6" fill="#a95226" stroke="#fff" stroke-width="2"/>
+    <g text-anchor="middle" font-size="14" fill="#456079">
+      <text x="90" y="352">1</text><text x="200" y="352">3</text><text x="310" y="352">5</text><text x="365" y="352">6</text><text x="475" y="352">8</text><text x="585" y="352">10</text>
+    </g>
+    <text x="337" y="384" text-anchor="middle" font-size="16" fill="#456079">第 3 城建站费 s</text>
+    <rect x="629" y="124" width="235" height="99" rx="14" fill="#e5f0f8" stroke="#bdd7e9"/>
+    <text x="647" y="152" font-size="18" font-weight="700" fill="#205d87">第 2 城系数为 1</text>
+    <text x="647" y="182" font-size="16">桥为 2—3，临界价为 6</text>
+    <text x="647" y="205" font-size="15" fill="#456079">水平段总费用 15</text>
+    <rect x="629" y="237" width="235" height="99" rx="14" fill="#faede3" stroke="#e2c8b6"/>
+    <text x="647" y="265" font-size="18" font-weight="700" fill="#8e471e">第 2 城系数为 3</text>
+    <text x="647" y="295" font-size="16">桥为 1—3，临界价为 8</text>
+    <text x="647" y="318" font-size="15" fill="#456079">水平段总费用 19</text>
+  </g>
+</svg>
