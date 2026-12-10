@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">三次短短短长的声部交接</title>
+  <desc id="desc">贝多芬第五交响曲第一乐章的三组跟谱定位。按实际发声的音名标记开头、圆号与低弦各一次四音动机。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #263b4a; }
+    .title { font-size: 27px; font-weight: 700; }
+    .detail { font-size: 16px; fill: #3b566a; }
+    .stage { font-size: 18px; font-weight: 700; }
+    .note { font-size: 19px; font-weight: 700; text-anchor: middle; }
+    .center { text-anchor: middle; }
+    .blue { fill: #145981; }
+    .brown { fill: #875020; }
+    .green { fill: #155e51; }
+  </style>
+  <rect width="900" height="390" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="27" width="5" height="29" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">短短短长从前景走到伴奏</text>
+  <text x="47" y="81" class="detail">贝多芬第五交响曲第一乐章。按实际发声音名对齐三个短音与到达音。</text>
+  <g class="stage center">
+    <text x="413" y="113">三个短音</text>
+    <text x="575" y="113">到达音</text>
+    <text x="745" y="113">结构位置</text>
+  </g>
+  <rect x="46" y="126" width="809" height="60" rx="10" fill="#e3eef6"/>
+  <rect x="46" y="202" width="809" height="60" rx="10" fill="#f3e8dc"/>
+  <rect x="46" y="278" width="809" height="60" rx="10" fill="#e2efe9"/>
+  <g class="stage">
+    <text x="65" y="151" class="blue">开头的齐奏</text>
+    <text x="65" y="227" class="brown">圆号</text>
+    <text x="65" y="303" class="green">低弦</text>
+  </g>
+  <g class="detail">
+    <text x="65" y="173">第 1–2 小节</text>
+    <text x="65" y="249">第 59–60 小节</text>
+    <text x="65" y="325">第 65–66 小节</text>
+  </g>
+  <g fill="none" stroke="#8fa8b7" stroke-width="1.3">
+    <path d="M498 156h34m-7-5 7 5-7 5M498 232h34m-7-5 7 5-7 5M498 308h34m-7-5 7 5-7 5"/>
+  </g>
+  <g class="note">
+    <text x="359" y="163">G</text>
+    <text x="413" y="163">G</text>
+    <text x="467" y="163">G</text>
+    <text x="575" y="163" class="blue">E♭</text>
+    <text x="359" y="239">B♭</text>
+    <text x="413" y="239">B♭</text>
+    <text x="467" y="239">B♭</text>
+    <text x="575" y="239" class="brown">E♭</text>
+    <text x="359" y="315">B♭</text>
+    <text x="413" y="315">B♭</text>
+    <text x="467" y="315">B♭</text>
+    <text x="575" y="315" class="green">E♭</text>
+  </g>
+  <g class="detail center">
+    <text x="745" y="162">开场下落</text>
+    <text x="745" y="238">副部前发出提示</text>
+    <text x="745" y="314">已在新旋律之下</text>
+  </g>
+  <text x="47" y="368" class="detail">第 63 小节先找第一小提琴，再等待低弦的三个短音。</text>
+</svg>

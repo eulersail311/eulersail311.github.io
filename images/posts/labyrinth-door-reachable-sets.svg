@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="419" viewBox="0 0 900 419" role="img" aria-labelledby="title desc">
+  <title id="title">关门和开门时各有十四格的两种条件</title>
+  <desc id="desc">关门且左零右三时可达整个第 5 列。开门且左一右二时不能到第 5 列，却新增左上七格。两图均十四个可达格。</desc>
+  <rect width="900" height="419" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">都能到十四格，位置却不同</text>
+    <text x="35" y="76" font-size="16" fill="#456079">给每个可达坐标着色，起点 S 和对照目标 T 一并标出。</text>
+    <rect x="35" y="96" width="400" height="266" rx="15" fill="#fff" stroke="#c7d4e0"/>
+    <rect x="465" y="96" width="400" height="266" rx="15" fill="#fff" stroke="#c7d4e0"/>
+    <text x="60" y="128" font-size="19" font-weight="700">关门，左 0 右 3</text>
+    <text x="490" y="128" font-size="19" font-weight="700">开门，左 1 右 2</text>
+    <rect x="80" y="155" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="108" y="155" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="136" y="155" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="164" y="155" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="192" y="155" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="80" y="183" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="108" y="183" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="136" y="183" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="164" y="183" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="192" y="183" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="80" y="211" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="108" y="211" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="136" y="211" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="164" y="211" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="192" y="211" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="80" y="239" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="108" y="239" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="136" y="239" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="164" y="239" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="192" y="239" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="80" y="267" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="108" y="267" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="136" y="267" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="164" y="267" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="192" y="267" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="80" y="295" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="108" y="295" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="136" y="295" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="164" y="295" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="192" y="295" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="80" y="323" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="108" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="136" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="164" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="192" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="510" y="155" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="538" y="155" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="155" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="594" y="155" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="622" y="155" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="510" y="183" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="538" y="183" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="183" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="594" y="183" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="622" y="183" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="510" y="211" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="538" y="211" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="211" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="594" y="211" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="622" y="211" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="510" y="239" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="538" y="239" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="239" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="594" y="239" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="622" y="239" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="510" y="267" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="538" y="267" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="267" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="594" y="267" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="622" y="267" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="510" y="295" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="538" y="295" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="295" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="594" y="295" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="622" y="295" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="510" y="323" width="28" height="28" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="538" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="566" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="594" y="323" width="28" height="28" fill="#cde8df" stroke="#c7d4e0"/>
+    <rect x="622" y="323" width="28" height="28" fill="#ffffff" stroke="#c7d4e0"/>
+    <g font-size="13" fill="#405b75" text-anchor="middle"><text x="94" y="146">1</text><text x="122" y="146">2</text><text x="150" y="146">3</text><text x="178" y="146">4</text><text x="206" y="146">5</text><text x="67" y="173">1</text><text x="67" y="201">2</text><text x="67" y="229">3</text><text x="67" y="257">4</text><text x="67" y="285">5</text><text x="67" y="313">6</text><text x="67" y="341">7</text></g>
+    <g font-size="13" fill="#405b75" text-anchor="middle"><text x="524" y="146">1</text><text x="552" y="146">2</text><text x="580" y="146">3</text><text x="608" y="146">4</text><text x="636" y="146">5</text><text x="497" y="173">1</text><text x="497" y="201">2</text><text x="497" y="229">3</text><text x="497" y="257">4</text><text x="497" y="285">5</text><text x="497" y="313">6</text><text x="497" y="341">7</text></g>
+    <g fill="#194e53" font-size="14" font-weight="700" text-anchor="middle">
+      <text x="122" y="230">S</text><text x="206" y="230">T</text>
+      <text x="552" y="230">S</text><text x="636" y="230" fill="#5c6979">T</text>
+    </g>
+    <rect x="540" y="185" width="24" height="24" rx="3" fill="none" stroke="#226e85" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="245" y="188" font-size="24" font-weight="700" fill="#0b574c">14 格</text>
+    <text x="245" y="223" font-size="16">第 5 列七格可达</text>
+    <text x="245" y="252" font-size="16" fill="#456079">能到目标 T</text>
+    <text x="675" y="188" font-size="24" font-weight="700" fill="#0b574c">14 格</text>
+    <text x="675" y="223" font-size="16">新增左上七格</text>
+    <text x="675" y="252" font-size="16" fill="#456079">到不了第 5 列</text>
+    <rect x="37" y="382" width="17" height="17" rx="2" fill="#cde8df" stroke="#9ac5b8"/><text x="63" y="396" font-size="16">可达</text>
+    <rect x="138" y="382" width="17" height="17" rx="2" fill="#52687e"/><text x="164" y="396" font-size="16">墙</text>
+    <rect x="233" y="382" width="17" height="17" rx="2" fill="#fff" stroke="#bdcddd"/><text x="259" y="396" font-size="16">空格，超出预算</text>
+    <rect x="430" y="382" width="17" height="17" rx="2" fill="none" stroke="#226e85" stroke-width="1.5" stroke-dasharray="4 3"/><text x="456" y="396" font-size="16">新打开的门</text>
+  </g>
+</svg>

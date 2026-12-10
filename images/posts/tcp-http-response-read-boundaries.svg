@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">两份响应的消息边界和四次读取</title>
+  <desc id="description">两份响应分界在第 42 字节之后。第三次读取从偏移 39 到偏移 47，同时带来第一份的剩余正文和第二份开头。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15384d">
+    <text x="42" y="47" font-size="28" font-weight="700">响应的分界落在第三次读取中间</text>
+    <text x="42" y="79" font-size="16">两条横带共用一条字节刻度。</text>
+    <text x="42" y="127" font-size="17" font-weight="700">应用层的两份响应</text>
+    <rect x="42" y="143" width="378" height="37" fill="#dceafa"/>
+    <rect x="420" y="143" width="40" height="37" fill="#89b5df"/>
+    <rect x="460" y="143" width="378" height="37" fill="#dcf0e8"/>
+    <rect x="838" y="143" width="20" height="37" fill="#73bda7"/>
+    <g font-size="16" text-anchor="middle">
+      <text x="231" y="167">第一份头部 · 38 字节</text>
+      <text x="440" y="167">4</text>
+      <text x="649" y="167">第二份头部 · 38 字节</text>
+      <text x="848" y="167">2</text>
+    </g>
+    <path d="M460 134V193h28" fill="none" stroke="#184b70" stroke-width="2"/>
+    <text x="497" y="199" font-size="16" font-weight="700">下一份从偏移 42 开始</text>
+    <text x="42" y="230" font-size="17" font-weight="700">四次读取各自交来的字节</text>
+    <rect x="42" y="244" width="368" height="37" fill="#e3edf4"/>
+    <rect x="410" y="244" width="20" height="37" fill="#a8bed1"/>
+    <rect x="430" y="244" width="80" height="37" fill="#f7ddbe"/>
+    <rect x="510" y="244" width="348" height="37" fill="#e3edf4"/>
+    <g text-anchor="middle" font-size="15">
+      <text x="226" y="268">第一次</text>
+      <text x="470" y="268" font-weight="700" fill="#814113">第三次</text>
+      <text x="684" y="268">第四次</text>
+      <text x="42" y="323">0</text>
+      <text x="385" y="323">37</text>
+      <text x="439" y="323">39</text>
+      <text x="514" y="323">47</text>
+      <text x="858" y="323">82</text>
+    </g>
+    <path d="M42 281v21m368-21v13l-25 8m45-21v13l9 8m71-21v21m348-21v21" fill="none" stroke="#577384" stroke-width="1.5"/>
+    <path d="M420 281v10h-31" fill="none" stroke="#577384" stroke-width="1.5"/>
+    <text x="381" y="298" font-size="15" text-anchor="end">第二次仅 2 字节</text>
+    <text x="44" y="348" font-size="15">偏移按字节从零数起。上带两格较深的蓝、绿色分别是两份正文。</text>
+  </g>
+</svg>

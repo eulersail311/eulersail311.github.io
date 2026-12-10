@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="415" viewBox="0 0 900 415" role="img" aria-labelledby="title desc">
+  <title id="title">三组四音用同一张拍格</title>
+  <desc id="desc">三个原创练习。第一组在第一拍后半格出发，第二组晚一格，第三组换音高顺序。长音都是两格。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #233746; }
+    .title { font-size: 27px; font-weight: 700; }
+    .detail { font-size: 16px; fill: #385468; }
+    .beat { font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .offbeat { font-size: 15px; fill: #526a7c; text-anchor: middle; }
+    .row { font-size: 17px; font-weight: 700; }
+    .note { font-size: 19px; font-weight: 700; text-anchor: middle; }
+    .white { fill: #fff; }
+  </style>
+  <rect width="900" height="415" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="27" width="5" height="29" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">三组四音用同一张拍格</text>
+  <text x="47" y="83" class="detail">每格半拍。浅条跨一格，深条跨两格。纵线帮助对齐整数拍和后半拍。</text>
+  <g class="beat">
+    <text x="256" y="125">1</text>
+    <text x="416" y="125">2</text>
+    <text x="576" y="125">3</text>
+    <text x="736" y="125">4</text>
+  </g>
+  <g class="offbeat">
+    <text x="336" y="125">和</text>
+    <text x="496" y="125">和</text>
+    <text x="656" y="125">和</text>
+    <text x="816" y="125">和</text>
+  </g>
+  <g fill="#fbfcfd" stroke="#cfdce3">
+    <rect x="216" y="148" width="640" height="54" rx="6"/>
+    <rect x="216" y="224" width="640" height="54" rx="6"/>
+    <rect x="216" y="300" width="640" height="54" rx="6"/>
+  </g>
+  <g fill="none" stroke="#d7e2e8">
+    <path d="M296 148v206m160-206v206m160-206v206m160-206v206"/>
+  </g>
+  <g fill="none" stroke="#8ba9ba" stroke-width="1.4">
+    <path d="M376 148v206m160-206v206m160-206v206"/>
+  </g>
+  <g class="row">
+    <text x="47" y="181">原形</text>
+    <text x="47" y="257">晚移一格</text>
+    <text x="47" y="333">交换末两音</text>
+  </g>
+  <g fill="#dcebf4">
+    <rect x="299" y="155" width="74" height="40" rx="6"/>
+    <rect x="379" y="155" width="74" height="40" rx="6"/>
+    <rect x="459" y="155" width="74" height="40" rx="6"/>
+  </g>
+  <rect x="539" y="155" width="154" height="40" rx="6" fill="#1b6083"/>
+  <g fill="#dcefe6">
+    <rect x="379" y="231" width="74" height="40" rx="6"/>
+    <rect x="459" y="231" width="74" height="40" rx="6"/>
+    <rect x="539" y="231" width="74" height="40" rx="6"/>
+  </g>
+  <rect x="619" y="231" width="154" height="40" rx="6" fill="#156959"/>
+  <g fill="#f3e6d7">
+    <rect x="299" y="307" width="74" height="40" rx="6"/>
+    <rect x="379" y="307" width="74" height="40" rx="6"/>
+    <rect x="459" y="307" width="74" height="40" rx="6"/>
+  </g>
+  <rect x="539" y="307" width="154" height="40" rx="6" fill="#85511f"/>
+  <g class="note">
+    <text x="336" y="182">C5</text>
+    <text x="416" y="182">E5</text>
+    <text x="496" y="182">D5</text>
+    <text x="616" y="182" class="white">G5</text>
+    <text x="416" y="258">C5</text>
+    <text x="496" y="258">E5</text>
+    <text x="576" y="258">D5</text>
+    <text x="696" y="258" class="white">G5</text>
+    <text x="336" y="334">C5</text>
+    <text x="416" y="334">E5</text>
+    <text x="496" y="334">G5</text>
+    <text x="616" y="334" class="white">D5</text>
+  </g>
+  <text x="47" y="387" class="detail">先听长音从哪一格起，再哼第四个音。两次判断可以用不同线索。</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="416" viewBox="0 0 900 416" role="img" aria-labelledby="title desc">
+  <title id="title">双通道迷宫的最短步数与左右预算</title>
+  <desc id="desc">同一地图从第 3 行第 2 列到第 3 行第 5 列。上路九步，左一右四。下路十一步，左零右三。预算左零右三时应走下路。</desc>
+  <rect width="900" height="416" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">最短路走九步，预算内走十一步</text>
+    <text x="35" y="76" font-size="16" fill="#456079">从第 3 行第 2 列出发，目标在第 3 行第 5 列。深色方格是墙。</text>
+    <rect x="95" y="113" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="133" y="113" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="171" y="113" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="209" y="113" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="247" y="113" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="95" y="151" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="133" y="151" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="171" y="151" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="209" y="151" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="247" y="151" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="95" y="189" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="133" y="189" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="171" y="189" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="209" y="189" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="247" y="189" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="95" y="227" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="133" y="227" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="171" y="227" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="209" y="227" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="247" y="227" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="95" y="265" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="133" y="265" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="171" y="265" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="209" y="265" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="247" y="265" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="95" y="303" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="133" y="303" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="171" y="303" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="209" y="303" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="247" y="303" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="95" y="341" width="38" height="38" fill="#52687e" stroke="#c7d4e0"/>
+    <rect x="133" y="341" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="171" y="341" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="209" y="341" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <rect x="247" y="341" width="38" height="38" fill="#ffffff" stroke="#c7d4e0"/>
+    <g font-size="13" fill="#405b75" text-anchor="middle"><text x="114" y="104">1</text><text x="152" y="104">2</text><text x="190" y="104">3</text><text x="228" y="104">4</text><text x="266" y="104">5</text><text x="82" y="136">1</text><text x="82" y="174">2</text><text x="82" y="212">3</text><text x="82" y="250">4</text><text x="82" y="288">5</text><text x="82" y="326">6</text><text x="82" y="364">7</text></g>
+    <path d="M152 208H114V132H266V208" fill="none" stroke="#a65324" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+    <path d="M152 208V360H266V208" fill="none" stroke="#0e7466" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M191 125L204 132L191 139Z" fill="#a65324"/><path d="M191 353L204 360L191 367Z" fill="#0e7466"/>
+    <circle cx="152" cy="208" r="12" fill="#fff" stroke="#244e72" stroke-width="2"/>
+    <circle cx="266" cy="208" r="12" fill="#fff" stroke="#244e72" stroke-width="2"/>
+    <g text-anchor="middle" font-size="14" font-weight="700"><text x="152" y="213">S</text><text x="266" y="213">T</text></g>
+    <rect x="355" y="114" width="502" height="109" rx="15" fill="#fff3e8" stroke="#e5c5ad"/>
+    <path d="M382 144H421" stroke="#a65324" stroke-width="4" stroke-dasharray="8 6"/>
+    <text x="439" y="151" font-size="21" fill="#77431d" font-weight="700">上路 · 九步</text>
+    <text x="382" y="185" font-size="17">左 1，右 4，垂直 4</text>
+    <text x="624" y="185" font-size="17" fill="#77431d">左与右均超出预算</text>
+    <rect x="355" y="241" width="502" height="109" rx="15" fill="#e4f3ee" stroke="#b8dcd1"/>
+    <path d="M382 271H421" stroke="#0e7466" stroke-width="4"/>
+    <text x="439" y="278" font-size="21" fill="#0b574c" font-weight="700">下路 · 十一步</text>
+    <text x="382" y="312" font-size="17">左 0，右 3，垂直 8</text>
+    <text x="624" y="312" font-size="17" fill="#0b574c">刚好符合左零右三</text>
+    <text x="355" y="385" font-size="16" fill="#456079">两条路的净位移都向右 3 格。</text>
+  </g>
+</svg>

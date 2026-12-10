@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">第一阶段候选决定重排可见的证据</title>
+  <desc id="description">余弦取前一条、余弦取前两条、原始内积取前两条的候选分别为甲、甲乙、丙甲。只有第二种可把乙移到首位。</desc>
+  <rect width="900" height="360" rx="20" fill="#f3f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15384d">
+    <text x="42" y="47" font-size="28" font-weight="700">先查候选里有没有唯一的相关证据</text>
+    <text x="42" y="80" font-size="16">三次都按是否写明补打收据入口来重排。乙是唯一符合条件的卡片。</text>
+    <g fill="#fff" stroke="#c4d0dc">
+      <rect x="42" y="111" width="252" height="189" rx="14"/>
+      <rect x="324" y="111" width="252" height="189" rx="14"/>
+      <rect x="606" y="111" width="252" height="189" rx="14"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="64" y="148">余弦 · 前一条</text>
+      <text x="346" y="148">余弦 · 前两条</text>
+      <text x="628" y="148">原始内积 · 前两条</text>
+    </g>
+    <g font-size="16">
+      <text x="64" y="183">首轮  甲</text>
+      <text x="346" y="183">首轮  甲、乙</text>
+      <text x="628" y="183">首轮  丙、甲</text>
+      <text x="64" y="215">重排  甲</text>
+      <text x="346" y="215">重排  乙、甲</text>
+      <text x="628" y="215">重排  丙、甲</text>
+    </g>
+    <rect x="58" y="238" width="220" height="40" rx="7" fill="#f7e6d4"/>
+    <rect x="340" y="238" width="220" height="40" rx="7" fill="#def0e8"/>
+    <rect x="622" y="238" width="220" height="40" rx="7" fill="#f7e6d4"/>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="168" y="264" fill="#784216">乙缺席 · 首条未命中</text>
+      <text x="450" y="264" fill="#146457">乙排第一 · 首条命中</text>
+      <text x="732" y="264" fill="#784216">乙缺席 · 首条未命中</text>
+    </g>
+    <text x="42" y="335" font-size="16">候选数相同也可能装进不同卡片。把首轮清单与重排结果分别存档。</text>
+  </g>
+</svg>

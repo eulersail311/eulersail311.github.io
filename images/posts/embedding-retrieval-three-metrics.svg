@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">三条记录按原始内积、原始距离和方向排序</title>
+  <desc id="description">内积为丙甲乙，原始平方距离是乙甲丙，余弦或单位平方距离是甲乙丙。</desc>
+  <rect width="900" height="360" rx="20" fill="#f3f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15384d">
+    <text x="42" y="47" font-size="28" font-weight="700">同样三条记录，三种不同的第一名</text>
+    <text x="42" y="78" font-size="16">查询向量是 (3,4)，每行给出按该度量从优到劣的顺序。</text>
+    <g text-anchor="middle" font-size="16" font-weight="700">
+      <text x="386" y="122">第 1 名</text>
+      <text x="578" y="122">第 2 名</text>
+      <text x="770" y="122">第 3 名</text>
+    </g>
+    <g fill="#e4edf5">
+      <rect x="42" y="135" width="816" height="50" rx="7"/>
+      <rect x="42" y="193" width="816" height="50" rx="7"/>
+      <rect x="42" y="251" width="816" height="50" rx="7"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="62" y="166">原始内积 · 大者优先</text>
+      <text x="62" y="224">原始平方距离 · 小者优先</text>
+      <text x="62" y="282">余弦 · 大者优先</text>
+    </g>
+    <rect x="298" y="141" width="176" height="38" rx="6" fill="#f6e4d0"/>
+    <rect x="298" y="199" width="176" height="38" rx="6" fill="#dcefe7"/>
+    <rect x="298" y="257" width="176" height="38" rx="6" fill="#d5e7f7"/>
+    <g text-anchor="middle" font-size="17">
+      <text x="386" y="166" font-weight="700" fill="#7f431b">丙 · 90</text>
+      <text x="578" y="166">甲 · 50</text>
+      <text x="770" y="166">乙 · 21</text>
+      <text x="386" y="224" font-weight="700" fill="#1a6558">乙 · 1</text>
+      <text x="578" y="224">甲 · 25</text>
+      <text x="770" y="224">丙 · 745</text>
+      <text x="386" y="282" font-weight="700" fill="#1b4768">甲 · 1.00000</text>
+      <text x="578" y="282">乙 · 0.98995</text>
+      <text x="770" y="282">丙 · 0.60000</text>
+    </g>
+    <text x="42" y="335" font-size="16">双侧归一化后，平方距离依次约为 0、0.02010、0.8，对应甲、乙、丙。</text>
+  </g>
+</svg>

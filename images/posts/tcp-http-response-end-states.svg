@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">结束输入时的三种缓冲状态</title>
+  <desc id="description">在偏移 39、47、82 停止输入时，完整响应数分别为 0、1、2，缓冲分别留下 39、5、0 字节。</desc>
+  <rect width="900" height="360" rx="20" fill="#f3f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15384d">
+    <text x="42" y="47" font-size="28" font-weight="700">输入停在哪儿，决定还要等什么</text>
+    <text x="42" y="80" font-size="16">接收层在三个不同的偏移结束时，完整响应与残留分别记账。</text>
+    <g fill="#fff" stroke="#c4d0dc">
+      <rect x="42" y="111" width="252" height="189" rx="14"/>
+      <rect x="324" y="111" width="252" height="189" rx="14"/>
+      <rect x="606" y="111" width="252" height="189" rx="14"/>
+    </g>
+    <path d="M299 208h17m-7-6 7 6-7 6m272-6h17m-7-6 7 6-7 6" fill="none" stroke="#4c6c7f" stroke-width="2"/>
+    <g font-size="18" font-weight="700">
+      <text x="62" y="148">偏移 39</text>
+      <text x="344" y="148">偏移 47</text>
+      <text x="626" y="148">偏移 82</text>
+    </g>
+    <g font-size="17">
+      <text x="62" y="183">交付 0 份</text>
+      <text x="344" y="183">交付 1 份</text>
+      <text x="626" y="183">交付 2 份</text>
+      <text x="62" y="215">缓冲 39 字节</text>
+      <text x="344" y="215">缓冲 5 字节</text>
+      <text x="626" y="215">缓冲为空</text>
+    </g>
+    <rect x="58" y="238" width="220" height="40" rx="7" fill="#f7e6d4"/>
+    <rect x="340" y="238" width="220" height="40" rx="7" fill="#f7e6d4"/>
+    <rect x="622" y="238" width="220" height="40" rx="7" fill="#def0e8"/>
+    <g font-size="16" text-anchor="middle" font-weight="700">
+      <text x="168" y="264" fill="#814113">第一份还缺 3 字节正文</text>
+      <text x="450" y="264" fill="#814113">第二份头部只到 HTTP/</text>
+      <text x="732" y="264" fill="#146457">两份均完整</text>
+    </g>
+    <text x="42" y="335" font-size="16">检查阶段先看消息头是否齐，再以正文长度判断是否可以交付。</text>
+  </g>
+</svg>
