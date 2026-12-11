@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="393" viewBox="0 0 900 393" role="img" aria-labelledby="title desc">
+  <title id="title">根只遍历未接管袋子的条目</title>
+  <desc id="desc">原色接管 A、B 分别遍历六条和三条。改变顶点五的颜色后，分别遍历六条和四条。</desc>
+  <rect width="900" height="393" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">接管对象影响根要搬多少项</text>
+    <text x="35" y="76" font-size="16" fill="#456079">长度按未接管袋子的键数画。右侧另列根的众数和。</text>
+    <text x="35" y="121" font-size="16" fill="#456079">接管方式</text>
+    <text x="259" y="121" font-size="16" fill="#456079">源袋 A 或 B</text>
+    <text x="501" y="121" font-size="16" fill="#456079">源袋 C</text>
+    <text x="754" y="121" font-size="16" fill="#456079">根的众数和</text>
+    <path d="M240 141V326M434 141V326M628 141V326" stroke="#dae6ef"/>
+    <g data-first="4" data-second="2" data-answer="1">
+      <text x="35" y="166" font-size="17">原色 · 接管 A</text>
+      <rect x="240" y="146" width="258.666667" height="30" fill="#346f99"/>
+      <rect x="498.666667" y="146" width="129.333333" height="30" fill="#19796e"/>
+      <text x="369.333333" y="166" font-size="15" text-anchor="middle" fill="#fff">B · 4</text>
+      <text x="563.333333" y="166" font-size="15" text-anchor="middle" fill="#fff">C · 2</text>
+      <text x="641.000000" y="166" font-size="16" font-weight="700">6 项</text>
+      <text x="789" y="166" font-size="18" text-anchor="middle" font-weight="700" fill="#12675c">1</text>
+    </g>
+    <g data-first="1" data-second="2" data-answer="1">
+      <text x="35" y="212" font-size="17">原色 · 接管 B</text>
+      <rect x="240" y="192" width="64.666667" height="30" fill="#346f99"/>
+      <rect x="304.666667" y="192" width="129.333333" height="30" fill="#19796e"/>
+      <text x="272.333333" y="212" font-size="15" text-anchor="middle" fill="#fff">A · 1</text>
+      <text x="369.333333" y="212" font-size="15" text-anchor="middle" fill="#fff">C · 2</text>
+      <text x="447.000000" y="212" font-size="16" font-weight="700">3 项</text>
+      <text x="789" y="212" font-size="18" text-anchor="middle" font-weight="700" fill="#12675c">1</text>
+    </g>
+    <g data-first="4" data-second="2" data-answer="6">
+      <text x="35" y="258" font-size="17">改色 · 接管 A</text>
+      <rect x="240" y="238" width="258.666667" height="30" fill="#346f99"/>
+      <rect x="498.666667" y="238" width="129.333333" height="30" fill="#19796e"/>
+      <text x="369.333333" y="258" font-size="15" text-anchor="middle" fill="#fff">B · 4</text>
+      <text x="563.333333" y="258" font-size="15" text-anchor="middle" fill="#fff">C · 2</text>
+      <text x="641.000000" y="258" font-size="16" font-weight="700">6 项</text>
+      <text x="789" y="258" font-size="18" text-anchor="middle" font-weight="700" fill="#12675c">6</text>
+    </g>
+    <g data-first="2" data-second="2" data-answer="6">
+      <text x="35" y="304" font-size="17">改色 · 接管 B</text>
+      <rect x="240" y="284" width="129.333333" height="30" fill="#346f99"/>
+      <rect x="369.333333" y="284" width="129.333333" height="30" fill="#19796e"/>
+      <text x="304.666667" y="304" font-size="15" text-anchor="middle" fill="#fff">A · 2</text>
+      <text x="434.000000" y="304" font-size="15" text-anchor="middle" fill="#fff">C · 2</text>
+      <text x="511.666667" y="304" font-size="16" font-weight="700">4 项</text>
+      <text x="789" y="304" font-size="18" text-anchor="middle" font-weight="700" fill="#12675c">6</text>
+    </g>
+    <g text-anchor="middle" fill="#456079" font-size="14">
+      <text x="240" y="347">0</text><text x="434" y="347">3</text><text x="628" y="347">6</text>
+    </g>
+    <text x="35" y="375" font-size="16" fill="#456079">改色会改变频次和最终答案。只交换读入顺序不会。</text>
+  </g>
+</svg>

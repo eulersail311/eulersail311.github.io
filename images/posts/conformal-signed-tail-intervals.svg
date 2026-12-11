@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">同一组误差校准得到三种报告</title>
+  <desc id="description">对称区间为54.4至65.6秒，等尾区间为57.5至67.5秒。单侧只给出65.6秒上界。</desc>
+  <style>
+    text{font-family:system-ui,"Microsoft YaHei",sans-serif;fill:#19374b}
+    .title{font-size:28px;font-weight:750}
+    .label{font-size:17px;font-weight:650}
+    .note{font-size:15px}
+    .tick{font-size:14px;text-anchor:middle}
+    .edge{font-size:16px;font-weight:680;text-anchor:middle}
+  </style>
+  <rect width="900" height="360" rx="23" fill="#f1f6fa"/>
+  <text x="40" y="47" class="title">同一组误差校准得到三种报告</text>
+  <text x="40" y="78" class="note">点预测为 60 秒。横轴是实际完成时间，圆点表示包含在内的有限端点。</text>
+  <path d="M240 107v168 M320 107v168 M400 107v168 M640 107v168 M760 107v168 M840 107v168" stroke="#dce5ec"/>
+  <path d="M520 100v176" stroke="#627d92" stroke-dasharray="5 5" stroke-width="1.6"/>
+  <text x="45" y="148" class="label">对称区间</text>
+  <text x="45" y="201" class="label">等尾区间</text>
+  <text x="45" y="254" class="label">单侧上界</text>
+  <g fill="#275f88" stroke="#275f88">
+    <path d="M296 141H744" stroke-width="6"/>
+    <circle cx="296" cy="141" r="6"/><circle cx="744" cy="141" r="6"/>
+  </g>
+  <g fill="#167367" stroke="#167367">
+    <path d="M420 194H820" stroke-width="6"/>
+    <circle cx="420" cy="194" r="6"/><circle cx="820" cy="194" r="6"/>
+  </g>
+  <g fill="#ae5b27" stroke="#ae5b27">
+    <path d="M228 247H744M240 238l-12 9 12 9" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <circle cx="744" cy="247" r="6"/>
+  </g>
+  <g class="edge">
+    <text x="296" y="124">54.4</text><text x="744" y="124">65.6</text>
+    <text x="420" y="177">57.5</text><text x="820" y="177">67.5</text>
+    <text x="744" y="230">65.6</text>
+  </g>
+  <path d="M240 278H840" stroke="#7d96a8" stroke-width="1.5"/>
+  <g class="tick">
+    <text x="240" y="302">53</text><text x="320" y="302">55</text><text x="400" y="302">57</text>
+    <text x="520" y="302">60</text><text x="640" y="302">63</text><text x="760" y="302">66</text><text x="840" y="302">68 秒</text>
+  </g>
+  <text x="40" y="334" class="note">等尾区间比点预测早 2.5 秒开始，晚 7.5 秒结束。单侧箭头表示不设下界。</text>
+</svg>

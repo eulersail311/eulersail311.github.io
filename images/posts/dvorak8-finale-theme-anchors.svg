@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="384" viewBox="0 0 900 384" role="img" aria-labelledby="title desc">
+  <title id="title">小号与大提琴的五个实音</title>
+  <desc id="desc">小号第3至4小节的实音是D5、C5、D5、E5、C5。大提琴第28小节的实音低一个八度，首音由第27小节连来。横轴按音位顺序排列。</desc>
+  <style>
+    text{font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#163548;font-size:17px}
+    .heading{font-size:29px;font-weight:700}.panel{font-size:20px;font-weight:700}
+    .note{font-family:'Segoe UI',sans-serif;font-size:20px;font-weight:700;text-anchor:middle}
+    .muted{fill:#435f70}.guide{stroke:#cfdbdf;stroke-width:1;stroke-dasharray:3 5}
+  </style>
+  <rect width="900" height="384" rx="22" fill="#f1f6f6"/>
+  <text class="heading" x="36" y="44">小号与大提琴的五个实音</text>
+  <rect x="30" y="65" width="840" height="247" rx="16" fill="#fff" stroke="#cedcdf"/>
+  <path d="M54 189H846" stroke="#d6e0e6" stroke-width="1.5"/>
+  <path class="guide" d="M336 88V287M445 88V287M554 88V287M663 88V287M772 88V287"/>
+  <text class="panel" x="57" y="117">小号</text>
+  <text class="muted" x="57" y="147">第 3–4 小节</text>
+  <text class="panel" x="57" y="237">大提琴</text>
+  <text class="muted" x="57" y="267">第 28 小节</text>
+  <path d="M336 134 445 150 554 134 663 118 772 150" fill="none" stroke="#125a73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#125a73">
+    <circle cx="336" cy="134" r="8"/><circle cx="445" cy="150" r="8"/><circle cx="554" cy="134" r="8"/><circle cx="663" cy="118" r="8"/><circle cx="772" cy="150" r="8"/>
+  </g>
+  <text class="note" x="336" y="114">D5</text><text class="note" x="445" y="130">C5</text><text class="note" x="554" y="114">D5</text><text class="note" x="663" y="98">E5</text><text class="note" x="772" y="130">C5</text>
+  <path d="M301 250H336" stroke="#197263" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M336 250 445 266 554 250 663 234 772 266" fill="none" stroke="#197263" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="336" cy="250" r="8" fill="#fff" stroke="#197263" stroke-width="4"/>
+  <g fill="#197263">
+    <circle cx="445" cy="266" r="8"/><circle cx="554" cy="250" r="8"/><circle cx="663" cy="234" r="8"/><circle cx="772" cy="266" r="8"/>
+  </g>
+  <text class="note" x="336" y="230">D4</text><text class="note" x="445" y="246">C4</text><text class="note" x="554" y="230">D4</text><text class="note" x="663" y="214">E4</text><text class="note" x="772" y="246">C4</text>
+  <circle cx="52" cy="343" r="7" fill="#f1f6f6" stroke="#197263" stroke-width="3"/>
+  <text x="71" y="349">D4 从第 27 小节连来</text>
+  <text class="muted" x="526" y="349">横向按出现顺序排列，省略时值</text>
+</svg>

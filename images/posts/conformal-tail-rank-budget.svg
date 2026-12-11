@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">两条规则把漏盖分配给不同的秩</title>
+  <desc id="description">无并列时，等尾规则覆盖第2至19秩，单侧上界覆盖第1至18秩。</desc>
+  <style>
+    text{font-family:system-ui,"Microsoft YaHei",sans-serif;fill:#19374b}
+    .title{font-size:28px;font-weight:750}
+    .label{font-size:17px;font-weight:680}
+    .note{font-size:15px}
+    .rank{font-size:15px;text-anchor:middle}
+    .covered{fill:#dceee6;stroke:#97bea8}
+    .miss{fill:#f6dec7;stroke:#b9713e;stroke-dasharray:3 2}
+  </style>
+  <rect width="900" height="360" rx="23" fill="#f1f6fa"/>
+  <text x="40" y="47" class="title">两条规则把漏盖分配给不同的秩</text>
+  <text x="40" y="78" class="note">无并列时，把下一张卡放进 19 张校准卡形成的 20 个位置。</text>
+  <g class="rank">
+    <text x="190" y="136">1</text>
+    <text x="224" y="136">2</text>
+    <text x="258" y="136">3</text>
+    <text x="292" y="136">4</text>
+    <text x="326" y="136">5</text>
+    <text x="360" y="136">6</text>
+    <text x="394" y="136">7</text>
+    <text x="428" y="136">8</text>
+    <text x="462" y="136">9</text>
+    <text x="496" y="136">10</text>
+    <text x="530" y="136">11</text>
+    <text x="564" y="136">12</text>
+    <text x="598" y="136">13</text>
+    <text x="632" y="136">14</text>
+    <text x="666" y="136">15</text>
+    <text x="700" y="136">16</text>
+    <text x="734" y="136">17</text>
+    <text x="768" y="136">18</text>
+    <text x="802" y="136">19</text>
+    <text x="836" y="136">20</text>
+  </g>
+  <text x="40" y="178" class="label">等尾区间</text>
+  <text x="40" y="235" class="label">单侧上界</text>
+  <g>
+    <rect x="176" y="151" width="28" height="38" rx="5" class="miss"/>
+    <rect x="210" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="244" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="278" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="312" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="346" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="380" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="414" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="448" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="482" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="516" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="550" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="584" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="618" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="652" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="686" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="720" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="754" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="788" y="151" width="28" height="38" rx="5" class="covered"/>
+    <rect x="822" y="151" width="28" height="38" rx="5" class="miss"/>
+    <rect x="176" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="210" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="244" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="278" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="312" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="346" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="380" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="414" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="448" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="482" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="516" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="550" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="584" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="618" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="652" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="686" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="720" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="754" y="208" width="28" height="38" rx="5" class="covered"/>
+    <rect x="788" y="208" width="28" height="38" rx="5" class="miss"/>
+    <rect x="822" y="208" width="28" height="38" rx="5" class="miss"/>
+  </g>
+  <rect x="40" y="280" rx="4" width="20" height="20" class="covered"/>
+  <text x="70" y="296" class="note">覆盖</text>
+  <rect x="135" y="280" rx="4" width="20" height="20" class="miss"/>
+  <text x="165" y="296" class="note">漏盖</text>
+  <text x="40" y="332" class="note">左侧代表较早完成，右侧代表较晚完成。</text>
+</svg>

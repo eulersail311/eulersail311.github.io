@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">四个整拍的两种弹法</title>
+  <desc id="desc">每分钟60拍，四拍用时四秒。第一遍按四个整拍音D4、C4、D4、E4。第二遍在相同的各个响点按下原音，并在接下来的半拍插入G4、E4、升F4、C4。</desc>
+  <style>
+    text{font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#163548;font-size:17px}
+    .heading{font-size:29px;font-weight:700}.panel{font-size:20px;font-weight:700}
+    .note{font-family:'Segoe UI',sans-serif;font-size:20px;font-weight:700;text-anchor:middle}
+    .beat{font-size:17px;text-anchor:middle;fill:#435f70}.white{fill:#fff}
+    .anchors{fill:#125a73}.extras{fill:#f8dba8}
+  </style>
+  <rect width="900" height="360" rx="22" fill="#f1f6f6"/>
+  <text class="heading" x="36" y="47">四个整拍的两种弹法</text>
+  <text x="864" y="46" text-anchor="end">每分钟 60 拍</text>
+  <rect x="30" y="69" width="840" height="221" rx="16" fill="#fff" stroke="#cedcdf"/>
+  <path d="M203 115V265M359 115V265M515 115V265M671 115V265M827 115V265" fill="none" stroke="#c2d4dc" stroke-dasharray="4 4"/>
+  <text class="beat" x="281" y="104">第 1 拍</text><text class="beat" x="437" y="104">第 2 拍</text><text class="beat" x="593" y="104">第 3 拍</text><text class="beat" x="749" y="104">第 4 拍</text>
+  <text class="panel" x="54" y="163">第一遍</text>
+  <text x="54" y="188">四次起音</text>
+  <text class="panel" x="54" y="233">第二遍</text>
+  <text x="54" y="258">八次起音</text>
+  <g class="anchors">
+    <rect x="204" y="137" width="154" height="50" rx="6"/><rect x="360" y="137" width="154" height="50" rx="6"/><rect x="516" y="137" width="154" height="50" rx="6"/><rect x="672" y="137" width="154" height="50" rx="6"/>
+    <rect x="204" y="207" width="76" height="50" rx="6"/><rect x="360" y="207" width="76" height="50" rx="6"/><rect x="516" y="207" width="76" height="50" rx="6"/><rect x="672" y="207" width="76" height="50" rx="6"/>
+  </g>
+  <g class="extras">
+    <rect x="282" y="207" width="76" height="50" rx="6"/><rect x="438" y="207" width="76" height="50" rx="6"/><rect x="594" y="207" width="76" height="50" rx="6"/><rect x="750" y="207" width="76" height="50" rx="6"/>
+  </g>
+  <text class="note white" x="281" y="169">D4</text><text class="note white" x="437" y="169">C4</text><text class="note white" x="593" y="169">D4</text><text class="note white" x="749" y="169">E4</text>
+  <text class="note white" x="242" y="239">D4</text><text class="note white" x="398" y="239">C4</text><text class="note white" x="554" y="239">D4</text><text class="note white" x="710" y="239">E4</text>
+  <text class="note" x="320" y="239">G4</text><text class="note" x="476" y="239">E4</text><text class="note" x="632" y="239">F♯4</text><text class="note" x="788" y="239">C4</text>
+  <rect class="anchors" x="40" y="315" width="18" height="18" rx="3"/>
+  <text x="69" y="330">响点上的音</text>
+  <rect class="extras" x="216" y="315" width="18" height="18" rx="3"/>
+  <text x="245" y="330">半拍后插入的音</text>
+  <text x="861" y="330" text-anchor="end">两遍均在 4 秒处停止</text>
+</svg>

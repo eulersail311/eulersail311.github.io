@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title desc">
+  <title id="title">先相减还是先舍入会改变低位</title>
+  <desc id="desc">纵向原值 Y 加 1 在转换成浮点时被舍入成 Y。以整数减去 Y 后再转浮点则保留偏移一。</desc>
+  <rect width="900" height="370" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">把原始整数交给 float 的时机很重要</text>
+    <text x="35" y="76" font-size="16" fill="#456079">原纵坐标为 Y + 1，基准 Y = 2⁵⁴。</text>
+    <rect x="35" y="103" width="400" height="222" rx="15" fill="#fff" stroke="#d8cab7"/>
+    <rect x="465" y="103" width="400" height="222" rx="15" fill="#fff" stroke="#bed8d3"/>
+    <text x="57" y="137" font-size="20" fill="#874d25" font-weight="700">先转浮点</text>
+    <text x="487" y="137" font-size="20" fill="#12675c" font-weight="700">先用整数相减</text>
+    <rect x="57" y="157" width="356" height="44" rx="7" fill="#f9eadc"/><rect x="487" y="157" width="356" height="44" rx="7" fill="#e0f1ec"/>
+    <text x="74" y="185" font-size="17">float(Y + 1) 舍入到 float(Y)</text>
+    <text x="504" y="185" font-size="17">(Y + 1) − Y 保留偏移 1</text>
+    <path d="M235 208V230M230 225L235 230 240 225M665 208V230M660 225L665 230 670 225" fill="none" stroke="#547891" stroke-width="2.4"/>
+    <text x="74" y="259" font-size="18" font-weight="700">再相减得到 0.0</text>
+    <text x="504" y="259" font-size="18" font-weight="700">再转成浮点得到 1.0</text>
+    <text x="74" y="294" font-size="16" fill="#456079">五对的样本协方差为 53.2</text>
+    <text x="504" y="294" font-size="16" fill="#456079">五对的样本协方差为 51.3</text>
+    <text x="35" y="351" font-size="16" fill="#456079">在 Y 上方，相邻浮点数相差 4。</text>
+  </g>
+</svg>

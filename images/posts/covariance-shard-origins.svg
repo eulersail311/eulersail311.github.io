@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="399" viewBox="0 0 900 399" role="img" aria-labelledby="title desc">
+  <title id="title">同一组分片在局部与统一基准下的散点</title>
+  <desc id="desc">A 的记录在两个面板相同。右图把 B 的每条本地偏移换算到共同参考点，横向加 10，纵向加 20。</desc>
+  <rect width="900" height="399" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">B 的形状不变，位置随参考点改变</text>
+    <text x="35" y="76" font-size="16" fill="#456079">两个面板用相同刻度，横轴和纵轴都以偏移量表示。</text>
+    <g transform="translate(0 0)">
+      <rect x="35" y="100" width="400" height="246" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="57" y="130" font-size="19" font-weight="700">拿两套局部偏移直接合并</text>
+      <text x="86" y="154" font-size="14" fill="#456079">纵向偏移</text>
+      <g font-size="13" fill="#456079">
+        <path d="M86 308H374" stroke="#d9e6ef"/><text x="76" y="312" text-anchor="end">0</text>
+        <path d="M86 261.6H374" stroke="#d9e6ef"/><text x="76" y="265.6" text-anchor="end">8</text>
+        <path d="M86 215.2H374" stroke="#d9e6ef"/><text x="76" y="219.2" text-anchor="end">16</text>
+        <path d="M86 168.8H374" stroke="#d9e6ef"/><text x="76" y="172.8" text-anchor="end">24</text>
+        <text x="86" y="329" text-anchor="middle">0</text>
+        <text x="182" y="329" text-anchor="middle">4</text>
+        <text x="278" y="329" text-anchor="middle">8</text>
+        <text x="374" y="329" text-anchor="middle">12</text>
+      </g>
+      <path d="M86 164V308H374" stroke="#7891ab" stroke-width="1.5" fill="none"/>
+      <circle cx="86" cy="302.2" r="5" fill="#216d99" stroke="#fff" stroke-width="1.4" data-set="A" data-x="0" data-y="1"/>
+      <circle cx="134" cy="279" r="5" fill="#216d99" stroke="#fff" stroke-width="1.4" data-set="A" data-x="2" data-y="5"/>
+      <circle cx="182" cy="290.6" r="5" fill="#216d99" stroke="#fff" stroke-width="1.4" data-set="A" data-x="4" data-y="3"/>
+      <path d="M86 278.8L92 284.8 86 290.8 80 284.8Z" fill="#aa582d" stroke="#fff" stroke-width="1.4" data-set="B" data-x="0" data-y="4"/>
+      <path d="M134 302L140 308 134 314 128 308Z" fill="#aa582d" stroke="#fff" stroke-width="1.4" data-set="B" data-x="2" data-y="0"/>
+    </g>
+    <g transform="translate(430 0)">
+      <rect x="35" y="100" width="400" height="246" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="57" y="130" font-size="19" font-weight="700">先把 B 换到共同参考点</text>
+      <text x="86" y="154" font-size="14" fill="#456079">纵向偏移</text>
+      <g font-size="13" fill="#456079">
+        <path d="M86 308H374" stroke="#d9e6ef"/><text x="76" y="312" text-anchor="end">0</text>
+        <path d="M86 261.6H374" stroke="#d9e6ef"/><text x="76" y="265.6" text-anchor="end">8</text>
+        <path d="M86 215.2H374" stroke="#d9e6ef"/><text x="76" y="219.2" text-anchor="end">16</text>
+        <path d="M86 168.8H374" stroke="#d9e6ef"/><text x="76" y="172.8" text-anchor="end">24</text>
+        <text x="86" y="329" text-anchor="middle">0</text>
+        <text x="182" y="329" text-anchor="middle">4</text>
+        <text x="278" y="329" text-anchor="middle">8</text>
+        <text x="374" y="329" text-anchor="middle">12</text>
+      </g>
+      <path d="M86 164V308H374" stroke="#7891ab" stroke-width="1.5" fill="none"/>
+      <circle cx="86" cy="302.2" r="5" fill="#216d99" stroke="#fff" stroke-width="1.4" data-set="A" data-x="0" data-y="1"/>
+      <circle cx="134" cy="279" r="5" fill="#216d99" stroke="#fff" stroke-width="1.4" data-set="A" data-x="2" data-y="5"/>
+      <circle cx="182" cy="290.6" r="5" fill="#216d99" stroke="#fff" stroke-width="1.4" data-set="A" data-x="4" data-y="3"/>
+      <path d="M326 162.8L332 168.8 326 174.8 320 168.8Z" fill="#aa582d" stroke="#fff" stroke-width="1.4" data-set="B" data-x="10" data-y="24"/>
+      <path d="M374 186L380 192 374 198 368 192Z" fill="#aa582d" stroke="#fff" stroke-width="1.4" data-set="B" data-x="12" data-y="20"/>
+    </g>
+    <circle cx="47" cy="370" r="5" fill="#216d99"/>
+    <text x="63" y="376" font-size="16">采集器 A</text>
+    <path d="M192 364L198 370 192 376 186 370Z" fill="#aa582d"/>
+    <text x="207" y="376" font-size="16">采集器 B</text>
+    <text x="865" y="376" text-anchor="end" font-size="16" fill="#456079">共同参考点下，合并中心积为 205.2。</text>
+  </g>
+</svg>

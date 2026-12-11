@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="387" viewBox="0 0 900 387" role="img" aria-labelledby="title desc">
+  <title id="title">三个孩子的袋子不能靠点数猜条目数</title>
+  <desc id="desc">A、B 各有四个点，映射却分别只含一个和包含四个键。C 有三个点和两个颜色键。</desc>
+  <rect width="900" height="387" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">点数打平时，手头的颜色表可能不同</text>
+    <text x="35" y="76" font-size="16" fill="#456079">小框表示颜色键，未写次数的颜色在本袋出现一次。</text>
+    <path d="M450 147L162 176M450 147V176M450 147L738 176" fill="none" stroke="#7695b0" stroke-width="2.5"/>
+    <circle cx="450" cy="127" r="20" fill="#dceee9" stroke="#81b3a8" stroke-width="1.6"/>
+    <text x="450" y="133" text-anchor="middle" font-size="17" font-weight="700">1</text>
+    <text x="482" y="133" font-size="16" fill="#456079">根</text>
+    <g>
+      <rect x="35" y="176" width="260" height="153" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="54" y="207" font-size="19" font-weight="700">A · 子树 2</text>
+      <text x="54" y="235" font-size="16" fill="#456079">代表 4 个顶点</text>
+      <rect x="54" y="250" width="47" height="31" rx="5" fill="#e7eff8"/><text x="77.5" y="270" text-anchor="middle" font-size="14" font-weight="700">1 × 4</text>
+      <text x="54" y="308" font-size="16" fill="#456079">同色，只有 1 个键</text>
+    </g>
+    <g>
+      <rect x="320" y="176" width="260" height="153" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="339" y="207" font-size="19" font-weight="700">B · 子树 6</text>
+      <text x="339" y="235" font-size="16" fill="#456079">代表 4 个顶点</text>
+      <rect x="339" y="250" width="47" height="31" rx="5" fill="#faebdb"/><text x="362.5" y="270" text-anchor="middle" font-size="14" font-weight="700">2</text>
+      <rect x="392" y="250" width="47" height="31" rx="5" fill="#faebdb"/><text x="415.5" y="270" text-anchor="middle" font-size="14" font-weight="700">3</text>
+      <rect x="445" y="250" width="47" height="31" rx="5" fill="#faebdb"/><text x="468.5" y="270" text-anchor="middle" font-size="14" font-weight="700">4</text>
+      <rect x="498" y="250" width="47" height="31" rx="5" fill="#faebdb"/><text x="521.5" y="270" text-anchor="middle" font-size="14" font-weight="700">5</text>
+      <text x="339" y="308" font-size="16" fill="#456079">各出现一次，共 4 个键</text>
+    </g>
+    <g>
+      <rect x="605" y="176" width="260" height="153" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="624" y="207" font-size="19" font-weight="700">C · 子树 10</text>
+      <text x="624" y="235" font-size="16" fill="#456079">代表 3 个顶点</text>
+      <rect x="624" y="250" width="47" height="31" rx="5" fill="#e3f2ed"/><text x="647.5" y="270" text-anchor="middle" font-size="14" font-weight="700">2 × 2</text>
+      <rect x="677" y="250" width="47" height="31" rx="5" fill="#e3f2ed"/><text x="700.5" y="270" text-anchor="middle" font-size="14" font-weight="700">3 × 1</text>
+      <text x="624" y="308" font-size="16" fill="#456079">有重复颜色，共 2 个键</text>
+    </g>
+    <text x="35" y="358" font-size="16" fill="#456079">接管哪一个同样大的子树，会改变随后逐项读取的条目数。</text>
+  </g>
+</svg>
