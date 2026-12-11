@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+<title id="title">同样五次起音，三种改变</title><desc id="desc">原间隔2、1、1、2、2占四秒，变序后仍占四秒；加快到每分钟80拍占三秒；仅缩短发音窗口不改变起音。</desc>
+<rect width="900" height="380" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="43" font-size="25" font-weight="700">同样五次起音，三种改变</text>
+<text x="32" y="76" font-size="16">共用秒轴；左边缘是起音，色块是自拟发声窗口，不是原谱奏法。</text>
+<g stroke="#c5ced1" stroke-width="1"><path d="M210 100V315M370 100V315M530 100V315M690 100V315M850 100V315"/><path d="M210 135H850M210 190H850M210 245H850M210 300H850"/></g>
+<g font-size="17"><text x="32" y="141">甲 · 原起音</text><text x="32" y="196">乙 · 改顺序</text><text x="32" y="251">丙 · 速度 80</text><text x="32" y="306">丁 · 短发音</text></g>
+<g fill="#167779"><rect x="210" y="122" width="154" height="26" rx="3"/><rect x="370" y="122" width="74" height="26" rx="3"/><rect x="450" y="122" width="74" height="26" rx="3"/><rect x="530" y="122" width="154" height="26" rx="3"/><rect x="690" y="122" width="154" height="26" rx="3"/></g>
+<g fill="#b6602c"><rect x="210" y="177" width="74" height="26" rx="3"/><rect x="290" y="177" width="74" height="26" rx="3"/><rect x="370" y="177" width="154" height="26" rx="3"/><rect x="530" y="177" width="154" height="26" rx="3"/><rect x="690" y="177" width="154" height="26" rx="3"/></g>
+<g fill="#557cb3"><rect x="210" y="232" width="114" height="26" rx="3"/><rect x="330" y="232" width="54" height="26" rx="3"/><rect x="390" y="232" width="54" height="26" rx="3"/><rect x="450" y="232" width="114" height="26" rx="3"/><rect x="570" y="232" width="114" height="26" rx="3"/></g>
+<g fill="#167779"><rect x="210" y="287" width="16" height="26" rx="3"/><rect x="370" y="287" width="16" height="26" rx="3"/><rect x="450" y="287" width="16" height="26" rx="3"/><rect x="530" y="287" width="16" height="26" rx="3"/><rect x="690" y="287" width="16" height="26" rx="3"/></g>
+<g font-size="15" text-anchor="middle"><text x="210" y="342">0 秒</text><text x="370" y="342">1 秒</text><text x="530" y="342">2 秒</text><text x="690" y="342">3 秒</text><text x="850" y="342">4 秒</text></g>
+<text x="32" y="367" font-size="15">丁每次发声 0.1 秒；其余时间等待，下一轮仍在第四秒开始。</text>
+</g></svg>

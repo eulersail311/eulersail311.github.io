@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">改变掩码与查询时机</title><desc id="desc">从相同五个数重开实验，两个整段掩码3和5后局部和7，换成3和3后局部和13，若查询夹在3和5之间则为12。</desc>
+<rect width="900" height="390" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#172b4d">
+<text x="450" y="40" font-size="25" font-weight="700" text-anchor="middle">每次从 1、6、3、4、2 重新开始</text>
+<rect x="35" y="66" width="830" height="81" rx="12" fill="#dbeafe"/>
+<text x="57" y="98" font-size="22" font-weight="700">原表：整段 ⊕3 → 整段 ⊕5 → 查询 [2,4]</text>
+<text x="57" y="129" font-size="20">累计掩码 6；读到 0 + 5 + 2 = 7；局部 ⊕1 后总和 19</text>
+<rect x="35" y="162" width="830" height="81" rx="12" fill="#ccfbf1"/>
+<text x="57" y="194" font-size="22" font-weight="700">换掩码：整段 ⊕3 → 整段 ⊕3 → 查询 [2,4]</text>
+<text x="57" y="225" font-size="20">累计掩码 0；读到 6 + 3 + 4 = 13；局部 ⊕1 后总和 17</text>
+<rect x="35" y="258" width="830" height="81" rx="12" fill="#fef3c7"/>
+<text x="57" y="290" font-size="22" font-weight="700">移查询：整段 ⊕3 → 查询 [2,4] → 整段 ⊕5</text>
+<text x="57" y="321" font-size="20">中途读到 5 + 0 + 7 = 12；之后再查同一区间得到 7</text>
+<text x="450" y="369" font-size="19" text-anchor="middle">最终状态相同，也要在查询发生的时刻读取相应状态。</text>
+</g></svg>

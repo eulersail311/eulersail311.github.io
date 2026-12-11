@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+<title id="title">两小节，四拍，五次起音</title><desc id="desc">八分音符每格半秒，第一小节在0、1、1.5秒起音，第二小节在2、3秒起音。</desc>
+<rect width="900" height="380" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="43" font-size="25" font-weight="700">两小节，四拍，五次起音</text>
+<text x="32" y="76" font-size="16">抽出第 3–4 小节的时值：2、1、1｜2、2；四分音符 = 60</text>
+<text x="230" y="112" font-size="16">第一小节 · 2/4</text><text x="550" y="112" font-size="16">第二小节 · 2/4</text>
+<g stroke="#c5ced1" stroke-width="1"><path d="M170 130V302M250 130V302M330 130V302M410 130V302M490 130V302M570 130V302M650 130V302M730 130V302M810 130V302"/><path d="M170 150H810M170 210H810M170 270H810"/></g>
+<path d="M490 125V308" stroke="#65798b" stroke-width="3"/>
+<text x="32" y="155" font-size="17">八分格</text><text x="32" y="215" font-size="17">右手起音</text><text x="32" y="275" font-size="17">左手拍点</text>
+<g font-size="17" text-anchor="middle"><text x="210" y="145">1</text><text x="290" y="145">2</text><text x="370" y="145">3</text><text x="450" y="145">4</text><text x="530" y="145">1</text><text x="610" y="145">2</text><text x="690" y="145">3</text><text x="770" y="145">4</text></g>
+<g stroke="#167779" stroke-width="5"><path d="M170 210H326M330 210H406M410 210H486M490 210H646M650 210H806"/></g>
+<g fill="#167779"><circle cx="170" cy="210" r="9"/><circle cx="330" cy="210" r="9"/><circle cx="410" cy="210" r="9"/><circle cx="490" cy="210" r="9"/><circle cx="650" cy="210" r="9"/></g>
+<g fill="#b6602c"><circle cx="170" cy="270" r="9"/><circle cx="330" cy="270" r="9"/><circle cx="490" cy="270" r="9"/><circle cx="650" cy="270" r="9"/></g>
+<g font-size="15" text-anchor="middle"><text x="170" y="330">0 秒</text><text x="330" y="330">1 秒</text><text x="490" y="330">2 秒</text><text x="650" y="330">3 秒</text><text x="810" y="330">4 秒</text></g>
+<text x="32" y="359" font-size="15">横线量的是起音间隔；最后一拍数完，才从下一轮的第一格重来。</text>
+</g></svg>

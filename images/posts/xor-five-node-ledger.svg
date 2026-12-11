@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">五个叶子，两个不同长度的孩子</title><desc id="desc">先整段异或3再异或5，根标记6下传到长度3和2的孩子，和由10与6变为12与6。</desc>
+<rect width="900" height="420" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#172b4d" text-anchor="middle">
+<text x="450" y="40" font-size="25" font-weight="700">先在根合成 3 ⊕ 5 = 6，再下传</text>
+<rect x="275" y="65" width="350" height="68" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="450" y="93" font-size="22">根 [1,5]：和 18，标记 6</text><text x="450" y="120" font-size="18">低三位置位数：2、2、3</text>
+<path d="M350 133L240 183M550 133L660 183" fill="none" stroke="#527095" stroke-width="3"/>
+<rect x="65" y="185" width="350" height="73" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="485" y="185" width="350" height="73" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="240" y="215" font-size="22">左 [1,3]：长度 3，旧和 10</text><text x="240" y="243" font-size="19">旧计数：2、2、1</text>
+<text x="660" y="215" font-size="22">右 [4,5]：长度 2，旧和 6</text><text x="660" y="243" font-size="19">旧计数：0、1、1</text>
+<path d="M240 264V295M660 264V295" stroke="#0f766e" stroke-width="3"/>
+<text x="240" y="287" font-size="18" fill="#0f766e" dx="125">各自翻转</text><text x="660" y="287" font-size="18" fill="#0f766e" dx="125">各自翻转</text>
+<rect x="65" y="302" width="350" height="75" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<rect x="485" y="302" width="350" height="75" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<text x="240" y="331" font-size="22">新计数 2、1、2 → 和 12</text><text x="240" y="360" font-size="20">实际三项：7、0、5</text>
+<text x="660" y="331" font-size="22">新计数 0、1、1 → 和 6</text><text x="660" y="360" font-size="20">实际两项：2、4</text>
+<text x="450" y="405" font-size="18">父标记清零；孩子接收同一掩码，使用不同的区间长度。</text>
+</g></svg>

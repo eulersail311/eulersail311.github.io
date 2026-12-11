@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">最后窗口边界与排队后重置的差别</title><desc id="desc">等待459时第二次开始659，899成功；等待460时开始660，900到期。排队120后保留入口期限只剩121毫秒，错误重置则在入口1019才成功。</desc>
+<rect width="900" height="430" rx="18" fill="#f6f8fc"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#14283f">
+<text x="35" y="42" font-size="24" font-weight="700">先对齐入口时钟，再判断成功是否及时</text>
+<text x="35" y="73" font-size="16">两次脚本耗时固定为 200 与 240 ms；以下卡片不按时长比例绘制</text>
+<rect x="35" y="94" width="405" height="123" rx="12" fill="#e4f2ec" stroke="#6b9b87"/>
+<rect x="460" y="94" width="405" height="123" rx="12" fill="#fff0df" stroke="#c9975c"/>
+<g font-size="18" font-weight="700"><text x="54" y="124">等待 459，入口无排队</text><text x="479" y="124">等待 460，入口无排队</text></g>
+<g font-size="17"><text x="54" y="157">开始 659 → 返回 899</text><text x="479" y="157">开始 660 → 返回 900</text><text x="54" y="191" fill="#16624c">剩余 241 ≥ 所需 240：成功</text><text x="479" y="191" fill="#90420c">恰到截止时刻：deadline</text></g>
+<text x="35" y="252" font-size="19" font-weight="700">加入入口排队 120 ms，等待要求仍为 459 ms</text>
+<rect x="35" y="270" width="405" height="117" rx="12" fill="#e8eef9" stroke="#6683b7"/>
+<rect x="460" y="270" width="405" height="117" rx="12" fill="#fff0df" stroke="#c9975c"/>
+<g font-size="18" font-weight="700"><text x="54" y="299">共享原截止时刻 900</text><text x="479" y="299">错误：排完队再给 900</text></g>
+<g font-size="17"><text x="54" y="332">入口 779 开始，只剩 121</text><text x="479" y="332">函数内 899 成功</text><text x="54" y="366">入口 900 到期，未完成</text><text x="479" y="366" fill="#90420c">入口已到 1019，迟了 119</text></g>
+<text x="35" y="413" font-size="15">最小尝试窗口决定能否启动；完整响应仍必须在总期限之前到达。</text>
+</g></svg>
