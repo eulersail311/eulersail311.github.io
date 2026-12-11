@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="434" viewBox="0 0 900 434" role="img" aria-labelledby="title desc">
+  <title id="title">同一组八个音，两种小节长度</title>
+  <desc id="desc">先按相同音序弹一轮三四拍，再在同样的四分音符速度下弹一轮三二拍。两轮都是八小节。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #213747; }
+    .title { font-size: 27px; font-weight: 700; }
+    .caption { font-size: 16px; fill: #3e586a; }
+    .beat { font-size: 16px; fill: #486273; text-anchor: middle; }
+    .note { font-size: 19px; font-weight: 700; text-anchor: middle; }
+    .row { font-size: 17px; font-weight: 700; }
+    .light text { fill: #fff; }
+  </style>
+  <rect width="900" height="434" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="26" width="5" height="30" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">同一组八个音，两种小节长度</text>
+  <text x="47" y="82" class="caption">开头长笛的音高下移八度。每小节只起音一次。</text>
+  <g fill="#e0edf4">
+    <rect x="49" y="103" width="94" height="47" rx="8"/>
+    <rect x="149" y="103" width="94" height="47" rx="8"/>
+    <rect x="249" y="103" width="94" height="47" rx="8"/>
+    <rect x="349" y="103" width="94" height="47" rx="8"/>
+    <rect x="549" y="103" width="94" height="47" rx="8"/>
+    <rect x="749" y="103" width="94" height="47" rx="8"/>
+  </g>
+  <rect x="449" y="103" width="94" height="47" rx="8" fill="#f4e4d4"/>
+  <rect x="649" y="103" width="94" height="47" rx="8" fill="#f4e4d4"/>
+  <g class="note">
+    <text x="96" y="134">E4</text>
+    <text x="196" y="134">F♯4</text>
+    <text x="296" y="134">G4</text>
+    <text x="396" y="134">A4</text>
+    <text x="496" y="134">A♯4</text>
+    <text x="596" y="134">B4</text>
+    <text x="696" y="134">B3</text>
+    <text x="796" y="134">E4</text>
+  </g>
+  <text x="47" y="189" class="caption">节拍器每分钟响 120 下。横向每小格对应一个四分音符的时长。</text>
+  <g class="beat">
+    <text x="240" y="224">0 秒</text>
+    <text x="336" y="224">0.5</text>
+    <text x="432" y="224">1.0</text>
+    <text x="528" y="224">1.5</text>
+    <text x="624" y="224">2.0</text>
+    <text x="720" y="224">2.5</text>
+    <text x="816" y="224">3.0</text>
+  </g>
+  <g stroke="#c5d7df" stroke-dasharray="3 3">
+    <path d="M240 234v141m96-141v141m96-141v141m96-141v141m96-141v141m96-141v141m96-141v141"/>
+  </g>
+  <text x="47" y="266" class="row">甲 · 三四拍</text>
+  <text x="47" y="291" class="caption">八格约 12 秒</text>
+  <text x="47" y="343" class="row">乙 · 三二拍</text>
+  <text x="47" y="368" class="caption">八格约 24 秒</text>
+  <rect x="240" y="246" width="288" height="45" rx="8" fill="#1b6287"/>
+  <rect x="240" y="323" width="576" height="45" rx="8" fill="#186754"/>
+  <g stroke="#adc5d0" opacity=".8">
+    <path d="M336 250v37m96-37v37M432 327v37m192-37v37"/>
+  </g>
+  <g class="note light">
+    <text x="288" y="275">1</text>
+    <text x="384" y="275">2</text>
+    <text x="480" y="275">3</text>
+    <text x="336" y="352">1</text>
+    <text x="528" y="352">2</text>
+    <text x="720" y="352">3</text>
+  </g>
+  <text x="47" y="408" class="caption">甲版每响一下数一拍。乙版每响两下数一拍。两行各演示一小节。</text>
+</svg>

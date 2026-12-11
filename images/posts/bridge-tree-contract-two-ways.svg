@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="397" viewBox="0 0 900 397" role="img" aria-labelledby="title desc">
+  <title id="title">两种便道后的桥树直径</title>
+  <desc id="desc">甲压缩 1 2 3 4 5 后，四和三条桥接成长度七。乙压缩 1 2 3 6 7 后，最长两支分别为二和三，直径为五。</desc>
+  <rect width="900" height="397" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">压缩以后，再数最远两点之间的桥</text>
+    <text x="35" y="76" font-size="16" fill="#456079">标着「合」的节点代表一个环，绿色边连起一组最长路线。</text>
+    <g transform="translate(0 0)">
+      <rect x="35" y="100" width="400" height="242" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="57" y="132" font-size="19" font-weight="700">甲 · 最远是 9 与 12</text>
+      <path d="M185 195H377M185 195V310" fill="none" stroke="#91aabc" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M377 195H185V310" fill="none" stroke="#1d766f" stroke-width="5" stroke-linecap="round"/>
+      <g text-anchor="middle" font-size="13" font-weight="700">
+        <circle cx="185" cy="195" r="15" fill="#d5eee7" stroke="#218379" stroke-width="1.6"/><text x="185" y="199">合</text>
+        <circle cx="233" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="233" y="199">6</text>
+        <circle cx="281" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="281" y="199">7</text>
+        <circle cx="329" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="329" y="199">8</text>
+        <circle cx="377" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="377" y="199">9</text>
+        <circle cx="185" cy="234" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="185" y="238">10</text>
+        <circle cx="185" cy="272" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="185" y="276">11</text>
+        <circle cx="185" cy="310" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="185" y="314">12</text>
+      </g>
+      <text x="231" y="290" font-size="17" fill="#14645a" font-weight="700">最长 7 条</text>
+      <text x="231" y="315" font-size="14" fill="#456079">4 + 3</text>
+    </g>
+    <g transform="translate(430 0)">
+      <rect x="35" y="100" width="400" height="242" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="57" y="132" font-size="19" font-weight="700">乙 · 可取 5 与 12</text>
+      <path d="M80 195H360M220 195V310" fill="none" stroke="#91aabc" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M80 195H220V310" fill="none" stroke="#1d766f" stroke-width="5" stroke-linecap="round"/>
+      <g text-anchor="middle" font-size="13" font-weight="700">
+        <circle cx="220" cy="195" r="15" fill="#d5eee7" stroke="#218379" stroke-width="1.6"/><text x="220" y="199">合</text>
+        <circle cx="150" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="150" y="199">4</text>
+        <circle cx="80" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="80" y="199">5</text>
+        <circle cx="290" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="290" y="199">8</text>
+        <circle cx="360" cy="195" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="360" y="199">9</text>
+        <circle cx="220" cy="234" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="220" y="238">10</text>
+        <circle cx="220" cy="272" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="220" y="276">11</text>
+        <circle cx="220" cy="310" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="220" y="314">12</text>
+      </g>
+      <text x="256" y="290" font-size="17" fill="#14645a" font-weight="700">最长 5 条</text>
+      <text x="256" y="315" font-size="14" fill="#456079">2 + 3</text>
+    </g>
+    <text x="35" y="374" font-size="16" fill="#456079">甲的最长路线包含全部七座桥。乙有两条最长路线，每条五座桥。</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="398" viewBox="0 0 900 398" role="img" aria-labelledby="title desc">
+  <title id="title">只增加一条便道时的两个环</title>
+  <desc id="desc">原树三条支路长度 4、4、3。加 1 到 5 或加 3 到 7 都让四条旧边进入一个环，其他旧桥不受影响。</desc>
+  <rect width="900" height="398" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">在同一棵树上比较两条便道</text>
+    <text x="35" y="76" font-size="16" fill="#456079">橙线是新环里的四条旧边，绿色虚线是新便道。</text>
+    <g transform="translate(0 0)">
+      <rect x="35" y="100" width="400" height="247" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="57" y="132" font-size="19" font-weight="700">甲 · 新增 1—5</text>
+      <path d="M57 216H385M221 216V324" fill="none" stroke="#91aabc" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M57 216H221" fill="none" stroke="#a4582d" stroke-width="4.8" stroke-linecap="round"/>
+      <path d="M57 216Q139 102 221 216" fill="none" stroke="#177b70" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+      <text x="138" y="179" font-size="14" text-anchor="middle" fill="#14645a">新便道</text>
+      <g text-anchor="middle" font-size="13" font-weight="700">
+        <circle cx="221" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="220">1</text>
+        <circle cx="180" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="180" y="220">2</text>
+        <circle cx="139" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="139" y="220">3</text>
+        <circle cx="98" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="98" y="220">4</text>
+        <circle cx="57" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="57" y="220">5</text>
+        <circle cx="262" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="262" y="220">6</text>
+        <circle cx="303" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="303" y="220">7</text>
+        <circle cx="344" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="344" y="220">8</text>
+        <circle cx="385" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="385" y="220">9</text>
+        <circle cx="221" cy="252" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="256">10</text>
+        <circle cx="221" cy="288" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="292">11</text>
+        <circle cx="221" cy="324" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="328">12</text>
+      </g>
+      <text x="57" y="320" font-size="15" fill="#82502b">环中旧边共 4 条</text>
+    </g>
+    <g transform="translate(430 0)">
+      <rect x="35" y="100" width="400" height="247" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="57" y="132" font-size="19" font-weight="700">乙 · 新增 3—7</text>
+      <path d="M57 216H385M221 216V324" fill="none" stroke="#91aabc" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M139 216H303" fill="none" stroke="#a4582d" stroke-width="4.8" stroke-linecap="round"/>
+      <path d="M139 216Q221 102 303 216" fill="none" stroke="#177b70" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+      <text x="221" y="179" font-size="14" text-anchor="middle" fill="#14645a">新便道</text>
+      <g text-anchor="middle" font-size="13" font-weight="700">
+        <circle cx="221" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="220">1</text>
+        <circle cx="180" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="180" y="220">2</text>
+        <circle cx="139" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="139" y="220">3</text>
+        <circle cx="98" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="98" y="220">4</text>
+        <circle cx="57" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="57" y="220">5</text>
+        <circle cx="262" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="262" y="220">6</text>
+        <circle cx="303" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="303" y="220">7</text>
+        <circle cx="344" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="344" y="220">8</text>
+        <circle cx="385" cy="216" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="385" y="220">9</text>
+        <circle cx="221" cy="252" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="256">10</text>
+        <circle cx="221" cy="288" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="292">11</text>
+        <circle cx="221" cy="324" r="13" fill="#fff" stroke="#6d91ae" stroke-width="1.6"/><text x="221" y="328">12</text>
+      </g>
+      <text x="57" y="320" font-size="15" fill="#82502b">环中旧边共 4 条</text>
+    </g>
+    <text x="35" y="377" font-size="16" fill="#456079">原路径上的四条旧边现在都有替代走法。两图均剩七座桥。</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="422" viewBox="0 0 900 422" role="img" aria-labelledby="title desc">
+  <title id="title">终曲的三处跟谱入口</title>
+  <desc id="desc">开头长笛从第一拍起长音，第一轮变奏的第一小提琴在第二拍拨弦，长笛独奏把六个四分音符的时长分成三大拍。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #213747; }
+    .title { font-size: 27px; font-weight: 700; }
+    .caption { font-size: 16px; fill: #3e586a; }
+    .label { font-size: 18px; font-weight: 700; }
+    .center { text-anchor: middle; }
+    .white { fill: #fff; }
+  </style>
+  <rect width="900" height="422" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="26" width="5" height="30" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">先找八格的起点，再跟要听的声部</text>
+  <text x="47" y="82" class="caption">按总谱找第一拍。右边每一行只画一小节的跟听提示。</text>
+  <g fill="#fcfdfe" stroke="#cedce4">
+    <rect x="46" y="112" width="808" height="75" rx="10"/>
+    <rect x="46" y="204" width="808" height="75" rx="10"/>
+    <rect x="46" y="296" width="808" height="75" rx="10"/>
+  </g>
+  <g class="label">
+    <text x="67" y="142">第 1–8 小节</text>
+    <text x="67" y="234">第 9–16 小节</text>
+    <text x="67" y="326">第 97–104 小节</text>
+  </g>
+  <g class="caption">
+    <text x="67" y="168">3/4 · 长笛</text>
+    <text x="67" y="260">3/4 · 第一小提琴</text>
+    <text x="67" y="352">3/2 · 跟拍格</text>
+  </g>
+  <rect x="326" y="129" width="503" height="42" rx="8" fill="#1b6287"/>
+  <text x="577" y="156" class="label center white">第一拍开始，长音保持三拍</text>
+  <g fill="#e7eff3">
+    <rect x="326" y="221" width="161" height="42" rx="8"/>
+    <rect x="668" y="221" width="161" height="42" rx="8"/>
+  </g>
+  <rect x="497" y="221" width="161" height="42" rx="8" fill="#87511f"/>
+  <g class="caption center">
+    <text x="406" y="248">第一拍 · 休止</text>
+    <text x="577" y="248" class="white">第二拍 · 拨弦</text>
+    <text x="748" y="248">第三拍 · 休止</text>
+  </g>
+  <g fill="#e1efea">
+    <rect x="326" y="313" width="161" height="42" rx="8"/>
+    <rect x="497" y="313" width="161" height="42" rx="8"/>
+    <rect x="668" y="313" width="161" height="42" rx="8"/>
+  </g>
+  <g fill="#176755">
+    <circle cx="380" cy="334" r="7"/>
+    <circle cx="551" cy="334" r="7"/>
+    <circle cx="722" cy="334" r="7"/>
+  </g>
+  <g fill="#fcfdfe" stroke="#176755" stroke-width="2">
+    <circle cx="433" cy="334" r="6"/>
+    <circle cx="604" cy="334" r="6"/>
+    <circle cx="775" cy="334" r="6"/>
+  </g>
+  <text x="47" y="400" class="caption">末行每盒是一大拍。实心点用手点出，空心点留作两拍之间的细分。</text>
+</svg>

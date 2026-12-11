@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="388" viewBox="0 0 900 388" role="img" aria-labelledby="title desc">
+  <title id="title">两张配对表的精确尾部占比</title>
+  <desc id="desc">两张表都观察到列和平方和等于 98。表甲的右尾为 6 / 243，表乙为 10620 / 59049。恰好等于 98 的情况计入右尾。</desc>
+  <rect width="900" height="388" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">同一个观察值 98，两种精确右尾</text>
+    <text x="35" y="76" font-size="16" fill="#456079">条带总长为全部排列；等于观察值的情况也计入右尾。</text>
+    <g>
+      <rect x="35" y="102" width="830" height="119" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="59" y="135" font-size="19" font-weight="700">表甲</text>
+      <text x="831" y="136" text-anchor="end" font-size="19" fill="#0c5d5d" font-weight="700">右尾 6 / 243 · 2.47%</text>
+      <rect x="59.000000" y="152" width="752.938272" height="30" fill="#dbe9f3"/>
+      <rect x="811.938272" y="152" width="19.061728" height="30" fill="#36878a"/>
+      <rect x="831.000000" y="152" width="0.000000" height="30" fill="#154d56"/>
+      <text x="59" y="206" font-size="16" fill="#456079">小于 98：237</text>
+      <text x="334" y="206" font-size="16" fill="#275f67">等于 98：6</text>
+      <text x="606" y="206" font-size="16" fill="#154d56">大于 98：0</text>
+    </g>
+    <g>
+      <rect x="35" y="239" width="830" height="119" rx="15" fill="#fff" stroke="#cbdce9"/>
+      <text x="59" y="272" font-size="19" font-weight="700">表乙</text>
+      <text x="831" y="273" text-anchor="end" font-size="19" fill="#0c5d5d" font-weight="700">右尾 10620 / 59049 · 17.99%</text>
+      <rect x="59.000000" y="289" width="633.155312" height="30" fill="#dbe9f3"/>
+      <rect x="692.155312" y="289" width="59.303155" height="30" fill="#36878a"/>
+      <rect x="751.458467" y="289" width="79.541533" height="30" fill="#154d56"/>
+      <text x="59" y="343" font-size="16" fill="#456079">小于 98：48429</text>
+      <text x="334" y="343" font-size="16" fill="#275f67">等于 98：4536</text>
+      <text x="606" y="343" font-size="16" fill="#154d56">大于 98：6084</text>
+    </g>
+  </g>
+</svg>

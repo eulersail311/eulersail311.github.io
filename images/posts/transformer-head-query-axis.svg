@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">两个注意力头的结果按同一查询拼接</title>
+  <desc id="description">头优先的两行为 3、1 与 4、3。按查询转置后得到 3、4 与 1、3。直接切行会混入另一个查询。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17374d">
+    <text x="42" y="47" font-size="28" font-weight="700">两行两列没有变，轴的含义变了</text>
+    <text x="42" y="80" font-size="16">每个数字都同时属于一个头和一个查询。按查询输出时，同一行只能含同一个查询。</text>
+    <g fill="#fff" stroke="#c2d1dc">
+      <rect x="42" y="109" width="248" height="181" rx="13"/>
+      <rect x="326" y="109" width="248" height="181" rx="13" fill="#e0efe9"/>
+      <rect x="610" y="109" width="248" height="181" rx="13" fill="#f8ede1"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="61" y="143">算子返回 · 头优先</text>
+      <text x="345" y="143">同查询横向拼接</text>
+      <text x="629" y="143">直接展平再切行</text>
+    </g>
+    <g font-size="15">
+      <text x="61" y="179">列为查询 1、查询 2</text>
+      <text x="345" y="179">列为头 1、头 2</text>
+      <text x="629" y="179">同一行混入另一查询</text>
+    </g>
+    <g font-size="17">
+      <text x="61" y="218">头 1</text><text x="185" y="218" font-weight="700">3、1</text>
+      <text x="61" y="253">头 2</text><text x="185" y="253" font-weight="700">4、3</text>
+      <text x="345" y="218">查询 1</text><text x="469" y="218" font-weight="700" fill="#19685e">3、4</text>
+      <text x="345" y="253">查询 2</text><text x="469" y="253" font-weight="700" fill="#19685e">1、3</text>
+      <text x="629" y="218">第 1 行</text><text x="753" y="218" font-weight="700" fill="#874414">3、1</text>
+      <text x="629" y="253">第 2 行</text><text x="753" y="253" font-weight="700" fill="#874414">4、3</text>
+    </g>
+    <path d="M298 202h20m-7-6 7 6-7 6" fill="none" stroke="#3d6d83" stroke-width="2"/>
+    <text x="42" y="331" font-size="16">正确拼接先把查询轴移到头轴前，再合并头和头内特征。</text>
+  </g>
+</svg>
