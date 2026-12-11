@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">同一条旋律和三种左手伴奏</title>
+  <desc id="desc">右手 E4、升 F4、B4、E4 保持不变。左手依次用空五度、E 小三和弦与 E 大三和弦。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #233746; }
+    .title { font-size: 27px; font-weight: 700; }
+    .detail { font-size: 16px; fill: #3c576b; }
+    .name { font-size: 17px; font-weight: 700; }
+    .note { font-size: 20px; font-weight: 700; text-anchor: middle; }
+    .center { text-anchor: middle; }
+    .white { fill: #fff; }
+  </style>
+  <rect width="900" height="390" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="26" width="5" height="30" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">右手四个音固定，左手只动中间</text>
+  <text x="47" y="81" class="detail">原创跟弹对照。右手每音一拍，左手一组保持四拍。</text>
+  <text x="47" y="131" class="name">右手旋律</text>
+  <g fill="#dcebf5">
+    <rect x="278" y="102" width="132" height="45" rx="8"/>
+    <rect x="421" y="102" width="132" height="45" rx="8"/>
+    <rect x="564" y="102" width="132" height="45" rx="8"/>
+    <rect x="707" y="102" width="132" height="45" rx="8"/>
+  </g>
+  <g class="note">
+    <text x="344" y="132">E4</text>
+    <text x="487" y="132">F♯4</text>
+    <text x="630" y="132">B4</text>
+    <text x="773" y="132">E4</text>
+  </g>
+  <g fill="#fcfdfe" stroke="#d1dfe5">
+    <rect x="46" y="171" width="795" height="46" rx="8"/>
+    <rect x="46" y="227" width="795" height="46" rx="8"/>
+    <rect x="46" y="283" width="795" height="46" rx="8"/>
+  </g>
+  <rect x="444" y="232" width="100" height="36" rx="6" fill="#206385"/>
+  <rect x="444" y="288" width="100" height="36" rx="6" fill="#166a57"/>
+  <g class="name">
+    <text x="63" y="200">左手空五度</text>
+    <text x="63" y="256">左手 E 小三和弦</text>
+    <text x="63" y="312">左手 E 大三和弦</text>
+  </g>
+  <g class="note">
+    <text x="345" y="201">E3</text>
+    <text x="650" y="201">B3</text>
+    <text x="345" y="257">E3</text>
+    <text x="494" y="257" class="white">G3</text>
+    <text x="650" y="257">B3</text>
+    <text x="345" y="313">E3</text>
+    <text x="494" y="313" class="white">G♯3</text>
+    <text x="650" y="313">B3</text>
+  </g>
+  <g class="detail center">
+    <text x="494" y="200">略去三度</text>
+    <text x="766" y="256">3 个半音</text>
+    <text x="766" y="312">4 个半音</text>
+  </g>
+  <text x="47" y="365" class="detail">两端 E3 与 B3 恒定。比较从 E3 到中间一个音的距离。</text>
+</svg>

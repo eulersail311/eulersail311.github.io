@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">按固定样本量比较两种 McNemar 检出率</title>
+  <desc id="desc">样本量从 60 对到 540 对。甲首次达到 80% 时需要 210 对，乙需要 510 对。</desc>
+  <rect width="900" height="420" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">同为八个百分点，检出率上升的速度不同</text>
+    <text x="35" y="76" font-size="16" fill="#456079">横轴是完整配对数。折线连接相应整数配对数的计算结果。</text>
+    <text x="88" y="105" font-size="15" fill="#456079">检出率</text>
+    <g fill="#456079" font-size="13">
+    <path d="M88 344H588" stroke="#d8e5ef"/><text x="76" y="349" text-anchor="end">0%</text>
+    <path d="M88 298.6H588" stroke="#d8e5ef"/><text x="76" y="303.6" text-anchor="end">20%</text>
+    <path d="M88 253.2H588" stroke="#d8e5ef"/><text x="76" y="258.2" text-anchor="end">40%</text>
+    <path d="M88 207.8H588" stroke="#d8e5ef"/><text x="76" y="212.8" text-anchor="end">60%</text>
+    <path d="M88 162.39999999999998H588" stroke="#d8e5ef"/><text x="76" y="167.39999999999998" text-anchor="end">80%</text>
+    <path d="M88 117H588" stroke="#d8e5ef"/><text x="76" y="122" text-anchor="end">100%</text>
+    </g>
+    <path d="M88 117V344H588" fill="none" stroke="#7891ab" stroke-width="1.4"/>
+    <path d="M88 162.39999999999998H588" fill="none" stroke="#58778f" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <path id="series-a" d="M88.000000 292.335074L150.500000 224.974865L213.000000 179.484268L244.250000 162.382746L275.500000 149.049077L338.000000 132.422621L400.500000 124.306594L463.000000 120.353722L525.500000 118.510813L556.750000 118.008711L588.000000 117.666770" stroke="#246c99" stroke-width="3.5" fill="none"/>
+    <path id="series-b" d="M88.000000 317.978753L150.500000 289.488494L213.000000 263.653306L244.250000 251.543475L275.500000 239.018718L338.000000 217.194223L400.500000 197.733051L463.000000 181.732231L525.500000 168.078997L556.750000 162.385953L588.000000 157.222904" stroke="#a45225" stroke-width="3.5" fill="none"/>
+    <circle cx="244.250000" cy="162.382746" r="6" fill="#246c99" stroke="#fff" stroke-width="2"/>
+    <circle cx="556.750000" cy="162.385953" r="6" fill="#a45225" stroke="#fff" stroke-width="2"/>
+    <g text-anchor="middle" fill="#456079" font-size="14">
+      <text x="88.000000" y="365">60</text>
+      <text x="150.500000" y="365">120</text>
+      <text x="244.250000" y="365">210</text>
+      <text x="338.000000" y="365">300</text>
+      <text x="463.000000" y="365">420</text>
+      <text x="556.750000" y="365">510</text>
+      <text x="588.000000" y="365">540</text>
+    </g>
+    <text x="338" y="398" text-anchor="middle" font-size="16" fill="#456079">完整配对数 N</text>
+    <rect x="627" y="120" width="237" height="93" rx="14" fill="#e1eef7" stroke="#c8dceb"/>
+    <text x="647" y="150" fill="#215f8a" font-size="17" font-weight="700">甲 · 首次过线 210 对</text>
+    <text x="647" y="181" fill="#456079" font-size="16">s = 0.16，q = 0.75</text>
+    <rect x="627" y="237" width="237" height="93" rx="14" fill="#f7e9da" stroke="#e5d2bf"/>
+    <text x="647" y="267" fill="#834a21" font-size="17" font-weight="700">乙 · 首次过线 510 对</text>
+    <text x="647" y="298" fill="#456079" font-size="16">s = 0.40，q = 0.60</text>
+  </g>
+</svg>

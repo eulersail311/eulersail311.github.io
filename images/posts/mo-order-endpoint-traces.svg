@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+  <title id="title">块长四的两种右端移动轨迹</title>
+  <desc id="desc">块内同向与蛇形的右端行程分别为四十四和三十二次单步移动。</desc>
+  <rect width="900" height="410" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">同样七个查询，右端少折返十二步</text>
+    <text x="35" y="76" font-size="16" fill="#456079">以右端 0 起步。一条线段的竖直变化量就是该轮右端步数。</text>
+    <text x="82" y="106" font-size="15" fill="#456079">右端位置</text>
+    <g font-size="13" fill="#456079">
+    <path d="M82 333H572" stroke="#d8e5ef"/><text x="70" y="338" text-anchor="end">0</text>
+    <path d="M82 282H572" stroke="#d8e5ef"/><text x="70" y="287" text-anchor="end">4</text>
+    <path d="M82 231H572" stroke="#d8e5ef"/><text x="70" y="236" text-anchor="end">8</text>
+    <path d="M82 180H572" stroke="#d8e5ef"/><text x="70" y="185" text-anchor="end">12</text>
+    <path d="M82 129H572" stroke="#d8e5ef"/><text x="70" y="134" text-anchor="end">16</text>
+    </g>
+    <path d="M82 124V333H572" fill="none" stroke="#7891ab" stroke-width="1.4"/>
+    <path id="forward" d="M82.000000 333.000000L152.000000 294.750000L222.000000 129.000000L292.000000 231.000000L362.000000 129.000000L432.000000 205.500000L502.000000 141.750000L572.000000 129.000000" fill="none" stroke="#a45a2a" stroke-dasharray="8 6" stroke-width="4"/>
+    <path id="snake" d="M82.000000 333.000000L152.000000 294.750000L222.000000 129.000000L292.000000 129.000000L362.000000 231.000000L432.000000 205.500000L502.000000 141.750000L572.000000 129.000000" fill="none" stroke="#17796d" stroke-width="3"/>
+    <circle cx="82" cy="333" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="152" cy="294.75" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="222" cy="129" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="292" cy="129" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="362" cy="231" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="432" cy="205.5" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="502" cy="141.75" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <circle cx="572" cy="129" r="4" fill="#17796d" stroke="#fff" stroke-width="1"/>
+    <g text-anchor="middle" fill="#456079" font-size="14">
+      <text x="82" y="355">0</text>
+      <text x="152" y="355">1</text>
+      <text x="222" y="355">2</text>
+      <text x="292" y="355">3</text>
+      <text x="362" y="355">4</text>
+      <text x="432" y="355">5</text>
+      <text x="502" y="355">6</text>
+      <text x="572" y="355">7</text>
+    </g>
+    <text x="327" y="387" text-anchor="middle" font-size="16" fill="#456079">实际处理次序</text>
+    <rect x="624" y="120" width="241" height="96" rx="14" fill="#f8eadd" stroke="#e8d1bd"/>
+    <path d="M645 151H682" stroke="#a45a2a" stroke-dasharray="8 6" stroke-width="3.5"/>
+    <text x="696" y="156" fill="#834a21" font-size="17" font-weight="700">块内同向</text>
+    <text x="645" y="189" fill="#456079" font-size="16">右端累计 44 步</text>
+    <rect x="624" y="234" width="241" height="96" rx="14" fill="#e0f2ec" stroke="#bfded4"/>
+    <path d="M645 265H682" stroke="#17796d" stroke-width="3.5"/>
+    <text x="696" y="270" fill="#126259" font-size="17" font-weight="700">块内蛇形</text>
+    <text x="645" y="303" fill="#456079" font-size="16">右端累计 32 步</text>
+  </g>
+</svg>

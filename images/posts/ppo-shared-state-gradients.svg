@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title description">
+  <title id="title">从两张状态卡汇总共享量的梯度</title>
+  <desc id="description">甲的比值七比五已过平台上界，梯度为零。乙的比值为三十五比三十一，梯度为二百一十比九百六十一。两者平均后一项仍为正。</desc>
+  <rect width="900" height="360" rx="20" fill="#f2f7fa"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17374d">
+    <text x="42" y="47" font-size="28" font-weight="700">甲的样本梯度归零，批平均仍为正</text>
+    <text x="42" y="80" font-size="16">给两个状态的旧 logit 加同一个 d，此处赔率倍率 t = 7/3。</text>
+    <rect x="42" y="110" width="371" height="134" rx="12" fill="#f7e9dc"/>
+    <rect x="487" y="110" width="371" height="134" rx="12" fill="#dfeee9"/>
+    <g font-size="18" font-weight="700">
+      <text x="63" y="145" fill="#864414">甲 · 优势 +1</text>
+      <text x="508" y="145" fill="#16685c">乙 · 优势 +2</text>
+    </g>
+    <g font-size="16">
+      <text x="63" y="179">概率比 1.4，超过上界 1.2</text>
+      <text x="508" y="179">概率比 35/31，低于上界 1.2</text>
+      <text x="63" y="211">样本梯度 0</text>
+      <text x="508" y="211">样本梯度 210/961</text>
+    </g>
+    <path d="M228 245v16h187m258-16v16H486" fill="none" stroke="#52798c" stroke-width="2"/>
+    <rect x="262" y="275" width="377" height="48" rx="8" fill="#e4eef5"/>
+    <path d="M451 261v12m-5-5 5 5 5-5" fill="none" stroke="#52798c" stroke-width="2"/>
+    <text x="450" y="306" text-anchor="middle" font-size="18" font-weight="700">平均后 105/961，更新方向增大 d</text>
+  </g>
+</svg>

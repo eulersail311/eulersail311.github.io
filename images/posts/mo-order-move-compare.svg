@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="407" viewBox="0 0 900 407" role="img" aria-labelledby="title desc">
+  <title id="title">五种处理顺序的左端和右端步数</title>
+  <desc id="desc">五组左端和右端步数分别为 50/50、12/44、12/32、18/28、23/16。总步数等于两端相加。</desc>
+  <rect width="900" height="407" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="48" font-size="27" font-weight="700">换块长时，分别给左右端点记账</text>
+    <text x="35" y="76" font-size="16" fill="#456079">从空窗口出发，统计每轮处理完成为止的单步增删。</text>
+    <rect x="262" y="99" width="15" height="15" rx="3" fill="#326d98"/>
+    <text x="287" y="113" font-size="16">左端</text>
+    <rect x="369" y="99" width="15" height="15" rx="3" fill="#17796d"/>
+    <text x="394" y="113" font-size="16">右端</text>
+    <path d="M262 135V367M501 135V367M740 135V367" stroke="#d6e4ee"/>
+    <g data-left="50" data-right="50">
+      <text x="35" y="163" font-size="17">输入顺序</text>
+      <rect x="262" y="143" width="239.00" height="28" fill="#326d98"/>
+      <rect x="501.00" y="143" width="239.00" height="28" fill="#17796d"/>
+      <text x="381.50" y="162" text-anchor="middle" fill="#fff" font-size="15">50</text>
+      <text x="620.50" y="162" text-anchor="middle" fill="#fff" font-size="15">50</text>
+      <text x="753.00" y="162" fill="#203950" font-weight="700" font-size="16">100</text>
+    </g>
+    <g data-left="12" data-right="44">
+      <text x="35" y="207" font-size="17">块长 4 · 同向</text>
+      <rect x="262" y="187" width="57.36" height="28" fill="#326d98"/>
+      <rect x="319.36" y="187" width="210.32" height="28" fill="#17796d"/>
+      <text x="290.68" y="206" text-anchor="middle" fill="#fff" font-size="15">12</text>
+      <text x="424.52" y="206" text-anchor="middle" fill="#fff" font-size="15">44</text>
+      <text x="542.68" y="206" fill="#203950" font-weight="700" font-size="16">56</text>
+    </g>
+    <g data-left="12" data-right="32">
+      <text x="35" y="251" font-size="17">块长 4 · 蛇形</text>
+      <rect x="262" y="231" width="57.36" height="28" fill="#326d98"/>
+      <rect x="319.36" y="231" width="152.96" height="28" fill="#17796d"/>
+      <text x="290.68" y="250" text-anchor="middle" fill="#fff" font-size="15">12</text>
+      <text x="395.84" y="250" text-anchor="middle" fill="#fff" font-size="15">32</text>
+      <text x="485.32" y="250" fill="#203950" font-weight="700" font-size="16">44</text>
+    </g>
+    <g data-left="18" data-right="28">
+      <text x="35" y="295" font-size="17">块长 6 · 蛇形</text>
+      <rect x="262" y="275" width="86.04" height="28" fill="#326d98"/>
+      <rect x="348.04" y="275" width="133.84" height="28" fill="#17796d"/>
+      <text x="305.02" y="294" text-anchor="middle" fill="#fff" font-size="15">18</text>
+      <text x="414.96" y="294" text-anchor="middle" fill="#fff" font-size="15">28</text>
+      <text x="494.88" y="294" fill="#203950" font-weight="700" font-size="16">46</text>
+    </g>
+    <g data-left="23" data-right="16">
+      <text x="35" y="339" font-size="17">块长 16 · 蛇形</text>
+      <rect x="262" y="319" width="109.94" height="28" fill="#326d98"/>
+      <rect x="371.94" y="319" width="76.48" height="28" fill="#17796d"/>
+      <text x="316.97" y="338" text-anchor="middle" fill="#fff" font-size="15">23</text>
+      <text x="410.18" y="338" text-anchor="middle" fill="#fff" font-size="15">16</text>
+      <text x="461.42" y="338" fill="#203950" font-weight="700" font-size="16">39</text>
+    </g>
+    <g text-anchor="middle" fill="#456079" font-size="14">
+      <text x="262" y="388">0</text><text x="501" y="388">50</text><text x="740" y="388">100 步</text>
+    </g>
+  </g>
+</svg>

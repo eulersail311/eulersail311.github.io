@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">柴可夫斯基第五交响曲两次开场的节奏</title>
+  <desc id="desc">对照第一和第四乐章第 1 小节。两次开头的六个音占用相同的节奏位置，键盘音高有所变化。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #233746; }
+    .title { font-size: 28px; font-weight: 700; }
+    .detail { font-size: 16px; fill: #3c576a; }
+    .row { font-size: 18px; font-weight: 700; }
+    .beat { font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .note { font-size: 19px; font-weight: 700; text-anchor: middle; }
+    .white { fill: #fff; }
+  </style>
+  <rect width="900" height="360" rx="22" fill="#f2f6f8"/>
+  <rect x="28" y="26" width="5" height="30" rx="2.5" fill="#177561"/>
+  <text x="47" y="51" class="title">两次开场，六个起音的位置相同</text>
+  <text x="47" y="81" class="detail">每格一个十六分音符。左缘对齐起音，字母标键盘上的发声键位。</text>
+  <g class="beat">
+    <text x="298" y="125">第 1 拍</text>
+    <text x="458" y="125">第 2 拍</text>
+    <text x="618" y="125">第 3 拍</text>
+    <text x="778" y="125">第 4 拍</text>
+  </g>
+  <g fill="none" stroke="#d1dfe5">
+    <path d="M218 137v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152m40-152v152"/>
+  </g>
+  <g fill="none" stroke="#a7becd" stroke-width="1.4">
+    <path d="M218 137v152m160-152v152m160-152v152m160-152v152m160-152v152"/>
+  </g>
+  <text x="47" y="178" class="row">第一乐章</text>
+  <text x="47" y="201" class="detail">两支单簧管</text>
+  <text x="47" y="252" class="row">第四乐章</text>
+  <text x="47" y="275" class="detail">小提琴与大提琴</text>
+  <g class="phrase">
+    <rect x="218" y="154" width="236" height="43" rx="6" fill="#1c6084"/>
+    <rect x="458" y="154" width="36" height="43" rx="6" fill="#deebf3"/>
+    <rect x="498" y="154" width="36" height="43" rx="6" fill="#deebf3"/>
+    <rect x="538" y="154" width="236" height="43" rx="6" fill="#1c6084"/>
+    <rect x="778" y="154" width="36" height="43" rx="6" fill="#deebf3"/>
+    <rect x="818" y="154" width="36" height="43" rx="6" fill="#deebf3"/>
+  </g>
+  <g class="phrase">
+    <rect x="218" y="228" width="236" height="43" rx="6" fill="#176a57"/>
+    <rect x="458" y="228" width="36" height="43" rx="6" fill="#daede3"/>
+    <rect x="498" y="228" width="36" height="43" rx="6" fill="#daede3"/>
+    <rect x="538" y="228" width="236" height="43" rx="6" fill="#176a57"/>
+    <rect x="778" y="228" width="36" height="43" rx="6" fill="#daede3"/>
+    <rect x="818" y="228" width="36" height="43" rx="6" fill="#f3e6d7"/>
+  </g>
+  <g class="note">
+    <text x="336" y="183" class="white">G</text>
+    <text x="476" y="183">G</text>
+    <text x="516" y="183">G</text>
+    <text x="656" y="183" class="white">A</text>
+    <text x="796" y="183">G</text>
+    <text x="836" y="183">F♯</text>
+  </g>
+  <g class="note">
+    <text x="336" y="257" class="white">G♯</text>
+    <text x="476" y="257">G♯</text>
+    <text x="516" y="257">G♯</text>
+    <text x="656" y="257" class="white">A</text>
+    <text x="796" y="257">G♯</text>
+    <text x="836" y="257">G</text>
+  </g>
+  <text x="47" y="327" class="detail">终曲末格在谱上写成重升 F。用琴键试弹时按 G。</text>
+</svg>

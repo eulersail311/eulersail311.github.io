@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="375" viewBox="0 0 900 375" role="img" aria-labelledby="title desc">
+  <title id="title">固定一百二十对时的两阶段检出率计算</title>
+  <desc id="desc">先按不一致率 s 为各个不一致对数分配权重，然后以方向概率 q 算出各层拒绝率，最后加权求和。</desc>
+  <rect width="900" height="375" rx="24" fill="#f3f7fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203950">
+    <text x="35" y="49" font-size="27" font-weight="700">从分歧对数到整批检出率</text>
+    <text x="35" y="76" font-size="16" fill="#456079">固定抽取 120 对。在假定的两种总体下分别计算。</text>
+    <rect x="35" y="106" width="245" height="210" rx="15" fill="#fff" stroke="#cbdce9"/>
+    <rect x="327" y="106" width="245" height="210" rx="15" fill="#fff" stroke="#cbdce9"/>
+    <rect x="619" y="106" width="246" height="210" rx="15" fill="#fff" stroke="#cbdce9"/>
+    <path d="M290 212H312M305 205L312 212 305 219M582 212H604M597 205L604 212 597 219" stroke="#5b849b" stroke-width="2.5" fill="none"/>
+    <g font-size="19" font-weight="700">
+      <text x="55" y="141">先数多少对分歧</text><text x="347" y="141">再取条件拒绝率</text><text x="639" y="141">最后逐层相加</text>
+    </g>
+    <g font-size="16" fill="#456079">
+      <text x="55" y="175">每对分歧的概率为 s</text><text x="347" y="175">例：刚好有 20 对分歧</text><text x="639" y="175">用各层出现概率作权重</text>
+    </g>
+    <rect x="55" y="203" width="204" height="42" rx="8" fill="#e0eef7"/>
+    <rect x="347" y="203" width="204" height="42" rx="8" fill="#e0eef7"/>
+    <rect x="639" y="203" width="204" height="42" rx="8" fill="#e0eef7"/>
+    <rect x="55" y="255" width="204" height="42" rx="8" fill="#f8e9d9"/>
+    <rect x="347" y="255" width="204" height="42" rx="8" fill="#f8e9d9"/>
+    <rect x="639" y="255" width="204" height="42" rx="8" fill="#f8e9d9"/>
+    <g font-size="16" fill="#215f8a">
+      <text x="67" y="229">甲 · s = 0.16</text><text x="359" y="229">q = 0.75 · 61.72%</text><text x="651" y="229">甲总体 · 52.43%</text>
+    </g>
+    <g font-size="16" fill="#834a21">
+      <text x="67" y="281">乙 · s = 0.40</text><text x="359" y="281">q = 0.60 · 12.72%</text><text x="651" y="281">乙总体 · 24.01%</text>
+    </g>
+    <text x="35" y="350" font-size="16" fill="#456079">中间示例只看一层，最后一列合计从零到一百二十对的各层。</text>
+  </g>
+</svg>
