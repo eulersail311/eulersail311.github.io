@@ -2918,6 +2918,45 @@
 @media screen { #post #article-container.reading-article figure.reading-math-block:has(> .highlight-tools .code-lang) > .reading-math-label { display:none; } }
 @media print { #post #article-container.reading-article :is(figure.reading-math-block,blockquote.reading-math-quote,code.reading-math-inline,.equation-body) { color:#111; background:white; border-color:#777; } #post #article-container.reading-article .reading-math-label { color:#111; } #post #article-container.reading-article figure.reading-math-block pre { white-space:pre-wrap; overflow-wrap:anywhere; } }
 
+/* Native MathML follows the paper's two-dimensional notation. The inline
+   scroll container caps intrinsic math widths at the current text column. */
+#post #article-container.reading-article .reading-math-render {
+  display:inline-block; max-width:100%; min-width:0; box-sizing:border-box;
+  overflow-x:auto; overflow-y:hidden; vertical-align:middle;
+  padding:.22em .06em; color:inherit; background:transparent;
+  white-space:normal; text-indent:0; line-height:1.5;
+  scrollbar-width:thin; overscroll-behavior-x:contain;
+}
+#post #article-container.reading-article .reading-math-render:focus-visible {
+  outline:2px solid var(--article-accent); outline-offset:2px;
+}
+#post #article-container.reading-article .reading-math-display {
+  display:block; width:100%; max-width:100%; padding:.4em .08em .65em;
+}
+#post #article-container.reading-article math.reading-math-typeset {
+  font-family:var(--reading-math-font); font-size:1em;
+  font-weight:normal; font-style:normal; color:inherit;
+  text-align:left; white-space:nowrap; margin:0;
+  font-variant-numeric:normal; overflow:visible;
+}
+#post #article-container.reading-article math.reading-math-typeset[display='block'] {
+  width:max-content; min-width:0; max-width:none;
+}
+#post #article-container.reading-article math.reading-math-typeset mtext {
+  font-family:var(--reading-math-font); font-style:normal;
+}
+#post #article-container.reading-article .reading-math-render :is(annotation,template) { display:none !important; }
+#post #article-container.reading-article .reading-math-block:has(.reading-math-render) :is(table,tbody,tr,td.code,pre) {
+  display:block; width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+}
+#post #article-container.reading-article .reading-math-block:has(.reading-math-render) pre {
+  overflow:visible; white-space:normal; font-family:var(--reading-math-font) !important;
+}
+@media print {
+  #post #article-container.reading-article .reading-math-render { color:#111; background:transparent; }
+  #post #article-container.reading-article math.reading-math-typeset { color:#111; }
+}
+
 /* Readable native definitions beside numbered formulas, without JS. */
 #post .reading-article .article-symbols { margin:1.4em 0; padding:0; border:1px solid var(--article-rule); border-radius:10px; overflow:hidden; }
 #post .reading-article .article-symbols > div { display:grid; grid-template-columns:minmax(9em, 0.9fr) minmax(0, 2fr); border-bottom:1px solid var(--article-rule); }

@@ -9,6 +9,29 @@
   ];
   const fontStorageKey = 'sail-article-font-size';
 
+  // Mathematical selections copy the author's original linear expression.
+  // Native MathML remains visible and readable when scripting is disabled.
+  document.addEventListener('copy', event => {
+    const selection=window.getSelection();
+    if(!event.clipboardData||!selection||selection.isCollapsed||!selection.rangeCount)return;
+    const range=selection.getRangeAt(0),article=document.querySelector('#article-container');
+    if(!article||!article.contains(range.commonAncestorContainer))return;
+    const formulas=[...article.querySelectorAll('.reading-math-render')].filter(node=>range.intersectsNode(node));
+    if(!formulas.length)return;
+    const complete=range.cloneRange();
+    const start=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement;
+    const end=range.endContainer.nodeType===1?range.endContainer:range.endContainer.parentElement;
+    const first=start.closest?.('.reading-math-render'),last=end.closest?.('.reading-math-render');
+    if(first)complete.setStartBefore(first);
+    if(last)complete.setEndAfter(last);
+    const fragment=complete.cloneContents();
+    for(const formula of fragment.querySelectorAll('.reading-math-render'))formula.replaceWith(document.createTextNode(formula.dataset.readingMathSource));
+    for(const br of fragment.querySelectorAll('br'))br.replaceWith(document.createTextNode('\n'));
+    for(const block of fragment.querySelectorAll('p,li,pre,tr'))block.append(document.createTextNode('\n'));
+    event.clipboardData.setData('text/plain',fragment.textContent);
+    event.preventDefault();event.stopImmediatePropagation();
+  },true);
+
   function countCodeExamples(article) {
     const highlighted = Array.from(article.querySelectorAll('figure.highlight')).filter(figure =>
       !figure.classList.contains('text') && !figure.classList.contains('plaintext')
