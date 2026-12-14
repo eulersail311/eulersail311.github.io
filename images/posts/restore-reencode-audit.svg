@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">合法换位与单条损坏</title><desc id="desc">交换排列末两项需要一起修改末两条编码；只把最后3改4仍能选出3，但不符合原定义。</desc>
+<rect width="900" height="420" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#173251">
+<text x="450" y="37" text-anchor="middle" font-size="25" font-weight="700">先从排列生成记录，再检查恢复结果</text>
+<rect x="35" y="65" width="400" height="135" rx="12" fill="#dbeafe"/><rect x="465" y="65" width="400" height="135" rx="12" fill="#ccfbf1"/>
+<text x="58" y="97" font-size="22" font-weight="700">原排列</text><text x="58" y="134" font-size="21">4、1、6、2、5、3</text><text x="58" y="177" font-size="21">末两条记录：7、3</text>
+<text x="488" y="97" font-size="22" font-weight="700">交换末两张卡</text><text x="488" y="134" font-size="21">4、1、6、2、3、5</text><text x="488" y="177" font-size="21">末两条记录：3、10</text>
+<rect x="35" y="225" width="830" height="140" rx="12" fill="#fef3c7"/>
+<text x="58" y="260" font-size="22" font-weight="700">损坏对照：只把原记录的末项 3 改为 4</text>
+<text x="58" y="300" font-size="21">F(2)=3 ≤ 4，F(3)=6 &gt; 4，边界选择仍返回值 3</text>
+<text x="58" y="340" font-size="21">按输出重算：较小值之和为 3，与输入 4 不相等</text>
+<text x="450" y="397" text-anchor="middle" font-size="20">找到一个首次超过的位置，还要检查前一个精确前缀。</text>
+</g></svg>

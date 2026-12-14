@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">补齐与复制有效内容的分母账本</title><desc id="desc">补齐后有效总数仍为4，错误统计8个槽位会缩小梯度；复制B内部内容则有效数增至7，但序列数仍为2。</desc>
+<rect width="900" height="440" rx="18" fill="#f6f8fc"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#17314d">
+<text x="34" y="42" font-size="24" font-weight="700">补齐长度与增加有效内容，要记成两种变化</text>
+<text x="34" y="73" font-size="16">原始 A：1 个梯度 +8；原始 B：3 个梯度 −4</text>
+<rect x="34" y="96" width="403" height="132" rx="12" fill="#e5f1ec" stroke="#7ba392"/>
+<rect x="463" y="96" width="403" height="132" rx="12" fill="#fff0df" stroke="#c39c66"/>
+<text x="54" y="127" font-size="19" font-weight="700">各补到 4 槽，正确忽略占位</text><text x="483" y="127" font-size="19" font-weight="700">各补到 4 槽，误数全部槽位</text>
+<g font-size="18"><text x="54" y="163">分子 −4；有效分母 4</text><text x="483" y="163">分子 −4；错误分母 8</text><text x="54" y="202" fill="#17604a">梯度 −1：保持原值</text><text x="483" y="202" fill="#96500e">梯度 −0.5：缩小一半</text></g>
+<text x="34" y="264" font-size="20" font-weight="700">把 B 内部三个有效位置重复一遍：A/B 有效数变为 1/6</text>
+<rect x="34" y="284" width="403" height="119" rx="12" fill="#e8eef9" stroke="#7b99be"/>
+<rect x="463" y="284" width="403" height="119" rx="12" fill="#e8eef9" stroke="#7b99be"/>
+<g font-size="19" font-weight="700"><text x="54" y="315">按有效 token 平均</text><text x="483" y="315">按序列平均</text></g>
+<g font-size="18"><text x="54" y="351">(8−6×4) / 7 = −16/7</text><text x="483" y="351">(8 + (−4)) / 2 = 2</text><text x="54" y="384">有效位置数量增加，权重改变</text><text x="483" y="384">仍为两条序列，各自均值不变</text></g>
+<text x="34" y="428" font-size="15">本图比较静态梯度与分母，不表示模型速度、显存或训练质量。</text>
+</g></svg>

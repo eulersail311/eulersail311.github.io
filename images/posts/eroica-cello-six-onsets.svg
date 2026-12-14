@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">四小节，十二拍，六次起音</title><desc id="desc">英雄第一乐章大提琴第5至8小节，降E3、G3、降B3、降E3、D3、升C3，最后一音跨小节延续六拍。</desc>
+<rect width="900" height="390" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="42" font-size="25" font-weight="700">四小节，十二拍，六次起音</text>
+<text x="32" y="74" font-size="16">第 5–8 小节大提琴 · 3/4；横向一格一拍，纵向等距半音</text>
+<g stroke="#d1d7d7" stroke-width="1"><path d="M200 105V285M248 105V285M296 105V285M344 105V285M392 105V285M440 105V285M488 105V285M536 105V285M584 105V285M632 105V285M680 105V285M728 105V285M776 105V285"/><path d="M200 124H776M200 166H776M200 222H776M200 236H776M200 250H776"/></g>
+<path d="M344 105V285M488 105V285M632 105V285M776 105V285" stroke="#83959f" stroke-dasharray="5 5"/>
+<g font-size="16" text-anchor="middle"><text x="272" y="101">第 5 小节</text><text x="416" y="101">第 6 小节</text><text x="560" y="101">第 7 小节</text><text x="704" y="101">第 8 小节</text></g>
+<g font-size="16" text-anchor="end"><text x="165" y="130">B♭3</text><text x="165" y="172">G3</text><text x="165" y="228">E♭3</text><text x="165" y="256">C♯3</text></g>
+<path d="M200 222L248 166L296 124L344 222L440 236L488 250" fill="none" stroke="#167779" stroke-width="3"/>
+<path d="M488 250H776" stroke="#b6602c" stroke-width="6"/>
+<g fill="#167779"><circle cx="200" cy="222" r="7"/><circle cx="248" cy="166" r="7"/><circle cx="296" cy="124" r="7"/><circle cx="344" cy="222" r="7"/><circle cx="440" cy="236" r="7"/></g><circle cx="488" cy="250" r="8" fill="#b6602c"/>
+<text x="417" y="213" font-size="15">D3</text><text x="560" y="231" font-size="16" fill="#924819">延续六拍，不再按键</text>
+<g font-size="15" text-anchor="middle"><text x="200" y="311">0</text><text x="248" y="311">1</text><text x="296" y="311">2</text><text x="344" y="311">3</text><text x="440" y="311">5</text><text x="488" y="311">6</text><text x="632" y="311">9</text><text x="776" y="311">12 拍</text></g>
+<text x="32" y="345" font-size="16">慢练 60 拍/分钟：0、1、2、3、5、6 秒起音，第 12 秒结束。</text>
+<text x="32" y="373" font-size="15">连线画的是音高轮廓；末段横线画的是同一音的保持。</text>
+</g></svg>

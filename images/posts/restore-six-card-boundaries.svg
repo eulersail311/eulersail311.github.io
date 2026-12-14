@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+<title id="title">空槽中的等值前缀也要跳过</title><desc id="desc">恢复第五项时首个大于7的前缀在值5；恢复第三项时首个大于5的前缀在值6。</desc>
+<rect width="900" height="400" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#173251" text-anchor="middle">
+<text x="450" y="34" font-size="25" font-weight="700">按数值留槽，按正权重跨过边界</text>
+<text x="40" y="65" font-size="21" text-anchor="start">恢复 i=5，阈值 7；值 3 已移走</text>
+<g font-size="15" fill="#52677e"><text x="180" y="88">值 1</text><text x="300" y="88">值 2</text><text x="420" y="88">值 3</text><text x="540" y="88">值 4</text><text x="660" y="88">值 5</text><text x="780" y="88">值 6</text></g>
+<g fill="#e2e8f0"><rect x="140" y="96" width="80" height="38" rx="7"/><rect x="260" y="96" width="80" height="38" rx="7"/><rect x="380" y="96" width="80" height="38" rx="7"/><rect x="500" y="96" width="80" height="38" rx="7"/><rect x="740" y="96" width="80" height="38" rx="7"/></g><rect x="620" y="96" width="80" height="38" rx="7" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+<g font-size="20"><text x="80" y="122">权重</text><text x="180" y="122">1</text><text x="300" y="122">2</text><text x="420" y="122">0</text><text x="540" y="122">4</text><text x="660" y="122">5</text><text x="780" y="122">6</text><text x="80" y="165">前缀</text><text x="180" y="165">1</text><text x="300" y="165">3</text><text x="420" y="165">3</text><text x="540" y="165">7</text><text x="660" y="165">12</text><text x="780" y="165">18</text></g>
+<text x="450" y="199" font-size="21" fill="#0f766e">跳过 F(4)=7，选择值 5</text>
+<path d="M35 218H865" stroke="#cbd5e1"/>
+<text x="40" y="240" font-size="21" text-anchor="start">恢复 i=3，阈值 5；只剩值 1、4、6</text>
+<g font-size="15" fill="#52677e"><text x="180" y="263">值 1</text><text x="300" y="263">值 2</text><text x="420" y="263">值 3</text><text x="540" y="263">值 4</text><text x="660" y="263">值 5</text><text x="780" y="263">值 6</text></g>
+<g fill="#e2e8f0"><rect x="140" y="271" width="80" height="38" rx="7"/><rect x="260" y="271" width="80" height="38" rx="7"/><rect x="380" y="271" width="80" height="38" rx="7"/><rect x="500" y="271" width="80" height="38" rx="7"/><rect x="620" y="271" width="80" height="38" rx="7"/></g><rect x="740" y="271" width="80" height="38" rx="7" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+<g font-size="20"><text x="80" y="297">权重</text><text x="180" y="297">1</text><text x="300" y="297">0</text><text x="420" y="297">0</text><text x="540" y="297">4</text><text x="660" y="297">0</text><text x="780" y="297">6</text><text x="80" y="340">前缀</text><text x="180" y="340">1</text><text x="300" y="340">1</text><text x="420" y="340">1</text><text x="540" y="340">5</text><text x="660" y="340">5</text><text x="780" y="340">11</text></g>
+<text x="450" y="378" font-size="21" fill="#0f766e">F(4)=F(5)=5 都可跳过，选择值 6</text>
+</g></svg>
