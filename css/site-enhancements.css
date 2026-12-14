@@ -2852,19 +2852,19 @@
    No font download is required; normal system fallback remains available. */
 @font-face {
   font-family:"Sail Prose Latin";
-  src:local("Georgia"),local("Cambria"),local("Times New Roman"),local("Noto Serif"),local("Liberation Serif");
+  src:local("Cambria"),local("Georgia"),local("Times New Roman"),local("Noto Serif"),local("Liberation Serif");
   font-style:normal; font-weight:100 500; font-display:swap;
   unicode-range:U+0041-005A,U+0061-007A,U+00C0-00D6,U+00D8-00F6,U+00F8-024F;
 }
 @font-face {
   font-family:"Sail Prose Latin";
-  src:local("Georgia Bold"),local("Cambria Bold"),local("Times New Roman Bold"),local("Noto Serif Bold"),local("Liberation Serif Bold");
+  src:local("Cambria Bold"),local("Georgia Bold"),local("Times New Roman Bold"),local("Noto Serif Bold"),local("Liberation Serif Bold");
   font-style:normal; font-weight:600 900; font-display:swap;
   unicode-range:U+0041-005A,U+0061-007A,U+00C0-00D6,U+00D8-00F6,U+00F8-024F;
 }
 @font-face {
   font-family:"Sail Prose Numerals";
-  src:local("Consolas"),local("Menlo"),local("Monaco"),local("Liberation Mono"),local("Noto Sans Mono");
+  src:local("Cambria"),local("Georgia"),local("Times New Roman"),local("Noto Serif"),local("Liberation Serif");
   font-style:normal; font-weight:100 900; font-display:swap;
   unicode-range:U+002B-003A;
 }
@@ -2872,30 +2872,35 @@
   font-family:"Sail Prose Latin","Sail Prose Numerals","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
 }
 
-/* Mathematical expressions and measured values use a quiet, consistent hierarchy. */
-#post #article-container.reading-article { --reading-math-font: "Cambria Math", "STIX Two Math", "Noto Sans Math", "Microsoft YaHei", "PingFang SC", serif; font-variant-numeric: lining-nums tabular-nums; }
+/* Prose uses proportional letters/numerals; tables opt in to tabular figures.
+   Mathematics and executable code keep distinct type families. No text is
+   rewritten and no extra web font is downloaded. */
+#post #article-container.reading-article { --reading-math-font: "Cambria Math", "STIX Two Math", "Noto Sans Math", "Microsoft YaHei", "PingFang SC", serif; --reading-code-font: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace; --reading-code-bg: #f1f3f5; font-variant-numeric: lining-nums proportional-nums; }
+[data-theme='dark'] #post #article-container.reading-article { --reading-code-bg: #28323e; }
 #post #article-container.reading-article :is(.equation-body,.reading-math-inline,.reading-math-quote p) { font-family:var(--reading-math-font) !important; font-variant-numeric:lining-nums tabular-nums; }
-#post #article-container.reading-article .equation-body { font-size:1.12em; line-height:2.1; }
-#post #article-container.reading-article code.reading-math-inline { font-size:1em !important; padding:0.08em 0.28em; color:var(--article-accent); background:var(--article-soft); border-color:var(--article-rule); white-space:normal; overflow-wrap:anywhere; }
-#post #article-container.reading-article :is(.reading-number,.reading-numeric-cell) { font-family:ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-variant-numeric:lining-nums tabular-nums; font-weight:700; color:var(--article-accent); }
-#post #article-container.reading-article :is(.reading-number,.reading-quantity) { padding:0.03em 0.16em; border:1px solid var(--article-rule); border-radius:0.22em; background:var(--article-soft); box-decoration-break:clone; -webkit-box-decoration-break:clone; overflow-wrap:anywhere; }
+#post #article-container.reading-article .equation-body { font-size:1.08em; line-height:1.95; }
+#post #article-container.reading-article code.reading-math-inline { font-size:1em !important; padding:0; border:0; border-radius:0; color:inherit; background:transparent; white-space:normal; overflow-wrap:anywhere; box-shadow:none; }
+#post #article-container.reading-article :is(.reading-number,.reading-numeric-cell) { font-family:inherit; font-variant-numeric:inherit; font-weight:inherit; color:inherit; }
+#post #article-container.reading-article table:not(figure.highlight table) { font-variant-numeric:lining-nums tabular-nums; }
+#post #article-container.reading-article :is(.reading-number,.reading-quantity) { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; overflow-wrap:anywhere; }
 #post #article-container.reading-article .reading-number { font-size:1em; }
-#post #article-container.reading-article .reading-quantity { color:var(--article-accent); }
+#post #article-container.reading-article .reading-quantity { color:inherit; font-style:normal; }
 #post #article-container.reading-article .reading-quantity > .reading-number { padding:0; border:0; border-radius:0; background:transparent; }
-/* Keep one painted frame per value; long values wrap inside the bounded box. */
+/* Only quantities are atomic; unpainted ordinary values follow prose wrapping. */
 @media screen {
-  #post #article-container.reading-article :is(.reading-number,.reading-quantity) { display:inline-block; max-width:100%; box-sizing:border-box; line-height:1.25; vertical-align:baseline; }
+  #post #article-container.reading-article .reading-number { display:inline; line-height:inherit; }
+  #post #article-container.reading-article .reading-quantity { display:inline-block; max-width:100%; box-sizing:border-box; line-height:inherit; vertical-align:baseline; }
   #post #article-container.reading-article .reading-quantity > .reading-number { display:inline; max-width:none; line-height:inherit; }
 }
 @media print { #post #article-container.reading-article :is(.reading-number,.reading-quantity,.reading-numeric-cell) { color:#111; background:transparent; border:0; padding:0; } }
-#post #article-container.reading-article figure.reading-math-block { margin:1.6em 0; border:1px solid var(--article-rule); border-top:3px solid var(--article-accent); background:var(--article-soft); color:var(--font-color); box-shadow:none; }
+#post #article-container.reading-article figure.reading-math-block { margin:1.5em 0; border:1px solid var(--article-rule); border-radius:6px; background:var(--sail-surface-strong); color:var(--font-color); box-shadow:none; }
 #post #article-container.reading-article figure.reading-math-block :is(table,td,pre,.line) { color:inherit; background:transparent; border:0; }
 #post #article-container.reading-article figure.reading-math-block td.code { padding:0.65em 1.1em 1em; }
-#post #article-container.reading-article figure.reading-math-block pre { font-family:var(--reading-math-font) !important; font-size:1.05em; line-height:1.95; }
+#post #article-container.reading-article figure.reading-math-block pre { font-family:var(--reading-math-font) !important; font-size:1.05em; line-height:1.85; font-variant-ligatures:none; }
 #post #article-container.reading-article figure.reading-math-aligned pre { font-family:Consolas, "Liberation Mono", monospace !important; }
 #post #article-container.reading-article figure.reading-math-block .gutter { display:none; }
 #post #article-container.reading-article .reading-math-label { padding:0.8em 1.1em 0.3em; margin:0; color:var(--article-accent); font-family:inherit; font-size:0.86em; line-height:1.7; font-weight:700; }
-#post #article-container.reading-article .reading-math-quote { border-color:var(--article-accent); background:var(--article-soft); }
+#post #article-container.reading-article .reading-math-quote { border-color:var(--article-rule); background:var(--sail-surface-strong); }
 #post #article-container.reading-article .reading-math-quote .reading-math-label { padding:0 0 0.45em; }
 /* The all-post census found 178 expression labels at only 12.04px with
    14px prose. Match other explanatory labels and preserve print rules. */
@@ -3180,8 +3185,15 @@
 #post #article-container.reading-article[data-reading-tone='music'] > h2 { padding-left: 0; background: none; font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif; letter-spacing: 0.03em; }
 #post #article-container.reading-article > h4 { margin: 1.75em 0 0.7em; padding-left: 0; color: var(--article-accent); font-size: 1.05em; line-height: 1.7; transition: none; }
 #post #article-container.reading-article > p > strong { color: var(--article-accent); }
-#post #article-container.reading-article > :is(p, li, blockquote) code,
-#post #article-container.reading-article :is(td, th) > code { padding: 0.1em 0.35em; border: 1px solid var(--article-rule); border-radius: 5px; color: var(--article-accent); background: var(--article-soft); font-size: 0.88em; overflow-wrap: anywhere; }
+#post #article-container.reading-article code:not(pre code, figure.highlight code, .reading-math-inline) { padding:0.08em 0.28em; border:0; border-radius:3px; color:inherit; background:var(--reading-code-bg); font-family:var(--reading-code-font); font-size:0.92em; font-variant-ligatures:none; overflow-wrap:anywhere; }
+#post #article-container.reading-article figure.highlight:not(.reading-math-block) { font-family:var(--reading-code-font); font-size:0.9em; font-variant-ligatures:none; }
+#post #article-container.reading-article figure.highlight:not(.reading-math-block) :is(pre,code,.line) { font-family:inherit; font-size:inherit; font-variant-ligatures:none; line-height:1.65; }
+#post #article-container.reading-article var { font-family:var(--reading-math-font); font-style:italic; }
+@media print {
+  #post #article-container.reading-article code:not(pre code, figure.highlight code, .reading-math-inline) { color:#111; background:transparent; }
+  #post #article-container.reading-article figure.highlight:not(.reading-math-block) { color:#111; background:white; }
+  #post #article-container.reading-article figure.highlight:not(.reading-math-block) :is(table,td,pre,code,.line,span) { color:#111 !important; background:transparent !important; text-shadow:none; }
+}
 #post #article-container.reading-article > :is(ul, ol):not([class]) li > p { margin-bottom: 0.6em; }
 #post #article-container.reading-article > details:not([class]) { margin: 1.5em 0; padding: 0; border: 1px solid var(--article-rule); border-radius: 12px; background: var(--sail-surface-strong); overflow-wrap: anywhere; }
 #post #article-container.reading-article > details:not([class]) > summary { padding: 15px 18px; color: var(--article-accent); background: var(--article-soft); border-radius: 11px; cursor: pointer; font-weight: 700; line-height: 1.8; }
@@ -3511,13 +3523,13 @@
     line-height: 1.9;
   }
   /* Markdown list items live inside ul/ol, not directly inside the article. */
-  #post #article-container.reading-article :is(ul, ol):not([class]) li code:not(pre code, figure.highlight code) {
-    padding: 0.1em 0.35em;
-    border: 1px solid var(--article-rule);
-    border-radius: 5px;
-    color: var(--article-accent);
-    background: var(--article-soft);
-    font-size: 0.88em;
+  #post #article-container.reading-article :is(ul, ol):not([class]) li code:not(pre code, figure.highlight code, .reading-math-inline) {
+    padding: 0.08em 0.28em;
+    border: 0;
+    border-radius: 3px;
+    color: inherit;
+    background: var(--reading-code-bg);
+    font-size: 0.92em;
     overflow-wrap: anywhere;
   }
 }
@@ -3670,7 +3682,8 @@
   }
 
   #post #article-container.reading-article .article-equation {
-    border-inline-start: .2em solid var(--article-accent);
+    border-inline-start: .2em solid var(--article-rule);
+    background: var(--sail-surface-strong);
   }
 
   #post #article-container.reading-article .article-equation > strong:first-child {
