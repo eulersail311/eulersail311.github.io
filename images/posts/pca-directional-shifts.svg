@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+<title id="title">PCA：同长平移在保留方向与舍弃方向上的不同结果</title>
+<desc id="desc">训练中心坐标中，两基准点为3和3、7和7。平行平移得到5和5、9和9，垂直平移得到5和1、9和5。垂直平移的两条投影残差各为2和负2，总残差平方为16。</desc>
+<rect width="900" height="500" rx="16" fill="#f7fbfa"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203a40">
+<text x="30" y="37" font-size="24" font-weight="700">同样长的移动，不同的重构残差</text>
+<text x="30" y="67" font-size="16">固定训练均值与一维方向；蓝线表示保留的直线，虚线表示投影残差</text>
+<g fill="none" stroke="#d7e5e1" stroke-width="1">
+<path d="M90 100V420H410 M154 100V420 M218 100V420 M282 100V420 M346 100V420 M410 100V420 M90 356H410 M90 292H410 M90 228H410 M90 164H410 M90 100H410"/>
+</g>
+<path d="M90 94V420H425" fill="none" stroke="#607a7e" stroke-width="2"/>
+<path d="M90 420L410 100" fill="none" stroke="#247395" stroke-width="3"/>
+<path d="M250 388L186 324 M378 260L314 196" fill="none" stroke="#ae5725" stroke-width="2.5" stroke-dasharray="7 5"/>
+<g fill="#536a70" font-size="14" text-anchor="middle"><text x="90" y="443">0</text><text x="154" y="443">2</text><text x="218" y="443">4</text><text x="282" y="443">6</text><text x="346" y="443">8</text><text x="410" y="443">10</text></g>
+<g fill="#536a70" font-size="14" text-anchor="end"><text x="77" y="361">2</text><text x="77" y="297">4</text><text x="77" y="233">6</text><text x="77" y="169">8</text><text x="77" y="105">10</text></g>
+<text x="434" y="426" font-size="17">c₁</text><text x="32" y="98" font-size="17">c₂</text>
+<g fill="#247395" stroke="#fff" stroke-width="2"><circle data-pca-point="3,3" cx="186" cy="324" r="7"/><circle data-pca-point="7,7" cx="314" cy="196" r="7"/></g>
+<g fill="#27805b" stroke="#fff" stroke-width="2"><rect x="243" y="253" width="14" height="14"/><rect x="371" y="125" width="14" height="14"/></g>
+<g fill="#ae5725" stroke="#fff" stroke-width="2"><circle data-pca-point="5,1" cx="250" cy="388" r="7"/><circle data-pca-point="9,5" cx="378" cy="260" r="7"/></g>
+<text x="490" y="117" font-size="20" font-weight="700">三批点，使用同一个投影模型</text>
+<circle cx="471" cy="150" r="6" fill="#247395"/><text x="490" y="156" font-size="17">基准：(3,3)、(7,7)</text>
+<rect x="465" y="190" width="12" height="12" fill="#27805b"/><text x="490" y="202" font-size="17">沿方向加 (2,2)</text>
+<text x="490" y="232" font-size="16">点仍在线上，两行 SSE = 0</text>
+<circle cx="471" cy="282" r="6" fill="#ae5725"/><text x="490" y="288" font-size="17">垂直方向加 (2,−2)</text>
+<text x="490" y="320" font-size="16">两条残差都为 (2,−2)</text>
+<text x="490" y="352" font-size="17">每行：2² + (−2)² = 8</text>
+<text x="490" y="386" font-size="20" font-weight="700" fill="#8e421d">两行合计：SSE = 16</text>
+<text x="30" y="479" font-size="15" fill="#536a70">原创合成跟算；全部坐标已减去训练均值 (10,20)，不是新的训练结果。</text>
+</g></svg>

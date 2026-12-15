@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450" role="img" aria-labelledby="title desc">
+<title id="title">PCA：同一批新点，改变均值会移动仿射直线</title>
+<desc id="desc">两栏都使用新记录15和21、19和25。左栏固定训练均值10和20，两点投到原训练直线的总平方误差16；右栏同时减去并加回新批均值17和23，直线平移后穿过新点，误差0。坐标绘图均以训练均值为原点，方便直接比较。</desc>
+<rect width="900" height="450" rx="16" fill="#f7fbfa"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203a40">
+<text x="26" y="36" font-size="24" font-weight="700">误差归零之前，先问直线有没有移动</text>
+<text x="26" y="65" font-size="16">相同新记录与相同方向；两栏都以训练中心为绘图原点，保持同一刻度</text>
+<rect x="20" y="85" width="410" height="313" rx="12" fill="#fff" stroke="#c2d8d2"/>
+<rect x="470" y="85" width="410" height="313" rx="12" fill="#fff" stroke="#c2d8d2"/>
+<text x="42" y="113" font-size="19" font-weight="700">固定训练直线</text>
+<text x="42" y="137" font-size="15">减去与加回的均值都是 (10,20)</text>
+<text x="492" y="113" font-size="19" font-weight="700">换成经过新批均值的直线</text>
+<text x="492" y="137" font-size="15">减去与加回的均值都是 (17,23)</text>
+<g fill="none" stroke="#d7e5e1" stroke-width="1.5"><path d="M60 153V345H286 M510 153V345H736"/></g>
+<path d="M60 345L258 147" fill="none" stroke="#247395" stroke-width="3"/>
+<path d="M170 323L126 279 M258 235L214 191" fill="none" stroke="#ae5725" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#247395"><circle cx="126" cy="279" r="5"/><circle cx="214" cy="191" r="5"/></g>
+<g fill="#ae5725" stroke="#fff" stroke-width="2"><circle data-pca-point="5,1" cx="170" cy="323" r="7"/><circle data-pca-point="9,5" cx="258" cy="235" r="7"/></g>
+<path d="M510 345L708 147" fill="none" stroke="#a6bdc3" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M598 345L730 213" fill="none" stroke="#27805b" stroke-width="3"/>
+<g fill="#ae5725" stroke="#fff" stroke-width="2"><circle data-pca-point="5,1" cx="620" cy="323" r="7"/><circle data-pca-point="9,5" cx="708" cy="235" r="7"/></g>
+<path d="M664 272L671 279L664 286L657 279Z" fill="#27805b" stroke="#fff" stroke-width="2"/>
+<text x="318" y="201" font-size="17" fill="#536a70">SSE</text><text x="313" y="242" font-size="32" font-weight="700" fill="#8e421d">16</text>
+<text x="768" y="201" font-size="17" fill="#536a70">SSE</text><text x="773" y="242" font-size="32" font-weight="700" fill="#22684a">0</text>
+<text x="42" y="378" font-size="15">橙点：输入；蓝点：原训练模型的重构</text>
+<text x="492" y="378" font-size="15">绿菱形：新均值；绿线：平移后的直线</text>
+<text x="26" y="430" font-size="15" fill="#536a70">右栏的零残差属于另一条仿射直线，不能当作原训练模型的评价结果。</text>
+</g></svg>

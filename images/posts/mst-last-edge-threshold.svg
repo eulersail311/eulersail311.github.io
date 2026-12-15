@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">最后一条边的打平边界</title><desc id="desc">e9权重为3时，与e8在最后一组构成平行替代；改变e9权重5、3、2，最优费用为11、11、10，最优树数为5、10、5。</desc>
+<rect width="900" height="430" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#173251">
+<text x="450" y="36" text-anchor="middle" font-size="25" font-weight="700">只改 e9：打平先改变身份，再降价改变费用</text>
+<rect x="35" y="75" width="410" height="305" rx="14" fill="#fff" stroke="#b4c5da" stroke-width="2"/>
+<text x="240" y="112" text-anchor="middle" font-size="22" font-weight="700">e9=3 时的权重三批次</text>
+<g fill="none" stroke="#4b78b1" stroke-width="4"><path d="M151 197Q240 120 324 197"/><path d="M151 223Q240 300 324 223"/></g>
+<g text-anchor="middle" font-size="21"><text x="240" y="150">e8 · 3</text><text x="240" y="300">e9 · 3</text></g>
+<g fill="#dbeafe" stroke="#4b78b1" stroke-width="2"><circle cx="120" cy="210" r="34"/><circle cx="355" cy="210" r="34"/></g>
+<g text-anchor="middle" font-size="23" font-weight="700"><text x="120" y="219">U</text><text x="355" y="219">7</text></g>
+<text x="240" y="344" text-anchor="middle" font-size="20">U={1,2,3,4,5,6}；两边可互换</text>
+<rect x="470" y="75" width="395" height="91" rx="12" fill="#dbeafe"/>
+<rect x="470" y="182" width="395" height="91" rx="12" fill="#ccfbf1"/>
+<rect x="470" y="289" width="395" height="91" rx="12" fill="#fef3c7"/>
+<g font-size="22" font-weight="700"><text x="492" y="111">e9=5：费用 11，5 棵</text><text x="492" y="218">e9=3：费用 11，10 棵</text><text x="492" y="325">e9=2：费用 10，5 棵</text></g>
+<g font-size="20"><text x="492" y="146">e8 必选；e9 不可选</text><text x="492" y="253">e8、e9 都可选但非必选</text><text x="492" y="360">e8 不可选；e9 必选</text></g>
+<text x="450" y="412" text-anchor="middle" font-size="19">三次都从原输入重开；最优费用相同，不代表边的分类相同。</text>
+</g></svg>

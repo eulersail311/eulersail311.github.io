@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450" role="img" aria-labelledby="title desc">
+<title id="title">状态2的价值变化进入两条残差</title><desc id="desc">固定折扣0.9和lambda0.5，状态2价值由4改6，前一步残差增加1.8，本步残差减少2。状态1优势净增0.9，状态0优势净增0.405。</desc>
+<rect width="900" height="450" rx="18" fill="#f6f8fc"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#17314d">
+<text x="34" y="42" font-size="24" font-weight="700">只改 V₂：同时核对前一步自举与本步基线</text>
+<text x="34" y="74" font-size="17">V₂：4 → 6；折扣 0.9，λ=0.5，优势每跨一步乘 0.45</text>
+<rect x="34" y="98" width="403" height="110" rx="12" fill="#e4edf9" stroke="#7b99be"/>
+<rect x="463" y="98" width="403" height="110" rx="12" fill="#fff0df" stroke="#c39c66"/>
+<text x="54" y="131" font-size="20" font-weight="700">第 1 步：下一状态价值</text>
+<text x="483" y="131" font-size="20" font-weight="700">第 2 步：当前状态价值</text>
+<text x="54" y="172" font-size="21">Δδ₁ = 0.9×2 = +1.8</text>
+<text x="483" y="172" font-size="21">Δδ₂ = −2</text>
+<path d="M236 210V235M665 210V235" stroke="#7890ab" stroke-width="2"/>
+<rect x="34" y="238" width="403" height="105" rx="12" fill="#e5f1ec" stroke="#7ba392"/>
+<rect x="463" y="238" width="403" height="105" rx="12" fill="#e5f1ec" stroke="#7ba392"/>
+<text x="54" y="272" font-size="20" font-weight="700">在 A₁ 中合并两条影响</text>
+<text x="483" y="272" font-size="20" font-weight="700">A₂ 与本步价值目标</text>
+<text x="54" y="312" font-size="20">ΔA₁ = 1.8−0.45×2 = 0.9</text>
+<text x="483" y="312" font-size="20">ΔA₂ = −2；ΔT₂ = 0</text>
+<rect x="34" y="365" width="832" height="52" rx="9" fill="#e8eef9" stroke="#7b99be"/>
+<text x="54" y="398" font-size="21" font-weight="700">再传到起点：ΔA₀ = 0.45×0.9 = 0.405</text>
+<text x="34" y="440" font-size="14">教学合成轨迹 · 奖励固定为 [0,1,0,3] · 不表示价值网络准确度或训练收益</text>
+</g></svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">同样两拍，句尾起点换了位置</title><desc id="desc">第8小节为G4一拍、G3半拍、休止半拍。第16小节为G4半拍、休止半拍、第二拍ff和弦。</desc>
+<rect width="900" height="390" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="43" font-size="25" font-weight="700">同样两拍，句尾起点换了位置</text>
+<text x="32" y="77" font-size="16">Rietz 版第二乐章第 8 / 16 小节；一格是半拍，不是响度单位。</text>
+<g font-size="17" text-anchor="middle"><text x="395" y="115">第一拍</text><text x="665" y="115">第二拍</text></g>
+<g stroke="#c8d1d0"><path d="M260 130V292M395 130V292M530 130V292M665 130V292M800 130V292"/><path d="M260 180H800M260 270H800"/></g>
+<g font-size="18"><text x="32" y="185">第 8 小节</text><text x="32" y="275">第 16 小节</text></g>
+<g fill="#167779" data-measure="8"><rect x="260" y="157" width="264" height="44" rx="6" data-start="0" data-eighths="2" data-note="G4"/><rect x="530" y="157" width="129" height="44" rx="6" data-start="2" data-eighths="1" data-note="G3"/></g>
+<rect x="665" y="157" width="129" height="44" rx="6" fill="#e3e7e4" data-measure="8" data-start="3" data-eighths="1" data-note="rest"/>
+<g data-measure="16"><rect x="260" y="247" width="129" height="44" rx="6" fill="#167779" data-start="0" data-eighths="1" data-note="G4"/><rect x="395" y="247" width="129" height="44" rx="6" fill="#e3e7e4" data-start="1" data-eighths="1" data-note="rest"/><rect x="530" y="247" width="264" height="44" rx="6" fill="#b6602c" data-start="2" data-eighths="2" data-note="chord"/></g>
+<g font-size="18" font-weight="600" text-anchor="middle" fill="#fff"><text x="392" y="185">G4</text><text x="594" y="185">G3</text><text x="324" y="275">G4</text><text x="662" y="275">乐队和弦 · ff</text></g>
+<g font-size="17" text-anchor="middle"><text x="729" y="185">休止</text><text x="459" y="275">休止</text></g>
+<text x="32" y="337" font-size="16">先找两处休止，再听第 16 小节第二拍进入的强奏。</text>
+<text x="32" y="370" font-size="15">换了起音位置，也换了参与声部；不能只记录“更响”。</text>
+</g></svg>

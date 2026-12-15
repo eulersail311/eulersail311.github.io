@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">四小节的旋律账本</title><desc id="desc">海顿惊愕第二乐章第一小提琴第1至4小节与9至12小节的共同旋律，十四次起音，十六个八分格。</desc>
+<rect width="900" height="390" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="43" font-size="25" font-weight="700">四小节的旋律账本</text>
+<text x="32" y="76" font-size="16">第一小提琴实音；每行一小节，四格共两拍。中央 C = C4。</text>
+<g font-size="16" text-anchor="middle"><text x="285" y="110">第 1 格</text><text x="435" y="110">第 2 格</text><text x="585" y="110">第 3 格</text><text x="735" y="110">第 4 格</text></g>
+<g stroke="#d0d6d5" stroke-width="1"><path d="M210 118V322M360 118V322M510 118V322M660 118V322M810 118V322"/></g>
+<g font-size="17"><text x="32" y="146">第 1 / 9 小节</text><text x="32" y="198">第 2 / 10 小节</text><text x="32" y="250">第 3 / 11 小节</text><text x="32" y="302">第 4 / 12 小节</text></g>
+<g fill="#167779" data-row="1"><rect x="210" y="124" width="144" height="36" rx="5" data-midi="60" data-eighths="1"/><rect x="360" y="124" width="144" height="36" rx="5" data-midi="60" data-eighths="1"/><rect x="510" y="124" width="144" height="36" rx="5" data-midi="64" data-eighths="1"/><rect x="660" y="124" width="144" height="36" rx="5" data-midi="64" data-eighths="1"/></g>
+<g fill="#167779" data-row="2"><rect x="210" y="176" width="144" height="36" rx="5" data-midi="67" data-eighths="1"/><rect x="360" y="176" width="144" height="36" rx="5" data-midi="67" data-eighths="1"/><rect x="510" y="176" width="294" height="36" rx="5" data-midi="64" data-eighths="2"/></g>
+<g fill="#167779" data-row="3"><rect x="210" y="228" width="144" height="36" rx="5" data-midi="65" data-eighths="1"/><rect x="360" y="228" width="144" height="36" rx="5" data-midi="65" data-eighths="1"/><rect x="510" y="228" width="144" height="36" rx="5" data-midi="62" data-eighths="1"/><rect x="660" y="228" width="144" height="36" rx="5" data-midi="62" data-eighths="1"/></g>
+<g fill="#167779" data-row="4"><rect x="210" y="280" width="144" height="36" rx="5" data-midi="59" data-eighths="1"/><rect x="360" y="280" width="144" height="36" rx="5" data-midi="59" data-eighths="1"/><rect x="510" y="280" width="294" height="36" rx="5" data-midi="55" data-eighths="2"/></g>
+<g font-size="18" font-weight="600" fill="#fff" text-anchor="middle"><text x="282" y="149">C4</text><text x="432" y="149">C4</text><text x="582" y="149">E4</text><text x="732" y="149">E4</text><text x="282" y="201">G4</text><text x="432" y="201">G4</text><text x="657" y="201">E4</text><text x="282" y="253">F4</text><text x="432" y="253">F4</text><text x="582" y="253">D4</text><text x="732" y="253">D4</text><text x="282" y="305">B3</text><text x="432" y="305">B3</text><text x="657" y="305">G3</text></g>
+<text x="32" y="351" font-size="16">十四次起音，十六格；第 1 次从 p 开始，重复处从 pp 开始。</text>
+<text x="32" y="378" font-size="15">色块只表示占拍；短奏与 ten. 仍需回到总谱核对。</text>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+<title id="title">改变lambda和采样边界后的价值敏感性</title><desc id="desc">状态2的价值增加2，完整回合起点优势变化为1.62乘lambda乘一减lambda；第1步切片时变化为1.62乘lambda。</desc>
+<rect width="900" height="470" rx="18" fill="#f6f8fc"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#17314d">
+<text x="34" y="42" font-size="24" font-weight="700">同样把 V₂ 增加 2，切片会改变抵消路径</text>
+<text x="34" y="73" font-size="16">纵轴：起点优势变化 ΔA₀；奖励与折扣均固定</text>
+<g stroke="#d6dfeb" stroke-width="1"><path d="M100 116H800M100 172H800M100 228H800M100 284H800M100 340H800"/><path d="M100 116V340M275 116V340M450 116V340M625 116V340M800 116V340"/></g>
+<path d="M100 100V340H822" fill="none" stroke="#6b819a" stroke-width="2"/>
+<g font-size="16" text-anchor="end"><text x="84" y="345">0</text><text x="84" y="289">0.4</text><text x="84" y="233">0.8</text><text x="84" y="177">1.2</text><text x="84" y="121">1.6</text></g>
+<g font-size="16" text-anchor="middle"><text x="100" y="367">0</text><text x="275" y="367">0.25</text><text x="450" y="367">0.5</text><text x="625" y="367">0.75</text><text x="800" y="367">1</text></g>
+<text x="838" y="346" font-size="18">λ</text>
+<polyline points="100,340 135,329.227 170,319.588 205,311.083 240,303.712 275,297.475 310,292.372 345,288.403 380,285.568 415,283.867 450,283.3 485,283.867 520,285.568 555,288.403 590,292.372 625,297.475 660,303.712 695,311.083 730,319.588 765,329.227 800,340" fill="none" stroke="#2563a5" stroke-width="4"/>
+<path d="M100 340L800 113.2" fill="none" stroke="#bb791f" stroke-width="4"/>
+<g fill="#2563a5"><circle cx="275" cy="297.475" r="4" data-lambda="0.25" data-cut="false" data-delta="0.30375"/><circle cx="450" cy="283.3" r="5" data-lambda="0.5" data-cut="false" data-delta="0.405"/><circle cx="625" cy="297.475" r="4" data-lambda="0.75" data-cut="false" data-delta="0.30375"/><circle cx="800" cy="340" r="4" data-lambda="1" data-cut="false" data-delta="0"/></g>
+<circle cx="800" cy="113.2" r="5" fill="#bb791f" data-lambda="1" data-cut="true" data-delta="1.62"/>
+<text x="485" y="98" font-size="17" fill="#895715">切片：λ=1 时仍变化 1.62</text>
+<text x="465" y="322" font-size="17" fill="#185895">完整回合：最高 0.405</text>
+<g font-size="16"><path d="M100 407H138" stroke="#2563a5" stroke-width="4"/><text x="150" y="413">完整回合：1.62λ(1−λ)</text><path d="M465 407H503" stroke="#bb791f" stroke-width="4"/><text x="515" y="413">第 1 步切片：1.62λ</text></g>
+<text x="34" y="453" font-size="14">价值敏感性对照，不是误差或方差的普遍曲线；两条线都使用同一价值快照。</text>
+</g></svg>
