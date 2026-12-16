@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="436" viewBox="0 0 900 436" role="img" aria-labelledby="title description">
+  <title id="title">三块中的小残差能不能留下</title>
+  <desc id="description">三个键的分数都是零。M 为二的五十四次方。先合并 A 的 M 和 B 的 1，再合并 C 的负 M，分子变为零。先抵消正负 M，再加 1，分子保留 1。两条路径分母都是 3。</desc>
+  <defs>
+    <marker id="forward" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#516778"/>
+    </marker>
+  </defs>
+  <rect width="900" height="436" rx="24" fill="#f5f8fc"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#1c2d45">
+    <text x="45" y="45" font-size="28" font-weight="700">三块中的小残差能不能留下</text>
+    <text x="45" y="73" font-size="16">三项权重相等 · 只跟踪分子第一维 · M = 2⁵⁴</text>
+
+    <text x="45" y="114" font-size="18" font-weight="700" fill="#854120">先加 1，再抵消</text>
+    <g fill="#fffaf4" stroke="#c58a64" stroke-width="1.5">
+      <rect x="45" y="131" width="234" height="80" rx="12"/>
+      <rect x="333" y="131" width="234" height="80" rx="12"/>
+      <rect x="621" y="131" width="234" height="80" rx="12"/>
+    </g>
+    <g data-order="ABC" text-anchor="middle">
+      <text x="162" y="161" font-size="16">读 A：正大数</text>
+      <text x="450" y="161" font-size="16">读 B：加 1</text>
+      <text x="738" y="161" font-size="16">读 C：加 −M</text>
+      <text x="162" y="192" font-size="22" font-weight="700" data-numerator="M">M</text>
+      <text x="450" y="192" font-size="22" font-weight="700" data-numerator="M">舍入为 M</text>
+      <text x="738" y="192" font-size="22" font-weight="700" data-numerator="0">剩 0</text>
+    </g>
+    <path d="M289 171H320 M577 171H608" fill="none" stroke="#516778" stroke-width="2.2" marker-end="url(#forward)"/>
+
+    <text x="45" y="247" font-size="18" font-weight="700" fill="#135a61">先抵消，再加 1</text>
+    <g fill="#f0fbfa" stroke="#569296" stroke-width="1.5">
+      <rect x="45" y="264" width="234" height="80" rx="12"/>
+      <rect x="333" y="264" width="234" height="80" rx="12"/>
+      <rect x="621" y="264" width="234" height="80" rx="12"/>
+    </g>
+    <g data-order="ACB" text-anchor="middle">
+      <text x="162" y="294" font-size="16">读 A：正大数</text>
+      <text x="450" y="294" font-size="16">读 C：加 −M</text>
+      <text x="738" y="294" font-size="16">读 B：加 1</text>
+      <text x="162" y="325" font-size="22" font-weight="700" data-numerator="M">M</text>
+      <text x="450" y="325" font-size="22" font-weight="700" data-numerator="0">抵消成 0</text>
+      <text x="738" y="325" font-size="22" font-weight="700" fill="#135a61" data-numerator="1">剩 1</text>
+    </g>
+    <path d="M289 304H320 M577 304H608" fill="none" stroke="#516778" stroke-width="2.2" marker-end="url(#forward)"/>
+
+    <rect x="45" y="365" width="810" height="46" rx="10" fill="#e9eff8"/>
+    <text x="450" y="395" text-anchor="middle" font-size="17" font-weight="650">两案最后都除以 3 · 输出首维分别为 0 与 1/3</text>
+  </g>
+</svg>

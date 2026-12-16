@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="408" viewBox="0 0 900 408" role="img" aria-labelledby="title desc">
+  <title id="title">同样十三秒，两次延长可以分配不同</title>
+  <desc id="desc">两版都加六个半秒格。甲把两格加给降E、四格加给D，第一个F在五点五秒，D在七秒。乙调换两处，F在六点五秒，D在八秒。两版都在十三秒收束。</desc>
+  <rect width="900" height="408" rx="24" fill="#f6f3ee"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#292a31">
+    <text x="43" y="43" font-size="27" font-weight="760">同样十三秒，第二组可以晚一秒进入</text>
+    <text x="43" y="72" font-size="16" fill="#4d5661">两版都加六格，只交换两处延长记号分到的格数。</text>
+    <rect x="33" y="89" width="834" height="222" rx="14" fill="#fffdfa" stroke="#e3d8cd"/>
+    <path d="M130 111v182m100-182v182m100-182v182m100-182v182m100-182v182m100-182v182m100-182v182m50-182v182" fill="none" stroke="#dfd3c7" stroke-dasharray="3 4"/>
+    <g data-case="a">
+      <text x="77" y="142" font-size="20" font-weight="750" text-anchor="middle">甲</text>
+      <rect x="130" y="119" width="100" height="37" rx="6" fill="#e9e4da"/>
+      <rect data-note="Eflat" x="230" y="119" width="150" height="37" rx="6" fill="#334f87"/>
+      <rect x="380" y="119" width="100" height="37" rx="6" fill="#e9e4da"/>
+      <rect data-note="D" x="480" y="119" width="300" height="37" rx="6" fill="#674277"/>
+      <g font-size="15" font-weight="660" text-anchor="middle">
+        <text x="180" y="143">休止＋短音</text><text x="305" y="143" fill="#fff">降 E 6 格</text>
+        <text x="430" y="143">休止＋短音</text><text x="630" y="143" fill="#fff">D 12 格</text>
+      </g>
+      <circle data-first-f="11" cx="405" cy="159" r="5" fill="#007071"/>
+      <path d="M405 165v9" fill="none" stroke="#007071" stroke-width="1.5"/>
+      <text x="405" y="192" font-size="16" font-weight="730" text-anchor="middle" fill="#005f60">F · 5.5 秒</text>
+      <text x="485" y="179" font-size="15" font-weight="650" fill="#674277">D · 7 秒</text>
+    </g>
+    <g data-case="b">
+      <text x="77" y="238" font-size="20" font-weight="750" text-anchor="middle">乙</text>
+      <rect x="130" y="215" width="100" height="37" rx="6" fill="#e9e4da"/>
+      <rect data-note="Eflat" x="230" y="215" width="200" height="37" rx="6" fill="#334f87"/>
+      <rect x="430" y="215" width="100" height="37" rx="6" fill="#e9e4da"/>
+      <rect data-note="D" x="530" y="215" width="250" height="37" rx="6" fill="#674277"/>
+      <g font-size="15" font-weight="660" text-anchor="middle">
+        <text x="180" y="239">休止＋短音</text><text x="330" y="239" fill="#fff">降 E 8 格</text>
+        <text x="480" y="239">休止＋短音</text><text x="655" y="239" fill="#fff">D 10 格</text>
+      </g>
+      <circle data-first-f="13" cx="455" cy="255" r="5" fill="#007071"/>
+      <path d="M455 261v9" fill="none" stroke="#007071" stroke-width="1.5"/>
+      <text x="455" y="288" font-size="16" font-weight="730" text-anchor="middle" fill="#005f60">F · 6.5 秒</text>
+      <text x="535" y="275" font-size="15" font-weight="650" fill="#674277">D · 8 秒</text>
+    </g>
+    <path d="M130 310H780 M130 310v6m100-6v6m100-6v6m100-6v6m100-6v6m100-6v6m100-6v6m50-6v6" stroke="#786e66" fill="none" stroke-width="1.5"/>
+    <g fill="#47535f" font-size="15" text-anchor="middle">
+      <text x="130" y="337">0</text><text x="230" y="337">2</text><text x="330" y="337">4</text>
+      <text x="430" y="337">6</text><text x="530" y="337">8</text><text x="630" y="337">10</text>
+      <text x="730" y="337">12</text><text x="780" y="337">13</text>
+    </g>
+    <text x="814" y="337" font-size="15" fill="#47535f">秒</text>
+    <text x="43" y="381" font-size="16" fill="#4d5661">长条从按下到释放，圆点标出第一个 F；每格半秒，按自拟练习速度。</text>
+  </g>
+</svg>

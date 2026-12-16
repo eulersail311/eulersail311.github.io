@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="358" viewBox="0 0 900 358" role="img" aria-labelledby="title desc">
+  <title id="title">用二十个八分格读贝多芬第五交响曲开头</title>
+  <desc id="desc">按第一小提琴第一至第五小节画等宽网格。第一和第三小节各先休止一格，随即是三个短音。降E占四格，第二个长音D占八格并连过小节线。两处延长记号暂不折算格数。</desc>
+  <rect width="900" height="358" rx="24" fill="#f6f3ee"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#292a31">
+    <text x="43" y="44" font-size="26" font-weight="760">八次起音，落在同一条二十格时间轴</text>
+    <text x="43" y="73" font-size="16" fill="#4d5661">第一小提琴，第 1 至 5 小节。每格一个八分音符，先按谱面时值计数。</text>
+    <rect x="90" y="123" width="720" height="100" rx="8" fill="#fffdfa" stroke="#cfc7bb"/>
+    <rect x="234" y="124" width="144" height="98" fill="#f0ebe3"/>
+    <rect x="522" y="124" width="144" height="98" fill="#f0ebe3"/>
+    <path d="M126 124v98m36-98v98m36-98v98m72-98v98m36-98v98m36-98v98m72-98v98m36-98v98m36-98v98m72-98v98m36-98v98m36-98v98m72-98v98m36-98v98m36-98v98" stroke="#e2d9cf" fill="none"/>
+    <path d="M234 124v98m144-98v98m144-98v98m144-98v98" stroke="#a89b90" stroke-width="1.5" fill="none"/>
+    <text x="162" y="106" font-size="19" font-weight="700" text-anchor="middle">第 1 小节</text>
+    <text x="306" y="106" font-size="19" font-weight="700" text-anchor="middle">第 2 小节</text>
+    <text x="450" y="106" font-size="19" font-weight="700" text-anchor="middle">第 3 小节</text>
+    <text x="594" y="106" font-size="19" font-weight="700" text-anchor="middle">第 4 小节</text>
+    <text x="738" y="106" font-size="19" font-weight="700" text-anchor="middle">第 5 小节</text>
+    <rect data-rest="0" x="92" y="144" width="32" height="54" rx="4" fill="#efede8" stroke="#786e66" stroke-dasharray="3 3"/>
+    <rect data-rest="8" x="380" y="144" width="32" height="54" rx="4" fill="#efede8" stroke="#786e66" stroke-dasharray="3 3"/>
+    <g fill="#524b45" font-size="14" text-anchor="middle"><text x="108" y="176">休</text><text x="396" y="176">休</text></g>
+    <rect data-attack="1" x="128" y="144" width="32" height="54" rx="4" fill="#00686a"/>
+    <rect data-attack="2" x="164" y="144" width="32" height="54" rx="4" fill="#00686a"/>
+    <rect data-attack="3" x="200" y="144" width="32" height="54" rx="4" fill="#00686a"/>
+    <rect data-attack="9" x="416" y="144" width="32" height="54" rx="4" fill="#00686a"/>
+    <rect data-attack="10" x="452" y="144" width="32" height="54" rx="4" fill="#00686a"/>
+    <rect data-attack="11" x="488" y="144" width="32" height="54" rx="4" fill="#00686a"/>
+    <rect data-attack="4" data-length="4" x="236" y="144" width="140" height="54" rx="6" fill="#334f87"/>
+    <rect data-attack="12" data-length="8" x="524" y="144" width="284" height="54" rx="6" fill="#674277"/>
+    <path d="M666 144v54" stroke="#f6e6fa" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <g fill="#fff" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="144" y="178">G</text>
+    <text x="180" y="178">G</text>
+    <text x="216" y="178">G</text>
+    <text x="432" y="178">F</text>
+    <text x="468" y="178">F</text>
+    <text x="504" y="178">F</text>
+      <text x="306" y="178">降 E · 4 格</text>
+      <text x="594" y="178">D 开始</text>
+      <text x="736" y="178">继续按住 D</text>
+    </g>
+    <g fill="#47535f" font-size="15" text-anchor="middle">
+      <text x="90" y="247">0</text><text x="234" y="247">4</text><text x="378" y="247">8</text>
+      <text x="522" y="247">12</text><text x="666" y="247">16</text><text x="810" y="247">20</text>
+    </g>
+    <path d="M524 273v10h284v-10" fill="none" stroke="#674277" stroke-width="1.5"/>
+    <text x="666" y="307" font-size="17" font-weight="700" text-anchor="middle" fill="#5b356a">8 格，整段只从左端起音一次</text>
+    <text x="44" y="331" font-size="15" fill="#4d5661">延长记号分别落在第 2 小节的降 E 与第 5 小节的 D，另作实验。</text>
+  </g>
+</svg>

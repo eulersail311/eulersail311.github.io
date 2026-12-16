@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+<title id="title">待办栈与待办队列给子树带来不同的位置</title>
+<desc id="desc">栈的第2到8格是顶点2、4、6、8、11、7、5。队列的第2到8格换成2、4、6、8、11、3、9，因此误灌3、9，漏灌5、7。</desc>
+<rect width="900" height="470" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" fill="#172e46" text-anchor="middle">
+<text x="450" y="38" font-size="25" font-weight="700">相同的重链，轻链先后决定子树是否连续</text>
+<rect x="26" y="64" width="369" height="378" rx="13" fill="#fff" stroke="#c1d0e1"/>
+<rect x="411" y="64" width="463" height="378" rx="13" fill="#fff" stroke="#c1d0e1"/>
+<text x="53" y="92" font-size="17" text-anchor="start" font-weight="700">树的边与链</text>
+<text x="438" y="98" font-size="17" text-anchor="start" font-weight="700">编号位置</text>
+<path d="M205 110 L138 160" fill="none" stroke="#467aaf" stroke-width="4" />
+<path d="M205 110 L326 160" fill="none" stroke="#92634b" stroke-width="4" stroke-dasharray="6 5"/>
+<path d="M138 160 L112 211" fill="none" stroke="#467aaf" stroke-width="4" />
+<path d="M138 160 L217 211" fill="none" stroke="#92634b" stroke-width="4" stroke-dasharray="6 5"/>
+<path d="M112 211 L84 262" fill="none" stroke="#467aaf" stroke-width="4" />
+<path d="M112 211 L184 262" fill="none" stroke="#92634b" stroke-width="4" stroke-dasharray="6 5"/>
+<path d="M84 262 L84 313" fill="none" stroke="#467aaf" stroke-width="4" />
+<path d="M326 160 L326 211" fill="none" stroke="#467aaf" stroke-width="4" />
+<path d="M326 211 L326 262" fill="none" stroke="#467aaf" stroke-width="4" />
+<path d="M84 313 L84 364" fill="none" stroke="#467aaf" stroke-width="4" />
+<circle cx="205" cy="110" r="16" fill="#fff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="205" y="116" font-size="16" font-weight="700">1</text>
+<circle cx="138" cy="160" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="138" y="166" font-size="16" font-weight="700">2</text>
+<circle cx="326" cy="160" r="16" fill="#fff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="326" y="166" font-size="16" font-weight="700">3</text>
+<circle cx="112" cy="211" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="112" y="217" font-size="16" font-weight="700">4</text>
+<circle cx="217" cy="211" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="217" y="217" font-size="16" font-weight="700">5</text>
+<circle cx="84" cy="262" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="84" y="268" font-size="16" font-weight="700">6</text>
+<circle cx="184" cy="262" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="184" y="268" font-size="16" font-weight="700">7</text>
+<circle cx="84" cy="313" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="84" y="319" font-size="16" font-weight="700">8</text>
+<circle cx="326" cy="211" r="16" fill="#fff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="326" y="217" font-size="16" font-weight="700">9</text>
+<circle cx="326" cy="262" r="16" fill="#fff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="326" y="268" font-size="16" font-weight="700">10</text>
+<circle cx="84" cy="364" r="16" fill="#dbeaff" stroke="#5b7a9d" stroke-width="1.4"/>
+<text x="84" y="370" font-size="16" font-weight="700">11</text>
+<path d="M56 398h33" stroke="#467aaf" stroke-width="4"/><path d="M142 398h33" stroke="#92634b" stroke-width="4" stroke-dasharray="6 5"/>
+<text x="111" y="403" font-size="15" >重边</text>
+<text x="201" y="403" font-size="15" >轻边</text>
+<text x="263" y="403" font-size="15" text-anchor="start">淡蓝顶点属于子树 2</text>
+<text x="456" y="130" font-size="15" fill="#52667c">1</text>
+<text x="494" y="130" font-size="15" fill="#52667c">2</text>
+<text x="532" y="130" font-size="15" fill="#52667c">3</text>
+<text x="570" y="130" font-size="15" fill="#52667c">4</text>
+<text x="608" y="130" font-size="15" fill="#52667c">5</text>
+<text x="646" y="130" font-size="15" fill="#52667c">6</text>
+<text x="684" y="130" font-size="15" fill="#52667c">7</text>
+<text x="722" y="130" font-size="15" fill="#52667c">8</text>
+<text x="760" y="130" font-size="15" fill="#52667c">9</text>
+<text x="798" y="130" font-size="15" fill="#52667c">10</text>
+<text x="836" y="130" font-size="15" fill="#52667c">11</text>
+<text x="438" y="161" font-size="17" text-anchor="start" font-weight="700">后进先出：命中子树内全部七点</text>
+<rect x="438" y="178" width="36" height="42" rx="5" fill="#f1f4f8" stroke="#c1d0e1"/>
+<text x="456" y="205" font-size="19" >1</text>
+<rect x="476" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="494" y="205" font-size="19" >2</text>
+<rect x="514" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="532" y="205" font-size="19" >4</text>
+<rect x="552" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="570" y="205" font-size="19" >6</text>
+<rect x="590" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="608" y="205" font-size="19" >8</text>
+<rect x="628" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="646" y="205" font-size="19" >11</text>
+<rect x="666" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="684" y="205" font-size="19" >7</text>
+<rect x="704" y="178" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="722" y="205" font-size="19" >5</text>
+<rect x="742" y="178" width="36" height="42" rx="5" fill="#f1f4f8" stroke="#c1d0e1"/>
+<text x="760" y="205" font-size="19" >3</text>
+<rect x="780" y="178" width="36" height="42" rx="5" fill="#f1f4f8" stroke="#c1d0e1"/>
+<text x="798" y="205" font-size="19" >9</text>
+<rect x="818" y="178" width="36" height="42" rx="5" fill="#f1f4f8" stroke="#c1d0e1"/>
+<text x="836" y="205" font-size="19" >10</text>
+<text x="438" y="264" font-size="17" text-anchor="start" font-weight="700">先进先出：同样写位置 2–8</text>
+<rect x="438" y="282" width="36" height="42" rx="5" fill="#f1f4f8" stroke="#c1d0e1"/>
+<text x="456" y="309" font-size="19" >1</text>
+<rect x="476" y="282" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="494" y="309" font-size="19" >2</text>
+<rect x="514" y="282" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="532" y="309" font-size="19" >4</text>
+<rect x="552" y="282" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="570" y="309" font-size="19" >6</text>
+<rect x="590" y="282" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="608" y="309" font-size="19" >8</text>
+<rect x="628" y="282" width="36" height="42" rx="5" fill="#dbeaff" stroke="#c1d0e1"/>
+<text x="646" y="309" font-size="19" >11</text>
+<rect x="666" y="282" width="36" height="42" rx="5" fill="#fee4db" stroke="#ad5942"/>
+<text x="684" y="309" font-size="19" >3</text>
+<rect x="704" y="282" width="36" height="42" rx="5" fill="#fee4db" stroke="#ad5942"/>
+<text x="722" y="309" font-size="19" >9</text>
+<rect x="742" y="282" width="36" height="42" rx="5" fill="#f1f4f8" stroke="#c1d0e1"/>
+<text x="760" y="309" font-size="19" >10</text>
+<rect x="780" y="282" width="36" height="42" rx="5" fill="#fff1c8" stroke="#9b721f"/>
+<text x="798" y="309" font-size="19" >5</text>
+<rect x="818" y="282" width="36" height="42" rx="5" fill="#fff1c8" stroke="#9b721f"/>
+<text x="836" y="309" font-size="19" >7</text>
+<path d="M476 334v9h264v-9" fill="none" stroke="#4879ac" stroke-width="2"/>
+<text x="608" y="369" font-size="15" fill="#315d87">程序实际覆盖的七格</text>
+<rect x="438" y="389" width="14" height="14" rx="3" fill="#fee4db" stroke="#ad5942"/>
+<text x="462" y="401" font-size="16" text-anchor="start">误灌 3、9</text>
+<rect x="627" y="389" width="14" height="14" rx="3" fill="#fff1c8" stroke="#9b721f"/>
+<text x="651" y="401" font-size="16" text-anchor="start">漏灌 5、7</text>
+</g></svg>

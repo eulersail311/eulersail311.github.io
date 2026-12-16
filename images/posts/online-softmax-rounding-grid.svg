@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="408" viewBox="0 0 900 408" role="img" aria-labelledby="title description">
+  <title id="title">M 上方的双精度舍入刻度</title>
+  <desc id="description">M 为二的五十四次方。向上的可表示值在偏移量零、四、八。M 加一向下舍入至 M，M 加三向上舍入至 M 加四。</desc>
+  <defs>
+    <marker id="warm-tip" markerWidth="7" markerHeight="7" refX="6.3" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#96451c"/>
+    </marker>
+    <marker id="cool-tip" markerWidth="7" markerHeight="7" refX="6.3" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#0d6772"/>
+    </marker>
+  </defs>
+  <rect width="900" height="408" rx="24" fill="#f5f8fc"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#1c2d45">
+    <text x="45" y="46" font-size="28" font-weight="700">M 上方的双精度舍入刻度</text>
+    <text x="45" y="74" font-size="16">M = 2⁵⁴ · 横坐标是相对 M 的偏移量</text>
+
+    <path d="M90 228H810" stroke="#536b7d" stroke-width="2"/>
+    <path d="M90 223v10 M180 223v10 M270 223v10 M360 223v10 M450 223v10 M540 223v10 M630 223v10 M720 223v10 M810 223v10" stroke="#536b7d" stroke-width="1.4"/>
+    <g fill="#1c2d45">
+      <circle cx="90" cy="228" r="7" data-representable-offset="0"/>
+      <circle cx="450" cy="228" r="7" data-representable-offset="4"/>
+      <circle cx="810" cy="228" r="7" data-representable-offset="8"/>
+    </g>
+    <path d="M180 219 Q150 156 97 218" fill="none" stroke="#96451c" stroke-width="2.7" marker-end="url(#warm-tip)"/>
+    <path d="M360 219 Q389 156 443 218" fill="none" stroke="#0d6772" stroke-width="2.7" marker-end="url(#cool-tip)"/>
+    <circle cx="180" cy="228" r="7" fill="#f5f8fc" stroke="#96451c" stroke-width="2.5" data-exact-offset="1" data-rounded-offset="0"/>
+    <circle cx="360" cy="228" r="7" fill="#f5f8fc" stroke="#0d6772" stroke-width="2.5" data-exact-offset="3" data-rounded-offset="4"/>
+
+    <g text-anchor="middle" font-size="17">
+      <text x="90" y="260">0</text><text x="180" y="260">1</text><text x="270" y="260">2</text>
+      <text x="360" y="260">3</text><text x="450" y="260">4</text><text x="540" y="260">5</text>
+      <text x="630" y="260">6</text><text x="720" y="260">7</text><text x="810" y="260">8</text>
+    </g>
+    <text x="135" y="155" text-anchor="middle" font-size="17" font-weight="650" fill="#96451c">向下舍入</text>
+    <text x="405" y="155" text-anchor="middle" font-size="17" font-weight="650" fill="#0d6772">向上舍入</text>
+    <path d="M450 119v12 M450 125H810 M810 119v12" stroke="#1c2d45" stroke-width="1.5"/>
+    <text x="630" y="114" text-anchor="middle" font-size="16">相邻可表示值间距为 4</text>
+
+    <rect x="45" y="292" width="386" height="82" rx="12" fill="#fff4e8"/>
+    <rect x="469" y="292" width="386" height="82" rx="12" fill="#e8f5f4"/>
+    <text x="67" y="325" font-size="20" font-weight="700" fill="#854120">精确的 M + 1 存成 M</text>
+    <text x="67" y="353" font-size="16">再加 −M，实际留下 0。</text>
+    <text x="491" y="325" font-size="20" font-weight="700" fill="#135a61">精确的 M + 3 存成 M + 4</text>
+    <text x="491" y="353" font-size="16">再加 −M，实际留下 4。</text>
+  </g>
+</svg>

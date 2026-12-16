@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="408" viewBox="0 0 900 408" role="img" aria-labelledby="title desc">
+<title id="title">先灌后排与先排后灌的终态对照</title>
+<desc id="desc">两条操作都处理的顶点为2、4、7，换序只改变这三个点。排水端点换成10后，灌水子树与排水路径没有公共顶点，最后状态相同。</desc>
+<rect width="900" height="408" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" fill="#172e46" text-anchor="middle">
+<text x="450" y="39" font-size="26" font-weight="700">换序只改变两次都写到的顶点</text>
+<rect x="30" y="70" width="840" height="295" rx="13" fill="#fff" stroke="#c1d0e1"/>
+<text x="66" y="116" font-size="17" text-anchor="start" font-weight="700">按顶点编号</text>
+<text x="288" y="116" font-size="17" >1</text>
+<rect x="319" y="88" width="42" height="177" rx="8" fill="#fff1d7" stroke="#b68235"/>
+<text x="340" y="116" font-size="17" font-weight="700" fill="#815013">2</text>
+<text x="392" y="116" font-size="17" >3</text>
+<rect x="423" y="88" width="42" height="177" rx="8" fill="#fff1d7" stroke="#b68235"/>
+<text x="444" y="116" font-size="17" font-weight="700" fill="#815013">4</text>
+<text x="496" y="116" font-size="17" >5</text>
+<text x="548" y="116" font-size="17" >6</text>
+<rect x="579" y="88" width="42" height="177" rx="8" fill="#fff1d7" stroke="#b68235"/>
+<text x="600" y="116" font-size="17" font-weight="700" fill="#815013">7</text>
+<text x="652" y="116" font-size="17" >8</text>
+<text x="704" y="116" font-size="17" >9</text>
+<text x="756" y="116" font-size="17" >10</text>
+<text x="808" y="116" font-size="17" >11</text>
+<text x="66" y="172" font-size="17" text-anchor="start" font-weight="700">先灌 2，再排 7</text>
+<circle cx="288" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="288" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="340" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="340" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="392" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="392" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="444" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="444" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="496" cy="166" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="496" y="172" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="548" cy="166" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="548" y="172" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="600" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="600" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="652" cy="166" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="652" y="172" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="704" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="704" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="756" cy="166" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="756" y="172" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="808" cy="166" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="808" y="172" font-size="16" font-weight="700" fill="#fff">1</text>
+<text x="66" y="240" font-size="17" text-anchor="start" font-weight="700">先排 7，再灌 2</text>
+<circle cx="288" cy="234" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="288" y="240" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="340" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="340" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="392" cy="234" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="392" y="240" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="444" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="444" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="496" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="496" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="548" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="548" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="600" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="600" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="652" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="652" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="704" cy="234" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="704" y="240" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="756" cy="234" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="756" y="240" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="808" cy="234" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="808" y="240" font-size="16" font-weight="700" fill="#fff">1</text>
+<text x="66" y="308" font-size="17" text-anchor="start" font-weight="700">排 10，两种顺序</text>
+<circle cx="288" cy="302" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="288" y="308" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="340" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="340" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="392" cy="302" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="392" y="308" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="444" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="444" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="496" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="496" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="548" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="548" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="600" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="600" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="652" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="652" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<circle cx="704" cy="302" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="704" y="308" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="756" cy="302" r="15" fill="#fff" stroke="#7893ae" stroke-width="1.6"/>
+<text x="756" y="308" font-size="16" font-weight="700" fill="#52667c">0</text>
+<circle cx="808" cy="302" r="15" fill="#245b89" stroke="#245b89" stroke-width="1.6"/>
+<text x="808" y="308" font-size="16" font-weight="700" fill="#fff">1</text>
+<path d="M64 267H842" stroke="#d0dcea" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="450" y="343" font-size="16" fill="#6c4b24">浅橙列标出排水端为 7 时，两次写入的交集 2、4、7。</text>
+<text x="450" y="392" font-size="16" >深色 1 为有水，空心 0 为无水。</text>
+</g></svg>
