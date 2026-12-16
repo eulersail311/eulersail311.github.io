@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="398" viewBox="0 0 900 398" role="img" aria-labelledby="title desc">
+  <title id="title">英国管首小节六次起音的记谱与实音</title>
+  <desc id="desc">橙色记谱线与蓝色实音线纵向相差七个半音。记谱C5、降E5、降E5、C5、降B4、降A4分别转成F4、降A4、降A4、F4、降E4、降D4。横向等距仅代表起音次序。</desc>
+  <rect width="900" height="398" rx="24" fill="#f6f3ee"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#2c2633">
+    <text x="43" y="45" font-size="27" font-weight="750">英国管的记谱线与实音线</text>
+    <text x="43" y="75" font-size="16" fill="#51565f">纵向按半音刻度，横向按起音次序。虚线两端相隔七个半音。</text>
+    <rect x="157" y="109" width="696" height="246" rx="12" fill="#fffdfa" stroke="#e0d7ca"/>
+    <path d="M171 150H833 M171 186H833 M171 210H833 M171 234H833 M171 270H833 M171 294H833 M171 318H833" stroke="#e3dace" fill="none"/>
+    <text x="41" y="183" font-size="17" font-weight="730" fill="#934b13">英国管记谱</text>
+    <text x="41" y="268" font-size="17" font-weight="730" fill="#205a81">钢琴实音</text>
+    <path d="M212 192V264" stroke="#98867f" stroke-dasharray="4 5" fill="none"/>
+    <path d="M318 156V228" stroke="#98867f" stroke-dasharray="4 5" fill="none"/>
+    <path d="M424 156V228" stroke="#98867f" stroke-dasharray="4 5" fill="none"/>
+    <path d="M530 192V264" stroke="#98867f" stroke-dasharray="4 5" fill="none"/>
+    <path d="M636 216V288" stroke="#98867f" stroke-dasharray="4 5" fill="none"/>
+    <path d="M742 240V312" stroke="#98867f" stroke-dasharray="4 5" fill="none"/>
+    <path d="M212 186L318 150L424 150L530 186L636 210L742 234" fill="none" stroke="#a14e13" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M212 270L318 234L424 234L530 270L636 294L742 318" fill="none" stroke="#256387" stroke-width="3.5" stroke-linecap="round"/>
+    <g text-anchor="middle" font-size="18" font-weight="650">
+      <circle data-tone="written" data-order="1" data-midi="72" cx="212" cy="186" r="6" fill="#a14e13"/>
+      <text x="212" y="171" fill="#82400c">C5</text>
+      <circle data-tone="sounding" data-order="1" data-midi="65" cx="212" cy="270" r="6" fill="#256387"/>
+      <text x="212" y="296" fill="#174b6b">F4</text>
+      <circle data-tone="written" data-order="2" data-midi="75" cx="318" cy="150" r="6" fill="#a14e13"/>
+      <text x="318" y="135" fill="#82400c">E♭5</text>
+      <circle data-tone="sounding" data-order="2" data-midi="68" cx="318" cy="234" r="6" fill="#256387"/>
+      <text x="318" y="260" fill="#174b6b">A♭4</text>
+      <circle data-tone="written" data-order="3" data-midi="75" cx="424" cy="150" r="6" fill="#a14e13"/>
+      <text x="424" y="135" fill="#82400c">E♭5</text>
+      <circle data-tone="sounding" data-order="3" data-midi="68" cx="424" cy="234" r="6" fill="#256387"/>
+      <text x="424" y="260" fill="#174b6b">A♭4</text>
+      <circle data-tone="written" data-order="4" data-midi="72" cx="530" cy="186" r="6" fill="#a14e13"/>
+      <text x="530" y="171" fill="#82400c">C5</text>
+      <circle data-tone="sounding" data-order="4" data-midi="65" cx="530" cy="270" r="6" fill="#256387"/>
+      <text x="530" y="296" fill="#174b6b">F4</text>
+      <circle data-tone="written" data-order="5" data-midi="70" cx="636" cy="210" r="6" fill="#a14e13"/>
+      <text x="636" y="195" fill="#82400c">B♭4</text>
+      <circle data-tone="sounding" data-order="5" data-midi="63" cx="636" cy="294" r="6" fill="#256387"/>
+      <text x="636" y="320" fill="#174b6b">E♭4</text>
+      <circle data-tone="written" data-order="6" data-midi="68" cx="742" cy="234" r="6" fill="#a14e13"/>
+      <text x="742" y="219" fill="#82400c">A♭4</text>
+      <circle data-tone="sounding" data-order="6" data-midi="61" cx="742" cy="318" r="6" fill="#256387"/>
+      <text x="742" y="344" fill="#174b6b">D♭4</text>
+    </g>
+    <text x="157" y="378" text-anchor="end" font-size="15" fill="#51565f">起音次序</text>
+    <g text-anchor="middle" font-size="15" fill="#51565f">
+      <text x="212" y="378">1</text>
+      <text x="318" y="378">2</text>
+      <text x="424" y="378">3</text>
+      <text x="530" y="378">4</text>
+      <text x="636" y="378">5</text>
+      <text x="742" y="378">6</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="412" viewBox="0 0 900 412" role="img" aria-labelledby="title desc">
+<title id="title">等长的上下两路和一条直达边</title>
+<desc id="desc">上路边权为4和5，下路边权为2、1和6，费用同为9。直达边权13。下路前驱离起点的最短距离为3，上路前驱为4。</desc>
+<rect width="900" height="412" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" fill="#17324a" text-anchor="middle">
+<text x="450" y="39" font-size="26" font-weight="700">两条绕行同为 9，终点先收到谁的候选？</text>
+<rect x="28" y="62" width="844" height="287" rx="13" fill="#fff" stroke="#c1d0e1"/>
+<path d="M124 206L450 112" stroke="#24796c" stroke-width="4" fill="none"/>
+<path d="M450 112L776 206" stroke="#24796c" stroke-width="4" fill="none"/>
+<path d="M124 206L330 294" stroke="#406fa4" stroke-width="4" fill="none"/>
+<path d="M330 294L570 294" stroke="#406fa4" stroke-width="4" fill="none"/>
+<path d="M570 294L776 206" stroke="#406fa4" stroke-width="4" fill="none"/>
+<path d="M124 206L776 206" stroke="#75869c" stroke-width="4" fill="none" stroke-dasharray="9 7"/>
+<rect x="265" y="144" width="44" height="30" rx="5" fill="#e7f7f3" stroke="#24796c"/>
+<text x="287" y="165" font-size="19" data-edge="1-2" font-weight="700">4</text>
+<rect x="591" y="144" width="44" height="30" rx="5" fill="#e7f7f3" stroke="#24796c"/>
+<text x="613" y="165" font-size="19" data-edge="2-5" font-weight="700">5</text>
+<rect x="205" y="235" width="44" height="30" rx="5" fill="#e9f1ff" stroke="#406fa4"/>
+<text x="227" y="256" font-size="19" data-edge="1-3" font-weight="700">2</text>
+<rect x="428" y="279" width="44" height="30" rx="5" fill="#e9f1ff" stroke="#406fa4"/>
+<text x="450" y="300" font-size="19" data-edge="3-4" font-weight="700">1</text>
+<rect x="651" y="235" width="44" height="30" rx="5" fill="#e9f1ff" stroke="#406fa4"/>
+<text x="673" y="256" font-size="19" data-edge="4-5" font-weight="700">6</text>
+<rect x="423" y="191" width="54" height="30" rx="5" fill="#f0f3f7" stroke="#75869c"/>
+<text x="450" y="212" font-size="19" data-edge="1-5" font-weight="700">13</text>
+<circle cx="124" cy="206" r="22" fill="#dbe8fa" stroke="#4d7094" stroke-width="2"/>
+<text x="124" y="213" font-size="21" font-weight="700">1</text>
+<circle cx="450" cy="112" r="22" fill="#fff" stroke="#4d7094" stroke-width="2"/>
+<text x="450" y="119" font-size="21" font-weight="700">2</text>
+<circle cx="330" cy="294" r="22" fill="#fff" stroke="#4d7094" stroke-width="2"/>
+<text x="330" y="301" font-size="21" font-weight="700">3</text>
+<circle cx="570" cy="294" r="22" fill="#fff" stroke="#4d7094" stroke-width="2"/>
+<text x="570" y="301" font-size="21" font-weight="700">4</text>
+<circle cx="776" cy="206" r="22" fill="#dbe8fa" stroke="#4d7094" stroke-width="2"/>
+<text x="776" y="213" font-size="21" font-weight="700">5</text>
+<text x="450" y="83" font-size="15" fill="#24675f">上路前驱离起点 4</text>
+<text x="570" y="333" font-size="15" fill="#285787">下路前驱离起点 3</text>
+<rect x="50" y="361" width="246" height="36" rx="8" fill="#e7f7f3" stroke="#bad9d0"/>
+<text x="173" y="385" font-size="17" font-weight="700">上路：4 + 5 = 9</text>
+<rect x="327" y="361" width="246" height="36" rx="8" fill="#e9f1ff" stroke="#bccfe5"/>
+<text x="450" y="385" font-size="17" font-weight="700">下路：2 + 1 + 6 = 9</text>
+<rect x="604" y="361" width="246" height="36" rx="8" fill="#f0f3f7" stroke="#c8d2df"/>
+<text x="727" y="385" font-size="17" font-weight="700">直达：13</text>
+</g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title description">
+  <title id="title">只有第十九格跨线才会阻断</title>
+  <desc id="description">固定二十对记录与基线 p95 一百毫秒，门槛为一百二十毫秒。最慢观测改为九百时，p95 仍是一百一十。次慢项为一百二十恰好通过，一百二十一会阻断。</desc>
+  <rect width="900" height="420" rx="24" fill="#f5f8fc"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#1c2d45">
+    <text x="54" y="49" font-size="30" font-weight="700">只有第十九格跨线才会阻断</text>
+    <text x="54" y="79" font-size="16">配对数固定为 20 · 横轴只画 p95，单位为毫秒</text>
+
+    <path d="M274 131h426v189H274z" fill="#e4f3eb"/>
+    <path d="M700 131h133v189H700z" fill="#fce9e0"/>
+    <path d="M700 131V320" stroke="#2c5066" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M285 170H820 M285 230H820 M285 290H820" stroke="#a4b9c5" stroke-width="1"/>
+    <text x="700" y="114" text-anchor="middle" font-size="17" font-weight="700">门槛 120</text>
+
+    <g font-size="17">
+      <text x="55" y="176">最慢值从 300 到 900</text>
+      <text x="55" y="236">次慢项改为 120</text>
+      <text x="55" y="296">次慢项改为 121</text>
+      <text x="325" y="161" fill="#145853">110 · 通过</text>
+      <text x="682" y="218" text-anchor="end" fill="#145853">120 · 通过</text>
+      <text x="755" y="276" fill="#8c431f">121 · 阻断</text>
+    </g>
+    <circle cx="300" cy="170" r="7" fill="#16645b" data-p95="110" data-gate="pass"/>
+    <circle cx="700" cy="230" r="7" fill="#16645b" data-p95="120" data-gate="pass"/>
+    <circle cx="740" cy="290" r="7" fill="#a34b20" data-p95="121" data-gate="stop"/>
+
+    <path d="M285 335H820 M300 330v10 M500 330v10 M700 330v10 M780 330v10" stroke="#4c6578" stroke-width="1.5"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="300" y="361">110</text><text x="500" y="361">115</text>
+      <text x="700" y="361">120</text><text x="780" y="361">122</text>
+    </g>
+    <text x="54" y="389" font-size="16">门槛线及其左侧通过，右侧阻断。其他示范门槛在三种条件下均通过。</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="436" viewBox="0 0 900 436" role="img" aria-labelledby="title description">
+  <title id="title">最近秩没变，选中的观测变了</title>
+  <desc id="description">十九条记录中，最近秩第十九位选中三百毫秒。增加一条一百一十毫秒的记录后，最近秩仍为第十九位，选中值变为一百一十毫秒，最慢值三百毫秒移到第二十位。</desc>
+  <rect width="900" height="436" rx="24" fill="#f5f8fc"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#1c2d45">
+    <text x="54" y="49" font-size="30" font-weight="700">最近秩没变，选中的观测变了</text>
+    <text x="54" y="79" font-size="16">候选计时升序排列 · 深色描边标记所取的那一格</text>
+
+    <text x="60" y="124" font-size="19" font-weight="700">十九条记录</text>
+    <g data-count="19">
+        <rect x="60" y="142" width="32" height="35" rx="5" data-rank="1" data-latency="110" fill="#dae6f5"/>
+        <rect x="100" y="142" width="32" height="35" rx="5" data-rank="2" data-latency="110" fill="#dae6f5"/>
+        <rect x="140" y="142" width="32" height="35" rx="5" data-rank="3" data-latency="110" fill="#dae6f5"/>
+        <rect x="180" y="142" width="32" height="35" rx="5" data-rank="4" data-latency="110" fill="#dae6f5"/>
+        <rect x="220" y="142" width="32" height="35" rx="5" data-rank="5" data-latency="110" fill="#dae6f5"/>
+        <rect x="260" y="142" width="32" height="35" rx="5" data-rank="6" data-latency="110" fill="#dae6f5"/>
+        <rect x="300" y="142" width="32" height="35" rx="5" data-rank="7" data-latency="110" fill="#dae6f5"/>
+        <rect x="340" y="142" width="32" height="35" rx="5" data-rank="8" data-latency="110" fill="#dae6f5"/>
+        <rect x="380" y="142" width="32" height="35" rx="5" data-rank="9" data-latency="110" fill="#dae6f5"/>
+        <rect x="420" y="142" width="32" height="35" rx="5" data-rank="10" data-latency="110" fill="#dae6f5"/>
+        <rect x="460" y="142" width="32" height="35" rx="5" data-rank="11" data-latency="110" fill="#dae6f5"/>
+        <rect x="500" y="142" width="32" height="35" rx="5" data-rank="12" data-latency="110" fill="#dae6f5"/>
+        <rect x="540" y="142" width="32" height="35" rx="5" data-rank="13" data-latency="110" fill="#dae6f5"/>
+        <rect x="580" y="142" width="32" height="35" rx="5" data-rank="14" data-latency="110" fill="#dae6f5"/>
+        <rect x="620" y="142" width="32" height="35" rx="5" data-rank="15" data-latency="110" fill="#dae6f5"/>
+        <rect x="660" y="142" width="32" height="35" rx="5" data-rank="16" data-latency="110" fill="#dae6f5"/>
+        <rect x="700" y="142" width="32" height="35" rx="5" data-rank="17" data-latency="110" fill="#dae6f5"/>
+        <rect x="740" y="142" width="32" height="35" rx="5" data-rank="18" data-latency="110" fill="#dae6f5"/>
+        <rect x="780" y="142" width="32" height="35" rx="5" data-rank="19" data-latency="300" data-selected="true" stroke="#213550" stroke-width="2.4" fill="#fedbcb"/>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="76" y="203">1</text>
+      <text x="756" y="203">18</text>
+      <text x="796" y="203" font-weight="700">19</text>
+    </g>
+    <text x="60" y="225" font-size="18">最慢条被选中 · 300 毫秒</text>
+
+    <text x="60" y="266" font-size="19" font-weight="700">二十条记录</text>
+    <g data-count="20">
+        <rect x="60" y="284" width="32" height="35" rx="5" data-rank="1" data-latency="110" fill="#dae6f5"/>
+        <rect x="100" y="284" width="32" height="35" rx="5" data-rank="2" data-latency="110" fill="#dae6f5"/>
+        <rect x="140" y="284" width="32" height="35" rx="5" data-rank="3" data-latency="110" fill="#dae6f5"/>
+        <rect x="180" y="284" width="32" height="35" rx="5" data-rank="4" data-latency="110" fill="#dae6f5"/>
+        <rect x="220" y="284" width="32" height="35" rx="5" data-rank="5" data-latency="110" fill="#dae6f5"/>
+        <rect x="260" y="284" width="32" height="35" rx="5" data-rank="6" data-latency="110" fill="#dae6f5"/>
+        <rect x="300" y="284" width="32" height="35" rx="5" data-rank="7" data-latency="110" fill="#dae6f5"/>
+        <rect x="340" y="284" width="32" height="35" rx="5" data-rank="8" data-latency="110" fill="#dae6f5"/>
+        <rect x="380" y="284" width="32" height="35" rx="5" data-rank="9" data-latency="110" fill="#dae6f5"/>
+        <rect x="420" y="284" width="32" height="35" rx="5" data-rank="10" data-latency="110" fill="#dae6f5"/>
+        <rect x="460" y="284" width="32" height="35" rx="5" data-rank="11" data-latency="110" fill="#dae6f5"/>
+        <rect x="500" y="284" width="32" height="35" rx="5" data-rank="12" data-latency="110" fill="#dae6f5"/>
+        <rect x="540" y="284" width="32" height="35" rx="5" data-rank="13" data-latency="110" fill="#dae6f5"/>
+        <rect x="580" y="284" width="32" height="35" rx="5" data-rank="14" data-latency="110" fill="#dae6f5"/>
+        <rect x="620" y="284" width="32" height="35" rx="5" data-rank="15" data-latency="110" fill="#dae6f5"/>
+        <rect x="660" y="284" width="32" height="35" rx="5" data-rank="16" data-latency="110" fill="#dae6f5"/>
+        <rect x="700" y="284" width="32" height="35" rx="5" data-rank="17" data-latency="110" fill="#dae6f5"/>
+        <rect x="740" y="284" width="32" height="35" rx="5" data-rank="18" data-latency="110" fill="#dae6f5"/>
+        <rect x="780" y="284" width="32" height="35" rx="5" data-rank="19" data-latency="110" data-selected="true" stroke="#213550" stroke-width="2.4" fill="#bce7de"/>
+        <rect x="820" y="284" width="32" height="35" rx="5" data-rank="20" data-latency="300" fill="#fedbcb"/>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="76" y="345">1</text>
+      <text x="756" y="345">18</text>
+      <text x="796" y="345" font-weight="700">19</text>
+      <text x="836" y="345">20</text>
+    </g>
+    <text x="60" y="367" font-size="18">第 19 格选中 110 毫秒 · 原来的慢条移到末位</text>
+
+    <g font-size="14">
+      <rect x="58" y="392" width="16" height="16" rx="3" fill="#dae6f5"/><text x="83" y="405">110 毫秒</text>
+      <rect x="201" y="392" width="16" height="16" rx="3" fill="#fedbcb"/><text x="226" y="405">300 毫秒</text>
+      <rect x="344" y="392" width="16" height="16" rx="3" fill="none" stroke="#213550" stroke-width="2"/><text x="369" y="405">最近秩第 19 位</text>
+      <text x="846" y="405" text-anchor="end">横向位置表示顺序</text>
+    </g>
+  </g>
+</svg>

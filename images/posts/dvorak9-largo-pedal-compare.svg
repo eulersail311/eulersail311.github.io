@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="402" viewBox="0 0 900 402" role="img" aria-labelledby="title desc">
+  <title id="title">三种练习中首末音离低音有多远</title>
+  <desc id="desc">甲用实音配降D3，首末音高于低音16和12个半音；乙把旋律升七个半音而低音不动，距离23和19；丙把低音也升七个半音，首末恢复16和12。</desc>
+  <rect width="900" height="402" rx="24" fill="#f6f3ee"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#282833">
+    <text x="43" y="45" font-size="27" font-weight="750">左手换不换，首尾的距离会怎样变</text>
+    <text x="43" y="75" font-size="16" fill="#51565f">每条从低音起算，长度随半音数变化；三个方案使用同一刻度。</text>
+    <rect x="35" y="103" width="827" height="245" rx="13" fill="#fffdfa" stroke="#e0d7ca"/>
+    <path d="M50 152H845 M50 214H845 M50 273H845" stroke="#e3dace" fill="none"/>
+    <text x="251" y="134" font-size="17" font-weight="720">首音离左手多远</text>
+    <text x="573" y="134" font-size="17" font-weight="720">末音离左手多远</text>
+    <g data-variant="1">
+      <text x="54" y="190" font-size="17" font-weight="720" fill="#245c87">甲</text>
+      <text x="87" y="190" font-size="15">实音 ＋ 降 D3</text>
+      <rect x="251" y="174" width="160" height="22" rx="6" fill="#245c87" data-end="first" data-width="16"/>
+      <text x="420" y="190" font-size="16" font-weight="660">16</text>
+      <rect x="573" y="174" width="120" height="22" rx="6" fill="#245c87" data-end="last" data-width="12"/>
+      <text x="702" y="190" font-size="16" font-weight="660">12</text>
+    </g>
+    <g data-variant="2">
+      <text x="54" y="249" font-size="17" font-weight="720" fill="#a04d17">乙</text>
+      <text x="87" y="249" font-size="15">记谱音 ＋ 降 D3</text>
+      <rect x="251" y="233" width="230" height="22" rx="6" fill="#a04d17" data-end="first" data-width="23"/>
+      <text x="490" y="249" font-size="16" font-weight="660">23</text>
+      <rect x="573" y="233" width="190" height="22" rx="6" fill="#a04d17" data-end="last" data-width="19"/>
+      <text x="772" y="249" font-size="16" font-weight="660">19</text>
+    </g>
+    <g data-variant="3">
+      <text x="54" y="308" font-size="17" font-weight="720" fill="#376c54">丙</text>
+      <text x="87" y="308" font-size="15">记谱音 ＋ 降 A3</text>
+      <rect x="251" y="292" width="160" height="22" rx="6" fill="#376c54" data-end="first" data-width="16"/>
+      <text x="420" y="308" font-size="16" font-weight="660">16</text>
+      <rect x="573" y="292" width="120" height="22" rx="6" fill="#376c54" data-end="last" data-width="12"/>
+      <text x="702" y="308" font-size="16" font-weight="660">12</text>
+    </g>
+    <text x="43" y="375" font-size="16" fill="#51565f">甲和丙的末音与左手相差一个八度，乙则相差八度加纯五度。</text>
+  </g>
+</svg>
