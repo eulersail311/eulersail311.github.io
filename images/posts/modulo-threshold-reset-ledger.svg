@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">改变模数边界与重新赋值</title><desc id="desc">原始乙模25时四个最大值变零，总和12，进入15次；模26不改变任何值，总和112，进入1次。第一次模10后再把第八项改成25，下一次模10只有一个叶子变化，总和34，进入7次。</desc>
+<rect width="900" height="430" rx="18" fill="#f3f6fb"/>
+<g font-family="Microsoft YaHei,Arial,sans-serif" fill="#173251">
+<text x="450" y="36" text-anchor="middle" font-size="25" font-weight="700">严格边界与单点赋值，分别改变一次条件</text>
+<rect x="35" y="70" width="400" height="141" rx="12" fill="#dbeafe"/><rect x="465" y="70" width="400" height="141" rx="12" fill="#ccfbf1"/>
+<text x="57" y="106" font-size="22" font-weight="700">模数 25：恰等于最大值</text><text x="57" y="148" font-size="21">25 → 0；3 → 3</text><text x="57" y="187" font-size="21">总和 12；进入 15 次</text>
+<text x="487" y="106" font-size="22" font-weight="700">模数 26：严格大于最大值</text><text x="487" y="148" font-size="21">所有项小于 26，根处返回</text><text x="487" y="187" font-size="21">总和 112；进入 1 次</text>
+<rect x="35" y="236" width="830" height="143" rx="12" fill="#fef3c7"/>
+<text x="57" y="270" font-size="22" font-weight="700">首次模十以后，只重新抬高第八项</text>
+<text x="57" y="313" font-size="21">第八项 3 → 25：总和 32 → 54，赋值路径重新更新最大值</text>
+<text x="57" y="353" font-size="21">再模十：总和 54 → 34，改动 1 叶，进入 1+2+2+2=7 次</text>
+<text x="450" y="414" text-anchor="middle" font-size="18">上方两案重开原始乙；下方赋值实验接在第一次模十之后。</text>
+</g></svg>

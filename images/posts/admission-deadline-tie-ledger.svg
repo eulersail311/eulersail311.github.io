@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+<title id="title">一毫秒预算改变同刻事件的准入顺序</title><desc id="desc">A执行到100毫秒才释放槽，B预算100时先排队过期，预算101时先获得旧队列槽并在101迟到完成。</desc>
+<rect width="900" height="500" rx="18" fill="#f6f8fc"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#17314d">
+<text x="34" y="42" font-size="24" font-weight="700">B 的预算增加 1 ms，后面的谁能入队会改变</text>
+<text x="34" y="74" font-size="17">执行槽 1 · 等待位 1 · C、D 都在 100 ms 到达，先处理 C</text>
+<rect x="34" y="94" width="832" height="70" rx="10" fill="#e8eef9" stroke="#7b99be"/>
+<text x="54" y="123" font-size="18">A：0 ms 启动，100 ms 实际完成；预算截止在 50 ms</text>
+<text x="54" y="150" font-size="16">本例没有取消确认事件，50 ms 不会制造执行空位。</text>
+<rect x="34" y="184" width="403" height="252" rx="12" fill="#e5f1ec" stroke="#7ba392"/>
+<rect x="463" y="184" width="403" height="252" rx="12" fill="#fff0df" stroke="#c39c66"/>
+<text x="54" y="220" font-size="20" font-weight="700">B 预算 100：先在队中到期</text>
+<text x="483" y="220" font-size="20" font-weight="700">B 预算 101：旧队列先启动</text>
+<g font-size="18"><text x="54" y="264">100：B expired，A late</text><text x="54" y="306">100：C 启动，D 排队</text><text x="54" y="348">110：C completed，D 启动</text><text x="54" y="390">115：D completed</text>
+<text x="483" y="264">100：A late，B 启动</text><text x="483" y="306">100：C 排队，D overload</text><text x="483" y="348">101：B late，C 启动</text><text x="483" y="390">111：C completed</text></g>
+<text x="34" y="476" font-size="15">确定性教学契约：队中到期 → 实际完成 → 旧队列启动 → 新到达；非耗时比例图。</text>
+</g></svg>

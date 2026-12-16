@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" role="img" aria-labelledby="title desc">
+  <title id="title">缺测回放中的三条液位估计</title>
+  <desc id="desc">横轴为实际秒数。按时钟在第四秒估到7厘米，压缩时间格估到6，填零估到4.875。报警线为6.8厘米。</desc>
+  <rect width="900" height="456" rx="20" fill="#f6f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#152c41">
+    <text x="36" y="41" font-size="27" font-weight="700">缺测回放中的三条液位估计</text>
+    <text x="76" y="71" font-size="15">估计（厘米）</text>
+    <rect x="72" y="84" width="708" height="288" fill="#fff"/>
+    <rect x="230" y="84" width="263" height="288" fill="#edf2f7"/>
+    <g stroke="#cbd7e3" fill="none">
+      <path d="M72 84H780 M72 156H780 M72 228H780 M72 300H780 M72 372H780"/>
+      <path d="M124 84V372 M281 84V372 M438 84V372 M595 84V372 M752 84V372"/>
+    </g>
+    <path d="M72 84V372H780" stroke="#3b5066" stroke-width="2" fill="none"/>
+    <path d="M72 127.2H780" stroke="#962338" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <text x="788" y="128" fill="#8d243a" font-size="14">报警线 6.8</text>
+    <g text-anchor="end" font-size="15">
+      <text x="61" y="89">8</text><text x="61" y="161">6</text><text x="61" y="233">4</text><text x="61" y="305">2</text><text x="61" y="377">0</text>
+    </g>
+    <text x="361" y="112" text-anchor="middle" font-size="16" fill="#44576e">第二、三秒均未收到读数</text>
+    <path d="M124 264L595 156" fill="none" stroke="#714b9a" stroke-width="3.5" stroke-dasharray="9 6"/>
+    <path d="M595 156L752 138" fill="none" stroke="#714b9a" stroke-width="3.5"/>
+    <path d="M124 264L281 318L438 345L595 196.5L752 158.25" fill="none" stroke="#9b4b20" stroke-width="3.5"/>
+    <path d="M124 264H438L595 120H752" fill="none" stroke="#006f73" stroke-width="4"/>
+    <g fill="#9b4b20" stroke="#fff" stroke-width="1.5">
+      <path d="M281 311L288 318L281 325L274 318Z M438 338L445 345L438 352L431 345Z M595 189.5L602 196.5L595 203.5L588 196.5Z M752 151.25L759 158.25L752 165.25L745 158.25Z"/>
+    </g>
+    <g fill="#714b9a" stroke="#fff" stroke-width="1.5">
+      <rect x="589.5" y="150.5" width="11" height="11"/><rect x="746.5" y="132.5" width="11" height="11"/>
+    </g>
+    <g fill="#006f73" stroke="#fff" stroke-width="1.5">
+      <circle cx="124" cy="264" r="6"/><circle cx="281" cy="264" r="6"/><circle cx="438" cy="264" r="6"/><circle cx="595" cy="120" r="6"/><circle cx="752" cy="120" r="6"/>
+    </g>
+    <g font-size="15" font-weight="700">
+      <text x="607" y="114" fill="#006064">7</text><text x="607" y="169" fill="#5b3b84">6</text><text x="607" y="215" fill="#8a4018">4.875</text>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="124" y="395">1</text><text x="281" y="395">2</text><text x="438" y="395">3</text><text x="595" y="395">4</text><text x="752" y="395">5</text>
+    </g>
+    <text x="788" y="395" font-size="15">时刻（秒）</text>
+    <path d="M110 426h33" stroke="#006f73" stroke-width="4"/><circle cx="126.5" cy="426" r="5" fill="#006f73"/>
+    <path d="M343 426h33" stroke="#714b9a" stroke-width="3.5" stroke-dasharray="9 6"/><rect x="355" y="421" width="10" height="10" fill="#714b9a"/>
+    <path d="M592 426h33" stroke="#9b4b20" stroke-width="3.5"/><path d="M608.5 420l6 6-6 6-6-6Z" fill="#9b4b20"/>
+    <g font-size="16"><text x="155" y="432">按时钟保留缺测</text><text x="388" y="432">跳过两个时间格</text><text x="638" y="432">把缺测当作零读数</text></g>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">八小节，十次起音，二十四拍</title><desc id="desc">舒伯特D759第一乐章前八小节大提琴，十个起点位于零三五六九十十一十二十四十五拍，最后升F2延续九拍。</desc>
+<rect width="900" height="420" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="43" font-size="25" font-weight="700">八小节，十次起音，二十四拍</text>
+<text x="32" y="77" font-size="16">大提琴实音；横向每三拍一小节，纵向按半音等距排列。</text>
+<rect x="565" y="100" width="225" height="195" rx="8" fill="#f1e7d6"/>
+<g stroke="#ced6d4" stroke-width="1"><path d="M190 112V298M265 112V298M340 112V298M415 112V298M490 112V298M565 112V298M640 112V298M715 112V298M790 112V298"/><path d="M190 125H790M190 155H790M190 175H790M190 195H790M190 205H790M190 245H790M190 255H790"/></g>
+<g font-size="16" text-anchor="end"><text x="151" y="130">D3</text><text x="151" y="260">C♯2</text></g>
+<path d="M190 155L265 135L315 125L340 155L415 175L440 205L465 195L490 245L540 255L565 205" fill="none" stroke="#167779" stroke-width="3"/>
+<g fill="#167779"><circle cx="190" cy="155" r="7" data-midi="47" data-beat="0"/><circle cx="265" cy="135" r="7" data-midi="49" data-beat="3"/><circle cx="315" cy="125" r="7" data-midi="50" data-beat="5"/><circle cx="340" cy="155" r="7" data-midi="47" data-beat="6"/><circle cx="415" cy="175" r="7" data-midi="45" data-beat="9"/><circle cx="440" cy="205" r="7" data-midi="42" data-beat="10"/><circle cx="465" cy="195" r="7" data-midi="43" data-beat="11"/><circle cx="490" cy="245" r="7" data-midi="38" data-beat="12"/><circle cx="540" cy="255" r="7" data-midi="37" data-beat="14"/></g>
+<path d="M565 205H790" stroke="#b6602c" stroke-width="6"/><circle cx="565" cy="205" r="8" fill="#b6602c" data-midi="42" data-beat="15"/>
+<g font-size="16" text-anchor="middle"><text x="190" y="139">B2</text><text x="265" y="118">C♯3</text><text x="315" y="104">D3</text><text x="340" y="181">B2</text><text x="415" y="157">A2</text><text x="440" y="234">F♯2</text><text x="465" y="180">G2</text><text x="490" y="270">D2</text><text x="540" y="284">C♯2</text><text x="581" y="186">F♯2</text></g>
+<text x="624" y="239" font-size="17" fill="#924819">同一次起音保持九拍</text>
+<g font-size="16" text-anchor="middle"><text x="228" y="321">1</text><text x="303" y="321">2</text><text x="378" y="321">3</text><text x="453" y="321">4</text><text x="528" y="321">5</text><text x="603" y="321">6</text><text x="678" y="321">7</text><text x="753" y="321">8</text></g>
+<text x="86" y="321" font-size="16">小节</text>
+<text x="32" y="361" font-size="16">慢练 60 拍/分钟：第 15 秒起奏末音，第 24 秒才进入下一小节。</text>
+<text x="32" y="397" font-size="15">点连成轮廓；小节线经过长音，不增加第十一或第十二次起音。</text>
+</g></svg>

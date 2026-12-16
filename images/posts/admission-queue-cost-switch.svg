@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+<title id="title">更多等待容量没有增加本例的按时完成数</title><desc id="desc">固定四请求，队列容量一有一条按时、两条迟到、一条拒绝；队列容量二有一条按时、三条迟到。实际执行工作量由111增至116毫秒。</desc>
+<rect width="900" height="460" rx="18" fill="#f6f8fc"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#17314d">
+<text x="34" y="42" font-size="24" font-weight="700">队列多放一条：准入增加，按时数没有增加</text>
+<text x="34" y="74" font-size="17">固定 4 个请求 · B 预算 101 ms · 同刻按 C、D 顺序处理</text>
+<text x="200" y="111" font-size="15">每格宽度代表 1 条请求</text>
+<g stroke="#d8e0ec" stroke-width="1" fill="none"><path d="M200 142V330M340 142V330M480 142V330M620 142V330M760 142V330"/></g>
+<g font-size="15" text-anchor="middle"><text x="200" y="134">0</text><text x="340" y="134">1</text><text x="480" y="134">2</text><text x="620" y="134">3</text><text x="760" y="134">4</text></g>
+<text x="50" y="194" font-size="21" font-weight="700">队列 1</text>
+<rect x="200" y="157" width="140" height="54" fill="#d9eee6" data-case="Q1" data-status="completed" data-count="1"/><rect x="340" y="157" width="280" height="54" fill="#ffe5b9" data-case="Q1" data-status="late" data-count="2"/><rect x="620" y="157" width="140" height="54" fill="#e3e8ef" data-case="Q1" data-status="overload" data-count="1"/>
+<g font-size="19" text-anchor="middle"><text x="270" y="191" fill="#125c49">按时 1</text><text x="480" y="191" fill="#85521c">迟到 2</text><text x="690" y="191" fill="#415366">拒绝 1</text></g>
+<text x="200" y="239" font-size="17">实际启动 3 次；执行工作量 111 ms</text>
+<text x="50" y="304" font-size="21" font-weight="700">队列 2</text>
+<rect x="200" y="267" width="140" height="54" fill="#d9eee6" data-case="Q2" data-status="completed" data-count="1"/><rect x="340" y="267" width="420" height="54" fill="#ffe5b9" data-case="Q2" data-status="late" data-count="3"/>
+<g font-size="19" text-anchor="middle"><text x="270" y="301" fill="#125c49">按时 1</text><text x="550" y="301" fill="#85521c">迟到 3</text></g>
+<text x="200" y="349" font-size="17">实际启动 4 次；执行工作量 116 ms</text>
+<rect x="34" y="377" width="832" height="42" rx="8" fill="#e8eef9" stroke="#7b99be"/>
+<text x="54" y="404" font-size="18">准入 3 → 4；按时 1 → 1；迟到 2 → 3；额外执行 5 ms</text>
+<text x="34" y="446" font-size="14">合成事件账本，不是吞吐基准；队列过期与入口拒绝均不计入下游执行工作。</text>
+</g></svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">下一条读数到来前经过三个预测间隔</title>
+  <desc id="desc">从第一秒的更新方差1开始，第二秒加到2，第三秒加到3，第四秒读数前加到4。合并三秒得到同样的4，压缩成一秒会只得到2。</desc>
+  <rect width="900" height="360" rx="20" fill="#f6f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#152c41">
+    <text x="36" y="46" font-size="27" font-weight="700">下一条读数到来前经过三个预测间隔</text>
+    <text x="36" y="76" font-size="15">方差单位为平方厘米，前三次预测只改变方差</text>
+    <g stroke="#359398" stroke-width="2">
+      <rect x="36" y="110" width="156" height="107" rx="12" fill="#fff"/>
+      <rect x="261" y="110" width="156" height="107" rx="12" fill="#e9f2f8"/>
+      <rect x="486" y="110" width="156" height="107" rx="12" fill="#e9f2f8"/>
+      <rect x="711" y="110" width="153" height="107" rx="12" fill="#e2f5f0"/>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="114" y="139">第 1 秒 · 已更新</text><text x="339" y="139">第 2 秒 · 缺测</text>
+      <text x="564" y="139">第 3 秒 · 缺测</text><text x="787" y="139">第 4 秒 · 读数前</text>
+    </g>
+    <g text-anchor="middle" font-size="24" font-weight="700">
+      <text x="114" y="179">1</text><text x="339" y="179">2</text><text x="564" y="179">3</text><text x="787" y="179">4</text>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#375068">
+      <text x="114" y="202">起始后验方差</text><text x="339" y="202">仅预测</text><text x="564" y="202">仅预测</text><text x="787" y="202">用于计算增益</text>
+    </g>
+    <path d="M197 169h55l-7-5m7 5-7 5 M422 169h55l-7-5m7 5-7 5 M647 169h55l-7-5m7 5-7 5" fill="none" stroke="#28626b" stroke-width="2"/>
+    <g text-anchor="middle" font-size="14" fill="#20545c">
+      <text x="225" y="156">+1</text><text x="450" y="156">+1</text><text x="675" y="156">+1</text>
+    </g>
+    <rect x="36" y="247" width="407" height="79" rx="12" fill="#e2f5f0"/>
+    <rect x="457" y="247" width="407" height="79" rx="12" fill="#f4ebf8"/>
+    <text x="54" y="277" font-size="18" font-weight="700" fill="#14525a">合并三秒 · 累加方差 3</text>
+    <text x="54" y="305" font-size="16">先验方差 4，增益 4 / (4 + 2) = 2 / 3</text>
+    <text x="475" y="277" font-size="18" font-weight="700" fill="#5b3b84">压缩成一秒 · 只加方差 1</text>
+    <text x="475" y="305" font-size="16">先验方差 2，增益 2 / (2 + 2) = 1 / 2</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+<title id="title">同一轮廓，三个音区位置</title><desc id="desc">大提琴前四个实音B2升C3D3B2，低音提琴低八度B1升C2D2B1，自拟上移八度为B3升C4D4B3。</desc>
+<rect width="900" height="410" rx="18" fill="#f6f4ed"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#24364b">
+<text x="32" y="44" font-size="25" font-weight="700">同一轮廓，三个音区位置</text>
+<text x="32" y="79" font-size="16">仅列前四次起音；横向格距不表示时长，中央 C = C4。</text>
+<g stroke="#ccd4d2" stroke-width="2"><path d="M235 150H745M235 230H745M235 310H745"/></g>
+<g font-size="17"><text x="32" y="157">大提琴实音</text><text x="32" y="237">低音提琴实音</text><text x="32" y="317">自拟上移八度</text></g>
+<g fill="#167779" data-register="cello"><rect x="235" y="126" width="90" height="48" rx="7" data-midi="47"/><rect x="375" y="126" width="90" height="48" rx="7" data-midi="49"/><rect x="515" y="126" width="90" height="48" rx="7" data-midi="50"/><rect x="655" y="126" width="90" height="48" rx="7" data-midi="47"/></g>
+<g fill="#527a9e" data-register="bass"><rect x="235" y="206" width="90" height="48" rx="7" data-midi="35"/><rect x="375" y="206" width="90" height="48" rx="7" data-midi="37"/><rect x="515" y="206" width="90" height="48" rx="7" data-midi="38"/><rect x="655" y="206" width="90" height="48" rx="7" data-midi="35"/></g>
+<g fill="#b6602c" data-register="higher"><rect x="235" y="286" width="90" height="48" rx="7" data-midi="59"/><rect x="375" y="286" width="90" height="48" rx="7" data-midi="61"/><rect x="515" y="286" width="90" height="48" rx="7" data-midi="62"/><rect x="655" y="286" width="90" height="48" rx="7" data-midi="59"/></g>
+<g font-size="19" font-weight="600" fill="#fff" text-anchor="middle"><text x="280" y="157">B2</text><text x="420" y="157">C♯3</text><text x="560" y="157">D3</text><text x="700" y="157">B2</text><text x="280" y="237">B1</text><text x="420" y="237">C♯2</text><text x="560" y="237">D2</text><text x="700" y="237">B1</text><text x="280" y="317">B3</text><text x="420" y="317">C♯4</text><text x="560" y="317">D4</text><text x="700" y="317">B3</text></g>
+<g font-size="16" text-anchor="middle"><text x="812" y="157">参照</text><text x="812" y="237">−12 半音</text><text x="812" y="317">+12 半音</text></g>
+<text x="32" y="378" font-size="15">两手同步叠加时，每个起点有两个键发声；十个时点仍是十个时点。</text>
+</g></svg>
