@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="436" viewBox="0 0 900 436" role="img" aria-labelledby="title description">
+  <title id="title">向量窗口多读一位，D 从第二降到第三</title>
+  <desc id="description">窗口为二时，关键词前两位为 A、B，向量前两位为 D、E。融合前两名是 A、D。两路窗口扩到第三位时，关键词多了 C，向量多了 B，B 获得额外贡献。融合前两名变为 B、A，D 位于第三。</desc>
+  <rect width="900" height="436" rx="24" fill="#f5f8fc"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#172d46">
+    <text x="48" y="48" font-size="28" font-weight="700">向量窗口多读一位，D 从第二降到第三</text>
+    <text x="48" y="78" font-size="17">两路排序固定 · 每路窗口从 2 扩到 3 · 重排仍只收两条</text>
+    <rect x="48" y="102" width="390" height="275" rx="16" fill="#fff" stroke="#a9bfd4"/>
+    <rect x="462" y="102" width="390" height="275" rx="16" fill="#fff" stroke="#a9bfd4"/>
+    <g font-size="18" font-weight="700">
+      <text x="72" y="141">每路只读两位</text>
+      <text x="486" y="141">每路都多读一位</text>
+    </g>
+    <g font-size="16">
+      <text x="72" y="177">关键词窗口：A、B</text>
+      <text x="72" y="211">向量窗口　：D、E</text>
+      <text x="486" y="177">关键词窗口：A、B、C</text>
+      <text x="486" y="211">向量窗口　：D、E、<tspan font-weight="700" fill="#90451e">B</tspan></text>
+    </g>
+    <path d="M72 229H415 M486 229H828" stroke="#cad9e7" stroke-width="1.3"/>
+    <g font-size="15">
+      <text x="72" y="256">融合前两名</text>
+      <text x="486" y="256">融合前两名</text>
+    </g>
+    <rect x="72" y="273" width="60" height="39" rx="9" fill="#dce8f8"/>
+    <rect x="145" y="273" width="60" height="39" rx="9" fill="#b6e6db"/>
+    <rect x="486" y="273" width="60" height="39" rx="9" fill="#f9dbc3"/>
+    <rect x="559" y="273" width="60" height="39" rx="9" fill="#dce8f8"/>
+    <g font-size="21" font-weight="700" text-anchor="middle">
+      <text x="102" y="299" data-shortlist="A">A</text><text x="175" y="299" data-shortlist="D">D</text>
+      <text x="516" y="299" data-shortlist="B">B</text><text x="589" y="299" data-shortlist="A">A</text>
+    </g>
+    <g font-size="16">
+      <text x="72" y="350" fill="#135b54">第 2 名 D 进入重排</text>
+      <text x="486" y="350" fill="#90451e">第 3 名 D 被截掉</text>
+    </g>
+    <text x="48" y="411" font-size="16">B 升到第 1。A 和 D 仍同分，按固定 ID 次序保持 A 在前。</text>
+  </g>
+</svg>

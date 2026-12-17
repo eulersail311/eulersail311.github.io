@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title description">
+  <title id="title">固定融合全序，逐步扩大重排预算</title>
+  <desc id="description">融合全序为 B、A、D、E、C、F、G，第 3 位 D 和第 6 位 F 相关。预算为二时只有 B 和 A，预算为三时多纳入 D，预算为六时也纳入 F。</desc>
+  <rect width="900" height="420" rx="24" fill="#f5f8fc"/>
+  <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#172d46">
+    <text x="48" y="49" font-size="29" font-weight="700">固定融合全序，逐步扩大重排预算</text>
+    <text x="48" y="79" font-size="17">窗口固定为 4 · 每行都从同一个融合排序的开头截取</text>
+    <g font-size="14" text-anchor="middle">
+      <text x="222" y="132">第 1 位</text>
+      <text x="311" y="132">第 2 位</text>
+      <text x="400" y="132" font-weight="700" fill="#135b54">第 3 位</text>
+      <text x="489" y="132">第 4 位</text>
+      <text x="578" y="132">第 5 位</text>
+      <text x="667" y="132" font-weight="700" fill="#135b54">第 6 位</text>
+      <text x="756" y="132">第 7 位</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="48" y="188">预算 2</text>
+      <text x="48" y="249">预算 3</text>
+      <text x="48" y="310">预算 6</text>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <g data-budget="2">
+      <rect x="190" y="164" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="B" data-included="true"/>
+      <text x="222" y="187" font-weight="700" fill="#183148">B</text>
+      <rect x="279" y="164" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="A" data-included="true"/>
+      <text x="311" y="187" font-weight="700" fill="#183148">A</text>
+      <rect x="368" y="164" width="64" height="35" rx="8" fill="#f8fbff" stroke="#247970" data-doc="D" data-included="false"/>
+      <text x="400" y="187" font-weight="400" fill="#4d6579">D</text>
+      <rect x="457" y="164" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="E" data-included="false"/>
+      <text x="489" y="187" font-weight="400" fill="#4d6579">E</text>
+      <rect x="546" y="164" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="C" data-included="false"/>
+      <text x="578" y="187" font-weight="400" fill="#4d6579">C</text>
+      <rect x="635" y="164" width="64" height="35" rx="8" fill="#f8fbff" stroke="#247970" data-doc="F" data-included="false"/>
+      <text x="667" y="187" font-weight="400" fill="#4d6579">F</text>
+      <rect x="724" y="164" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="G" data-included="false"/>
+      <text x="756" y="187" font-weight="400" fill="#4d6579">G</text>
+      </g>
+      <g data-budget="3">
+      <rect x="190" y="225" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="B" data-included="true"/>
+      <text x="222" y="248" font-weight="700" fill="#183148">B</text>
+      <rect x="279" y="225" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="A" data-included="true"/>
+      <text x="311" y="248" font-weight="700" fill="#183148">A</text>
+      <rect x="368" y="225" width="64" height="35" rx="8" fill="#b6e6db" stroke="#247970" data-doc="D" data-included="true"/>
+      <text x="400" y="248" font-weight="700" fill="#183148">D</text>
+      <rect x="457" y="225" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="E" data-included="false"/>
+      <text x="489" y="248" font-weight="400" fill="#4d6579">E</text>
+      <rect x="546" y="225" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="C" data-included="false"/>
+      <text x="578" y="248" font-weight="400" fill="#4d6579">C</text>
+      <rect x="635" y="225" width="64" height="35" rx="8" fill="#f8fbff" stroke="#247970" data-doc="F" data-included="false"/>
+      <text x="667" y="248" font-weight="400" fill="#4d6579">F</text>
+      <rect x="724" y="225" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="G" data-included="false"/>
+      <text x="756" y="248" font-weight="400" fill="#4d6579">G</text>
+      </g>
+      <g data-budget="6">
+      <rect x="190" y="286" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="B" data-included="true"/>
+      <text x="222" y="309" font-weight="700" fill="#183148">B</text>
+      <rect x="279" y="286" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="A" data-included="true"/>
+      <text x="311" y="309" font-weight="700" fill="#183148">A</text>
+      <rect x="368" y="286" width="64" height="35" rx="8" fill="#b6e6db" stroke="#247970" data-doc="D" data-included="true"/>
+      <text x="400" y="309" font-weight="700" fill="#183148">D</text>
+      <rect x="457" y="286" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="E" data-included="true"/>
+      <text x="489" y="309" font-weight="700" fill="#183148">E</text>
+      <rect x="546" y="286" width="64" height="35" rx="8" fill="#dce8f8" stroke="#7d98b4" data-doc="C" data-included="true"/>
+      <text x="578" y="309" font-weight="700" fill="#183148">C</text>
+      <rect x="635" y="286" width="64" height="35" rx="8" fill="#b6e6db" stroke="#247970" data-doc="F" data-included="true"/>
+      <text x="667" y="309" font-weight="700" fill="#183148">F</text>
+      <rect x="724" y="286" width="64" height="35" rx="8" fill="#f8fbff" stroke="#c7d6e3" data-doc="G" data-included="false"/>
+      <text x="756" y="309" font-weight="400" fill="#4d6579">G</text>
+      </g>
+    </g>
+    <path d="M48 346H852" stroke="#cad9e7" stroke-width="1.4"/>
+    <g font-size="15">
+      <rect x="48" y="369" width="17" height="17" rx="3" fill="#dce8f8" stroke="#7d98b4"/><text x="76" y="383">进入重排</text>
+      <rect x="185" y="369" width="17" height="17" rx="3" fill="#b6e6db" stroke="#247970"/><text x="213" y="383">相关证据进入重排</text>
+      <rect x="405" y="369" width="17" height="17" rx="3" fill="#f8fbff" stroke="#247970"/><text x="433" y="383">相关证据尚未入围</text>
+    </g>
+  </g>
+</svg>

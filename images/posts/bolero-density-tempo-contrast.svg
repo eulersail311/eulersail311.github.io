@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="442" viewBox="0 0 900 442" role="img" aria-labelledby="title desc">
+  <title id="title">小鼓四种练习的击数与拍长</title>
+  <desc id="desc">四种练习均有六拍。甲按原节奏，24击，6秒。乙只简化第二小节的末拍，20击，6秒。丙渐强，24击，6秒。丁更改节拍器速度，24击，4.5秒。</desc>
+  <defs><linearGradient id="rise"><stop stop-color="#a5ccc1"/><stop offset="1" stop-color="#206257"/></linearGradient></defs>
+  <rect width="900" height="442" rx="22" fill="#f7f4ef"/>
+  <g fill="#262832" font-family="system-ui, 'Microsoft YaHei', sans-serif">
+    <text x="44" y="45" font-size="27" font-weight="750">同样六拍，敲得密与拍子变快是两件事</text>
+    <text x="44" y="76" font-size="16" fill="#515662">四条共用一把秒尺。每条都从第一下算到下一轮第一下。</text>
+    <rect x="34" y="104" width="828" height="260" rx="15" fill="#fffdfa" stroke="#ded4c7"/>
+    <path d="M250 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <path d="M340 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <path d="M430 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <path d="M520 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <path d="M610 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <path d="M700 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <path d="M790 119V346" stroke="#e4d9ca" stroke-dasharray="3 4"/>
+    <g data-variant="1">
+      <text x="54" y="138" font-size="16" font-weight="720">甲 · 照谱轻敲</text>
+      <text x="54" y="159" font-size="15" fill="#515662" data-hits="24">24 击</text>
+      <rect data-length="6" x="250" y="132" width="540" height="25" rx="6" fill="#23627c"/>
+      <path data-beat="1" d="M340 134V155" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="2" d="M430 134V155" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="3" d="M520 134V155" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="4" d="M610 134V155" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="5" d="M700 134V155" stroke="#fffdfa" stroke-width="1.6"/>
+      <text x="800" y="151" font-size="15" font-weight="700">6 秒</text>
+    </g>
+    <g data-variant="2">
+      <text x="54" y="196" font-size="16" font-weight="720">乙 · 末拍改敲两下</text>
+      <text x="54" y="217" font-size="15" fill="#515662" data-hits="20">20 击</text>
+      <rect data-length="6" x="250" y="190" width="540" height="25" rx="6" fill="#865835"/>
+      <path data-beat="1" d="M340 192V213" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="2" d="M430 192V213" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="3" d="M520 192V213" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="4" d="M610 192V213" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="5" d="M700 192V213" stroke="#fffdfa" stroke-width="1.6"/>
+      <text x="800" y="209" font-size="15" font-weight="700">6 秒</text>
+    </g>
+    <g data-variant="3">
+      <text x="54" y="254" font-size="16" font-weight="720">丙 · 照谱逐渐加力</text>
+      <text x="54" y="275" font-size="15" fill="#515662" data-hits="24">24 击</text>
+      <rect data-length="6" x="250" y="248" width="540" height="25" rx="6" fill="url(#rise)"/>
+      <path data-beat="1" d="M340 250V271" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="2" d="M430 250V271" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="3" d="M520 250V271" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="4" d="M610 250V271" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="5" d="M700 250V271" stroke="#fffdfa" stroke-width="1.6"/>
+      <text x="800" y="267" font-size="15" font-weight="700">6 秒</text>
+    </g>
+    <g data-variant="4">
+      <text x="54" y="312" font-size="16" font-weight="720">丁 · 换成每分钟 80 拍</text>
+      <text x="54" y="333" font-size="15" fill="#515662" data-hits="24">24 击</text>
+      <rect data-length="4.5" x="250" y="306" width="405" height="25" rx="6" fill="#655187"/>
+      <path data-beat="1" d="M317.5 308V329" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="2" d="M385 308V329" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="3" d="M452.5 308V329" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="4" d="M520 308V329" stroke="#fffdfa" stroke-width="1.6"/>
+      <path data-beat="5" d="M587.5 308V329" stroke="#fffdfa" stroke-width="1.6"/>
+      <text x="665" y="325" font-size="15" font-weight="700">4.5 秒</text>
+    </g>
+    <path d="M250 368H790 M250 368v6m90-6v6m90-6v6m90-6v6m90-6v6m90-6v6m90-6v6" stroke="#82766a" fill="none"/>
+    <g fill="#515662" font-size="15" text-anchor="middle">
+      <text x="250" y="394">0</text>
+      <text x="340" y="394">1</text>
+      <text x="430" y="394">2</text>
+      <text x="520" y="394">3</text>
+      <text x="610" y="394">4</text>
+      <text x="700" y="394">5</text>
+      <text x="790" y="394">6</text>
+    </g>
+    <text x="817" y="394" font-size="15" fill="#515662">秒</text>
+    <text x="44" y="419" font-size="15" fill="#515662">三种 60 拍练习每拍 1 秒。丁的每一拍缩到 0.75 秒。</text>
+  </g>
+</svg>

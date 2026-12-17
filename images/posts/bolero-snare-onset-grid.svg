@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="387" viewBox="0 0 900 387" role="img" aria-labelledby="title desc">
+  <title id="title">波莱罗开头小鼓两小节的起音格</title>
+  <desc id="desc">每小节三拍，每拍六格。前两拍两行都敲第一、四、五、六格。第一个小节第三拍只敲第一、四格；第二个小节的第三拍敲满六格，两小节的第三拍一样长。</desc>
+  <rect width="900" height="387" rx="22" fill="#f7f4ef"/>
+  <g fill="#262832" font-family="system-ui, 'Microsoft YaHei', sans-serif">
+    <text x="44" y="45" font-size="27" font-weight="750">一拍六格，只有第三拍换了敲法</text>
+    <text x="44" y="76" font-size="16" fill="#515662">上下两行用相同的起点和格宽。圆点所在的格要敲，空格也照数。</text>
+    <rect x="34" y="104" width="828" height="206" rx="15" fill="#fffdfa" stroke="#ded4c7"/>
+    <rect x="614" y="158" width="210" height="138" fill="#f6e8d7"/>
+    <path d="M194 158V297" stroke="#aba395" stroke-width="1.6"/>
+    <path d="M229 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M264 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M299 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M334 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M369 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M404 158V297" stroke="#aba395" stroke-width="1.6"/>
+    <path d="M439 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M474 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M509 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M544 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M579 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M614 158V297" stroke="#aba395" stroke-width="1.6"/>
+    <path d="M649 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M684 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M719 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M754 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M789 158V297" stroke="#dcd5cc" stroke-width="1"/>
+    <path d="M824 158V297" stroke="#aba395" stroke-width="1.6"/>
+    <path d="M49 230H824" stroke="#e3d9ce"/>
+    <text x="299" y="132" font-size="17" font-weight="700" text-anchor="middle">第一拍</text>
+    <text x="509" y="132" font-size="17" font-weight="700" text-anchor="middle">第二拍</text>
+    <text x="719" y="132" font-size="17" font-weight="700" text-anchor="middle">第三拍</text>
+    <text x="211.5" y="153" font-size="13" text-anchor="middle" fill="#505662">1</text>
+    <text x="246.5" y="153" font-size="13" text-anchor="middle" fill="#505662">2</text>
+    <text x="281.5" y="153" font-size="13" text-anchor="middle" fill="#505662">3</text>
+    <text x="316.5" y="153" font-size="13" text-anchor="middle" fill="#505662">4</text>
+    <text x="351.5" y="153" font-size="13" text-anchor="middle" fill="#505662">5</text>
+    <text x="386.5" y="153" font-size="13" text-anchor="middle" fill="#505662">6</text>
+    <text x="421.5" y="153" font-size="13" text-anchor="middle" fill="#505662">1</text>
+    <text x="456.5" y="153" font-size="13" text-anchor="middle" fill="#505662">2</text>
+    <text x="491.5" y="153" font-size="13" text-anchor="middle" fill="#505662">3</text>
+    <text x="526.5" y="153" font-size="13" text-anchor="middle" fill="#505662">4</text>
+    <text x="561.5" y="153" font-size="13" text-anchor="middle" fill="#505662">5</text>
+    <text x="596.5" y="153" font-size="13" text-anchor="middle" fill="#505662">6</text>
+    <text x="631.5" y="153" font-size="13" text-anchor="middle" fill="#505662">1</text>
+    <text x="666.5" y="153" font-size="13" text-anchor="middle" fill="#505662">2</text>
+    <text x="701.5" y="153" font-size="13" text-anchor="middle" fill="#505662">3</text>
+    <text x="736.5" y="153" font-size="13" text-anchor="middle" fill="#505662">4</text>
+    <text x="771.5" y="153" font-size="13" text-anchor="middle" fill="#505662">5</text>
+    <text x="806.5" y="153" font-size="13" text-anchor="middle" fill="#505662">6</text>
+    <text x="59" y="202" font-size="17" font-weight="720">第 1 小节</text>
+    <text x="59" y="222" font-size="13" fill="#515662">共 10 击</text>
+    <text x="59" y="266" font-size="17" font-weight="720">第 2 小节</text>
+    <text x="59" y="286" font-size="13" fill="#515662">共 14 击</text>
+    <circle cx="211.5" cy="198" r="7" data-bar="1" data-index="0" fill="#126568"/>
+    <circle cx="316.5" cy="198" r="7" data-bar="1" data-index="3" fill="#126568"/>
+    <circle cx="351.5" cy="198" r="7" data-bar="1" data-index="4" fill="#126568"/>
+    <circle cx="386.5" cy="198" r="7" data-bar="1" data-index="5" fill="#126568"/>
+    <circle cx="421.5" cy="198" r="7" data-bar="1" data-index="6" fill="#126568"/>
+    <circle cx="526.5" cy="198" r="7" data-bar="1" data-index="9" fill="#126568"/>
+    <circle cx="561.5" cy="198" r="7" data-bar="1" data-index="10" fill="#126568"/>
+    <circle cx="596.5" cy="198" r="7" data-bar="1" data-index="11" fill="#126568"/>
+    <circle cx="631.5" cy="198" r="7" data-bar="1" data-index="12" fill="#9b4b18"/>
+    <circle cx="736.5" cy="198" r="7" data-bar="1" data-index="15" fill="#9b4b18"/>
+    <circle cx="211.5" cy="262" r="7" data-bar="2" data-index="0" fill="#126568"/>
+    <circle cx="316.5" cy="262" r="7" data-bar="2" data-index="3" fill="#126568"/>
+    <circle cx="351.5" cy="262" r="7" data-bar="2" data-index="4" fill="#126568"/>
+    <circle cx="386.5" cy="262" r="7" data-bar="2" data-index="5" fill="#126568"/>
+    <circle cx="421.5" cy="262" r="7" data-bar="2" data-index="6" fill="#126568"/>
+    <circle cx="526.5" cy="262" r="7" data-bar="2" data-index="9" fill="#126568"/>
+    <circle cx="561.5" cy="262" r="7" data-bar="2" data-index="10" fill="#126568"/>
+    <circle cx="596.5" cy="262" r="7" data-bar="2" data-index="11" fill="#126568"/>
+    <circle cx="631.5" cy="262" r="7" data-bar="2" data-index="12" fill="#9b4b18"/>
+    <circle cx="666.5" cy="262" r="7" data-bar="2" data-index="13" fill="#9b4b18"/>
+    <circle cx="701.5" cy="262" r="7" data-bar="2" data-index="14" fill="#9b4b18"/>
+    <circle cx="736.5" cy="262" r="7" data-bar="2" data-index="15" fill="#9b4b18"/>
+    <circle cx="771.5" cy="262" r="7" data-bar="2" data-index="16" fill="#9b4b18"/>
+    <circle cx="806.5" cy="262" r="7" data-bar="2" data-index="17" fill="#9b4b18"/>
+    <text x="44" y="351" font-size="16" fill="#515662">第三拍从两击变成六击，两条末拍仍占完全一样的宽度。</text>
+  </g>
+</svg>
