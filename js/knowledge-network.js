@@ -12,7 +12,7 @@
     document.addEventListener('fullscreenchange',()=>{if(full&&!document.fullscreenElement)exitFull();});
     root.addEventListener('keydown',e=>{if(!full)return;if(e.key==='Escape'){e.preventDefault();exitFull();}if(e.key==='Tab'){const focusable=[...root.querySelectorAll('button,input,select,a[href],[tabindex="0"]')].filter(n=>n.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
     document.addEventListener('pjax:send',()=>{if(full)exitFull();});
-    const NS='http://www.w3.org/2000/svg',palette=['#9b7ee0','#47a6ba','#d99a52','#dc7d9a','#6faa75','#7c9ed9','#b49b51','#b587c4'];
+    const NS='http://www.w3.org/2000/svg',palette=['#9b7ee0','#47a6ba','#d99a52','#dc7d9a','#6faa75','#7c9ed9','#b49b51','#b587c4','#58a597'];
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let nodes=[],links=[],layer,frame=0,steps=0,camera={x:0,y:0,k:1},gesture=null,suppress=0,selected=null;
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+<title id="title">电阻分压器的负载与电压表接线</title><desc id="desc">5伏低压电源经10千欧上电阻到输出节点，10千欧下电阻、可移去的外接负载和10兆欧电压表均连接到共同的零伏参考点。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#176e99"/></marker></defs>
+<rect width="900" height="540" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#1c3146">
+<text x="36" y="48" font-size="27" font-weight="700">从输出节点看：三个支路接在同一对端点</text>
+<text x="36" y="83" font-size="19" fill="#52657a">输入 5 V · 上下各 10 kΩ · 电压表使用直流电压档</text>
+<g fill="none" stroke="#344e64" stroke-width="3" stroke-linejoin="round">
+<path d="M110 200V125H350V162M350 220V305M350 363V420H110V315"/>
+<rect x="330" y="162" width="40" height="58" rx="3" fill="#e2edf4"/>
+<rect x="330" y="305" width="40" height="58" rx="3" fill="#e2edf4"/>
+<path d="M350 265H770V301M350 420H770V365M580 265V305M580 363V420"/>
+<rect x="560" y="305" width="40" height="58" rx="3" fill="#fff0d7" stroke="#a56713"/>
+<rect x="55" y="200" width="110" height="115" rx="9" fill="#e8f0f6"/>
+<circle cx="770" cy="333" r="32" fill="#e5f3ed" stroke="#287c60"/>
+<path d="M435 420V435M417 435H453M423 444H447M429 453H441"/>
+</g>
+<g fill="#344e64"><circle cx="350" cy="265" r="5"/><circle cx="580" cy="265" r="5"/><circle cx="350" cy="420" r="5"/><circle cx="580" cy="420" r="5"/></g>
+<g font-size="21">
+<text x="110" y="235" text-anchor="middle">＋</text><text x="110" y="266" text-anchor="middle" font-size="25" font-weight="700">5 V</text><text x="110" y="298" text-anchor="middle">−</text>
+<text x="195" y="180">R₁</text><text x="195" y="210">10 kΩ</text>
+<text x="195" y="325">R₂</text><text x="195" y="356">10 kΩ</text>
+<text x="580" y="209" text-anchor="middle">外接负载 R<tspan baseline-shift="sub" font-size="14">L</tspan></text>
+<text x="580" y="247" text-anchor="middle" font-size="17" fill="#80551b">100 kΩ / 10 kΩ / 移去</text>
+<text x="770" y="220" text-anchor="middle">电压表</text><text x="770" y="247" text-anchor="middle" font-size="18">Rₘ = 10 MΩ</text>
+<text x="770" y="342" text-anchor="middle" font-size="27" font-weight="700" fill="#21664f">V</text>
+<text x="395" y="394" font-size="18">0 V 参考点</text>
+<text x="392" y="150" font-size="18" fill="#176e99">输出电压：中点相对 0 V</text>
+</g>
+<path d="M404 162L365 249" stroke="#176e99" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+<rect x="36" y="478" width="828" height="40" rx="8" fill="#e7eef4"/>
+<text x="450" y="504" text-anchor="middle" font-size="18">断电改线 · 黑笔 COM 接参考点 · 红笔电压端接中点 · 不用电流档跨接电源</text>
+</g></svg>

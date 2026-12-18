@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>电阻分压 从空载公式到带载测量 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用 5 V、两只 10 kΩ 电阻和三种负载，亲手区分空载电压、带载电压与电压表读数，再用节点电流和戴维南等效解释同样分压比为何得到不同结果。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="电阻分压 从空载公式到带载测量">
+<meta property="og:url" content="https://eulersail.com/esblog/67381.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用 5 V、两只 10 kΩ 电阻和三种负载，亲手区分空载电压、带载电压与电压表读数，再用节点电流和戴维南等效解释同样分压比为何得到不同结果。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-17T07:20:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T07:20:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="万用表">
+<meta property="article:tag" content="电路基础">
+<meta property="article:tag" content="电阻分压">
+<meta property="article:tag" content="戴维南等效">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67381.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '电阻分压 从空载公式到带载测量',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-17 15:20:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261214-2"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">191</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">314</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">电阻分压 从空载公式到带载测量</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-17T07:20:00.000Z" title="发表于 2026-12-17 15:20:00">2026-12-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-17T07:20:00.000Z" title="更新于 2026-12-17 15:20:00">2026-12-17</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/">电子电路</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">1.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="电阻分压 从空载公式到带载测量" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="systems"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="systems"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>CIRCUIT LAB</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>5</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>2</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>1</strong><small>组对照与手算表</small></span></div></div><p>先确认接线、单位和元件条件，再算预期、动手测量，并改变一个条件复查。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>5 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#先搭一个有明确参考点的分压器"><span>01</span><strong>先搭一个有明确参考点的分压器</strong></a></li><li><a href="#空载公式从相同电流开始"><span>02</span><strong>空载公式从相同电流开始</strong></a></li><li><a href="#接上负载后，先在中点数电流"><span>03</span><strong>接上负载后，先在中点数电流</strong></a></li><li><a href="#表接上去，也会改变被测对象"><span>04</span><strong>表接上去，也会改变被测对象</strong></a></li><li><a href="#比例不变，把电阻都缩小十倍"><span>05</span><strong>比例不变，把电阻都缩小十倍</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary id="reading-visual-index"><strong>图表索引</strong><span>3 项</span></summary><nav aria-label="本文图表索引"><ol><li data-reading-visual-kind="illustration"><a href="#divider-load-meter-figure"><span>图 1</span><strong>图 1｜电压表也是接在输出端的一个支路</strong></a></li><li data-reading-visual-kind="table"><a href="#reading-visual-1"><span>表 1</span><small>所在章节「接上负载后，先在中点数电流」</small></a></li><li data-reading-visual-kind="chart"><a href="#divider-scale-figure"><span>图 2</span><strong>图 2｜更小的输出电阻，换来更大的空载耗流</strong></a></li></ol></nav></details></section><p data-reading-numbers="true">两只相等电阻接在 <span class="reading-number">5</span> V 两端，中点应当是 <span class="reading-number">2.5</span> V。再从中点接一只电阻到地，电压却降了：原来的公式算错了吗？</p>
+<p>变化来自<strong>输出端开始取电流</strong>。这篇从可以搭起来的低压实验出发，逐步把负载、电压表和电阻大小纳入同一个模型。文中数值均为理想元件的计算预期，读者可以据此记录自己的测量，不把预测冒充实测。</p>
+<span id="more"></span>
+
+<h2 id="先搭一个有明确参考点的分压器"><a href="#先搭一个有明确参考点的分压器" class="headerlink" title="先搭一个有明确参考点的分压器"></a>先搭一个有明确参考点的分压器</h2><p data-reading-numbers="true">准备隔离的低压直流电源、面包板、导线、万用表，两只 <span class="reading-number">10</span> kΩ 电阻，以及 <span class="reading-number">100</span> kΩ、<span class="reading-number">10</span> kΩ 负载电阻。另备两只 <span class="reading-number">1</span> kΩ 电阻用于最后的对照。普通 <span class="reading-quantity"><span class="reading-number">0.25</span> W</span> 电阻即可。</p>
+<p data-reading-numbers="true">把电源设为 <span class="reading-number">5</span> V、限流 <span class="reading-number">10</span> mA，关闭输出后接线：上电阻从正端接到中点，下电阻从中点接到负端。把负端约定为本电路的 <span class="reading-number">0</span> V 参考点；这里的地符号不表示必须接建筑物保护地。电阻本身无正负，但面包板同一连通排中的孔已经相连，先检查上下电阻有没有被导线短接。</p>
+<p>万用表黑笔插 COM，红笔插电压电阻端，选择直流电压档。先接黑笔到参考点，再接红笔到中点；表笔与下电阻并联。每次换电阻都先关闭输出，接好后再上电。<a target="_blank" rel="noopener" href="https://assets.fluke.com/manuals/87______umeng0800.pdf#page=27">Fluke 87 使用手册的电压与电流测量说明</a>区分了两种接法：测电压并联，测电流串联。本文用电阻压降推算电流，无需换到电流插孔；电流档不可直接跨接电源两端。</p>
+
+<figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration" id="divider-load-meter-figure" data-reading-visual="" data-reading-visual-kind="illustration" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="分压器的负载与电压表并联接线图，可横向查看"><img class="no-lazy" src="/images/posts/voltage-divider-load-meter.svg" width="900" height="540" loading="lazy" decoding="async" alt="5伏电源经上方10千欧电阻到输出节点，下方10千欧电阻、外接负载与10兆欧电压表均从输出节点接到零伏参考点"></div><figcaption><strong>图 1｜电压表也是接在输出端的一个支路</strong><p>移去外接负载，才得到只接电压表的状态；理想空载还要求电压表不取电流。图中电源为隔离的低压直流源。</p><a href="/images/posts/voltage-divider-load-meter.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<h2 id="空载公式从相同电流开始"><a href="#空载公式从相同电流开始" class="headerlink" title="空载公式从相同电流开始"></a>空载公式从相同电流开始</h2><p data-reading-numbers="true">先在纸上去掉负载和电压表。两电阻中流过同一电流，总电阻是 <span class="reading-number">20</span> kΩ，所以电流为 <span class="reading-number">0.25</span> mA；下电阻的压降就是 <span class="reading-number">2.5</span> V。这是<a target="_blank" rel="noopener" href="https://wiki.analog.com/university/courses/engineering_discovery/lab_13#theory">Analog Devices 教学实验的串联分压推导</a>所用的条件。</p>
+
+<div class="article-equation" id="divider-open-equation"><strong>空载分压 E1</strong><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="I = V_s / (R_1 + R_2)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><msub><mi>V</mi><mi>s</mi></msub><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">I = V_s / (R_1 + R_2)</annotation></semantics></math><template class="reading-math-original">I = V_s / (R_1 + R_2)</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="V_0 = V_s R_2 / (R_1 + R_2)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>s</mi></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">V_0 = V_s R_2 / (R_1 + R_2)</annotation></semantics></math><template class="reading-math-original">V_0 = V_s R_2 / (R_1 + R_2)</template></span></div><p><span class="reading-math-render reading-math-scroll" data-reading-math-source="V_s " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-sail-linear">V_s </annotation></semantics></math><template class="reading-math-original">V_s </template></span>是电源两端电压，<span class="reading-math-render reading-math-scroll" data-reading-math-source="R_1 " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-sail-linear">R_1 </annotation></semantics></math><template class="reading-math-original">R_1 </template></span>在上<span class="reading-math-render reading-math-scroll" data-reading-math-source="、R_2 " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mtext>、</mtext><msub><mi>R</mi><mn>2</mn></msub></mrow></mrow><annotation encoding="application/x-sail-linear">、R_2 </annotation></semantics></math><template class="reading-math-original">、R_2 </template></span>在下，<span class="reading-math-render reading-math-scroll" data-reading-math-source="V_0 " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-sail-linear">V_0 </annotation></semantics></math><template class="reading-math-original">V_0 </template></span>是没有外部取流时的输出电压。</p></div>
+
+
+<p data-reading-numbers="true">上下各 <span class="reading-number">10</span> kΩ 时，每只电阻功率为 <span class="reading-number">0.625</span> mW，远小于 <span class="reading-quantity"><span class="reading-number">0.25</span> W</span>。这个检查保证所选元件在本算例的功率范围内，并不说明分压器能给任意设备供电。</p>
+<h2 id="接上负载后，先在中点数电流"><a href="#接上负载后，先在中点数电流" class="headerlink" title="接上负载后，先在中点数电流"></a>接上负载后，先在中点数电流</h2><p data-reading-numbers="true">断电，把 <span class="reading-number">10</span> kΩ 负载接在中点和参考点之间。下电阻与负载的两端分别相同，因此是并联；它们合起来只有 <span class="reading-number">5</span> kΩ，再与上方的 <span class="reading-number">10</span> kΩ 串联。输出变成 <span class="reading-number">5/3</span> V，约 <span class="reading-number">1.667</span> V。</p>
+<p data-reading-numbers="true">也可以直接在中点写基尔霍夫电流定律：流进的电流等于流出的电流。先忽略表的取流，上电阻流入约 <span class="reading-number">0.3333</span> mA，下电阻和负载各流出约 <span class="reading-number">0.1667</span> mA。上电阻与下电阻已经不再流过同一电流，不能继续把它们当成单独串联的一对。</p>
+
+<div class="article-equation" id="divider-node-equation"><strong>含电压表的节点方程 E2</strong><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="(V_s − V) / R_1 = V / R_2 + V / R_L + V / R_m" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>V</mi><mi>s</mi></msub><mo>−</mo><mi>V</mi></mrow><mo stretchy="true" fence="true">)</mo></mrow><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>=</mo><mrow><mfrac><mi>V</mi><msub><mi>R</mi><mn>2</mn></msub></mfrac><mo>+</mo><mfrac><mi>V</mi><msub><mi>R</mi><mi>L</mi></msub></mfrac><mo>+</mo><mfrac><mi>V</mi><msub><mi>R</mi><mi>m</mi></msub></mfrac></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">(V_s − V) / R_1 = V / R_2 + V / R_L + V / R_m</annotation></semantics></math><template class="reading-math-original">(V_s − V) / R_1 = V / R_2 + V / R_L + V / R_m</template></span></div><p><span class="reading-math-render reading-math-scroll" data-reading-math-source="R_L " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-sail-linear">R_L </annotation></semantics></math><template class="reading-math-original">R_L </template></span>是外接负载，<span class="reading-math-render reading-math-scroll" data-reading-math-source="R_m " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>R</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-sail-linear">R_m </annotation></semantics></math><template class="reading-math-original">R_m </template></span>是电压表输入电阻；某支路没有接入时，删掉该支路的电流项。这里采用直流稳态、电源内阻和导线电阻可忽略的模型。</p></div>
+
+
+<p data-reading-numbers="true">现在按顺序接入 <span class="reading-number">100</span> kΩ、<span class="reading-number">10</span> kΩ，再移去外接负载，每次记录电源实测电压和中点读数。计算栏先使用标称 <span class="reading-number">5</span> V；若电源实际为 <span class="reading-number">4.98</span> V，把本表电压统一乘 <span class="reading-number">4.98/5</span> 后再比较。</p>
+<table id="reading-visual-1" data-reading-visual="" data-reading-visual-kind="table" data-reading-table-style="matrix" tabindex="-1">
+<thead>
+<tr>
+<th>上、下电阻</th>
+<th>外接负载</th>
+<th align="right">忽略电压表的输出</th>
+<th align="right">接 10 MΩ 电压表的预期读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-reading-numbers="true"><span class="reading-number">10</span> kΩ、<span class="reading-number">10</span> kΩ</td>
+<td>无</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">2.500000</span> V</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">2.498751</span> V</td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">10</span> kΩ、<span class="reading-number">10</span> kΩ</td>
+<td data-reading-numbers="true"><span class="reading-number">100</span> kΩ</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">2.380952</span> V</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">2.379819</span> V</td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">10</span> kΩ、<span class="reading-number">10</span> kΩ</td>
+<td data-reading-numbers="true"><span class="reading-number">10</span> kΩ</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">1.666667</span> V</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">1.666111</span> V</td>
+</tr>
+<tr>
+<td data-reading-numbers="true"><span class="reading-number">1</span> kΩ、<span class="reading-number">1</span> kΩ</td>
+<td data-reading-numbers="true"><span class="reading-number">10</span> kΩ</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">2.380952</span> V</td>
+<td align="right" data-reading-numbers="true"><span class="reading-number">2.380839</span> V</td>
+</tr>
+</tbody></table><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+<p>表中多留小数用于复算，不代表仪表有这么高的分辨率或准确度。电阻公差、接触和电源误差通常会盖过最后几位；先在断电、元件至少一端脱离电路时量阻值，再代入节点式，更容易定位偏差。</p>
+<h2 id="表接上去，也会改变被测对象"><a href="#表接上去，也会改变被测对象" class="headerlink" title="表接上去，也会改变被测对象"></a>表接上去，也会改变被测对象</h2><p data-reading-numbers="true">表里把电压档等效为 <span class="reading-number">10</span> MΩ 电阻。<a target="_blank" rel="noopener" href="https://assets.fluke.com/manuals/87______umeng0800.pdf#page=27">Fluke 87 手册</a>给出其电压档约 <span class="reading-number">10</span> MΩ 输入阻抗；自己的仪表应查对应档位说明，不能把这个数套到低阻抗档或所有型号。</p>
+<p data-reading-numbers="true">只接表时，<span class="reading-number">10</span> MΩ 与下电阻并联，使读数比理想空载低约 <span class="reading-number">1.249</span> mV，相对变化约 <span class="reading-quantity"><span class="reading-number">0.050</span>%</span>。接 <span class="reading-number">10</span> kΩ 负载后，表又与负载并联，所以读数比 <span class="reading-number">1.666667</span> V 略低。这里为了直流稳态忽略输入电容；刚接通的瞬态另当别论。</p>
+
+<details class="mechanism-check"><summary>自检：移去外接负载后读到 2.499 V，能立即判定电阻接错了吗？</summary><div><p data-reading-numbers="true">不能。<span class="reading-number">10</span> MΩ 电压表模型本身就预期约 <span class="reading-number">2.498751</span> V，还需考虑电源实值、仪表准确度与电阻公差。先确认参考点和档位，再用实测阻值重算。</p></div></details>
+
+
+<h2 id="比例不变，把电阻都缩小十倍"><a href="#比例不变，把电阻都缩小十倍" class="headerlink" title="比例不变，把电阻都缩小十倍"></a>比例不变，把电阻都缩小十倍</h2><p data-reading-numbers="true">现在保持外接 <span class="reading-number">10</span> kΩ 负载，把上下电阻换成 <span class="reading-number">1</span> kΩ。空载仍是 <span class="reading-number">2.5</span> V，带载却升到约 <span class="reading-number">2.381</span> V。要解释它，可以把原分压器从输出端看成一个戴维南等效：一个空载电压源，串联一个输出电阻。求后者时将理想输入电压源置零，即用导线替代，所以上下电阻在输出端看来并联。</p>
+
+<div class="article-equation" id="divider-thevenin-equation"><strong>输出端等效 E3</strong><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="R_T = R_1 R_2 / (R_1 + R_2)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">R_T = R_1 R_2 / (R_1 + R_2)</annotation></semantics></math><template class="reading-math-original">R_T = R_1 R_2 / (R_1 + R_2)</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="V = V_0 R_L / (R_T + R_L)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub><msub><mi>R</mi><mi>L</mi></msub></mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">V = V_0 R_L / (R_T + R_L)</annotation></semantics></math><template class="reading-math-original">V = V_0 R_L / (R_T + R_L)</template></span></div><p>第二式先忽略电压表；计入电压表时，用负载与表的并联等效电阻替换<span class="reading-math-render reading-math-scroll" data-reading-math-source=" R_L。" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>R</mi><mi>L</mi></msub><mtext>。</mtext></mrow></mrow><annotation encoding="application/x-sail-linear"> R_L。</annotation></semantics></math><template class="reading-math-original"> R_L。</template></span></p></div>
+
+
+<p data-reading-numbers="true">两只 <span class="reading-number">10</span> kΩ 对应 <span class="reading-number">5</span> kΩ 输出电阻，两只 <span class="reading-number">1</span> kΩ 对应 <span class="reading-number">500</span> Ω。相同负载从后者取电，内部压降更小；代价是空载电源电流从 <span class="reading-number">0.25</span> mA 增至 <span class="reading-number">2.5</span> mA，持续消耗的总功率从 <span class="reading-number">1.25</span> mW 增至 <span class="reading-number">12.5</span> mW。<a target="_blank" rel="noopener" href="https://www.analog.com/en/resources/glossary/voltage-divider.html">Analog Devices 的分压器定义</a>也把静态耗流和输出电阻列为选择电阻值时的权衡。</p>
+
+<figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="divider-scale-figure" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="同分压比下电阻缩小十倍的输出电压与耗流对照，可横向查看"><img class="no-lazy" src="/images/posts/voltage-divider-resistance-scale.svg" width="900" height="480" loading="lazy" decoding="async" alt="接相同10千欧负载时，两只10千欧输出1.666667伏，两只1千欧输出2.380952伏；理想空载均2.5伏，空载电流分别0.25和2.5毫安"></div><figcaption><strong>图 2｜更小的输出电阻，换来更大的空载耗流</strong><p data-reading-numbers="true">固定输入 <span class="reading-number">5</span> V、负载 <span class="reading-number">10</span> kΩ；本图忽略电压表，比较的空载电流来自移去负载后的状态。</p><a href="/images/posts/voltage-divider-resistance-scale.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+<details class="mechanism-check"><summary>自检：要让 10 kΩ 负载造成的电压下降不超过空载值的 1%，500 Ω 输出电阻够小吗？</summary><div><p data-reading-numbers="true">不够。下降比例为<span class="reading-math-render reading-math-scroll" data-reading-math-source=" R_T/(R_T+R_L)，" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline"><semantics><mrow><mrow><mfrac><msub><mi>R</mi><mi>T</mi></msub><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac><mtext>，</mtext></mrow></mrow><annotation encoding="application/x-sail-linear"> R_T/(R_T+R_L)，</annotation></semantics></math><template class="reading-math-original"> R_T/(R_T+R_L)，</template></span><span class="reading-number">500/10500</span> 约为 <span class="reading-quantity"><span class="reading-number">4.76</span>%</span>。要求不超过 <span class="reading-quantity"><span class="reading-number">1</span>%</span>，应有 <span class="reading-math-render reading-math-scroll" data-reading-math-source="R_T" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-sail-linear">R_T</annotation></semantics></math><template class="reading-math-original">R_T</template></span>≤<span class="reading-math-render reading-math-scroll" data-reading-math-source="R_L" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-sail-linear">R_L</annotation></semantics></math><template class="reading-math-original">R_L</template></span>/<span class="reading-number">99</span>，负载 <span class="reading-number">10</span> kΩ 时约为 <span class="reading-number">101</span> Ω；继续降阻会增加静态耗流，也可以另选缓冲或稳压方案。</p></div></details>
+
+
+<p>完成实验后，应能同时说清三个量：没有取流时的空载电压、接实际负载后的工作电压，以及仪表接入后的读数。下一篇把时间加入电路，观察<a href="/esblog/67382.html">RC 充放电</a>；再用<a href="/esblog/67383.html">二极管与 LED 限流</a>练习负载不再服从固定电阻时的判断。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67381.html">https://eulersail.com/esblog/67381.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E4%B8%87%E7%94%A8%E8%A1%A8/">万用表</a><a class="post-meta__tags" href="/tags/%E7%94%B5%E8%B7%AF%E5%9F%BA%E7%A1%80/">电路基础</a><a class="post-meta__tags" href="/tags/%E7%94%B5%E9%98%BB%E5%88%86%E5%8E%8B/">电阻分压</a><a class="post-meta__tags" href="/tags/%E6%88%B4%E7%BB%B4%E5%8D%97%E7%AD%89%E6%95%88/">戴维南等效</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67382.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>RC 电路 从充放电到一阶低通</strong></a><a class="post-adjacent-card" href="/esblog/67035.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>Hodges–Lehmann 估计 从 Walsh 平均数到配对位置区间</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;67383.html"><time datetime="2026-12-17">2026-12-17</time><strong>LED 限流 从伏安特性到电阻选值</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">191</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">314</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%90%AD%E4%B8%80%E4%B8%AA%E6%9C%89%E6%98%8E%E7%A1%AE%E5%8F%82%E8%80%83%E7%82%B9%E7%9A%84%E5%88%86%E5%8E%8B%E5%99%A8"><span class="toc-text">先搭一个有明确参考点的分压器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A9%BA%E8%BD%BD%E5%85%AC%E5%BC%8F%E4%BB%8E%E7%9B%B8%E5%90%8C%E7%94%B5%E6%B5%81%E5%BC%80%E5%A7%8B"><span class="toc-text">空载公式从相同电流开始</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E4%B8%8A%E8%B4%9F%E8%BD%BD%E5%90%8E%EF%BC%8C%E5%85%88%E5%9C%A8%E4%B8%AD%E7%82%B9%E6%95%B0%E7%94%B5%E6%B5%81"><span class="toc-text">接上负载后，先在中点数电流</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A1%A8%E6%8E%A5%E4%B8%8A%E5%8E%BB%EF%BC%8C%E4%B9%9F%E4%BC%9A%E6%94%B9%E5%8F%98%E8%A2%AB%E6%B5%8B%E5%AF%B9%E8%B1%A1"><span class="toc-text">表接上去，也会改变被测对象</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%94%E4%BE%8B%E4%B8%8D%E5%8F%98%EF%BC%8C%E6%8A%8A%E7%94%B5%E9%98%BB%E9%83%BD%E7%BC%A9%E5%B0%8F%E5%8D%81%E5%80%8D"><span class="toc-text">比例不变，把电阻都缩小十倍</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67383.html" title="LED 限流 从伏安特性到电阻选值">LED 限流 从伏安特性到电阻选值</a><time datetime="2026-12-17T07:22:00.000Z" title="发表于 2026-12-17 15:22:00">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67382.html" title="RC 电路 从充放电到一阶低通">RC 电路 从充放电到一阶低通</a><time datetime="2026-12-17T07:21:00.000Z" title="发表于 2026-12-17 15:21:00">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67381.html" title="电阻分压 从空载公式到带载测量">电阻分压 从空载公式到带载测量</a><time datetime="2026-12-17T07:20:00.000Z" title="发表于 2026-12-17 15:20:00">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67035.html" title="Hodges–Lehmann 估计 从 Walsh 平均数到配对位置区间">Hodges–Lehmann 估计 从 Walsh 平均数到配对位置区间</a><time datetime="2026-12-03T11:45:00.000Z" title="发表于 2026-12-03 19:45:00">2026-12-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/86917.html" title="两半无限体接触导热 从热逸散率到界面温度">两半无限体接触导热 从热逸散率到界面温度</a><time datetime="2026-12-03T11:45:00.000Z" title="发表于 2026-12-03 19:45:00">2026-12-03</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  const spaceProse = () => {
+    // A MathML expression and its verbatim annotation form an atomic unit.
+    pangu.ignoredTags = /^(script|code|pre|textarea|math|annotation|template)$/i
+    pangu.autoSpacingPage()
+  }
+  if (typeof pangu === 'object') spaceProse()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        spaceProse()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261217-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261214-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

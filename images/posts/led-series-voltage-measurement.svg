@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">LED 串联限流与电阻压降测量</title>
+  <desc id="desc">5伏低压直流电源经1.2千欧电阻和LED回到0伏。电压表并联在电阻两端，正向LED阴极K朝向0伏。电阻压降3.10伏对应名义支路电流2.583毫安。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#167c80"/></marker></defs>
+  <rect width="900" height="470" rx="16" fill="#f7fafb"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#203946">
+    <text x="40" y="42" font-size="25" font-weight="700">先测电阻压降，再计算支路电流</text>
+    <text x="40" y="74" font-size="17" fill="#526675">5 V 低压直流 · 1.2 kΩ ±5% · 红色 WP7113ID</text>
+    <g stroke="#344f60" stroke-width="3" fill="none" stroke-linejoin="round">
+      <path d="M110 187V155H268M392 155H545M605 155H770V308H110V267"/>
+      <circle cx="110" cy="227" r="40" fill="#fff"/>
+      <rect x="268" y="136" width="124" height="38" rx="3" fill="#fff"/>
+      <path d="M545 132V178L598 155ZM598 131V179M598 155H605" fill="#f7d7ce"/>
+      <path d="M574 122 599 97M592 129 617 104" stroke="#167c80" marker-end="url(#arrow)"/>
+      <path d="M242 155V111H305M355 111H417V155" stroke="#a64446"/>
+      <circle cx="330" cy="111" r="25" fill="#fff" stroke="#a64446"/>
+      <path d="M445 222H511" stroke="#167c80" marker-end="url(#arrow)"/>
+    </g>
+    <g fill="#344f60"><circle cx="242" cy="155" r="5"/><circle cx="417" cy="155" r="5"/></g>
+    <text x="110" y="218" text-anchor="middle" font-size="22">+</text>
+    <text x="110" y="251" text-anchor="middle" font-size="24">−</text>
+    <text x="330" y="119" text-anchor="middle" font-size="23" fill="#a64446">V</text>
+    <text x="62" y="161" text-anchor="end" font-size="17">5.00 V</text>
+    <text x="804" y="314" font-size="18">0 V</text>
+    <text x="330" y="207" text-anchor="middle" font-size="20">R = 1200 Ω</text>
+    <text x="542" y="205" font-size="18">A</text>
+    <text x="590" y="205" font-size="18">K</text>
+    <text x="643" y="199" font-size="18">LED</text>
+    <text x="643" y="226" font-size="16" fill="#526675">横线一侧为 K</text>
+    <text x="434" y="253" font-size="18" fill="#167c80">I ≈ 2.583 mA</text>
+    <text x="242" y="104" text-anchor="end" font-size="16" fill="#a64446">红笔 +</text>
+    <text x="430" y="116" font-size="16" fill="#a64446">黑笔 −</text>
+    <rect x="40" y="343" width="820" height="95" rx="10" fill="#e6f2f1"/>
+    <text x="60" y="374" font-size="19" font-weight="600">直流电压档：红笔插 VΩ，黑笔插 COM</text>
+    <text x="60" y="405" font-size="18">名义算例 U<tspan baseline-shift="sub" font-size="12">R</tspan> = 3.10 V，I = U<tspan baseline-shift="sub" font-size="12">R</tspan> / R；实物请代入实测阻值和压降。</text>
+  </g>
+</svg>

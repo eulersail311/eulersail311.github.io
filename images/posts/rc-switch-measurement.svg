@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">5V RC充放电与电容端电压测量</title>
+  <desc id="desc">先断后通开关把10千欧串联电阻输入接至5伏或公共地。100微法极性电容正端接输出，负端接地。直流电压表并联在电容两端，红线接正端，黑线接地。</desc>
+  <rect width="900" height="470" rx="16" fill="#f6f8fb"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203446">
+    <text x="34" y="41" font-size="24" font-weight="700">RC 充放电：同一电阻，两种输入</text>
+    <text x="34" y="73" font-size="16">5V限流直流源 · R = 10kΩ · C = 100µF / 16V以上</text>
+    <g fill="none" stroke="#203446" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 140 H205 M100 285 H205 M245 200 H325 M435 200 H560 V257 M560 283 V345 H100 V285 M560 200 H765 V239 M765 301 V345 H560"/>
+      <rect x="325" y="185" width="110" height="30" rx="2" fill="#fff"/>
+      <path d="M535 257 H585 M535 283 H585"/>
+      <path d="M245 200 L205 140" stroke="#0b6f76" stroke-width="5"/>
+      <circle cx="205" cy="140" r="7" fill="#fff"/>
+      <circle cx="205" cy="285" r="7" fill="#fff"/>
+      <circle cx="245" cy="200" r="6" fill="#203446"/>
+      <circle cx="560" cy="200" r="5" fill="#203446"/>
+      <circle cx="560" cy="345" r="5" fill="#203446"/>
+      <circle cx="765" cy="270" r="31" fill="#fff"/>
+      <path d="M560 345 V360 M540 360 H580 M546 368 H574 M553 376 H567"/>
+    </g>
+    <text x="75" y="119" font-size="19" font-weight="700">+5V</text>
+    <text x="76" y="266" font-size="19">GND</text>
+    <text x="163" y="321" font-size="15">下端：放电</text>
+    <text x="154" y="112" font-size="15">上端：充电</text>
+    <text x="266" y="171" font-size="16">公共端</text>
+    <text x="339" y="165" font-size="19">R 10kΩ</text>
+    <text x="520" y="167" font-size="19" font-weight="700">输出</text>
+    <text x="593" y="255" font-size="18">C 100µF</text>
+    <text x="513" y="249" font-size="21" font-weight="700">+</text>
+    <text x="515" y="302" font-size="21" font-weight="700">−</text>
+    <text x="582" y="313" font-size="15">负极接GND</text>
+    <text x="753" y="277" font-size="23" font-weight="700">V</text>
+    <text x="805" y="266" font-size="17">直流</text>
+    <text x="805" y="290" font-size="17">电压挡</text>
+    <text x="780" y="228" font-size="16" fill="#8b3636">红笔</text>
+    <text x="780" y="330" font-size="16">黑笔</text>
+    <text x="601" y="375" font-size="16">电源负端与表计共地</text>
+    <path d="M34 401 H866" stroke="#c7d2dc"/>
+    <text x="34" y="430" font-size="17">断电改线 · 电解电容核对极性 · 经10kΩ放电后量至低于0.05V再操作</text>
+    <text x="34" y="455" font-size="15" fill="#526477">开关使用先断后通型，任何位置都不把电源正端直接连到GND。</text>
+  </g>
+</svg>

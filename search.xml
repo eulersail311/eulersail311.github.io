@@ -4,6 +4,99 @@
   
     
     <entry>
+      <title>LED 限流 从伏安特性到电阻选值</title>
+      <link href="/esblog/67383.html"/>
+      <url>/esblog/67383.html</url>
+      
+        <content type="html"><![CDATA[<p><a href="/esblog/67381.html">分压与负载</a>里，接入负载会改变输出；<a href="/esblog/67382.html">RC 充电</a>里，电压随时间移动。换成 LED，新的问题是元件的电流与电压不再成正比。给一颗红灯接上 5 V，需要的不是记住一个固定“导通电压”，而是先给电流安排一条受限制的通路。</p><p>下面用一颗红色 Kingbright WP7113ID、1.2 kΩ ±5% 的 0.25 W 电阻、面包板和万用表做练习。电源使用输出可调且有限流功能的低压直流台式电源。文中读数都是计算预期，未冒充实测记录。</p><span id="more"></span><h2 id="先读测试条件，再定自己的目标"><a href="#先读测试条件，再定自己的目标" class="headerlink" title="先读测试条件，再定自己的目标"></a>先读测试条件，再定自己的目标</h2><p><a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf">厂家 WP7113ID 数据表</a>的 V.14A 第 2 页，在环境温度 25 ℃、正向电流 10 mA 的测试条件下，列出正向压降典型值 1.9 V、最大值 2.3 V；同页列出的 30 mA 是直流正向电流绝对最大额定值。这三种数字用途不同：测试电流约定了怎样测，典型值供估算，绝对最大值划出应避免接近的边界。</p><p>本练习把名义电流选在约 2.6 mA，再检查变化后的上界。它没有要求灯达到数据表的亮度测试条件。低电流通常仍能观察到发光，实际可见程度与个体、环境光有关；不要因为白天看着不亮就移走电阻。数据表第 3 页的曲线也说明，正向电流会随压降非线性变化，LED 并不是把两端永远钳在 1.9 V 的理想电压源。</p><h2 id="用回路电压选电阻"><a href="#用回路电压选电阻" class="headerlink" title="用回路电压选电阻"></a>用回路电压选电阻</h2><p>接线顺序为电源正端、电阻、LED 阳极 A、阴极 K、电源负端。正向导通时，电阻与 LED 分掉电源电压，串联支路流过同一电流。用实测电阻压降计算电流，是本练习最容易复核的一步。</p><div class="article-equation"><strong>回路关系与名义估算</strong><div class="equation-body">U_S = U_R + V_F(I)<br>I = U_R / R<br>I ≈ (5.00 − 1.90) / 1200 A ≈ 2.583 mA<br>P_R = U_R² / R ≈ 8.008 mW</div><p>U 表示电压，R 用 Ω，算出的电流先是 A。V_F(I) 强调正向压降依赖工作电流，代入 1.90 V 只是在选值时作近似。</p></div><p>这里没有用串联电阻“规定”一个精确电流。真实工作点同时满足电阻直线关系和 LED 的伏安特性。更换个体、温度或电源后，两者交点会移动。电阻越大，同样的压降误差引起的电流变化越小，代价是电流和亮度降低。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="LED 串联限流与电阻压降测量接线，可横向查看"><img class="no-lazy" src="/images/posts/led-series-voltage-measurement.svg" width="900" height="470" loading="lazy" alt="5伏电源、1.2千欧电阻和红色LED构成串联回路，电压表并接在电阻两端，阴极K朝向0伏回路"></div><figcaption><strong>先量电阻压降，再反推支路电流</strong><p>图中的 3.10 V 和 2.583 mA 是名义算例；电压档使用 VΩ 与 COM 插孔。电流档的接法见后文。</p><a href="/images/posts/led-series-voltage-measurement.svg">查看原图</a></figcaption></figure><h2 id="把容差和换条件分开算"><a href="#把容差和换条件分开算" class="headerlink" title="把容差和换条件分开算"></a>把容差和换条件分开算</h2><p>先把电源变化设成 4.75–5.25 V，电阻范围由 ±5% 算得 1140–1260 Ω。为了练习组合条件，另自定 LED 压降扫描区间 1.60–2.30 V。<strong>这个区间不是厂家对约 2–3 mA 电流的保证范围</strong>，不能把 10 mA 下的最大压降直接搬来作低电流保证。下表各行都以所列压降为假设；改变电流后，实物压降也会变。</p><div class="table-wrap" id="led-current-hand-table" tabindex="0" role="region" aria-label="LED 限流六组假设条件与计算结果，可横向查看"><table><thead><tr><th>条件</th><th>电源 / V</th><th>假设压降 / V</th><th>电阻 / Ω</th><th>电流 / mA</th><th>电阻功率 / mW</th></tr></thead><tbody><tr><td>名义估算</td><td>5.00</td><td>1.90</td><td>1200</td><td>2.583</td><td>8.008</td></tr><tr><td>扫描低电流端</td><td>4.75</td><td>2.30</td><td>1260</td><td>1.944</td><td>4.764</td></tr><tr><td>扫描高电流端</td><td>5.25</td><td>1.60</td><td>1140</td><td>3.202</td><td>11.686</td></tr><tr><td>仅改电源</td><td>3.30</td><td>1.90</td><td>1200</td><td>1.167</td><td>1.633</td></tr><tr><td>仅改电阻</td><td>5.00</td><td>1.90</td><td>680</td><td>4.559</td><td>14.132</td></tr><tr><td>零压降保守界</td><td>5.25</td><td>0.00</td><td>1140</td><td>4.605</td><td>24.178</td></tr></tbody></table></div><p>第一行先算电阻电压 3.10 V，再除以 1200 Ω；功率用电压平方除以电阻。扫描低端同时取低电源、高压降和高阻值，高端反向组合。它们是该假设长方体内的极值，并不表示同一颗 LED 能在所有组合中独立取到给定压降。</p><p>最后一行换一种更保守的检查：只要求这条无其他能量源的直流支路中，正向 LED 压降非负，连 LED 短路的零压降情况也算进去。</p><div class="article-equation"><strong>不依赖扫描区间的上界</strong><div class="equation-body">R_min = 1200 × (1 − 0.05) Ω = 1140 Ω<br>I ≤ U_S / R_min ≤ 5.25 / 1140 A ≈ 4.605 mA<br>P_R ≤ 5.25² / 1140 W ≈ 24.178 mW</div><p>在给定电源上限、电阻容差和正常额定使用条件下，1.2 kΩ 方案把电流压在 5 mA 以下；0.25 W 电阻也留有明显功率余量。</p></div><p>换成 680 Ω 后，名义电流虽只有 4.559 mA，却不能沿用上述 5 mA 上限结论：把 ±5% 同样算入，最小阻值为 646 Ω，零压降上界变成约 8.127 mA。比较方案要重算边界，不能只看名义那一行。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="LED 假设扫描电流与独立保守上界对照，可横向查看"><img class="no-lazy" src="/images/posts/led-current-tolerance-ledger.svg" width="900" height="456" loading="lazy" alt="三组假设工作点电流依次为1.944、2.583、3.202毫安；另列不依赖假设压降区间的4.605毫安保守上界，均低于5毫安练习线"></div><figcaption><strong>区间内极值与保守上界，依据不同</strong><p>前三条是表中的参数扫描，末条只用 5.25 V、1140 Ω 和非负压降；图中没有把扫描值画成数据表保证。</p><a href="/images/posts/led-current-tolerance-ledger.svg">查看原图</a></figcaption></figure><h2 id="按次序接线并留下三项读数"><a href="#按次序接线并留下三项读数" class="headerlink" title="按次序接线并留下三项读数"></a>按次序接线并留下三项读数</h2><ol><li>电源关闭输出，先在电路外用电阻档量电阻并记下阻值。按厂家封装图核对 LED 极性；长短脚可能被剪过，不单凭脚长判断。把 K 接到负端方向，检查面包板同排连通关系。</li><li>将电源设为 5.00 V、限流 10 mA，保持输出关闭，完成图中串联接线。万用表黑笔插 COM、红笔插 VΩ，选择普通高输入阻抗直流电压档，不选 LoZ 低阻抗档。开启输出后先量实际电源电压，再将两笔分别接电阻两端，记录压降。</li><li>用压降除以第一步实测阻值。例如读到 3.00 V、阻值 1200 Ω，就得 2.500 mA。再测 LED 两端电压，核对两段压降之和是否接近实测电源；表的精度、读数时刻和接触电阻都会造成小差别。</li><li>关闭输出后只把电源设定改为 3.30 V，再开输出，重复记录电源、电阻压降、LED 压降三项。电流通常降低，LED 压降也会随之改变；把新读数代回公式，不要求它恰好等于表里的固定压降近似。</li></ol><p>计算时忽略了高阻电压表的微小分流。例如输入电阻为 10 MΩ、压降 3.10 V 时，表吸收 0.00031 mA；严格说 LED 电流还要加上这一项。若电源进入恒流状态，实际输出电压可能达不到设定值，应先关输出查接线与阻值。若灯不亮，也先关输出查极性和通路，保留串联电阻。</p><h2 id="直接测电流时，表必须串联"><a href="#直接测电流时，表必须串联" class="headerlink" title="直接测电流时，表必须串联"></a>直接测电流时，表必须串联</h2><p>前面的方法保留了完整支路，不必拆线。若还要核对电流档，应先关闭输出，确认仪表支持毫安量程、保险丝和额定条件，按自己仪表说明把红笔移到对应电流插孔，选直流电流档，再断开支路的一处，把仪表接入断口。重新开输出后，电流依次经过电阻、LED 和表。</p><p>电流档内阻很低，<strong>不得将两笔直接跨接电源</strong>。测完关闭输出，恢复原线，并将红笔放回 VΩ 插孔。串入电流表会引入负担电压，因此两种测法略有差别并不奇怪。接法依据可参看 <a href="https://media.fluke.com/5e1db354-3a6e-49cf-9edd-b10800c0e608_original%20file.pdf#page=13">Fluke 用户手册“Measuring AC or DC Current”</a>；量程、端子仍以手中型号为准。</p><details class="article-self-check"><summary>自检：数据表在 10 mA 测压降，是否必须把练习调到 10 mA？</summary><p>不用。10 mA 是该项特性的测试条件，30 mA 是绝对最大额定值，都不是本文的工作目标。我们先选择较小电流，再检查上界、功率与可观察性。</p></details><details class="article-self-check"><summary>自检：为什么不能把 680 Ω 那行称为“保证小于 5 mA”？</summary><p>4.559 mA 只属于给定名义条件。电源升高、电阻偏小或 LED 压降降低都会增大电流；按同一零压降检查，680 Ω ±5% 的上界为 8.127 mA，已经失去原方案的 5 mA 约束。</p></details>]]></content>
+      
+      
+      <categories>
+          
+          <category> 电子电路 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> LED </tag>
+            
+            <tag> 限流电阻 </tag>
+            
+            <tag> 万用表 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>RC 电路 从充放电到一阶低通</title>
+      <link href="/esblog/67382.html"/>
+      <url>/esblog/67382.html</url>
+      
+        <content type="html"><![CDATA[<p><a href="/esblog/67381.html">上一篇的电阻分压</a>给定输入后，可以直接算出稳态输出。接入电容，电路还要回答另一个问题：输出经过多久才接近那个值？这一篇用同一只电容做充电、放电和负载对照，再解释为什么它能削弱快速变化。</p><p>准备一个限流的 5V 直流电源、10kΩ 与 20kΩ 电阻各一只、100µF 铝电解电容一只、先断后通的单刀双掷开关及万用表。电阻用 0.25W 即可，电容额定电压选 16V 或以上。本文所有曲线和表格都是理想模型计算，实物结果应另外记录。</p><span id="more"></span><h2 id="接线与测量先把极性说清"><a href="#接线与测量先把极性说清" class="headerlink" title="接线与测量先把极性说清"></a>接线与测量先把极性说清</h2><p>电源关闭后接线：电阻一端接开关公共端，另一端作为输出；电容正端接输出，负端接电源负端，这个公共参考点记作 GND。开关的两个固定端分别接 +5V 与 GND，切换时电阻始终串在路径里。电源限流先设 20mA；正常充电的初始电流只有 0.5mA，若电源持续限流，应断电检查接线。</p><p>万用表置直流电压挡，红表笔插 VΩ 孔并接输出，黑笔插 COM 并接 GND，表计与电容并联。先核对电容外壳的负极标识及该型号资料，剪过引脚的器件不能只凭长短辨认。<a href="https://www.chemi-con.co.jp/en/faq/detail.php?id=alEcapPolarity">Nippon Chemi-Con 极性说明</a>解释了反接可能引起发热、产气和压力异常。实物改线均先断电，本实验只接低压直流源。</p><figure class="evidence-figure concept-figure" id="rc-switch-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="RC充放电接线和直流电压测量图，可横向查看"><img class="no-lazy" src="/images/posts/rc-switch-measurement.svg" width="900" height="470" loading="lazy" decoding="async" alt="开关公共端经10千欧电阻接输出，开关上端接5伏下端接地，100微法电容正端接输出负端接地，直流电压表并联在电容两端"></div><figcaption><strong>只切换电阻的输入端，电容和表计保持原位</strong><p>图示开关处于充电位置；拨向下端后，电容经同一只电阻放电。GND 是本电源的公共负端。</p><a href="/images/posts/rc-switch-measurement.svg">查看原图</a></figcaption></figure><p>上电前让开关处在 GND 位置，保留电阻放电至少 5 秒，并用电压挡确认电容低于 0.05V。没有开关时，也可断开电源正端后，把电阻的输入端移到 GND；不要拿导线直接短接电容放电，也不要同时接通 +5V 与 GND。结束或换电阻前重复这个过程。</p><h2 id="一秒不是充满而是走过固定比例"><a href="#一秒不是充满而是走过固定比例" class="headerlink" title="一秒不是充满而是走过固定比例"></a>一秒不是充满而是走过固定比例</h2><p>理想电容满足电流等于电容乘电压变化率。串联电阻限制电流，所以本例电容电压连续变化。下式用带0下标的电压表示初值、带无穷下标的电压表示充分等待后的终值，恒定输入下可写成：</p><figure class="article-equation" id="rc-time-equation"><figcaption><strong>公式 R1｜初值、终值与时间常数</strong></figcaption><div class="equation-body">τ = R C<br>V_C(t) = V_(∞) + (V₀ − V_(∞)) exp(−t/τ)</div><p class="equation-note">t≥0；电阻单位Ω、电容单位F，τ的单位为秒。此处忽略电源内阻、电容漏电和表计负载。</p></figure><p>10kΩ 乘 100µF 得到 1 秒。电容从 0V 充向 5V，经过一个时间常数达到终值的约 63.2%，即 3.161V；从 5V 经电阻放电，一个时间常数后剩约 36.8%，即 1.839V。这与 <a href="https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits">OpenStax《大学物理》RC 电路一节</a>中的指数解一致。五个时间常数后仍有约 0.674% 的初始差值，数学上并未恰好到达终点。</p><p>下面每列各自从 t&#x3D;0 开始。前两列使用同一只 10kΩ 电阻，第三列只把电阻换成 20kΩ，电容仍为 100µF；数值四舍五入到 0.001V。</p><table><thead><tr><th>切换后时间 &#x2F; s</th><th>10kΩ 充电 &#x2F; V</th><th>10kΩ 放电 &#x2F; V</th><th>20kΩ 充电 &#x2F; V</th></tr></thead><tbody><tr><td>0</td><td>0.000</td><td>5.000</td><td>0.000</td></tr><tr><td>0.5</td><td>1.967</td><td>3.033</td><td>1.106</td></tr><tr><td>1</td><td>3.161</td><td>1.839</td><td>1.967</td></tr><tr><td>2</td><td>4.323</td><td>0.677</td><td>3.161</td></tr><tr><td>3</td><td>4.751</td><td>0.249</td><td>3.884</td></tr><tr><td>5</td><td>4.966</td><td>0.034</td><td>4.590</td></tr></tbody></table><p>先录像记录开关动作和表计显示，拨到 +5V 后在第 1、2、3、5 秒取读数。再充电到接近 5V，拨回 GND，重新计时。普通表的刷新与读数保持会产生延迟，0.5 秒一行更适合对照示波器或仿真，不能把屏幕刷新时刻当成精确采样时刻。放电起点若只有 4.8V，应把公式里的初值改成 4.8V。</p><p>断电、放电后换 20kΩ，重复实验。此时时间常数为 2 秒，到约 3.161V 的时间也变成 2 秒；最终仍接近 5V。若电阻标称误差为 ±1%、电容确为 ±20%，仅这两项就使时间常数可能落在 0.792 至 1.212 秒。要比较理论与实测，先看具体器件规格，再看量到的阻值和容量。</p><h2 id="加一个负载会同时改变终值和速度"><a href="#加一个负载会同时改变终值和速度" class="headerlink" title="加一个负载会同时改变终值和速度"></a>加一个负载会同时改变终值和速度</h2><p>现在恢复 10kΩ 串联电阻，在输出与 GND 间另接一只 10kΩ 电阻。这相当于电容旁边并联了持续用电的负载。直流稳态时电容支路电流为零，两只电阻分压，所以终值变成 2.5V。求暂态时把理想电压源置零，电容看到两个 10kΩ 并联，等效为 5kΩ，时间常数缩短到 0.5 秒。</p><p>从零充电 1 秒，带负载的输出为约 2.162V；它已走完到自身终值约 86.5% 的距离。无负载的 3.161V 虽然更高，却只走完自身目标的约 63.2%。判断“更快”应比较相同的归一化进度，并同时报出终值。接下一级电路时，也要把它的输入电阻算进来。</p><figure class="evidence-figure concept-figure" id="rc-curves-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="改变电阻或增加负载后的三条理想充电曲线，可横向查看"><img class="no-lazy" src="/images/posts/rc-charge-load-curves.svg" width="900" height="500" loading="lazy" decoding="async" alt="零初值充电五秒，10千欧无负载接近5伏，20千欧无负载上升更慢，10千欧串联并10千欧负载更快接近2.5伏"></div><figcaption><strong>电阻加倍拉长时间，输出负载还会拉低终值</strong><p>三案电容均为 100µF，输入均为 5V。负载曲线的 0.5 秒时间常数来自两个 10kΩ 的并联等效。</p><a href="/images/posts/rc-charge-load-curves.svg">查看原图</a></figcaption></figure><h2 id="从阶跃响应走到一阶低通"><a href="#从阶跃响应走到一阶低通" class="headerlink" title="从阶跃响应走到一阶低通"></a>从阶跃响应走到一阶低通</h2><p>保持电容端作为输出，把输入看成围绕正直流偏置的小幅正弦变化。理想源、无额外负载时，稳态输出与输入的交流幅值之比为：</p><figure class="article-equation" id="rc-lowpass-equation"><figcaption><strong>公式 R2｜电容端输出的幅频响应</strong></figcaption><div class="equation-body">|H(f)| = 1/√(1 + (2πfτ)²)<br>f_c = 1/(2π R C)</div><p class="equation-note">f为每秒周期数，单位Hz；f_c为交流幅值降至直流增益的1/√2时的频率。上述公式不含输出负载。</p></figure><p>本例截止频率约为 0.159Hz。在 0.1 倍、1 倍、10 倍截止频率，幅值比分别约为 0.995、0.707、0.0995。<a href="https://wiki.analog.com/university/courses/electronics/lp_hp_filters">Analog Devices 的大学滤波实验</a>用相同定义测量截止点。若电阻换成 20kΩ，截止频率降为约 0.0796Hz，快速变化受抑制得更多，阶跃响应也更慢。它不会把截止点以上的分量全部消除。</p><p>若用信号源实测，可设 2.5V 直流偏置、0.5V 交流峰值，检查实际输入保持在 2 至 3V，并按上述三个频率分别等待稳定后测幅。先核对信号源按高阻负载显示的幅度，示波器地线接本电路 GND，电解电容始终保持正向电压。万用表交流挡在这些低频下可能不适用。带负载时应重算分压增益和等效时间常数，不能直接套用无负载数值。</p><details><summary>自检一：只拔掉电源正端，电容会立即变成0V吗？</summary><p>不会。若电阻输入悬空，原来的放电通路已经断开，电压只会经表计与漏电慢慢下降。把电阻输入切到GND才建立本文规定的10kΩ放电路径；改线前仍须量电容端电压。</p></details><details><summary>自检二：并上10kΩ负载后，一个时间常数处是多少伏？</summary><p>新的时间常数为0.5秒，终值为2.5V，零初值时此刻约为1.580V。63.2%应乘新的终值，不能继续乘5V。</p></details><p>下一篇<a href="/esblog/67383.html">LED 限流与电阻选值</a>接上会发光的负载，继续读数据手册，检查电流路径、电阻功率和器件工作条件。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 电子电路 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> RC电路 </tag>
+            
+            <tag> 电容 </tag>
+            
+            <tag> 时间常数 </tag>
+            
+            <tag> 低通滤波 </tag>
+            
+            <tag> 电子入门 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>电阻分压 从空载公式到带载测量</title>
+      <link href="/esblog/67381.html"/>
+      <url>/esblog/67381.html</url>
+      
+        <content type="html"><![CDATA[<p>两只相等电阻接在 5 V 两端，中点应当是 2.5 V。再从中点接一只电阻到地，电压却降了：原来的公式算错了吗？</p><p>变化来自<strong>输出端开始取电流</strong>。这篇从可以搭起来的低压实验出发，逐步把负载、电压表和电阻大小纳入同一个模型。文中数值均为理想元件的计算预期，读者可以据此记录自己的测量，不把预测冒充实测。</p><span id="more"></span><h2 id="先搭一个有明确参考点的分压器"><a href="#先搭一个有明确参考点的分压器" class="headerlink" title="先搭一个有明确参考点的分压器"></a>先搭一个有明确参考点的分压器</h2><p>准备隔离的低压直流电源、面包板、导线、万用表，两只 10 kΩ 电阻，以及 100 kΩ、10 kΩ 负载电阻。另备两只 1 kΩ 电阻用于最后的对照。普通 0.25 W 电阻即可。</p><p>把电源设为 5 V、限流 10 mA，关闭输出后接线：上电阻从正端接到中点，下电阻从中点接到负端。把负端约定为本电路的 0 V 参考点；这里的地符号不表示必须接建筑物保护地。电阻本身无正负，但面包板同一连通排中的孔已经相连，先检查上下电阻有没有被导线短接。</p><p>万用表黑笔插 COM，红笔插电压电阻端，选择直流电压档。先接黑笔到参考点，再接红笔到中点；表笔与下电阻并联。每次换电阻都先关闭输出，接好后再上电。<a href="https://assets.fluke.com/manuals/87______umeng0800.pdf#page=27">Fluke 87 使用手册的电压与电流测量说明</a>区分了两种接法：测电压并联，测电流串联。本文用电阻压降推算电流，无需换到电流插孔；电流档不可直接跨接电源两端。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration" id="divider-load-meter-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="分压器的负载与电压表并联接线图，可横向查看"><img class="no-lazy" src="/images/posts/voltage-divider-load-meter.svg" width="900" height="540" loading="lazy" decoding="async" alt="5伏电源经上方10千欧电阻到输出节点，下方10千欧电阻、外接负载与10兆欧电压表均从输出节点接到零伏参考点"></div><figcaption><strong>图 1｜电压表也是接在输出端的一个支路</strong><p>移去外接负载，才得到只接电压表的状态；理想空载还要求电压表不取电流。图中电源为隔离的低压直流源。</p><a href="/images/posts/voltage-divider-load-meter.svg">查看原图</a></figcaption></figure><h2 id="空载公式从相同电流开始"><a href="#空载公式从相同电流开始" class="headerlink" title="空载公式从相同电流开始"></a>空载公式从相同电流开始</h2><p>先在纸上去掉负载和电压表。两电阻中流过同一电流，总电阻是 20 kΩ，所以电流为 0.25 mA；下电阻的压降就是 2.5 V。这是<a href="https://wiki.analog.com/university/courses/engineering_discovery/lab_13#theory">Analog Devices 教学实验的串联分压推导</a>所用的条件。</p><div class="article-equation" id="divider-open-equation"><strong>空载分压 E1</strong><div class="equation-body">I = V_s / (R_1 + R_2)<br>V_0 = V_s R_2 / (R_1 + R_2)</div><p>V_s 是电源两端电压，R_1 在上、R_2 在下，V_0 是没有外部取流时的输出电压。</p></div><p>上下各 10 kΩ 时，每只电阻功率为 0.625 mW，远小于 0.25 W。这个检查保证所选元件在本算例的功率范围内，并不说明分压器能给任意设备供电。</p><h2 id="接上负载后，先在中点数电流"><a href="#接上负载后，先在中点数电流" class="headerlink" title="接上负载后，先在中点数电流"></a>接上负载后，先在中点数电流</h2><p>断电，把 10 kΩ 负载接在中点和参考点之间。下电阻与负载的两端分别相同，因此是并联；它们合起来只有 5 kΩ，再与上方的 10 kΩ 串联。输出变成 5&#x2F;3 V，约 1.667 V。</p><p>也可以直接在中点写基尔霍夫电流定律：流进的电流等于流出的电流。先忽略表的取流，上电阻流入约 0.3333 mA，下电阻和负载各流出约 0.1667 mA。上电阻与下电阻已经不再流过同一电流，不能继续把它们当成单独串联的一对。</p><div class="article-equation" id="divider-node-equation"><strong>含电压表的节点方程 E2</strong><div class="equation-body">(V_s − V) / R_1 = V / R_2 + V / R_L + V / R_m</div><p>R_L 是外接负载，R_m 是电压表输入电阻；某支路没有接入时，删掉该支路的电流项。这里采用直流稳态、电源内阻和导线电阻可忽略的模型。</p></div><p>现在按顺序接入 100 kΩ、10 kΩ，再移去外接负载，每次记录电源实测电压和中点读数。计算栏先使用标称 5 V；若电源实际为 4.98 V，把本表电压统一乘 4.98&#x2F;5 后再比较。</p><table><thead><tr><th>上、下电阻</th><th>外接负载</th><th align="right">忽略电压表的输出</th><th align="right">接 10 MΩ 电压表的预期读数</th></tr></thead><tbody><tr><td>10 kΩ、10 kΩ</td><td>无</td><td align="right">2.500000 V</td><td align="right">2.498751 V</td></tr><tr><td>10 kΩ、10 kΩ</td><td>100 kΩ</td><td align="right">2.380952 V</td><td align="right">2.379819 V</td></tr><tr><td>10 kΩ、10 kΩ</td><td>10 kΩ</td><td align="right">1.666667 V</td><td align="right">1.666111 V</td></tr><tr><td>1 kΩ、1 kΩ</td><td>10 kΩ</td><td align="right">2.380952 V</td><td align="right">2.380839 V</td></tr></tbody></table><p>表中多留小数用于复算，不代表仪表有这么高的分辨率或准确度。电阻公差、接触和电源误差通常会盖过最后几位；先在断电、元件至少一端脱离电路时量阻值，再代入节点式，更容易定位偏差。</p><h2 id="表接上去，也会改变被测对象"><a href="#表接上去，也会改变被测对象" class="headerlink" title="表接上去，也会改变被测对象"></a>表接上去，也会改变被测对象</h2><p>表里把电压档等效为 10 MΩ 电阻。<a href="https://assets.fluke.com/manuals/87______umeng0800.pdf#page=27">Fluke 87 手册</a>给出其电压档约 10 MΩ 输入阻抗；自己的仪表应查对应档位说明，不能把这个数套到低阻抗档或所有型号。</p><p>只接表时，10 MΩ 与下电阻并联，使读数比理想空载低约 1.249 mV，相对变化约 0.050%。接 10 kΩ 负载后，表又与负载并联，所以读数比 1.666667 V 略低。这里为了直流稳态忽略输入电容；刚接通的瞬态另当别论。</p><details class="mechanism-check"><summary>自检：移去外接负载后读到 2.499 V，能立即判定电阻接错了吗？</summary><div><p>不能。10 MΩ 电压表模型本身就预期约 2.498751 V，还需考虑电源实值、仪表准确度与电阻公差。先确认参考点和档位，再用实测阻值重算。</p></div></details><h2 id="比例不变，把电阻都缩小十倍"><a href="#比例不变，把电阻都缩小十倍" class="headerlink" title="比例不变，把电阻都缩小十倍"></a>比例不变，把电阻都缩小十倍</h2><p>现在保持外接 10 kΩ 负载，把上下电阻换成 1 kΩ。空载仍是 2.5 V，带载却升到约 2.381 V。要解释它，可以把原分压器从输出端看成一个戴维南等效：一个空载电压源，串联一个输出电阻。求后者时将理想输入电压源置零，即用导线替代，所以上下电阻在输出端看来并联。</p><div class="article-equation" id="divider-thevenin-equation"><strong>输出端等效 E3</strong><div class="equation-body">R_T = R_1 R_2 / (R_1 + R_2)<br>V = V_0 R_L / (R_T + R_L)</div><p>第二式先忽略电压表；计入电压表时，用负载与表的并联等效电阻替换 R_L。</p></div><p>两只 10 kΩ 对应 5 kΩ 输出电阻，两只 1 kΩ 对应 500 Ω。相同负载从后者取电，内部压降更小；代价是空载电源电流从 0.25 mA 增至 2.5 mA，持续消耗的总功率从 1.25 mW 增至 12.5 mW。<a href="https://www.analog.com/en/resources/glossary/voltage-divider.html">Analog Devices 的分压器定义</a>也把静态耗流和输出电阻列为选择电阻值时的权衡。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="divider-scale-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="同分压比下电阻缩小十倍的输出电压与耗流对照，可横向查看"><img class="no-lazy" src="/images/posts/voltage-divider-resistance-scale.svg" width="900" height="480" loading="lazy" decoding="async" alt="接相同10千欧负载时，两只10千欧输出1.666667伏，两只1千欧输出2.380952伏；理想空载均2.5伏，空载电流分别0.25和2.5毫安"></div><figcaption><strong>图 2｜更小的输出电阻，换来更大的空载耗流</strong><p>固定输入 5 V、负载 10 kΩ；本图忽略电压表，比较的空载电流来自移去负载后的状态。</p><a href="/images/posts/voltage-divider-resistance-scale.svg">查看原图</a></figcaption></figure><details class="mechanism-check"><summary>自检：要让 10 kΩ 负载造成的电压下降不超过空载值的 1%，500 Ω 输出电阻够小吗？</summary><div><p>不够。下降比例为 R_T/(R_T+R_L)，500/10500 约为 4.76%。要求不超过 1%，应有 R_T≤R_L/99，负载 10 kΩ 时约为 101 Ω；继续降阻会增加静态耗流，也可以另选缓冲或稳压方案。</p></div></details><p>完成实验后，应能同时说清三个量：没有取流时的空载电压、接实际负载后的工作电压，以及仪表接入后的读数。下一篇把时间加入电路，观察<a href="/esblog/67382.html">RC 充放电</a>；再用<a href="/esblog/67383.html">二极管与 LED 限流</a>练习负载不再服从固定电阻时的判断。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 电子电路 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 万用表 </tag>
+            
+            <tag> 电路基础 </tag>
+            
+            <tag> 电阻分压 </tag>
+            
+            <tag> 戴维南等效 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Hodges–Lehmann 估计 从 Walsh 平均数到配对位置区间</title>
       <link href="/esblog/67035.html"/>
       <url>/esblog/67035.html</url>

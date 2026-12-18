@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+<title id="title">分压比相同，降低电阻值后的带载电压与空载耗流</title><desc id="desc">5伏输入、10千欧负载、忽略电压表时，两只10千欧电阻输出5/3伏，两只1千欧电阻输出50/21伏；空载输出均2.5伏，空载电流分别0.25与2.5毫安。</desc>
+<rect width="900" height="480" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#1c3146">
+<text x="36" y="47" font-size="27" font-weight="700">同样的 1∶1 比例，不同的带载电压</text>
+<text x="36" y="81" font-size="19" fill="#52657a">固定输入 5 V、负载 10 kΩ；本图忽略电压表取流</text>
+<text x="38" y="123" font-size="18" fill="#52657a">输出电压 / V</text>
+<g stroke="#d8e2e9" stroke-width="1"><path d="M90 340H560M90 280H560M90 220H560M90 160H560"/></g>
+<g font-size="16" text-anchor="end" fill="#52657a"><text x="78" y="346">0</text><text x="78" y="286">1</text><text x="78" y="226">2</text><text x="78" y="166">3</text></g>
+<path d="M90 139V340H560" fill="none" stroke="#435d71" stroke-width="2"/>
+<path d="M90 190H560" stroke="#8a5e9b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="335" y="179" text-anchor="middle" font-size="18" fill="#795188">理想空载：都是 2.5 V</text>
+<rect x="145" y="240" width="130" height="100" rx="4" fill="#2f7ba5" data-output-numerator="5" data-output-denominator="3"/>
+<rect x="370" y="197.142857" width="130" height="142.857143" rx="4" fill="#27806a" data-output-numerator="50" data-output-denominator="21"/>
+<g font-size="20" font-weight="700" text-anchor="middle"><text x="210" y="229" fill="#21658a">1.666667 V</text><text x="435" y="227" fill="#ffffff">2.380952 V</text></g>
+<g font-size="20" text-anchor="middle"><text x="210" y="374">10 kΩ ＋ 10 kΩ</text><text x="435" y="374">1 kΩ ＋ 1 kΩ</text></g>
+<rect x="608" y="131" width="253" height="123" rx="11" fill="#e6eff6"/><rect x="608" y="271" width="253" height="123" rx="11" fill="#e4f1eb"/>
+<g font-size="19"><text x="626" y="164" font-weight="700">两只 10 kΩ</text><text x="626" y="200">输出电阻 5 kΩ</text><text x="626" y="234">空载电流 0.25 mA</text><text x="626" y="304" font-weight="700">两只 1 kΩ</text><text x="626" y="340">输出电阻 500 Ω</text><text x="626" y="374">空载电流 2.5 mA</text></g>
+<text x="450" y="441" text-anchor="middle" font-size="20">降阻后负载压降变小；空载电源电流增为原来的 10 倍</text>
+</g></svg>

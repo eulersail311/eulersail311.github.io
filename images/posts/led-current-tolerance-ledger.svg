@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" role="img" aria-labelledby="title desc">
+  <title id="title">LED 假设扫描与独立保守电流上界</title>
+  <desc id="desc">前三个条件的电流为1.944、2.583、3.202毫安，只属于自定压降扫描。第四条为不依赖扫描区间的4.605毫安保守上界。横轴0到5毫安，虚线为5毫安练习线。</desc>
+  <rect width="900" height="456" rx="16" fill="#f7fafb"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#203946">
+    <text x="40" y="42" font-size="25" font-weight="700">同一电阻方案，分别检查工作点与上界</text>
+    <text x="40" y="74" font-size="17" fill="#526675">前三条采用自定压降假设，末条只要求正向压降非负。</text>
+    <g stroke="#d6e0e5" stroke-width="1">
+      <path d="M278 108V371M380 108V371M482 108V371M584 108V371M686 108V371M788 108V371"/>
+    </g>
+    <path d="M788 100V371" stroke="#a05b37" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="788" y="98" text-anchor="middle" font-size="16" fill="#8a492a">5 mA 练习线</text>
+    <g data-case="scan-low" data-current="1.9444444444444444">
+      <text x="40" y="136" font-size="19">扫描低电流端</text><text x="40" y="160" font-size="15" fill="#526675">4.75 V / 2.30 V / 1260 Ω</text>
+      <rect x="278" y="126" width="198.33333333333334" height="23" rx="4" fill="#6c9ba3"/>
+      <text x="490" y="145" font-size="18">1.944 mA</text>
+    </g>
+    <g data-case="nominal" data-current="2.5833333333333335">
+      <text x="40" y="205" font-size="19">名义估算</text><text x="40" y="229" font-size="15" fill="#526675">5.00 V / 1.90 V / 1200 Ω</text>
+      <rect x="278" y="195" width="263.5" height="23" rx="4" fill="#167c80"/>
+      <text x="555" y="214" font-size="18">2.583 mA</text>
+    </g>
+    <g data-case="scan-high" data-current="3.2017543859649122">
+      <text x="40" y="274" font-size="19">扫描高电流端</text><text x="40" y="298" font-size="15" fill="#526675">5.25 V / 1.60 V / 1140 Ω</text>
+      <rect x="278" y="264" width="326.57894736842104" height="23" rx="4" fill="#167c80"/>
+      <text x="618" y="283" font-size="18">3.202 mA</text>
+    </g>
+    <g data-case="zero-drop-bound" data-current="4.605263157894737">
+      <text x="40" y="343" font-size="19">零压降保守上界</text><text x="40" y="367" font-size="15" fill="#526675">5.25 V / 0.00 V / 1140 Ω</text>
+      <rect x="278" y="333" width="469.7368421052632" height="23" rx="4" fill="#9f7057"/>
+      <text x="758" y="350" font-size="17">4.605</text>
+    </g>
+    <path d="M278 380H788" stroke="#344f60" stroke-width="2"/>
+    <g font-size="16" text-anchor="middle"><text x="278" y="403">0</text><text x="380" y="403">1</text><text x="482" y="403">2</text><text x="584" y="403">3</text><text x="686" y="403">4</text><text x="788" y="403">5</text></g>
+    <text x="815" y="403" font-size="16">mA</text>
+    <text x="40" y="438" font-size="16" fill="#526675">压降扫描不是厂家保证范围；实测电流请用电阻压降除以实测阻值。</text>
+  </g>
+</svg>
