@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+<title id="title">分压器直接加载与理想跟随器对照</title><desc id="desc">5伏经两只10千欧分压，直接接10千欧负载输出1.666667伏；理想跟随器接10千欧和4.7千欧负载均输出2.5伏，但所需电流分别0.25和0.531915毫安。</desc>
+<rect width="900" height="480" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="46" font-size="27" font-weight="700">电压保持相同，输出电流仍随负载改变</text>
+<text x="36" y="82" font-size="18" fill="#52677a">输入 5 V、分压电阻各 10 kΩ；下图为理想模型，忽略表计取流</text>
+<text x="38" y="121" font-size="17">负载电压 / V</text>
+<g stroke="#d6e1e8"><path d="M85 335H825M85 270H825M85 205H825M85 140H825"/></g>
+<path d="M85 132V335H825" fill="none" stroke="#425e72" stroke-width="2"/>
+<g text-anchor="end" font-size="16" fill="#52677a"><text x="74" y="341">0</text><text x="74" y="276">1</text><text x="74" y="211">2</text><text x="74" y="146">3</text></g>
+<rect x="140" y="226.666667" width="140" height="108.333333" rx="4" fill="#377ca3" data-value="1.6666666666666667"/>
+<rect x="385" y="172.5" width="140" height="162.5" rx="4" fill="#29806a" data-value="2.5"/>
+<rect x="630" y="172.5" width="140" height="162.5" rx="4" fill="#29806a" data-value="2.5"/>
+<g text-anchor="middle" font-size="20" font-weight="700"><text x="210" y="214" fill="#24658d">1.666667 V</text><text x="455" y="158" fill="#246e5b">2.500000 V</text><text x="700" y="158" fill="#246e5b">2.500000 V</text></g>
+<g text-anchor="middle" font-size="19"><text x="210" y="367">直接接 10 kΩ</text><text x="455" y="367">跟随器接 10 kΩ</text><text x="700" y="367">跟随器接 4.7 kΩ</text><text x="210" y="398">0.166667 mA</text><text x="455" y="398">0.250000 mA</text><text x="700" y="398">0.531915 mA</text></g>
+<text x="450" y="447" text-anchor="middle" font-size="19">实物须核对输出摆幅、负载能力、失调和反馈稳定性</text>
+</g></svg>

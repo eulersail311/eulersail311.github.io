@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+<title id="title">分压量程公差范围与两伏训练线</title><desc id="desc">输入4.5至5.5伏且上下电阻各百分之一公差时，22千欧和10千欧空载范围1.386986至1.742472伏，加100千欧负载范围1.298085至1.629999伏；上电阻改16千欧后空载上界2.141480伏。</desc>
+<rect width="900" height="460" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="46" font-size="27" font-weight="700">有范围的预算，比一个名义值更能说明余量</text>
+<text x="36" y="82" font-size="18" fill="#52677a">输入 4.5–5.5 V；两电阻各 ±1%；100 kΩ 模拟负载按精确值</text>
+<g stroke="#d7e1e8"><path d="M230 133V389M361.25 133V389M492.5 133V389M623.75 133V389M755 133V389"/></g>
+<path d="M755 123V389" stroke="#a2552e" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="755" y="116" text-anchor="middle" font-size="18" fill="#944f2c">2.0 V 训练线</text>
+<g font-size="18"><text x="36" y="186">22 kΩ＋10 kΩ</text><text x="36" y="212" fill="#52677a">无外接负载</text><text x="36" y="274">22 kΩ＋10 kΩ</text><text x="36" y="300" fill="#52677a">并联 100 kΩ 负载</text><text x="36" y="362">16 kΩ＋10 kΩ</text><text x="36" y="388" fill="#52677a">无外接负载</text></g>
+<g stroke-width="10" stroke-linecap="round"><path d="M594.083904 195H687.398839" stroke="#347da5" data-min="1.3869863013698631" data-max="1.7424717691342533"/><path d="M570.747377 283H657.874681" stroke="#2b826c" data-min="1.2980852441361803" data-max="1.6299987852034254"/><path d="M678.748081 371H792.138589" stroke="#b56a36" data-min="1.70951650038373" data-max="2.1414803392444104"/></g>
+<g font-size="18" text-anchor="middle"><text x="641" y="173">1.386986–1.742472 V</text><text x="614" y="261">1.298085–1.629999 V</text><text x="736" y="349" fill="#94532d">1.709517–2.141480 V</text></g>
+<path d="M230 401H833" stroke="#425e72" stroke-width="2"/>
+<g font-size="16" text-anchor="middle" fill="#52677a"><text x="230" y="427">0</text><text x="361.25" y="427">0.5</text><text x="492.5" y="427">1.0</text><text x="623.75" y="427">1.5</text><text x="755" y="427">2.0</text><text x="835" y="427">V</text></g>
+</g></svg>

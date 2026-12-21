@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+<title id="title">不等值分压电阻的百分之一公差角点</title><desc id="desc">5伏输入，上电阻22千欧下电阻10千欧各百分之一公差，同向偏差时输出均为1.5625伏；上电阻最小下电阻最大输出最高，反之最低。</desc>
+<rect width="900" height="460" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="46" font-size="27" font-weight="700">两只电阻各 ±1%，先找会改变比值的方向</text>
+<text x="36" y="82" font-size="18" fill="#52677a">输入固定 5 V，无外接负载；上电阻标称 22 kΩ，下电阻标称 10 kΩ</text>
+<text x="365" y="143" text-anchor="middle" font-size="20">上电阻 −1%：21.78 kΩ</text><text x="660" y="143" text-anchor="middle" font-size="20">上电阻 +1%：22.22 kΩ</text>
+<g font-size="19"><text x="38" y="218">下电阻 −1%</text><text x="38" y="247">9.90 kΩ</text><text x="38" y="328">下电阻 +1%</text><text x="38" y="357">10.10 kΩ</text></g>
+<rect x="225" y="170" width="280" height="95" rx="9" fill="#e6edf3"/><rect x="520" y="170" width="280" height="95" rx="9" fill="#e1f0f2"/>
+<rect x="225" y="280" width="280" height="95" rx="9" fill="#fff0d8"/><rect x="520" y="280" width="280" height="95" rx="9" fill="#e6edf3"/>
+<g text-anchor="middle" font-size="25" font-weight="700"><text x="365" y="211">1.562500 V</text><text x="660" y="211" fill="#216e78">1.541096 V</text><text x="365" y="321" fill="#8b5b1c">1.584065 V</text><text x="660" y="321">1.562500 V</text></g>
+<g text-anchor="middle" font-size="17"><text x="365" y="243">同向变化，比值不变</text><text x="660" y="243">上大下小，输出最低</text><text x="365" y="353">上小下大，输出最高</text><text x="660" y="353">同向变化，比值不变</text></g>
+<text x="450" y="422" text-anchor="middle" font-size="19">这是电阻公差的四角；输入 4.5–5.5 V 的变化还要另算</text>
+</g></svg>

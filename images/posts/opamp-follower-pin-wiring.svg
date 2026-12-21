@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="610" viewBox="0 0 900 610" role="img" aria-labelledby="title desc">
+<title id="title">MCP6002 的分压电压跟随器</title><desc id="desc">A路同相输入3脚接分压中点，输出1脚回接反相输入2脚，负载从输出到地。8脚接5伏4脚接地。未用B路5脚接中点，6与7脚相连；电源有近端旁路。</desc>
+<rect width="900" height="610" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="46" font-size="27" font-weight="700">分压端给出信号，输出级给负载供电</text>
+<text x="36" y="82" font-size="18" fill="#52677a">MCP6002-I/P · PDIP8 · A 路跟随器 · 图中所有 GND 相连</text>
+<g stroke="#344f63" stroke-width="3" fill="none" stroke-linejoin="round">
+<path d="M150 130H465V219M150 130V165M150 205V280M150 325V367M150 230H400M555 260H700V300M700 345V367"/>
+<rect x="132" y="165" width="36" height="40" rx="3" fill="#e2edf4"/><rect x="132" y="280" width="36" height="45" rx="3" fill="#e2edf4"/>
+<path d="M400 190V330L555 260Z" fill="#e4f1eb" stroke="#26795e"/>
+<path d="M585 260V400H360V290H400M465 301V327" stroke="#26795e"/>
+<rect x="682" y="300" width="36" height="45" rx="3" fill="#fff0d8" stroke="#a16820"/>
+<path d="M300 130V166M280 166H320M280 179H320M300 179V199M285 199H315M290 207H310M295 215H305"/>
+<path d="M135 367H165M140 375H160M145 383H155M685 367H715M690 375H710M695 383H705M450 327H480M455 335H475M460 343H470"/>
+</g>
+<g fill="#344f63"><circle cx="150" cy="230" r="5"/><circle cx="585" cy="260" r="5"/><circle cx="300" cy="130" r="4"/></g>
+<g font-size="20"><text x="40" y="178">R₁ 10 kΩ</text><text x="40" y="306">R₂ 10 kΩ</text><text x="150" y="120" text-anchor="middle">+5 V</text><text x="185" y="263" fill="#176d98">分压中点</text><text x="415" y="237" font-size="24">+</text><text x="415" y="299" font-size="24">−</text><text x="370" y="220">3</text><text x="370" y="282">2</text><text x="560" y="246">1</text><text x="482" y="167">8 接 +5 V</text><text x="482" y="322">4 接 GND</text><text x="700" y="239" text-anchor="middle" fill="#26795e">输出</text><text x="742" y="314">负载</text><text x="742" y="344">先 100 kΩ</text><text x="235" y="160" font-size="16" text-anchor="end">100 nF</text><text x="465" y="424" text-anchor="middle" font-size="18" fill="#26795e">1 脚输出回接 2 脚，构成负反馈</text></g>
+<rect x="36" y="448" width="828" height="137" rx="11" fill="#e9f0f5"/>
+<text x="56" y="480" font-size="20" font-weight="700">另一半运放与供电也要接好</text>
+<text x="56" y="512" font-size="18">B 路：5 脚接分压中点，6、7 脚相连；7 脚不接外部负载。</text>
+<text x="56" y="541" font-size="18">100 nF 尽量靠近 8、4 脚；附近电源轨另接至少 1 µF。</text>
+<text x="56" y="570" font-size="18">关闭输出后改线，先核 PDIP8 顶视图的缺口与 1 脚，再上电测量。</text>
+</g></svg>

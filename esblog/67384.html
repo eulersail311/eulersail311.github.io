@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>NPN 三极管低侧开关 从 LED 限流到基极驱动 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用 onsemi 2N3904 和独立低压控制源开关一个毫安级 LED 支路，区分放大区增益、强迫电流比与数据表测试条件，再通过电阻压降、基射极电压和集射极电压检查驱动预算。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NPN 三极管低侧开关 从 LED 限流到基极驱动">
+<meta property="og:url" content="https://eulersail.com/esblog/67384.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用 onsemi 2N3904 和独立低压控制源开关一个毫安级 LED 支路，区分放大区增益、强迫电流比与数据表测试条件，再通过电阻压降、基射极电压和集射极电压检查驱动预算。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-18T07:43:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T07:43:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="三极管">
+<meta property="article:tag" content="低侧开关">
+<meta property="article:tag" content="基极驱动">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67384.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'NPN 三极管低侧开关 从 LED 限流到基极驱动',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-18 15:43:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261214-2"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">194</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">324</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">NPN 三极管低侧开关 从 LED 限流到基极驱动</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T07:43:00.000Z" title="发表于 2026-12-18 15:43:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-18T07:43:00.000Z" title="更新于 2026-12-18 15:43:00">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/">电子电路</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">1.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="NPN 三极管低侧开关 从 LED 限流到基极驱动" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="systems"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="systems"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>CIRCUIT LAB</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>5</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>2</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>1</strong><small>组对照与手算表</small></span></div></div><p>先确认接线、单位和元件条件，再算预期、动手测量，并改变一个条件复查。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>5 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#先分清集电极回路和基极回路"><span>01</span><strong>先分清集电极回路和基极回路</strong></a></li><li><a href="#引脚要按厂家和观察方向核对"><span>02</span><strong>引脚要按厂家和观察方向核对</strong></a></li><li><a href="#电流增益不能直接当成饱和保证"><span>03</span><strong>电流增益不能直接当成饱和保证</strong></a></li><li><a href="#一张预算表分开标明假设边界"><span>04</span><strong>一张预算表分开标明假设边界</strong></a></li><li><a href="#用三项读数检查，改线前关输出"><span>05</span><strong>用三项读数检查，改线前关输出</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary id="reading-visual-index"><strong>图表索引</strong><span>3 项</span></summary><nav aria-label="本文图表索引"><ol><li data-reading-visual-kind="illustration"><a href="#reading-visual-1"><span>图 1</span><strong>电流分成两条来路，发射极回到公共负端</strong></a></li><li data-reading-visual-kind="table"><a href="#npn-base-hand-table"><span>表 1</span><strong>四组基极驱动预算</strong></a></li><li data-reading-visual-kind="chart"><a href="#reading-visual-2"><span>图 2</span><strong>横线画出基流预算，竖线画出本例筛选值</strong></a></li></ol></nav></details></section><p><a href="/esblog/67383.html">LED 限流</a>解决了通路中的电流限制；现在希望用另一条小电流通路控制它。NPN 三极管放在 LED 与电源负端之间，便构成低侧开关。这里的“开关”仍是半导体器件，导通会留下压降，基极也会持续取电。</p>
+<p data-reading-numbers="true">本文使用两路隔离、可限流的直流电源：一路给负载 <span class="reading-number">5.00</span> V，一路提供 <span class="reading-number">0/3.30</span> V 控制。所有读数均为教学计算与待核对的预期，没有声称已经搭建。先用独立电源把回路弄清，再考虑真实控制器的输出能力。</p>
+<span id="more"></span>
+
+<h2 id="先分清集电极回路和基极回路"><a href="#先分清集电极回路和基极回路" class="headerlink" title="先分清集电极回路和基极回路"></a>先分清集电极回路和基极回路</h2><p data-reading-numbers="true">负载回路从 <span class="reading-number">+5</span> V 经 <span class="reading-number">1.2</span> kΩ 电阻、红色 LED 到集电极 C，再经发射极 E 回到 <span class="reading-number">0</span> V。控制回路从控制源正端经 <span class="reading-number">5.6</span> kΩ 基极电阻到 B，再由 B–E 结回到同一个 <span class="reading-number">0</span> V。另在 B、E 之间接 <span class="reading-number">100</span> kΩ 下拉电阻，使控制线断开时基极有明确回路。三只电阻均取 ±<span class="reading-quantity"><span class="reading-number">5</span>%</span>、<span class="reading-quantity"><span class="reading-number">0.25</span> W</span>。</p>
+<p>两路电源负端必须相接，形成共同参考点；它们没有通过光耦隔离。<a href="/esblog/67381.html">分压器</a>中的参考点概念在这里仍然适用。LED 保留自己的串联电阻，晶体管不能代替它；也不能把控制电压直接接到基极而省掉基极电阻。</p>
+<h2 id="引脚要按厂家和观察方向核对"><a href="#引脚要按厂家和观察方向核对" class="headerlink" title="引脚要按厂家和观察方向核对"></a>引脚要按厂家和观察方向核对</h2><p data-reading-numbers="true">这里指定 <a target="_blank" rel="noopener" href="https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf">onsemi 2N3904 数据表 Rev.3</a>，采用其直引脚 TO-92、CASE 135AN 封装。将封装平面朝自己、引脚朝下，图示从左到右为 <span class="reading-number">1</span> 脚 E、<span class="reading-number">2</span> 脚 B、<span class="reading-number">3</span> 脚 C；第 1 页给出编号，第 7 页给出机械图。焊接前按实际订货型号重新核对，不能把外观相同的其他晶体管直接套用这个顺序。</p>
+<figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration" id="reading-visual-1" data-reading-visual="" data-reading-visual-kind="illustration" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="NPN 低侧 LED 开关、基极下拉及指定封装正视图，可横向查看"><img class="no-lazy" src="/images/posts/npn-low-side-wiring.svg" width="900" height="530" loading="lazy" alt="5伏LED支路接2N3904集电极，发射极接公共0伏；独立3.3伏控制源经5.6千欧接基极，基射极间100千欧下拉；平面朝自己且引脚向下时为E、B、C"></div><figcaption><strong>电流分成两条来路，发射极回到公共负端</strong><p>右上角仅对应文中指定的直引脚封装。图中 NPN 发射极箭头向外，和 LED 的发光箭头含义不同。</p><a href="/images/posts/npn-low-side-wiring.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+<h2 id="电流增益不能直接当成饱和保证"><a href="#电流增益不能直接当成饱和保证" class="headerlink" title="电流增益不能直接当成饱和保证"></a>电流增益不能直接当成饱和保证</h2><p data-reading-numbers="true">数据表第 2 页在集电极电流 <span class="reading-number">10</span> mA、集射极电压 <span class="reading-number">1</span> V 的条件下列出直流增益 <span class="reading-number">100</span>–<span class="reading-number">300</span>；同页的饱和压降最大值 <span class="reading-number">0.2</span> V，则对应集电极 <span class="reading-number">10</span> mA、基极 <span class="reading-number">1</span> mA。这是两组不同测试。后者的电流比为 <span class="reading-number">10</span>，不能从放大区增益 <span class="reading-number">100</span> 推出“只给百分之一基流，就必定达到 <span class="reading-number">0.2</span> V”。这些导通参数还附有脉冲测试条件。</p>
+<p data-reading-numbers="true">本练习把 <span class="reading-number">10</span> 作为电流预算的筛选比值，同时暂取 LED 压降 <span class="reading-number">1.9</span> V、集射极压降 <span class="reading-number">0.2</span> V、基射极压降 <span class="reading-number">0.8</span> V。它们只是计算工作点的近似，<strong data-reading-numbers="true">不是厂家对本练习约 <span class="reading-number">2.4</span> mA 的逐点保证</strong>。最后仍须量电压确认，不能让一条算式代替器件特性。</p>
+<div class="article-equation"><strong>先扣除下拉支路，再算基极电流</strong><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="I_C ≈ (5.00 − 1.90 − 0.20) / 1200 A ≈ 2.417 mA" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>≈</mo><mrow><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>5.00</mn><mo>−</mo><mn>1.90</mn><mo>−</mo><mn>0.20</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow><mn>1200</mn></mfrac><mi>A</mi></mrow><mo>≈</mo><mrow><mn>2.417</mn><mrow><mi>m</mi><mi>A</mi></mrow></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">I_C ≈ (5.00 − 1.90 − 0.20) / 1200 A ≈ 2.417 mA</annotation></semantics></math><template class="reading-math-original">I_C ≈ (5.00 − 1.90 − 0.20) / 1200 A ≈ 2.417 mA</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="I_B ≈ (U_D − V_BE) / R_B − V_BE / R_BE" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>≈</mo><mrow><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>U</mi><mi>D</mi></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow><msub><mi>R</mi><mi>B</mi></msub></mfrac><mo>−</mo><mfrac><msub><mi>V</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub><msub><mi>R</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub></mfrac></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">I_B ≈ (U_D − V_BE) / R_B − V_BE / R_BE</annotation></semantics></math><template class="reading-math-original">I_B ≈ (U_D − V_BE) / R_B − V_BE / R_BE</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="I_B ≈ (3.30 − 0.80) / 5600 A − 0.80 / 100000 A ≈ 0.4384 mA" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>≈</mo><mrow><mrow><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>3.30</mn><mo>−</mo><mn>0.80</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow><mn>5600</mn></mfrac><mi>A</mi></mrow><mo>−</mo><mrow><mfrac><mn>0.80</mn><mn>100000</mn></mfrac><mi>A</mi></mrow></mrow><mo>≈</mo><mrow><mn>0.4384</mn><mrow><mi>m</mi><mi>A</mi></mrow></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">I_B ≈ (3.30 − 0.80) / 5600 A − 0.80 / 100000 A ≈ 0.4384 mA</annotation></semantics></math><template class="reading-math-original">I_B ≈ (3.30 − 0.80) / 5600 A − 0.80 / 100000 A ≈ 0.4384 mA</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="β_f = I_C / I_B ≈ 5.512" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>β</mi><mi>f</mi></msub><mo>=</mo><mfrac><msub><mi>I</mi><mi>C</mi></msub><msub><mi>I</mi><mi>B</mi></msub></mfrac><mo>≈</mo><mn>5.512</mn></mrow></mrow><annotation encoding="application/x-sail-linear">β_f = I_C / I_B ≈ 5.512</annotation></semantics></math><template class="reading-math-original">β_f = I_C / I_B ≈ 5.512</template></span></div><p data-reading-numbers="true"><span class="reading-math-render reading-math-scroll" data-reading-math-source="U_D " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>U</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-sail-linear">U_D </annotation></semantics></math><template class="reading-math-original">U_D </template></span>是实测控制电压。经过基极电阻的电流还分出约 0.008 mA 给下拉电阻；不能全部算成晶体管的基流。</p></div>
+
+<h2 id="一张预算表分开标明假设边界"><a href="#一张预算表分开标明假设边界" class="headerlink" title="一张预算表分开标明假设边界"></a>一张预算表分开标明假设边界</h2><p data-reading-numbers="true">前三行沿用上述 <span class="reading-number">2.417</span> mA 负载候选值；末行另扫描电源 <span class="reading-number">5.25</span> V、LED <span class="reading-number">1.60</span> V、集射极 <span class="reading-number">0</span> V、负载电阻 <span class="reading-number">1140</span> Ω，得到候选电流 <span class="reading-number">3.202</span> mA。末行的基射极 <span class="reading-number">0.90</span> V、控制 <span class="reading-number">3.00</span> V 及电阻端点也全是自定检查条件，不是厂家保证区间；按最不利方向组合只为检查预算。</p>
+<div class="table-wrap" id="npn-base-hand-table" tabindex="0" role="region" aria-label="四组基极驱动预算，可横向查看" data-reading-visual="" data-reading-visual-kind="table"><table data-reading-table-style="matrix"><thead><tr><th>条件</th><th data-reading-column="numeric">控制 / V</th><th data-reading-column="numeric">基阻 / kΩ</th><th data-reading-column="numeric">下拉 / kΩ</th><th data-reading-column="numeric">假设基射压降 / V</th><th data-reading-column="numeric">候选集流 / mA</th><th data-reading-column="numeric">基流 / mA</th><th data-reading-column="numeric">电流比</th></tr></thead><tbody>
+<tr><td>名义</td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">3.30</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">5.60</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">100</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.80</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">2.4167</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.4384</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">5.512</span></td></tr>
+<tr><td>只降控制电压</td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">3.00</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">5.60</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">100</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.80</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">2.4167</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.3849</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">6.279</span></td></tr>
+<tr><td>基阻增至十倍</td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">3.30</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">56.00</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">100</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.80</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">2.4167</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.0366</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">65.952</span></td></tr>
+<tr><td>假设不利端点</td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">3.00</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">5.88</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">95</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.90</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">3.2018</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.3477</span></td><td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">9.209</span></td></tr>
+</tbody></table></div><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+<p data-reading-numbers="true">第三行不再通过电流比不超过 <span class="reading-number">10</span> 的筛选，但不代表实物一定不亮。它只表示原来的低压降假设缺少同等基流余量；真实集流和集射极电压要共同变化。名义情况下，晶体管两部分耗散之和约为 <span class="reading-number">0.834</span> mW，不能只算集射极那一项。</p>
+<p data-reading-numbers="true">这两部分可以单独复核：集射极端约为 <span class="reading-number">0.2</span> V 乘 <span class="reading-number">2.4167</span> mA，得到 <span class="reading-number">0.483</span> mW；基射极端约为 <span class="reading-number">0.8</span> V 乘 <span class="reading-number">0.4384</span> mA，得到 <span class="reading-number">0.351</span> mW。控制源还要供应下拉支路，名义输入总流约 <span class="reading-number">0.4464</span> mA。把这些小电流逐项归属，就能解释“控制端耗电很少”和“控制端完全不耗电”之间的区别；两者不能混用。</p>
+<figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="reading-visual-2" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="实际预算基流与候选集流十分之一的筛选线，可横向查看"><img class="no-lazy" src="/images/posts/npn-base-drive-budget.svg" width="900" height="450" loading="lazy" alt="名义、降低控制电压和不利端点的预算基流高于候选集流十分之一；基阻增十倍后基流低于该筛选线，这不是饱和压降保证"></div><figcaption><strong>横线画出基流预算，竖线画出本例筛选值</strong><p data-reading-numbers="true">每行竖线都使用本行的候选集流除以 <span class="reading-number">10</span>；这是检查近似方案的工具，不是重新定义数据表保证。</p><a href="/images/posts/npn-base-drive-budget.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+<h2 id="用三项读数检查，改线前关输出"><a href="#用三项读数检查，改线前关输出" class="headerlink" title="用三项读数检查，改线前关输出"></a>用三项读数检查，改线前关输出</h2><ol>
+<li data-reading-numbers="true">两路电源均关闭输出。负载源设 <span class="reading-number">5.00</span> V、限流 <span class="reading-number">10</span> mA；控制源设 <span class="reading-number">3.30</span> V、限流 <span class="reading-number">2</span> mA。核对 E、B、C 及 LED 极性，接好共地，再检查电阻和下拉。</li>
+<li data-reading-numbers="true">控制先设 <span class="reading-number">0</span> V，再开两路输出。用普通高阻直流电压档量 B 对 E、C 对 E；记录 LED 电阻压降。预期基极接近 <span class="reading-number">0</span> V、LED 支路电流接近零，漏电不在理想断开模型中。</li>
+<li data-reading-numbers="true">控制改为 <span class="reading-number">3.30</span> V，量控制实际电压、基射极电压和集射极电压。再量 LED 电阻压降，除以实测阻值得到集流近似。用两个基极回路电阻的实测值计算基流。电压表微小取流作为测量近似忽略。</li>
+<li data-reading-numbers="true">关闭两路输出，只把基阻改为 <span class="reading-number">56</span> kΩ，重复上一步。比较同一支路的集流与集射极压降，不能只凭肉眼亮度判断是否进入饱和。电流档若用于复核，仍须断电后串入，不能跨接电源。</li>
+</ol>
+<p data-reading-numbers="true">记录中把控制源设定值与实测值分两栏写下。若限流指示已经点亮，控制电压可能塌落，此时应先恢复到小电流正常状态，再判断基阻是否合适。检查关断则保持控制为 <span class="reading-number">0</span> V，不用手触摸或悬空基极来代替一个确定的逻辑状态。</p>
+<p data-reading-numbers="true">若以后改接 GPIO，先核对其带载高电平最低电压、单脚源流和端口总限额。本例仅基阻输入电流的保守上界已约为 <span class="reading-number">3.30/5320</span> A，即 <span class="reading-number">0.621</span> mA；不能假定所有 <span class="reading-number">3.3</span> V 引脚都满足条件。想比较持续基流与门极充电，可继续看 <a href="/esblog/67385.html">MOSFET 开关</a>；想隔开信号源与负载，可看 <a href="/esblog/67386.html">运放跟随器</a>。<a href="/esblog/67382.html">RC 电路</a>的时间过程则提醒我们，本文只检查静态开关，尚未验证高速切换。</p>
+<details class="article-self-check"><summary>自检：增益最小值为 100，为什么不直接把基流取成集流的一百分之一？</summary><p>那个增益属于特定放大区测试条件。饱和压降测试用另一组集流、基流与测试波形；跨工作区套用最小增益，不能得到相同的压降保证。</p></details>
+
+<details class="article-self-check"><summary>自检：基阻中有 0.4464 mA，是否全流进 B？</summary><p data-reading-numbers="true">不是。名义 <span class="reading-number">0.8</span> V 下，<span class="reading-number">100</span> kΩ 下拉先分走 <span class="reading-number">0.008</span> mA，基流约为 <span class="reading-number">0.4384</span> mA。下拉越小，控制源负担越大，应重新计算这次分流。</p></details>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67384.html">https://eulersail.com/esblog/67384.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E4%B8%89%E6%9E%81%E7%AE%A1/">三极管</a><a class="post-meta__tags" href="/tags/%E4%BD%8E%E4%BE%A7%E5%BC%80%E5%85%B3/">低侧开关</a><a class="post-meta__tags" href="/tags/%E5%9F%BA%E6%9E%81%E9%A9%B1%E5%8A%A8/">基极驱动</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67385.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>MOSFET 低侧开关 从栅源电压到可靠导通</strong></a><a class="post-adjacent-card" href="/esblog/67383.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>LED 限流 从伏安特性到电阻选值</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;67385.html"><time datetime="2026-12-18">2026-12-18</time><strong>MOSFET 低侧开关 从栅源电压到可靠导通</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">194</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">324</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E9%9B%86%E7%94%B5%E6%9E%81%E5%9B%9E%E8%B7%AF%E5%92%8C%E5%9F%BA%E6%9E%81%E5%9B%9E%E8%B7%AF"><span class="toc-text">先分清集电极回路和基极回路</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%84%9A%E8%A6%81%E6%8C%89%E5%8E%82%E5%AE%B6%E5%92%8C%E8%A7%82%E5%AF%9F%E6%96%B9%E5%90%91%E6%A0%B8%E5%AF%B9"><span class="toc-text">引脚要按厂家和观察方向核对</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%B5%E6%B5%81%E5%A2%9E%E7%9B%8A%E4%B8%8D%E8%83%BD%E7%9B%B4%E6%8E%A5%E5%BD%93%E6%88%90%E9%A5%B1%E5%92%8C%E4%BF%9D%E8%AF%81"><span class="toc-text">电流增益不能直接当成饱和保证</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%BC%A0%E9%A2%84%E7%AE%97%E8%A1%A8%E5%88%86%E5%BC%80%E6%A0%87%E6%98%8E%E5%81%87%E8%AE%BE%E8%BE%B9%E7%95%8C"><span class="toc-text">一张预算表分开标明假设边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%89%E9%A1%B9%E8%AF%BB%E6%95%B0%E6%A3%80%E6%9F%A5%EF%BC%8C%E6%94%B9%E7%BA%BF%E5%89%8D%E5%85%B3%E8%BE%93%E5%87%BA"><span class="toc-text">用三项读数检查，改线前关输出</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67386.html" title="运放电压跟随器 从分压负载到缓冲测量">运放电压跟随器 从分压负载到缓冲测量</a><time datetime="2026-12-18T07:45:00.000Z" title="发表于 2026-12-18 15:45:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67385.html" title="MOSFET 低侧开关 从栅源电压到可靠导通">MOSFET 低侧开关 从栅源电压到可靠导通</a><time datetime="2026-12-18T07:44:00.000Z" title="发表于 2026-12-18 15:44:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67384.html" title="NPN 三极管低侧开关 从 LED 限流到基极驱动">NPN 三极管低侧开关 从 LED 限流到基极驱动</a><time datetime="2026-12-18T07:43:00.000Z" title="发表于 2026-12-18 15:43:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67383.html" title="LED 限流 从伏安特性到电阻选值">LED 限流 从伏安特性到电阻选值</a><time datetime="2026-12-17T07:22:00.000Z" title="发表于 2026-12-17 15:22:00">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67382.html" title="RC 电路 从充放电到一阶低通">RC 电路 从充放电到一阶低通</a><time datetime="2026-12-17T07:21:00.000Z" title="发表于 2026-12-17 15:21:00">2026-12-17</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  const spaceProse = () => {
+    // A MathML expression and its verbatim annotation form an atomic unit.
+    pangu.ignoredTags = /^(script|code|pre|textarea|math|annotation|template)$/i
+    pangu.autoSpacingPage()
+  }
+  if (typeof pangu === 'object') spaceProse()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        spaceProse()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261217-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261214-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

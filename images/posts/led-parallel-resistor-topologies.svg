@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">两颗 LED 共用电阻与独立电阻</title><desc id="desc">左边5伏经过一只680欧后接两颗并联LED，右边两支路各有1.2千欧。自定固定压降模型中A为1.8伏、B为2.2伏。公共电阻约束总流，独立电阻各自约束支路电流。</desc>
+<defs><marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#167c80"/></marker></defs>
+<rect width="900" height="440" rx="16" fill="#f7fafb"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#203946">
+<text x="35" y="39" font-size="24" font-weight="700">相同两颗模型 LED，改变电阻放在哪里</text><text x="35" y="71" font-size="17" fill="#526675">A：1.80 V；B：2.20 V。以下为分段固定压降模型，不是实物保证。</text>
+<rect x="35" y="94" width="400" height="277" rx="10" fill="#eef2f5"/><rect x="465" y="94" width="400" height="277" rx="10" fill="#e6f2f1"/>
+<text x="55" y="124" font-size="21" font-weight="600">公共一只 680 Ω</text><text x="485" y="124" font-size="21" font-weight="600">每支路一只 1.2 kΩ</text>
+<g stroke="#344f60" stroke-width="3" fill="none" stroke-linejoin="round">
+<path d="M94 161H151M205 161H356V218M265 161V218M94 161V217M94 273V329H356V253M265 253V329"/>
+<circle cx="94" cy="245" r="28" fill="#fff"/>
+<rect x="151" y="147" width="54" height="28" fill="#fff"/>
+<path d="M250 218H280L265 253ZM247 253H283M341 218H371L356 253ZM338 253H374" fill="#f7d7ce"/>
+<path d="M524 161H790V187M640 161V187M640 219V245M790 219V245M640 280V329H790V280M524 161V217M524 273V329H640"/>
+<circle cx="524" cy="245" r="28" fill="#fff"/>
+<rect x="626" y="187" width="28" height="32" fill="#fff"/><rect x="776" y="187" width="28" height="32" fill="#fff"/>
+<path d="M625 245H655L640 280ZM622 280H658M775 245H805L790 280ZM772 280H808" fill="#f7d7ce"/>
+</g>
+<g fill="none" stroke="#167c80" stroke-width="1.8" marker-end="url(#light)"><path d="M290 227 305 212"/><path d="M296 238 311 223"/><path d="M381 227 396 212"/><path d="M387 238 402 223"/><path d="M664 252 679 237"/><path d="M670 264 685 249"/><path d="M814 252 829 237"/><path d="M820 264 835 249"/></g>
+<g fill="#344f60"><circle cx="265" cy="161" r="4"/><circle cx="265" cy="329" r="4"/><circle cx="640" cy="161" r="4"/><circle cx="640" cy="329" r="4"/></g>
+<text x="60" y="164" font-size="16">5 V</text><text x="61" y="334" font-size="16">0 V</text><text x="490" y="164" font-size="16">5 V</text><text x="491" y="334" font-size="16">0 V</text>
+<g text-anchor="middle" font-size="20"><text x="94" y="237">+</text><text x="94" y="263">−</text><text x="524" y="237">+</text><text x="524" y="263">−</text></g>
+<text x="239" y="288" text-anchor="middle" font-size="18">A</text><text x="330" y="288" text-anchor="middle" font-size="18">B</text><text x="614" y="313" text-anchor="middle" font-size="18">A</text><text x="764" y="313" text-anchor="middle" font-size="18">B</text>
+<text x="235" y="358" text-anchor="middle" font-size="16">总电流有限，分配仍依赖 LED</text><text x="665" y="358" text-anchor="middle" font-size="16">分别量电阻压降，可求各支路电流</text>
+<text x="35" y="410" font-size="18" fill="#526675">断开一颗再比较另一颗时，电源须维持同一电压，才算只改了一个条件。</text>
+</g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">断开 A 前后，B 支路电流怎样变化</title><desc id="desc">固定5伏和A压降1.8伏、B压降2.2伏的简化模型中，公共680欧方案B电流从0增至4.118毫安；独立1.2千欧方案B保持2.333毫安。</desc>
+<rect width="900" height="420" rx="16" fill="#f7fafb"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#203946">
+<text x="35" y="39" font-size="24" font-weight="700">只断开 A，比较 B 电流</text><text x="35" y="71" font-size="17" fill="#526675">前提：电源仍为 5.00 V；A / B 固定压降为 1.80 / 2.20 V。</text>
+<g stroke="#d6e0e5"><path d="M280 113V323M380 113V323M480 113V323M580 113V323M680 113V323M780 113V323"/></g>
+<g data-case="shared-before" data-current="0"><text x="35" y="140" font-size="18">公共电阻 · 两颗都接</text><circle cx="280" cy="134" r="4" fill="#ae704d"/><text x="296" y="140" font-size="18">0.000 mA</text></g>
+<g data-case="shared-open" data-current="4.117647058823529"><text x="35" y="194" font-size="18">公共电阻 · 断开 A</text><rect x="280" y="177" width="411.7647058823529" height="23" rx="4" fill="#ae704d"/><text x="707" y="194" font-size="18">4.118 mA</text></g>
+<g data-case="separate-before" data-current="2.3333333333333335"><text x="35" y="248" font-size="18">独立电阻 · 两颗都接</text><rect x="280" y="231" width="233.33333333333334" height="23" rx="4" fill="#167c80"/><text x="529" y="248" font-size="18">2.333 mA</text></g>
+<g data-case="separate-open" data-current="2.3333333333333335"><text x="35" y="302" font-size="18">独立电阻 · 断开 A</text><rect x="280" y="285" width="233.33333333333334" height="23" rx="4" fill="#167c80"/><text x="529" y="302" font-size="18">2.333 mA</text></g>
+<path d="M280 333H780" stroke="#344f60" stroke-width="2"/>
+<g font-size="16" text-anchor="middle"><text x="280" y="358">0</text><text x="380" y="358">1</text><text x="480" y="358">2</text><text x="580" y="358">3</text><text x="680" y="358">4</text><text x="780" y="358">5</text></g><text x="817" y="358" font-size="16">mA</text>
+<text x="35" y="397" font-size="16" fill="#526675">实际 LED 并非固定压降元件；柱长是教学模型的电流，不代表亮度比例。</text>
+</g></svg>

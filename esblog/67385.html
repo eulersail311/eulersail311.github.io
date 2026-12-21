@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MOSFET 低侧开关 从栅源电压到可靠导通 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用明确厂家的2N7000和5V小电流LED电路，辨认源栅漏引脚，区分阈值与低阻导通规格，手算导通电阻带来的压降和损耗，并检查栅极下拉、参考点与实测电流。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MOSFET 低侧开关 从栅源电压到可靠导通">
+<meta property="og:url" content="https://eulersail.com/esblog/67385.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用明确厂家的2N7000和5V小电流LED电路，辨认源栅漏引脚，区分阈值与低阻导通规格，手算导通电阻带来的压降和损耗，并检查栅极下拉、参考点与实测电流。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-18T07:44:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T07:44:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="LED">
+<meta property="article:tag" content="低侧开关">
+<meta property="article:tag" content="MOSFET">
+<meta property="article:tag" content="栅源电压">
+<meta property="article:tag" content="数据手册">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67385.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'MOSFET 低侧开关 从栅源电压到可靠导通',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-18 15:44:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261214-2"><link rel="stylesheet" href="/css/home-editorial.css?v=20261127-2"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261119-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">194</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">324</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">MOSFET 低侧开关 从栅源电压到可靠导通</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T07:44:00.000Z" title="发表于 2026-12-18 15:44:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-18T07:44:00.000Z" title="更新于 2026-12-18 15:44:00">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/">电子电路</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">1.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="MOSFET 低侧开关 从栅源电压到可靠导通" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="systems"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="systems"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>CIRCUIT LAB</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>4</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>2</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>1</strong><small>组对照与手算表</small></span></div></div><p>先确认接线、单位和元件条件，再算预期、动手测量，并改变一个条件复查。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>4 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#先从封装图认出三个端子"><span>01</span><strong>先从封装图认出三个端子</strong></a></li><li><a href="#阈值说明开始导电的测试点"><span>02</span><strong>阈值说明开始导电的测试点</strong></a></li><li><a href="#用压降和损耗检查导通模型"><span>03</span><strong>用压降和损耗检查导通模型</strong></a></li><li><a href="#最后把关断和控制端断开都量一次"><span>04</span><strong>最后把关断和控制端断开都量一次</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary id="reading-visual-index"><strong>图表索引</strong><span>3 项</span></summary><nav aria-label="本文图表索引"><ol><li data-reading-visual-kind="chart"><a href="#mosfet-wiring-figure"><span>图 1</span><strong>负载电流走漏极和源极，控制输入只连接栅极网络</strong></a></li><li data-reading-visual-kind="table"><a href="#reading-visual-1"><span>表 1</span><small>所在章节「用压降和损耗检查导通模型」</small></a></li><li data-reading-visual-kind="chart"><a href="#mosfet-model-figure"><span>图 2</span><strong>限流电阻决定负载尺度，导通电阻贡献额外压降</strong></a></li></ol></nav></details></section><p><a href="/esblog/67384.html">NPN 低侧开关</a>把控制支路与负载支路分开。本篇换成 N 沟道增强型 MOSFET：控制量改成栅极相对源极的电压，导通后的压降则用电阻模型作第一轮估算。仍然只接 5V 电源和小电流 LED，让每条电流路径都能量清楚。</p>
+<p>器件限定为 Vishay Siliconix 的 2N7000、TO-226AA（TO-92）封装。手边只有其他厂家或其他后缀时，先找对应资料再接线。本文图表是教学模型的计算预期，器件实测值另记，不能由型号名字推断所有批次的性能。</p>
+<span id="more"></span>
+
+<h2 id="先从封装图认出三个端子"><a href="#先从封装图认出三个端子" class="headerlink" title="先从封装图认出三个端子"></a>先从封装图认出三个端子</h2><p data-reading-numbers="true">原厂<a target="_blank" rel="noopener" href="https://www.vishay.com/docs/70226/70226.pdf#page=1">70226 数据手册第1页</a>用顶视图标明：<span class="reading-number">1</span>脚是源极 S、<span class="reading-number">2</span>脚是栅极 G、<span class="reading-number">3</span>脚是漏极 D。本文插图按该图的平边方向排列编号；不要把顶视图当成引脚朝向自己的底视图，也不要套用外形相似的 BS170 引脚顺序。</p>
+<p>关闭电源输出后，把源极接公共 GND；漏极上方依次接 LED 阴极、LED 阳极、1kΩ 限流电阻和 +5V。可沿用<a href="/esblog/67383.html">LED 限流篇</a>的红色指示灯，先核对极性。栅极通过另一只 1kΩ 电阻接控制输入，并用 100kΩ 电阻从栅极接到源极，给断开的控制端一个确定的关断状态。</p>
+<p>电源设 5V、限流 20mA，初次控制输入接 GND。所有参考点共用本电源负端，改线均关闭输出；本实验不用电机、继电器等感性负载。测量表笔保持在电压插孔，以限流电阻的压降推算电流。器件内部带体二极管，漏源不能随意交换。与<a href="/esblog/67384.html">NPN 篇</a>比较时，要重新按 G、D、S 接线，不能只把三脚器件拔下替换。</p>
+
+<figure class="evidence-figure concept-figure" id="mosfet-wiring-figure" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="2N7000低侧LED开关接线和原厂顶视引脚，可横向查看"><img class="no-lazy" src="/images/posts/mosfet-low-side-led-wiring.svg" width="900" height="560" loading="lazy" decoding="async" alt="5伏经1千欧电阻和LED到2N7000漏极3脚，源极1脚接地，栅极2脚经1千欧接控制输入并经100千欧下拉到源极；顶视图平边在左，1源极在上2栅极居中3漏极在下"></div><figcaption><strong>负载电流走漏极和源极，控制输入只连接栅极网络</strong><p>图中的引脚编号限定于所引 Vishay 2N7000。右侧顶视图不是面包板的实物朝向图。</p><a href="/images/posts/mosfet-low-side-led-wiring.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<h2 id="阈值说明开始导电的测试点"><a href="#阈值说明开始导电的测试点" class="headerlink" title="阈值说明开始导电的测试点"></a>阈值说明开始导电的测试点</h2><p data-reading-numbers="true">同一份手册第2页把阈值范围列为 <span class="reading-number">0.8</span> 至 3V，条件是漏极与栅极相连、漏极电流为 1mA。这只能说明一个规定的测试点。需要开关负载时，应继续找导通电阻的最大值和测试条件：本器件在栅源电压 4.5V、漏极电流 75mA、<span class="reading-quantity"><span class="reading-number">25</span>℃</span>及规定脉冲条件下，最大值为 <span class="reading-number">5.3</span>Ω。两行规格回答的问题不同。</p>
+<p data-reading-numbers="true">因此“阈值最高只有 3V，所以 3.3V 一定充分导通”不成立。若系统只有 3.3V 控制，应另选在可用栅压下明确规定导通电阻的器件。本篇用 5V 驱动，且只估算约 3mA 的指示灯；下面的 <span class="reading-number">5.3</span>Ω 是选定的计算模型，不能推广成所有温度、电流和栅压下的统一保证。</p>
+
+<figure class="article-equation" id="mosfet-gate-equation"><figcaption><strong>公式 M1｜控制量取两个端子的差</strong></figcaption><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="V_(GS) = V_G − V_S" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>=</mo><mrow><msub><mi>V</mi><mi>G</mi></msub><mo>−</mo><msub><mi>V</mi><mi>S</mi></msub></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">V_(GS) = V_G − V_S</annotation></semantics></math><template class="reading-math-original">V_(GS) = V_G − V_S</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="V_G = 5 × 100000/(1000 + 100000)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>V</mi><mi>G</mi></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>×</mo><mn>100000</mn></mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>1000</mn><mo>+</mo><mn>100000</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">V_G = 5 × 100000/(1000 + 100000)</annotation></semantics></math><template class="reading-math-original">V_G = 5 × 100000/(1000 + 100000)</template></span></div><p class="equation-note" data-reading-numbers="true">第二式忽略栅极漏电，且控制源输出为5V、源极为0V；栅极约4.950V，<span class="reading-math-render reading-math-scroll" data-reading-math-source="100kΩ" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mrow><mn>100</mn><mi>k</mi></mrow><mi>Ω</mi></mrow></mrow><annotation encoding="application/x-sail-linear">100kΩ</annotation></semantics></math><template class="reading-math-original">100kΩ</template></span>支路电流约49.5µA。</p></figure>
+
+
+<p>若栅极对地 5V、源极对地 3V，真正的栅源电压只有 2V。低侧连接把源极固定在参考点，便于第一次测量；源极悬空或接错时，单量栅极对地并不能判断器件状态。这也承接了<a href="/esblog/67381.html">分压篇的参考点和负载讨论</a>。</p>
+<p data-reading-numbers="true">100kΩ 下拉支路本身会消耗约 <span class="reading-number">49.5</span>µA，但这股直流主要流过外接电阻，不是全部流进绝缘栅极。控制端的能力仍须核对：它输出高电平时能否维持电压，掉电或断线后会不会悬空。实验先用同一个电源手动选择高低，等两种状态都量明白，再接微控制器；接控制器时还要核对引脚允许电压和上电默认状态。</p>
+<h2 id="用压降和损耗检查导通模型"><a href="#用压降和损耗检查导通模型" class="headerlink" title="用压降和损耗检查导通模型"></a>用压降和损耗检查导通模型</h2><p>暂把红 LED 正向压降固定为 2V，把已导通的器件等效为一个电阻。负载回路剩余 3V 由限流电阻和 MOSFET 共同分担：</p>
+
+<figure class="article-equation" id="mosfet-load-equation"><figcaption><strong>公式 M2｜固定LED压降的负载回路</strong></figcaption><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="I_D = (5 − 2)/(R_L + R_(DS))" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>R</mi><mi>L</mi></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">I_D = (5 − 2)/(R_L + R_(DS))</annotation></semantics></math><template class="reading-math-original">I_D = (5 − 2)/(R_L + R_(DS))</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="V_(DS) = I_D R_(DS)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mrow><msub><mi>I</mi><mi>D</mi></msub><msub><mi>R</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">V_(DS) = I_D R_(DS)</annotation></semantics></math><template class="reading-math-original">V_(DS) = I_D R_(DS)</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="P_M = I_D² R_(DS)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>P</mi><mi>M</mi></msub><mo>=</mo><mrow><msubsup><mi>I</mi><mi>D</mi><mn>2</mn></msubsup><msub><mi>R</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">P_M = I_D² R_(DS)</annotation></semantics></math><template class="reading-math-original">P_M = I_D² R_(DS)</template></span></div><p class="equation-note">电流单位A，电阻单位<span class="reading-math-render reading-math-scroll" data-reading-math-source="Ω，" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mi>Ω</mi><mtext>，</mtext></mrow></mrow><annotation encoding="application/x-sail-linear">Ω，</annotation></semantics></math><template class="reading-math-original">Ω，</template></span>功率单位W。<span class="reading-math-render reading-math-scroll" data-reading-math-source="R_L是LED" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mrow><msub><mi>R</mi><mi>L</mi></msub><mtext>是</mtext></mrow><mrow><mi>L</mi><mi>E</mi><mi>D</mi></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">R_L是LED</annotation></semantics></math><template class="reading-math-original">R_L是LED</template></span>串联限流电阻；<span class="reading-math-render reading-math-scroll" data-reading-math-source="R_(DS)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>R</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-sail-linear">R_(DS)</annotation></semantics></math><template class="reading-math-original">R_(DS)</template></span>是本段设定的导通等效电阻。</p></figure>
+
+
+<p data-reading-numbers="true">表中 <span class="reading-number">50</span>Ω 和 <span class="reading-number">200</span>Ω 是人为增大的对照参数，没有把它们对应到某个实际栅压；<span class="reading-number">0</span>Ω 则是理想开关。除最后一行外只改导通电阻，最后一行恢复 <span class="reading-number">5.3</span>Ω 并缩小限流电阻。</p>
+<table id="reading-visual-1" data-reading-visual="" data-reading-visual-kind="table" data-reading-table-style="matrix" tabindex="-1">
+<thead>
+<tr>
+<th data-reading-column="numeric">限流电阻 / Ω</th>
+<th data-reading-column="numeric">模型导通电阻 / Ω</th>
+<th data-reading-column="numeric">LED电流 / mA</th>
+<th data-reading-column="numeric">漏源压降 / V</th>
+<th data-reading-column="numeric">MOSFET功耗 / mW</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">1000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">3.000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.0000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.000</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">1000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">5.3</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">2.984</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.0158</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.047</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">1000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">50</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">2.857</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.1429</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.408</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">1000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">200</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">2.500</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.5000</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">1.250</span></td>
+</tr>
+<tr>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">330</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">5.3</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">8.947</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.0474</span></td>
+<td class="reading-numeric-cell" data-reading-column="numeric"><span class="reading-number">0.424</span></td>
+</tr>
+</tbody></table><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+<p data-reading-numbers="true">1kΩ 与 <span class="reading-number">5.3</span>Ω 那一行，限流电阻压降约 2.984V，MOSFET 压降只有约 15.8mV；普通表的毫伏读数容易受偏置和接触影响，先测前者更容易核对电流。换成 <span class="reading-number">330</span>Ω 后，电阻功耗约 26.4mW，<span class="reading-quantity"><span class="reading-number">0.25</span>W</span> 电阻在本模型中足够。真实 LED 压降随电流和温度变化，实测电流不必与表格最后一位一致。</p>
+
+<figure class="evidence-figure concept-figure" id="mosfet-model-figure" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="两种限流电阻下导通电阻变化的计算电流，可横向查看"><img class="no-lazy" src="/images/posts/mosfet-resistance-load-model.svg" width="900" height="470" loading="lazy" decoding="async" alt="固定5伏电源和2伏LED模型，导通电阻从0增至200欧时，两条电流曲线均下降；330欧限流时从约9.091毫安降至5.660毫安，1千欧限流时从3毫安降至2.5毫安"></div><figcaption><strong>限流电阻决定负载尺度，导通电阻贡献额外压降</strong><p>横轴是教学模型参数，不是栅源电压，也不是器件的实测转移特性。</p><a href="/images/posts/mosfet-resistance-load-model.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<h2 id="最后把关断和控制端断开都量一次"><a href="#最后把关断和控制端断开都量一次" class="headerlink" title="最后把关断和控制端断开都量一次"></a>最后把关断和控制端断开都量一次</h2><p>先令输入为 0V，记录栅源电压和限流电阻压降；后者应接近零。关电后把输入改接 +5V，再上电记录两处电压，按实测阻值计算 LED 电流。最后断电移去控制输入的连线，保留 100kΩ 下拉，再上电检查 LED 回到关断状态。关断时 LED 和表计会影响漏极读数，不要求它精确等于 5V。</p>
+<p>若电流明显偏小，先依次核对电源、LED 两端、限流电阻两端、栅源和漏源电压，并让各段压降相加回到电源电压。这样能把负载选值、接触问题与驱动不足分开，亮度只作为辅助观察。</p>
+<p>栅极绝缘不等于切换时完全没有电流，驱动端要为栅极电容充放电；串联 1kΩ 能限制初始充电电流，下拉给电荷提供释放路径。<a href="/esblog/67382.html">RC 篇</a>的初值意识在这里仍有用，但数据表的输入电容随偏置变化，不能拿某个测试电容乘电阻就宣布通用开关时间。慢速手动实验也不能验证纳秒级时序。</p>
+
+<details><summary>自检：栅极对地读5V，是否已经量到了栅源电压？</summary><p>还需确认源极对地电压。只有源极确实在0V时，两者才相同；源极在3V时，栅源电压为2V。</p></details>
+<details><summary>自检：LED亮了，能证明3.3V控制对所有同型号器件都可靠吗？</summary><p>不能。单次亮灯只说明这颗器件在当前温度和负载下有电流；设计保证要核对对应栅压下的导通规格，并验证负载压降、损耗和驱动条件。</p></details>
+
+
+<p>下一篇<a href="/esblog/67386.html">运放电压跟随器</a>继续区分输入端的控制作用与输出端提供负载电流的能力。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67385.html">https://eulersail.com/esblog/67385.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/LED/">LED</a><a class="post-meta__tags" href="/tags/%E4%BD%8E%E4%BE%A7%E5%BC%80%E5%85%B3/">低侧开关</a><a class="post-meta__tags" href="/tags/MOSFET/">MOSFET</a><a class="post-meta__tags" href="/tags/%E6%A0%85%E6%BA%90%E7%94%B5%E5%8E%8B/">栅源电压</a><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C/">数据手册</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67386.html" rel="prev"><span class="post-adjacent-direction"><span aria-hidden="true">←</span>上一篇</span><strong>运放电压跟随器 从分压负载到缓冲测量</strong></a><a class="post-adjacent-card" href="/esblog/67384.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>NPN 三极管低侧开关 从 LED 限流到基极驱动</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;67383.html"><time datetime="2026-12-17">2026-12-17</time><strong>LED 限流 从伏安特性到电阻选值</strong></a></li><li><a href="&#x2F;esblog&#x2F;67384.html"><time datetime="2026-12-18">2026-12-18</time><strong>NPN 三极管低侧开关 从 LED 限流到基极驱动</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">194</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">324</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E4%BB%8E%E5%B0%81%E8%A3%85%E5%9B%BE%E8%AE%A4%E5%87%BA%E4%B8%89%E4%B8%AA%E7%AB%AF%E5%AD%90"><span class="toc-text">先从封装图认出三个端子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%88%E5%80%BC%E8%AF%B4%E6%98%8E%E5%BC%80%E5%A7%8B%E5%AF%BC%E7%94%B5%E7%9A%84%E6%B5%8B%E8%AF%95%E7%82%B9"><span class="toc-text">阈值说明开始导电的测试点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%8E%8B%E9%99%8D%E5%92%8C%E6%8D%9F%E8%80%97%E6%A3%80%E6%9F%A5%E5%AF%BC%E9%80%9A%E6%A8%A1%E5%9E%8B"><span class="toc-text">用压降和损耗检查导通模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%80%E5%90%8E%E6%8A%8A%E5%85%B3%E6%96%AD%E5%92%8C%E6%8E%A7%E5%88%B6%E7%AB%AF%E6%96%AD%E5%BC%80%E9%83%BD%E9%87%8F%E4%B8%80%E6%AC%A1"><span class="toc-text">最后把关断和控制端断开都量一次</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67386.html" title="运放电压跟随器 从分压负载到缓冲测量">运放电压跟随器 从分压负载到缓冲测量</a><time datetime="2026-12-18T07:45:00.000Z" title="发表于 2026-12-18 15:45:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67385.html" title="MOSFET 低侧开关 从栅源电压到可靠导通">MOSFET 低侧开关 从栅源电压到可靠导通</a><time datetime="2026-12-18T07:44:00.000Z" title="发表于 2026-12-18 15:44:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67384.html" title="NPN 三极管低侧开关 从 LED 限流到基极驱动">NPN 三极管低侧开关 从 LED 限流到基极驱动</a><time datetime="2026-12-18T07:43:00.000Z" title="发表于 2026-12-18 15:43:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67383.html" title="LED 限流 从伏安特性到电阻选值">LED 限流 从伏安特性到电阻选值</a><time datetime="2026-12-17T07:22:00.000Z" title="发表于 2026-12-17 15:22:00">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67382.html" title="RC 电路 从充放电到一阶低通">RC 电路 从充放电到一阶低通</a><time datetime="2026-12-17T07:21:00.000Z" title="发表于 2026-12-17 15:21:00">2026-12-17</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  const spaceProse = () => {
+    // A MathML expression and its verbatim annotation form an atomic unit.
+    pangu.ignoredTags = /^(script|code|pre|textarea|math|annotation|template)$/i
+    pangu.autoSpacingPage()
+  }
+  if (typeof pangu === 'object') spaceProse()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        spaceProse()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261217-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261214-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

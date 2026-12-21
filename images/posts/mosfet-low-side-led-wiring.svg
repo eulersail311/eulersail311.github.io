@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Vishay 2N7000低侧LED开关与顶视编号</title><desc id="desc">5伏电源经1千欧与LED接漏极3，源极1接地。栅极2经1千欧接控制输入，同时经100千欧下拉到源极。右侧TO92顶视图平边在左，1源极在上、2栅极在中、3漏极在下。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#203446"/></marker></defs>
+<rect width="900" height="560" rx="16" fill="#f6f8fb"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203446">
+<text x="34" y="42" font-size="24" font-weight="700">栅极控制，漏源支路承担LED电流</text>
+<text x="34" y="75" font-size="17">5V直流、20mA限流 · 所有测量以源极所在GND为参考</text>
+<g stroke="#203446" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M590 112 V140 M590 185 V215 M590 245 V310 H550 M550 378 H590 V445 M90 340 H215 M325 340 H525 M420 340 V375 M420 415 V430 H590"/>
+<rect x="575" y="140" width="30" height="45" rx="2" fill="#fff"/>
+<path d="M575 215 H605 L590 238 Z M574 245 H606" fill="#e5c3a2"/>
+<path d="M615 219 L637 203" marker-end="url(#arr)"/><path d="M620 237 L644 220" marker-end="url(#arr)"/>
+<rect x="215" y="325" width="110" height="30" rx="2" fill="#fff"/>
+<rect x="405" y="375" width="30" height="40" rx="2" fill="#fff"/>
+<path d="M525 315 V365 M550 310 V328 M550 337 V351 M550 360 V378 M575 344 V378 H590 M575 344 H553" marker-end="url(#arr)"/>
+<path d="M570 445 H610 M577 454 H603 M584 463 H596"/>
+<circle cx="420" cy="340" r="4" fill="#203446"/><circle cx="590" cy="430" r="4" fill="#203446"/>
+<circle cx="90" cy="340" r="6" fill="#fff"/>
+</g>
+<text x="564" y="102" font-size="19" font-weight="700">+5V</text>
+<text x="618" y="169" font-size="18">1kΩ</text><text x="655" y="244" font-size="18">红LED</text>
+<text x="70" y="299" font-size="18">控制输入</text><text x="70" y="322" font-size="16">0V 或 5V</text>
+<text x="228" y="309" font-size="18">1kΩ</text><text x="294" y="395" font-size="18">100kΩ</text>
+<text x="475" y="299" font-size="18">G · 2</text><text x="603" y="301" font-size="18">D · 3</text>
+<text x="609" y="412" font-size="18">S · 1</text><text x="611" y="463" font-size="17">GND</text>
+<text x="704" y="116" font-size="18" font-weight="700">TO-92 顶视</text>
+<path d="M735 145 Q855 115 855 215 Q855 315 735 285 Z" fill="#e3edf4" stroke="#526477" stroke-width="2"/>
+<g font-size="18"><circle cx="772" cy="172" r="13" fill="#fff"/><circle cx="772" cy="215" r="13" fill="#fff"/><circle cx="772" cy="258" r="13" fill="#fff"/>
+<text x="766" y="178">1</text><text x="766" y="221">2</text><text x="766" y="264">3</text>
+<text x="802" y="178">S</text><text x="802" y="221">G</text><text x="802" y="264">D</text></g>
+<text x="701" y="333" font-size="16">原厂图平边在左</text><text x="701" y="358" font-size="16">编号仅限本文器件</text>
+<path d="M34 484 H866" stroke="#c7d2dc"/>
+<text x="34" y="513" font-size="17">关电改线 · 下拉电阻保留 · LED限流电阻保留 · 源极与控制电源共地</text>
+<text x="34" y="542" font-size="15" fill="#526477">引脚依据：Vishay Siliconix 70226 Rev.F，第1页顶视图；换型号先核对对应手册。</text>
+</g></svg>
