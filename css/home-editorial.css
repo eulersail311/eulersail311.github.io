@@ -29,6 +29,7 @@
 .sail-journal [data-tone='systems'] { --topic-color:#28687e; --topic-wash:#edf5fa; }
 .sail-journal [data-tone='tools'] { --topic-color:#4b6b35; --topic-wash:#f0f5e9; }
 .sail-journal [data-tone='materials'] { --topic-color:#806129; --topic-wash:#f8f4e6; }
+.sail-journal [data-tone='circuits'] { --topic-color:#176d61; --topic-wash:#eaf6f2; }
 [data-theme='dark'] .sail-journal [data-tone] { --topic-color: #a9c9f0; --topic-wash: #1b2c42; }
 [data-theme='dark'] .sail-journal [data-tone='ai'] { --topic-color: #c9bbf2; --topic-wash: #28263e; }
 [data-theme='dark'] .sail-journal [data-tone='music'] { --topic-color: #f0b59d; --topic-wash: #34292a; }
@@ -37,6 +38,7 @@
 [data-theme='dark'] .sail-journal [data-tone='systems'] { --topic-color:#a2d3e6; --topic-wash:#1d303d; }
 [data-theme='dark'] .sail-journal [data-tone='tools'] { --topic-color:#bbd59e; --topic-wash:#293125; }
 [data-theme='dark'] .sail-journal [data-tone='materials'] { --topic-color:#e3c98b; --topic-wash:#332f22; }
+[data-theme='dark'] .sail-journal [data-tone='circuits'] { --topic-color:#9ad6c8; --topic-wash:#1b302e; }
 .sail-journal a { color: inherit; }
 .sail-journal a:focus-visible {
   outline: 3px solid var(--sail-accent);
@@ -143,7 +145,7 @@
   .sail-topic:hover, .sail-post-card:hover { transform: none; }
 }
 
-/* All eight subjects now have a visible, colour-consistent entry point. */
+/* Every subject has a visible, colour-consistent entry point. */
 .sail-journal .home-subjects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:12px; padding:0; margin:0; border:0; }
 .sail-journal :is(.home-subjects,.home-subject-card) > pangu { display:none; }
 .sail-journal .home-subject-card { display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:12px; align-items:center; min-height:100px; padding:18px; border:1px solid var(--editorial-line); border-left:3px solid var(--topic-color); border-radius:12px; background:var(--topic-wash); text-decoration:none; color:var(--editorial-ink); }

@@ -247,6 +247,8 @@
 }
 #article-container .about-topic[data-tone='cyan'] { --topic-tone: var(--about-cyan); }
 #article-container .about-topic[data-tone='violet'] { --topic-tone: var(--about-violet); }
+#article-container .about-topic[data-tone='circuits'] { --topic-tone: #176d61; --about-soft: #eaf6f2; }
+[data-theme='dark'] #article-container .about-topic[data-tone='circuits'] { --topic-tone: #9ad6c8; --about-soft: #1b302e; }
 #article-container .about-topic:hover,
 #article-container .about-topic:focus-within { border-color: var(--topic-tone); box-shadow: var(--sail-shadow); }
 @media (hover: hover) { #article-container .about-topic:hover { transform: translateY(-3px); } }
@@ -516,8 +518,10 @@
 }
 #article-container .resource-path[data-tone='notes'] { --route-ink: #875a32; --route-fill: #f9f3e9; }
 #article-container .resource-path[data-tone='materials'] { --route-ink: #806129; --route-fill: #f8f4e6; }
+#article-container .resource-path[data-tone='circuits'] { --route-ink: #176d61; --route-fill: #eaf6f2; }
 [data-theme='dark'] #article-container .resource-path[data-tone='notes'] { --route-ink: #e2c49f; --route-fill: #332d27; }
 [data-theme='dark'] #article-container .resource-path[data-tone='materials'] { --route-ink: #e3c98b; --route-fill: #332f22; }
+[data-theme='dark'] #article-container .resource-path[data-tone='circuits'] { --route-ink: #9ad6c8; --route-fill: #1b302e; }
 #article-container .resource-path-top {
   display: flex;
   flex-wrap: wrap;
@@ -2596,6 +2600,9 @@
   display: block;
 }
 
+.sail-path-list a[data-tone='circuits'] .sail-path-icon { color: #176d61; background: #eaf6f2; }
+[data-theme='dark'] .sail-path-list a[data-tone='circuits'] .sail-path-icon { color: #9ad6c8; background: #1b302e; }
+
 .sail-path-list strong {
   font-size: 0.84rem;
 }
@@ -2993,12 +3000,17 @@
 @media (max-width:600px) { #post .reading-article .article-workshop { grid-template-columns:minmax(0,1fr); } }
 @media print { #post .reading-article .article-workshop { display:block; } #post .reading-article .article-workshop > div { margin-bottom:0.8em; break-inside:avoid; background:white; color:black; border-color:#777; } }
 
+/* Keep desktop dropdown destinations reachable while their links have focus. */
+#nav .menus_item:focus-within > .menus_item_child { display: block; }
+#nav .menus_item:focus-within > a > i:last-child { transform: rotate(180deg); }
+
 /* Article text and continuation links inherit the same category palette. */
 #post[data-reading-tone] { --article-accent: #315f9b; --article-soft: #edf3fb; --article-rule: #c7d6e8; }
 #post[data-reading-tone='music'] { --article-accent: #964b3c; --article-soft: #fbf0e9; --article-rule: #e6c7b7; }
 #post[data-reading-tone='ai'] { --article-accent: #6455a2; --article-soft: #f2effb; --article-rule: #d7ceec; }
 #post[data-reading-tone='data'] { --article-accent: #146e65; --article-soft: #eaf6f1; --article-rule: #bddbd0; }
 #post[data-reading-tone='systems'] { --article-accent: #28687e; --article-soft: #edf5fa; --article-rule: #bdd7e2; }
+#post[data-reading-tone='circuits'] { --article-accent: #176d61; --article-soft: #eaf6f2; --article-rule: #b8dace; }
 #post[data-reading-tone='tools'] { --article-accent: #4b6b35; --article-soft: #f0f5e9; --article-rule: #cedbbf; }
 #post[data-reading-tone='notes'] { --article-accent: #875a32; --article-soft: #f9f3e9; --article-rule: #e5d2b5; }
 #post[data-reading-tone='materials'] { --article-accent: #806129; --article-soft: #f8f4e6; --article-rule: #e4d6ad; }
@@ -3007,6 +3019,7 @@
 [data-theme='dark'] #post[data-reading-tone='ai'] { --article-accent: #c9bbf2; --article-soft: #28263e; --article-rule: #514a70; }
 [data-theme='dark'] #post[data-reading-tone='data'] { --article-accent: #94d9c6; --article-soft: #1b302f; --article-rule: #3c625a; }
 [data-theme='dark'] #post[data-reading-tone='systems'] { --article-accent: #a2d3e6; --article-soft: #1d303d; --article-rule: #3e6071; }
+[data-theme='dark'] #post[data-reading-tone='circuits'] { --article-accent: #9ad6c8; --article-soft: #1b302e; --article-rule: #3c625a; }
 [data-theme='dark'] #post[data-reading-tone='tools'] { --article-accent: #bbd59e; --article-soft: #293125; --article-rule: #536349; }
 [data-theme='dark'] #post[data-reading-tone='notes'] { --article-accent: #e2c49f; --article-soft: #332d27; --article-rule: #6d5943; }
 [data-theme='dark'] #post[data-reading-tone='materials'] { --article-accent: #e3c98b; --article-soft: #332f22; --article-rule: #6b5e39; }

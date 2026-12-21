@@ -235,13 +235,17 @@
     viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;const offsets={ArrowLeft:[35,0],ArrowRight:[-35,0],ArrowUp:[0,35],ArrowDown:[0,-35]};if(offsets[e.key]){e.preventDefault();camera.x+=offsets[e.key][0];camera.y+=offsets[e.key][1];transform();}else if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.2);}else if(e.key==='-'){e.preventDefault();zoom(1/1.2);}});
     select.addEventListener('change',()=>{search.value='';focusIds=null;anchorId=null;depth.value='0';render();});search.addEventListener('input',()=>{focusIds=null;anchorId=null;depth.value='0';render();});
     root.querySelector('[data-kn="plus"]').addEventListener('click',()=>zoom(1.25));root.querySelector('[data-kn="minus"]').addEventListener('click',()=>zoom(.8));root.querySelector('[data-kn="reset"]').addEventListener('click',()=>{select.value='';search.value='';focusIds=null;anchorId=null;depth.value='0';positionCache.clear();nodes=[];render();});
+    // A link from a subject page names the intended starting view. Only an
+    // unqualified network visit restores the previous session's filters/camera.
+    const categoryLink=new URLSearchParams(window.location.search),hasCategoryLink=categoryLink.has('category');
     let saved=null;try{saved=JSON.parse(sessionStorage.getItem(stateKey));}catch{}
-    if(saved&&data.categories.includes(saved.category)||saved&&saved.category===''){
+    if(!hasCategoryLink&&saved&&(data.categories.includes(saved.category)||saved.category==='')){
       if(Array.isArray(saved.positions))for(const [id,p] of saved.positions){if(data.nodes.some(n=>n.id===id)&&Number.isFinite(p?.x)&&Number.isFinite(p?.y)&&Math.abs(p.x)<5000&&Math.abs(p.y)<5000)positionCache.set(id,p);}
       select.value=saved.category;search.value=typeof saved.query==='string'?saved.query:'';
       if(data.nodes.some(n=>n.id===saved.anchorId)&&['1','2'].includes(saved.depth)){anchorId=saved.anchorId;depth.value=saved.depth;focusIds=neighborhood(anchorId,Number(saved.depth));}
       restoring=true;
     }
+    if(hasCategoryLink){const requested=categoryLink.get('category');select.value=data.categories.includes(requested)?requested:'';search.value='';}
     root.querySelector('.kn-controls').hidden=false;viewport.hidden=false;
     render();
     if(restoring){if(saved.camera&&['x','y','k'].every(k=>Number.isFinite(saved.camera[k]))&&saved.camera.k>=.15&&saved.camera.k<=10){camera={...saved.camera};transform();}if(data.nodes.some(n=>n.id===saved.selected)&&nodes.some(n=>n.id===saved.selected))highlight(saved.selected);root.dataset.restored='true';restoring=false;}
