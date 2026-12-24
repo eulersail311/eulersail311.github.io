@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">两通道尖端分别测输入和输出，两条地夹共用GND</title><desc id="desc">左侧为保留原接线的LM393BD回差板测点图，右侧说明台式示波器的两个BNC外壳内部相连并接保护地；Vin在1千欧电阻之前，阈值节点本轮不探测。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203f44;font-size:16px}.title{font-size:24px;font-weight:700}.small{font-size:14px}.muted{fill:#526e73}.blue{fill:#126ca3}.green{fill:#147b65}.line{fill:none;stroke:#3f5e64;stroke-width:2.5;stroke-linejoin:round}.ref{fill:none;stroke:#566a6c;stroke-width:2.8;stroke-linejoin:round}.probe1{fill:none;stroke:#126ca3;stroke-width:3}.probe2{fill:none;stroke:#147b65;stroke-width:3}.terminal{fill:#fff;stroke-width:3}</style><marker id="blue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#126ca3"/></marker><marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#147b65"/></marker></defs>
+<rect width="1000" height="720" rx="18" fill="#f2f8fa"/>
+<text x="34" y="40" class="title">两个尖端读不同信号，地夹仍是同一参考点</text>
+<text x="34" y="72" class="muted">普通保护接地台式示波器 · 低压5V实验 · 两探头倍率与通道设置一致</text>
+<rect x="30" y="108" width="590" height="445" rx="12" fill="#e7f2f5"/>
+<text x="54" y="139" font-weight="700">原比较器板保留接线，只标本轮测点</text>
+<rect x="80" y="180" width="480" height="260" rx="16" fill="#fff" stroke="#91b2b5" stroke-width="2"/>
+<text x="105" y="211" font-size="19" font-weight="700">LM393BD 回差板</text>
+<text x="105" y="240" class="small muted">15kΩ / 10kΩ / 100kΩ + 10kΩ网络不变</text>
+<circle cx="120" cy="280" r="8" class="terminal" stroke="#126ca3" data-testpoint="Vin-before-1k"/>
+<text x="143" y="281" class="blue" font-weight="700">Vin → 1kΩ → 2脚</text>
+<text x="143" y="305" class="small">低阻源：1.7–2.3V三角波</text>
+<circle cx="520" cy="280" r="8" class="terminal" stroke="#147b65" data-testpoint="OUT-pin1"/>
+<text x="494" y="335" class="green" font-weight="700" text-anchor="end">OUT / 1脚</text>
+<circle cx="320" cy="355" r="7" fill="#e8eded" stroke="#788b8e" stroke-width="2"/>
+<text x="340" y="361" class="small muted">3脚阈值点：本轮不探测</text>
+<circle cx="420" cy="410" r="7" fill="#aa5d43"/>
+<text x="443" y="416" class="small">+5V / 8脚</text>
+<circle cx="200" cy="410" r="7" fill="#3f5e64" data-reference="board-GND"/>
+<text x="217" y="416" class="small">GND / 4脚</text>
+<path d="M55 257L108 277" class="probe1" marker-end="url(#blue-arrow)"/><text x="50" y="172" class="blue" font-weight="700">CH1尖端</text>
+<path d="M592 257L532 277" class="probe2" marker-end="url(#green-arrow)"/><text x="590" y="172" class="green" font-weight="700" text-anchor="end">CH2尖端</text>
+<path d="M200 417V475M125 500V475H480V500M200 475V575H635V510H680V430H805" class="ref"/>
+<circle cx="200" cy="475" r="4" fill="#566a6c"/>
+<path d="M113 498L125 511L137 498M468 498L480 511L492 498" class="ref"/>
+<text x="125" y="534" class="blue" text-anchor="middle">CH1地夹</text><text x="480" y="534" class="green" text-anchor="middle">CH2地夹</text>
+<text x="655" y="139" class="small muted">通道终端1MΩ；探头与显示均为10×</text>
+<rect x="655" y="180" width="310" height="310" rx="16" fill="#fff" stroke="#91b2b5" stroke-width="2" data-termination-ohms="1000000" data-probe-factor="10"/>
+<text x="680" y="211" font-size="19" font-weight="700">示波器通道与保护地</text>
+<rect x="682" y="230" width="255" height="75" rx="5" fill="#213b45"/>
+<path d="M697 280L724 251L751 280L778 251L805 280L832 251L859 280L886 251L922 280" class="probe1"/>
+<path d="M697 293H748V264H815V293H882V264H922" fill="none" stroke="#58cfab" stroke-width="2"/>
+<text x="809" y="330" class="small muted" text-anchor="middle">示意，不是仪器截图</text>
+<text x="735" y="356" class="blue" font-weight="700" text-anchor="middle">CH1</text><text x="875" y="356" class="green" font-weight="700" text-anchor="middle">CH2</text>
+<circle cx="735" cy="383" r="13" fill="#fff" stroke="#566a6c" stroke-width="3"/><circle cx="735" cy="383" r="4" fill="#126ca3"/>
+<circle cx="875" cy="383" r="13" fill="#fff" stroke="#566a6c" stroke-width="3"/><circle cx="875" cy="383" r="4" fill="#147b65"/>
+<path d="M735 396V430H875V396M805 430V470M785 470H825M791 480H819M798 490H812" class="ref"/>
+<text x="805" y="535" class="small" text-anchor="middle">BNC外壳内部共地</text>
+<text x="850" y="482" class="small" font-weight="700">PE</text>
+<text x="215" y="602" class="muted">两条地夹只接板上GND；连上探头后，该参考点与仪器保护地相连。</text>
+<rect x="34" y="627" width="932" height="66" rx="10" fill="#dfecef"/>
+<text x="54" y="653">断电接线，先接地夹再接尖端；撤线先移尖端，再移地夹。</text>
+<text x="54" y="679" class="small muted">两个BNC不是隔离输入；本轮不把地夹夹到Vin、OUT或市电节点，也不拔掉保护地。</text>
+</svg>

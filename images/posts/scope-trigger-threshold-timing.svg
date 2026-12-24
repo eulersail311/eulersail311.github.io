@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" role="img" aria-labelledby="title desc">
+<title id="title">同一时间轴上的三角输入、回差输出与两种边沿触发</title><desc id="desc">十兆欧输入电阻模型中，输入在379.106毫秒上越2.154927伏时输出下降，在834.906毫秒下越1.898113伏时输出回高，低宽455.799毫秒。图为计算示意而非仪器截图。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203f44;font-size:15px}.title{font-size:24px;font-weight:700}.small{font-size:13px}.muted{fill:#526e73}.axis{fill:none;stroke:#405e64;stroke-width:2}.grid{stroke:#d5e3e7;stroke-width:1}.input{fill:none;stroke:#126ca3;stroke-width:3}.output{fill:none;stroke:#147b65;stroke-width:3}.threshold{stroke:#658d82;stroke-width:1.5;stroke-dasharray:6 5}.fall{stroke:#c57b18;stroke-width:2;stroke-dasharray:6 4}.rise{stroke:#9663ad;stroke-width:2;stroke-dasharray:6 4}</style><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#147b65"/></marker></defs>
+<rect width="1000" height="740" rx="18" fill="#f2f8fa"/>
+<text x="34" y="40" class="title">边沿把两个通道固定在同一个时间事件上</text>
+<text x="34" y="72" class="muted">计算模型：Rm=10MΩ，T=1s，OUT低态0.20V；所有电压为被测端数值</text>
+<text x="405.702806" y="108" text-anchor="middle" fill="#a86612">下降沿：379.106ms</text><text x="761.226415" y="108" text-anchor="middle" fill="#825399">上升沿：834.906ms</text>
+<g class="grid"><path d="M110 140H890M110 250H890M110 360H890M110 440H890M110 505H890M110 570H890"/><path d="M110 140V610M266 140V610M422 140V610M578 140V610M734 140V610M890 140V610"/></g>
+<path d="M110 132V360H896M110 430V610H896" class="axis"/>
+<text x="92" y="146" text-anchor="end">2.4</text><text x="92" y="256" text-anchor="end">2.0</text><text x="92" y="366" text-anchor="end">1.6</text>
+<text x="92" y="446" text-anchor="end">5</text><text x="92" y="576" text-anchor="end">0</text>
+<text x="110" y="128" fill="#126ca3" font-weight="700">CH1：Vin / V</text><text x="110" y="420" fill="#147b65" font-weight="700">CH2：OUT / V</text>
+<path d="M110 207.394967H890" class="threshold" data-threshold-high="2.15492739393313"/><path d="M110 278.018868H890" class="threshold" data-threshold-low="1.8981132075471698"/>
+<text x="125" y="199" class="small" fill="#426f62">VH = 2.154927 V</text><text x="125" y="271" class="small" fill="#426f62">VL = 1.898113 V</text>
+<polyline class="input" points="110,332.5 500,167.5 890,332.5" data-input-times="0,0.5,1" data-input-volts="1.7,2.3,1.7"/>
+<text x="500" y="156" text-anchor="middle" class="small" fill="#126ca3">2.30V</text>
+<line x1="405.702806" y1="120" x2="405.702806" y2="610" class="fall" data-event="fall" data-seconds="0.3791061616109417"/>
+<line x1="761.226415" y1="120" x2="761.226415" y2="610" class="rise" data-event="rise" data-seconds="0.8349056603773584"/>
+<circle cx="405.702806" cy="207.394967" r="5" fill="#c57b18"/><circle cx="761.226415" cy="278.018868" r="5" fill="#9663ad"/>
+<polyline class="output" points="110,446.836684 405.702806,446.836684 405.702806,564.8 761.226415,564.8 761.226415,446.836684 890,446.836684" data-high-volts="4.737050626151965" data-low-volts="0.2"/>
+<path d="M110 505H890" stroke="#93a6ab" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="125" y="494" class="small muted">触发电平2.5V</text><text x="870" y="472" class="small" text-anchor="end" fill="#147b65">高态约4.737V</text><text x="870" y="591" class="small" text-anchor="end" fill="#147b65">低态0.20V</text>
+<path d="M415.702806 535H751.226415" fill="none" stroke="#147b65" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" data-low-width="0.4557994987664167"/>
+<text x="583.46461" y="524" text-anchor="middle" fill="#147b65" font-weight="700">低宽455.799ms</text>
+<text x="110" y="634" text-anchor="middle">0</text><text x="266" y="634" text-anchor="middle">0.2</text><text x="422" y="634" text-anchor="middle">0.4</text><text x="578" y="634" text-anchor="middle">0.6</text><text x="734" y="634" text-anchor="middle">0.8</text><text x="890" y="634" text-anchor="middle">1.0</text><text x="929" y="634">t/s</text>
+<rect x="34" y="655" width="932" height="61" rx="10" fill="#dfecef"/>
+<text x="54" y="680">改上升沿会换对齐事件，不改变本周期的低宽；5V电平高于模型高态，不能有效触发。</text>
+<text x="54" y="704" class="small muted">竖直跳变是理想模型，未画真实传播延迟或探头上升沿，不能把画面零点位移当成电路延迟。</text>
+</svg>

@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>示波器触发与双通道 从回差阈值到时间关联 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用两通道同步观察三角输入和比较器输出，计算探头负载下的阈值、边沿时刻与低电平宽度，再比较触发源、斜率、电平和单次采集的作用。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="示波器触发与双通道 从回差阈值到时间关联">
+<meta property="og:url" content="https://eulersail.com/esblog/67392.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用两通道同步观察三角输入和比较器输出，计算探头负载下的阈值、边沿时刻与低电平宽度，再比较触发源、斜率、电平和单次采集的作用。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-24T01:22:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T01:22:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="回差">
+<meta property="article:tag" content="LM393B">
+<meta property="article:tag" content="示波器">
+<meta property="article:tag" content="触发">
+<meta property="article:tag" content="双通道测量">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67392.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '示波器触发与双通道 从回差阈值到时间关联',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-24 09:22:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261221-1"><link rel="stylesheet" href="/css/home-editorial.css?v=20261221-1"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261221-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">200</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">344</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/"><i class="fa-fw fas fa-tools"></i><span> 开发工具</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li><li><a class="site-page child" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/"><i class="fa-fw fas fa-microchip"></i><span> 电子电路</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/"><i class="fa-fw fas fa-tools"></i><span> 开发工具</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li><li><a class="site-page child" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/"><i class="fa-fw fas fa-microchip"></i><span> 电子电路</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">示波器触发与双通道 从回差阈值到时间关联</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T01:22:00.000Z" title="发表于 2026-12-24 09:22:00">2026-12-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T01:22:00.000Z" title="更新于 2026-12-24 09:22:00">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/">电子电路</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="示波器触发与双通道 从回差阈值到时间关联" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="circuits"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="circuits"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>CIRCUIT LAB</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>5</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>2</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>1</strong><small>组对照与手算表</small></span></div></div><p>先确认接线、单位和元件条件，再算预期、动手测量，并改变一个条件复查。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>5 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#先把两个通道放在同一个参考点"><span>01</span><strong>先把两个通道放在同一个参考点</strong></a></li><li><a href="#接上探头后，先把负载写进模型"><span>02</span><strong>接上探头后，先把负载写进模型</strong></a></li><li><a href="#用同一三角波，把阈值换成时间"><span>03</span><strong>用同一三角波，把阈值换成时间</strong></a></li><li><a href="#先稳定重复采集，再冻结一次"><span>04</span><strong>先稳定重复采集，再冻结一次</strong></a></li><li><a href="#读数之前，给分辨率留一栏"><span>05</span><strong>读数之前，给分辨率留一栏</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary id="reading-visual-index"><strong>图表索引</strong><span>3 项</span></summary><nav aria-label="本文图表索引"><ol><li data-reading-visual-kind="illustration"><a href="#scope-two-channel-figure"><span>图 1</span><strong>图1｜通道分开观察信号，地夹共用参考点</strong></a></li><li data-reading-visual-kind="table"><a href="#reading-visual-1"><span>表 1</span><small>所在章节「用同一三角波，把阈值换成时间」</small></a></li><li data-reading-visual-kind="chart"><a href="#scope-trigger-timing-figure"><span>图 2</span><strong>图2｜触发选边沿，时间游标联系两个通道</strong></a></li></ol></nav></details></section><p><a href="/esblog/67390.html">探头接地与补偿</a>解决怎样接，<a href="/esblog/67391.html">采样与混叠</a>解决怎样保留波形。现在把两个通道放在同一时间轴上，回到<a href="/esblog/67388.html">比较器与回差</a>：输入越过哪一个电压，输出才改变？单看两张分别拍下的波形，无法可靠回答这个问题。</p>
+<p>以下复用原回差板，增加两支探头。表和绘图是明确模型的计算预期，没有仪器实测；既不把触发位置当作传播延迟，也不把输出变低的持续时间叫作继电器释放时间。</p>
+<span id="more"></span>
+
+<h2 id="先把两个通道放在同一个参考点"><a href="#先把两个通道放在同一个参考点" class="headerlink" title="先把两个通道放在同一个参考点"></a>先把两个通道放在同一个参考点</h2><p data-reading-numbers="true">使用有保护接地的普通台式示波器和两支已补偿的无源探头。本例只接独立低压直流实验，比较器供电仍为5.00V。先关闭实验电源，把两条地夹都接到板上同一个GND，再接尖端：CH1接保护电阻之前的Vin，CH2接OUT。Vin经原1kΩ接<span class="reading-number">2</span>脚；不要把CH1误接<span class="reading-number">3</span>脚的反馈阈值节点。</p>
+<p><a target="_blank" rel="noopener" href="https://prc.keysight.com/Content/PDF_Files/5989-7894EN.pdf#page=8">Keysight《Eight Hints for Better Scope Probing》第8页</a>说明，多数示波器的BNC外壳连接保护地。两条地夹不是独立的差分负端；分别夹在Vin和OUT会把不同节点通过仪器连在一起。保留保护地，不接市电，不为获得“浮地通道”拔掉电源地线。撤线时先移开尖端，再移开地夹。</p>
+<p data-reading-numbers="true">原板的15kΩ上臂、10kΩ下臂、100kΩ正反馈及10kΩ上拉保持不动，闲置通道与旁路也沿用旧文。本轮不接<a href="/esblog/67389.html">继电器驱动</a>，前篇<a href="/esblog/67387.html">同相放大器</a>的4V输出算例也不能直接当作本例输入；三角信号始终限制在<span class="reading-number">0</span>–2.5V练习范围内。</p>
+
+<figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration" id="scope-two-channel-figure" data-reading-visual="" data-reading-visual-kind="illustration" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="双通道测量比较器输入输出且两条地夹接同一参考点的示意，可横向查看"><img class="no-lazy" src="/images/posts/scope-two-channel-grounding.svg" width="1000" height="720" loading="lazy" decoding="async" alt="CH1尖端测Vin，CH2尖端测OUT，原比较器板保留反馈网络，两条地夹均接板上GND，台式示波器两个BNC外壳共地并连接保护地"></div><figcaption><strong>图1｜通道分开观察信号，地夹共用参考点</strong><p data-reading-numbers="true">这是测点与参考连接示意，不是器件封装布局图。Vin位于1kΩ保护电阻之前；<span class="reading-number">3</span>脚阈值点本轮不接探头。</p><a href="/images/posts/scope-two-channel-grounding.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<h2 id="接上探头后，先把负载写进模型"><a href="#接上探头后，先把负载写进模型" class="headerlink" title="接上探头后，先把负载写进模型"></a>接上探头后，先把负载写进模型</h2><p data-reading-numbers="true">两通道的输入终端都选1MΩ，不选<span class="reading-number">50</span>Ω，耦合选DC。两支<span class="reading-number">10</span>×探头与通道倍率一致时，换算到尖端的等效输入电阻约10MΩ；不是另找“通道10MΩ”菜单。表中电压均为被测端数值。CH1信号源足够低阻，本模型忽略探头取流；CH2的Rm与OUT到地并联，高态须联合计算阈值VH与输出OH。</p>
+
+<div class="article-equation" id="scope-loaded-threshold-equation"><strong>触发 T1｜输出上拉还要供应探头电流</strong><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="(5 − V_H) / R_a = V_H / R_b + (V_H − O_H) / R_f" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>5</mn><mo>−</mo><msub><mi>V</mi><mi>H</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow><msub><mi>R</mi><mi>a</mi></msub></mfrac><mo>=</mo><mrow><mfrac><msub><mi>V</mi><mi>H</mi></msub><msub><mi>R</mi><mi>b</mi></msub></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>V</mi><mi>H</mi></msub><mo>−</mo><msub><mi>O</mi><mi>H</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow><msub><mi>R</mi><mi>f</mi></msub></mfrac></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">(5 − V_H) / R_a = V_H / R_b + (V_H − O_H) / R_f</annotation></semantics></math><template class="reading-math-original">(5 − V_H) / R_a = V_H / R_b + (V_H − O_H) / R_f</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="(5 − O_H) / R_p = O_H / R_m + (O_H − V_H) / R_f" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>5</mn><mo>−</mo><msub><mi>O</mi><mi>H</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow><msub><mi>R</mi><mi>p</mi></msub></mfrac><mo>=</mo><mrow><mfrac><msub><mi>O</mi><mi>H</mi></msub><msub><mi>R</mi><mi>m</mi></msub></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>O</mi><mi>H</mi></msub><mo>−</mo><msub><mi>V</mi><mi>H</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow><msub><mi>R</mi><mi>f</mi></msub></mfrac></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">(5 − O_H) / R_p = O_H / R_m + (O_H − V_H) / R_f</annotation></semantics></math><template class="reading-math-original">(5 − O_H) / R_p = O_H / R_m + (O_H − V_H) / R_f</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="V_L = (5 / R_a + 0.20 / R_f) / (1 / R_a + 1 / R_b + 1 / R_f)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mfrac><mn>5</mn><msub><mi>R</mi><mi>a</mi></msub></mfrac><mo>+</mo><mfrac><mn>0.20</mn><msub><mi>R</mi><mi>f</mi></msub></mfrac></mrow><mo stretchy="true" fence="true">)</mo></mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><mfrac><mn>1</mn><msub><mi>R</mi><mi>a</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mi>b</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mi>f</mi></msub></mfrac></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">V_L = (5 / R_a + 0.20 / R_f) / (1 / R_a + 1 / R_b + 1 / R_f)</annotation></semantics></math><template class="reading-math-original">V_L = (5 / R_a + 0.20 / R_f) / (1 / R_a + 1 / R_b + 1 / R_f)</template></span></div><p>Ra、Rb、Rf、Rp依次为<span class="reading-math-render reading-math-scroll" data-reading-math-source="15kΩ、10kΩ、100kΩ、10kΩ。" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mrow><mn>15</mn><mi>k</mi></mrow><mi>Ω</mi></mrow><mtext>、</mtext></mrow><mn>10</mn></mrow><mi>k</mi></mrow><mi>Ω</mi></mrow><mtext>、</mtext></mrow><mn>100</mn></mrow><mi>k</mi></mrow><mi>Ω</mi></mrow><mtext>、</mtext></mrow><mn>10</mn></mrow><mi>k</mi></mrow><mi>Ω</mi></mrow><mtext>。</mtext></mrow></mrow><annotation encoding="application/x-sail-linear">15kΩ、10kΩ、100kΩ、10kΩ。</annotation></semantics></math><template class="reading-math-original">15kΩ、10kΩ、100kΩ、10kΩ。</template></span>低态仍假定0.20V，因此下阈值VL暂不随Rm变化；真实器件会受拉低电流、失调和温度影响。</p></div>
+
+
+<p data-reading-numbers="true">先取Rm=<span class="reading-number">10</span>MΩ，再只在模型中改为1MΩ，隔离电阻影响。若实物切到<span class="reading-number">1</span>×，通道倍率也必须改为<span class="reading-number">1</span>×，而输入电容和带宽也会改变。<span class="reading-number">10</span>×探头另取12pF等效电容也只是自定参数；本表不模拟真实边沿、探头补偿或传播延迟。</p>
+<h2 id="用同一三角波，把阈值换成时间"><a href="#用同一三角波，把阈值换成时间" class="headerlink" title="用同一三角波，把阈值换成时间"></a>用同一三角波，把阈值换成时间</h2><p data-reading-numbers="true">信号先设0V，使输出建立高态，再提供<span class="reading-number">1.7</span>→<span class="reading-number">2.3</span>→1.7V、周期<span class="reading-quantity"><span class="reading-number">1</span>s</span>的连续三角波，等价于2.0V偏置、0.6V峰峰值、<span class="reading-quantity"><span class="reading-number">1</span>Hz</span>。以低端开始上升的时刻为零点，每半周变化0.6V，上行与下行斜率大小都是1.2V/s。发生器的高阻与<span class="reading-number">50</span>Ω幅度标定可能不同，应由CH1确认实际上下限。</p>
+
+<div class="article-equation" id="scope-threshold-time-equation"><strong>触发 T2｜分别求上扫与下扫交点</strong><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="S = 2 (2.3 − 1.7) / T" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>2.3</mn><mo>−</mo><mn>1.7</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow></mrow><mi>T</mi></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">S = 2 (2.3 − 1.7) / T</annotation></semantics></math><template class="reading-math-original">S = 2 (2.3 − 1.7) / T</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="t_F = (V_H − 1.7) / S" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>V</mi><mi>H</mi></msub><mo>−</mo><mn>1.7</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow><mi>S</mi></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">t_F = (V_H − 1.7) / S</annotation></semantics></math><template class="reading-math-original">t_F = (V_H − 1.7) / S</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="t_R = T / 2 + (2.3 − V_L) / S" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>t</mi><mi>R</mi></msub><mo>=</mo><mrow><mfrac><mi>T</mi><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>2.3</mn><mo>−</mo><msub><mi>V</mi><mi>L</mi></msub></mrow><mo stretchy="true" fence="true">)</mo></mrow><mi>S</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">t_R = T / 2 + (2.3 − V_L) / S</annotation></semantics></math><template class="reading-math-original">t_R = T / 2 + (2.3 − V_L) / S</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="W_L = t_R − t_F" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>W</mi><mi>L</mi></msub><mo>=</mo><mrow><msub><mi>t</mi><mi>R</mi></msub><mo>−</mo><msub><mi>t</mi><mi>F</mi></msub></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">W_L = t_R − t_F</annotation></semantics></math><template class="reading-math-original">W_L = t_R − t_F</template></span></div><p>tF是OUT下降的模型时刻，tR是上升时刻，WL是低电平宽度。两输入恰好相等时不单独规定状态；表格取连续越界的极限时刻，忽略转换延迟。</p></div>
+
+
+<p data-reading-numbers="true">下表只改变所列条件，电阻理想、供电5V、低态0.20V均固定。时间以输入三角波的低端为零点，不是屏幕左边缘或按下Single后的等待时长；实机通常把选定触发事件标为屏幕t=<span class="reading-number">0</span>。六位电压用于复算，不表示测量精度。“无触发”一行仍有电路波形，只是所选触发条件不成立。</p>
+<table id="reading-visual-1" data-reading-visual="" data-reading-visual-kind="table" data-reading-table-style="matrix" tabindex="-1">
+<thead>
+<tr>
+<th>条件</th>
+<th align="right">Rm/MΩ</th>
+<th align="right">T/s</th>
+<th align="right">上阈值/V</th>
+<th align="right">下阈值/V</th>
+<th align="right">OUT高态/V</th>
+<th align="right">首次触发/ms</th>
+<th align="right">低宽/ms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CH2下降沿，2.5V</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">10</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2.154927</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.898113</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4.737051</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">379.106</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">455.799</span></td>
+</tr>
+<tr>
+<td>只改输入电阻</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2.152742</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.898113</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4.698445</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">377.285</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">457.621</span></td>
+</tr>
+<tr>
+<td>只把周期缩短五倍</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">10</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0.2</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2.154927</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.898113</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4.737051</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">75.821</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">91.160</span></td>
+</tr>
+<tr>
+<td>只改CH2上升沿，2.5V</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">10</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2.154927</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.898113</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4.737051</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">834.906</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">455.799</span></td>
+</tr>
+<tr>
+<td>CH2下降沿，电平改5V</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">10</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.0</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">2.154927</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.898113</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4.737051</span></td>
+<td align="right">无有效触发</td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">455.799</span></td>
+</tr>
+</tbody></table><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+<h2 id="先稳定重复采集，再冻结一次"><a href="#先稳定重复采集，再冻结一次" class="headerlink" title="先稳定重复采集，再冻结一次"></a>先稳定重复采集，再冻结一次</h2><p data-reading-numbers="true">CH2可先用1V/div，CH1在支持足够直流偏置时用100mV/div并设约2V偏置；若仪器做不到，就增大量程，不强行挤满屏幕。水平先取<span class="reading-quantity"><span class="reading-number">200</span>ms/div</span>，显示几次变化，再按实际存储深度确认采样率，例如至少1kS/s。不要只根据时基旋钮猜采样率，具体原因见<a href="/esblog/67391.html">采样篇</a>。</p>
+<p>依次选Edge、Source=CH2、下降沿、触发电平2.5V、触发耦合DC，再选Normal。依据<a target="_blank" rel="noopener" href="https://helpfiles.keysight.com/BenchVueSoftware_HDML5HelpFiles/USBModular/ScopeApp/English/Content/GUI/Instrument%20Settings/Trigger%20Settings.htm">Keysight Trigger Settings</a>，边沿触发同时要求指定通道、电平和方向；Normal等待有效事件，Auto在没有事件时也可能刷新，不能用它证明触发已经成立。</p>
+<p data-reading-numbers="true">波形稳定后，保留约<span class="reading-quantity"><span class="reading-number">50</span>%</span>预触发区，再按Single等待下一次有效边沿并停止。沿同一条时间游标读取CH2的边沿与CH1电压，下降沿附近应对应上阈值，上升沿附近对应下阈值。预触发比例只移动画面中零时刻的位置，不增加物理延迟。只改上升沿复测后，再将电平改5V：Normal不再获得新触发，旧画面可能仍留着，要看采集状态；改Auto出现滚动轨迹也不代表电路发生故障。</p>
+
+<figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="scope-trigger-timing-figure" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="三角输入与回差输出的双通道时间关系以及上下降沿触发示意，可横向查看"><img class="no-lazy" src="/images/posts/scope-trigger-threshold-timing.svg" width="1000" height="740" loading="lazy" decoding="async" alt="输入三角波从1.7伏升到2.3伏再下降，OUT在379.106毫秒变低、834.906毫秒回高，模型低宽455.799毫秒，两个通道共用同一时间轴"></div><figcaption><strong>图2｜触发选边沿，时间游标联系两个通道</strong><p data-reading-numbers="true">仅画Rm=<span class="reading-number">10</span>MΩ、T=<span class="reading-quantity"><span class="reading-number">1</span>s</span>的计算模型，忽略真实边沿过渡；图不是仪器截图，不能据两条竖线测传播延迟。</p><a href="/images/posts/scope-trigger-threshold-timing.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<h2 id="读数之前，给分辨率留一栏"><a href="#读数之前，给分辨率留一栏" class="headerlink" title="读数之前，给分辨率留一栏"></a>读数之前，给分辨率留一栏</h2><p data-reading-numbers="true">若按<span class="reading-number">8</span>位、<span class="reading-number">8</span>格、每格100mV估算，理想码宽是0.8V除以<span class="reading-number">256</span>，约3.125mV。这还没有计入探头误差、噪声、偏置能力和垂直校准；不能凭表中六位小数声称已分辨更小的电阻负载差。采样间隔<span class="reading-quantity"><span class="reading-number">1</span>ms</span>时，两条边沿落在哪个样点之间也有限制；三角斜率1.2V/s意味着相隔一个样点，输入便改变约1.2mV。</p>
+<p>记录应同时写探头倍率、通道量程、实际采样率、触发源/斜率/电平、上下阈值和低宽，再改一个条件。周期缩短五倍时，模型电压阈值保持，时间缩短五倍；若实物出现明显不同，应回查输入幅度、取样、触发和器件动态，而不是先归结为回差“消失”。</p>
+
+<details class="mechanism-check"><summary>自检：CH2电平设成5V而没有新画面，是否说明OUT不再翻转？</summary><div><p>不能这样判断。模型OUT只在0.20V与约4.737V之间变化，不经过5V，因而没有有效边沿触发。先核对采集状态并恢复2.5V，不能把Normal保留的旧画面当成当前波形。</p></div></details>
+<details class="mechanism-check"><summary>自检：为了相减，能把CH1地夹接Vin、CH2地夹接OUT吗？</summary><div><p>本篇普通接地台式示波器不允许。地夹经BNC外壳相连，电压数学相减不会解除这条物理连接。两个尖端各测信号、两地夹仍接同一GND；浮地测量须另选合适的差分或隔离方案并按其说明操作。</p></div></details>
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67392.html">https://eulersail.com/esblog/67392.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%9B%9E%E5%B7%AE/">回差</a><a class="post-meta__tags" href="/tags/LM393B/">LM393B</a><a class="post-meta__tags" href="/tags/%E7%A4%BA%E6%B3%A2%E5%99%A8/">示波器</a><a class="post-meta__tags" href="/tags/%E8%A7%A6%E5%8F%91/">触发</a><a class="post-meta__tags" href="/tags/%E5%8F%8C%E9%80%9A%E9%81%93%E6%B5%8B%E9%87%8F/">双通道测量</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67391.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>示波器采样与混叠 从时基到可信波形</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;67388.html"><time datetime="2026-12-21">2026-12-21</time><strong>比较器与回差 从电压阈值到稳定切换</strong></a></li><li><a href="&#x2F;esblog&#x2F;67390.html"><time datetime="2026-12-24">2026-12-24</time><strong>示波器与十倍探头 从接地到补偿</strong></a></li><li><a href="&#x2F;esblog&#x2F;67391.html"><time datetime="2026-12-24">2026-12-24</time><strong>示波器采样与混叠 从时基到可信波形</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">200</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">344</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/#rp-circuits" data-tone="circuits">
+    <span class="sail-path-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+    <span><strong>电子电路</strong><small>从电路推算走向波形核验</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%8A%8A%E4%B8%A4%E4%B8%AA%E9%80%9A%E9%81%93%E6%94%BE%E5%9C%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E5%8F%82%E8%80%83%E7%82%B9"><span class="toc-text">先把两个通道放在同一个参考点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E4%B8%8A%E6%8E%A2%E5%A4%B4%E5%90%8E%EF%BC%8C%E5%85%88%E6%8A%8A%E8%B4%9F%E8%BD%BD%E5%86%99%E8%BF%9B%E6%A8%A1%E5%9E%8B"><span class="toc-text">接上探头后，先把负载写进模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%89%E8%A7%92%E6%B3%A2%EF%BC%8C%E6%8A%8A%E9%98%88%E5%80%BC%E6%8D%A2%E6%88%90%E6%97%B6%E9%97%B4"><span class="toc-text">用同一三角波，把阈值换成时间</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%A8%B3%E5%AE%9A%E9%87%8D%E5%A4%8D%E9%87%87%E9%9B%86%EF%BC%8C%E5%86%8D%E5%86%BB%E7%BB%93%E4%B8%80%E6%AC%A1"><span class="toc-text">先稳定重复采集，再冻结一次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E6%95%B0%E4%B9%8B%E5%89%8D%EF%BC%8C%E7%BB%99%E5%88%86%E8%BE%A8%E7%8E%87%E7%95%99%E4%B8%80%E6%A0%8F"><span class="toc-text">读数之前，给分辨率留一栏</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67392.html" title="示波器触发与双通道 从回差阈值到时间关联">示波器触发与双通道 从回差阈值到时间关联</a><time datetime="2026-12-24T01:22:00.000Z" title="发表于 2026-12-24 09:22:00">2026-12-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67391.html" title="示波器采样与混叠 从时基到可信波形">示波器采样与混叠 从时基到可信波形</a><time datetime="2026-12-24T01:21:00.000Z" title="发表于 2026-12-24 09:21:00">2026-12-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67390.html" title="示波器与十倍探头 从接地到补偿">示波器与十倍探头 从接地到补偿</a><time datetime="2026-12-24T01:20:00.000Z" title="发表于 2026-12-24 09:20:00">2026-12-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67389.html" title="继电器与续流二极管 从静态开关到感性负载">继电器与续流二极管 从静态开关到感性负载</a><time datetime="2026-12-21T07:22:00.000Z" title="发表于 2026-12-21 15:22:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67388.html" title="比较器与回差 从电压阈值到稳定切换">比较器与回差 从电压阈值到稳定切换</a><time datetime="2026-12-21T07:21:00.000Z" title="发表于 2026-12-21 15:21:00">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  const spaceProse = () => {
+    // A MathML expression and its verbatim annotation form an atomic unit.
+    pangu.ignoredTags = /^(script|code|pre|textarea|math|annotation|template)$/i
+    pangu.autoSpacingPage()
+  }
+  if (typeof pangu === 'object') spaceProse()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        spaceProse()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261221-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261214-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

@@ -4,6 +4,103 @@
   
     
     <entry>
+      <title>示波器触发与双通道 从回差阈值到时间关联</title>
+      <link href="/esblog/67392.html"/>
+      <url>/esblog/67392.html</url>
+      
+        <content type="html"><![CDATA[<p><a href="/esblog/67390.html">探头接地与补偿</a>解决怎样接，<a href="/esblog/67391.html">采样与混叠</a>解决怎样保留波形。现在把两个通道放在同一时间轴上，回到<a href="/esblog/67388.html">比较器与回差</a>：输入越过哪一个电压，输出才改变？单看两张分别拍下的波形，无法可靠回答这个问题。</p><p>以下复用原回差板，增加两支探头。表和绘图是明确模型的计算预期，没有仪器实测；既不把触发位置当作传播延迟，也不把输出变低的持续时间叫作继电器释放时间。</p><span id="more"></span><h2 id="先把两个通道放在同一个参考点"><a href="#先把两个通道放在同一个参考点" class="headerlink" title="先把两个通道放在同一个参考点"></a>先把两个通道放在同一个参考点</h2><p>使用有保护接地的普通台式示波器和两支已补偿的无源探头。本例只接独立低压直流实验，比较器供电仍为5.00V。先关闭实验电源，把两条地夹都接到板上同一个GND，再接尖端：CH1接保护电阻之前的Vin，CH2接OUT。Vin经原1kΩ接2脚；不要把CH1误接3脚的反馈阈值节点。</p><p><a href="https://prc.keysight.com/Content/PDF_Files/5989-7894EN.pdf#page=8">Keysight《Eight Hints for Better Scope Probing》第8页</a>说明，多数示波器的BNC外壳连接保护地。两条地夹不是独立的差分负端；分别夹在Vin和OUT会把不同节点通过仪器连在一起。保留保护地，不接市电，不为获得“浮地通道”拔掉电源地线。撤线时先移开尖端，再移开地夹。</p><p>原板的15kΩ上臂、10kΩ下臂、100kΩ正反馈及10kΩ上拉保持不动，闲置通道与旁路也沿用旧文。本轮不接<a href="/esblog/67389.html">继电器驱动</a>，前篇<a href="/esblog/67387.html">同相放大器</a>的4V输出算例也不能直接当作本例输入；三角信号始终限制在0–2.5V练习范围内。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration" id="scope-two-channel-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="双通道测量比较器输入输出且两条地夹接同一参考点的示意，可横向查看"><img class="no-lazy" src="/images/posts/scope-two-channel-grounding.svg" width="1000" height="720" loading="lazy" decoding="async" alt="CH1尖端测Vin，CH2尖端测OUT，原比较器板保留反馈网络，两条地夹均接板上GND，台式示波器两个BNC外壳共地并连接保护地"></div><figcaption><strong>图1｜通道分开观察信号，地夹共用参考点</strong><p>这是测点与参考连接示意，不是器件封装布局图。Vin位于1kΩ保护电阻之前；3脚阈值点本轮不接探头。</p><a href="/images/posts/scope-two-channel-grounding.svg">查看原图</a></figcaption></figure><h2 id="接上探头后，先把负载写进模型"><a href="#接上探头后，先把负载写进模型" class="headerlink" title="接上探头后，先把负载写进模型"></a>接上探头后，先把负载写进模型</h2><p>两通道的输入终端都选1MΩ，不选50Ω，耦合选DC。两支10×探头与通道倍率一致时，换算到尖端的等效输入电阻约10MΩ；不是另找“通道10MΩ”菜单。表中电压均为被测端数值。CH1信号源足够低阻，本模型忽略探头取流；CH2的Rm与OUT到地并联，高态须联合计算阈值VH与输出OH。</p><div class="article-equation" id="scope-loaded-threshold-equation"><strong>触发 T1｜输出上拉还要供应探头电流</strong><div class="equation-body">(5 − V_H) / R_a = V_H / R_b + (V_H − O_H) / R_f<br>(5 − O_H) / R_p = O_H / R_m + (O_H − V_H) / R_f<br>V_L = (5 / R_a + 0.20 / R_f) / (1 / R_a + 1 / R_b + 1 / R_f)</div><p>Ra、Rb、Rf、Rp依次为15kΩ、10kΩ、100kΩ、10kΩ。低态仍假定0.20V，因此下阈值VL暂不随Rm变化；真实器件会受拉低电流、失调和温度影响。</p></div><p>先取Rm&#x3D;10MΩ，再只在模型中改为1MΩ，隔离电阻影响。若实物切到1×，通道倍率也必须改为1×，而输入电容和带宽也会改变。10×探头另取12pF等效电容也只是自定参数；本表不模拟真实边沿、探头补偿或传播延迟。</p><h2 id="用同一三角波，把阈值换成时间"><a href="#用同一三角波，把阈值换成时间" class="headerlink" title="用同一三角波，把阈值换成时间"></a>用同一三角波，把阈值换成时间</h2><p>信号先设0V，使输出建立高态，再提供1.7→2.3→1.7V、周期1s的连续三角波，等价于2.0V偏置、0.6V峰峰值、1Hz。以低端开始上升的时刻为零点，每半周变化0.6V，上行与下行斜率大小都是1.2V&#x2F;s。发生器的高阻与50Ω幅度标定可能不同，应由CH1确认实际上下限。</p><div class="article-equation" id="scope-threshold-time-equation"><strong>触发 T2｜分别求上扫与下扫交点</strong><div class="equation-body">S = 2 (2.3 − 1.7) / T<br>t_F = (V_H − 1.7) / S<br>t_R = T / 2 + (2.3 − V_L) / S<br>W_L = t_R − t_F</div><p>tF是OUT下降的模型时刻，tR是上升时刻，WL是低电平宽度。两输入恰好相等时不单独规定状态；表格取连续越界的极限时刻，忽略转换延迟。</p></div><p>下表只改变所列条件，电阻理想、供电5V、低态0.20V均固定。时间以输入三角波的低端为零点，不是屏幕左边缘或按下Single后的等待时长；实机通常把选定触发事件标为屏幕t&#x3D;0。六位电压用于复算，不表示测量精度。“无触发”一行仍有电路波形，只是所选触发条件不成立。</p><table><thead><tr><th>条件</th><th align="right">Rm&#x2F;MΩ</th><th align="right">T&#x2F;s</th><th align="right">上阈值&#x2F;V</th><th align="right">下阈值&#x2F;V</th><th align="right">OUT高态&#x2F;V</th><th align="right">首次触发&#x2F;ms</th><th align="right">低宽&#x2F;ms</th></tr></thead><tbody><tr><td>CH2下降沿，2.5V</td><td align="right">10</td><td align="right">1.0</td><td align="right">2.154927</td><td align="right">1.898113</td><td align="right">4.737051</td><td align="right">379.106</td><td align="right">455.799</td></tr><tr><td>只改输入电阻</td><td align="right">1</td><td align="right">1.0</td><td align="right">2.152742</td><td align="right">1.898113</td><td align="right">4.698445</td><td align="right">377.285</td><td align="right">457.621</td></tr><tr><td>只把周期缩短五倍</td><td align="right">10</td><td align="right">0.2</td><td align="right">2.154927</td><td align="right">1.898113</td><td align="right">4.737051</td><td align="right">75.821</td><td align="right">91.160</td></tr><tr><td>只改CH2上升沿，2.5V</td><td align="right">10</td><td align="right">1.0</td><td align="right">2.154927</td><td align="right">1.898113</td><td align="right">4.737051</td><td align="right">834.906</td><td align="right">455.799</td></tr><tr><td>CH2下降沿，电平改5V</td><td align="right">10</td><td align="right">1.0</td><td align="right">2.154927</td><td align="right">1.898113</td><td align="right">4.737051</td><td align="right">无有效触发</td><td align="right">455.799</td></tr></tbody></table><h2 id="先稳定重复采集，再冻结一次"><a href="#先稳定重复采集，再冻结一次" class="headerlink" title="先稳定重复采集，再冻结一次"></a>先稳定重复采集，再冻结一次</h2><p>CH2可先用1V&#x2F;div，CH1在支持足够直流偏置时用100mV&#x2F;div并设约2V偏置；若仪器做不到，就增大量程，不强行挤满屏幕。水平先取200ms&#x2F;div，显示几次变化，再按实际存储深度确认采样率，例如至少1kS&#x2F;s。不要只根据时基旋钮猜采样率，具体原因见<a href="/esblog/67391.html">采样篇</a>。</p><p>依次选Edge、Source&#x3D;CH2、下降沿、触发电平2.5V、触发耦合DC，再选Normal。依据<a href="https://helpfiles.keysight.com/BenchVueSoftware_HDML5HelpFiles/USBModular/ScopeApp/English/Content/GUI/Instrument%20Settings/Trigger%20Settings.htm">Keysight Trigger Settings</a>，边沿触发同时要求指定通道、电平和方向；Normal等待有效事件，Auto在没有事件时也可能刷新，不能用它证明触发已经成立。</p><p>波形稳定后，保留约50%预触发区，再按Single等待下一次有效边沿并停止。沿同一条时间游标读取CH2的边沿与CH1电压，下降沿附近应对应上阈值，上升沿附近对应下阈值。预触发比例只移动画面中零时刻的位置，不增加物理延迟。只改上升沿复测后，再将电平改5V：Normal不再获得新触发，旧画面可能仍留着，要看采集状态；改Auto出现滚动轨迹也不代表电路发生故障。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="scope-trigger-timing-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="三角输入与回差输出的双通道时间关系以及上下降沿触发示意，可横向查看"><img class="no-lazy" src="/images/posts/scope-trigger-threshold-timing.svg" width="1000" height="740" loading="lazy" decoding="async" alt="输入三角波从1.7伏升到2.3伏再下降，OUT在379.106毫秒变低、834.906毫秒回高，模型低宽455.799毫秒，两个通道共用同一时间轴"></div><figcaption><strong>图2｜触发选边沿，时间游标联系两个通道</strong><p>仅画Rm=10MΩ、T=1s的计算模型，忽略真实边沿过渡；图不是仪器截图，不能据两条竖线测传播延迟。</p><a href="/images/posts/scope-trigger-threshold-timing.svg">查看原图</a></figcaption></figure><h2 id="读数之前，给分辨率留一栏"><a href="#读数之前，给分辨率留一栏" class="headerlink" title="读数之前，给分辨率留一栏"></a>读数之前，给分辨率留一栏</h2><p>若按8位、8格、每格100mV估算，理想码宽是0.8V除以256，约3.125mV。这还没有计入探头误差、噪声、偏置能力和垂直校准；不能凭表中六位小数声称已分辨更小的电阻负载差。采样间隔1ms时，两条边沿落在哪个样点之间也有限制；三角斜率1.2V&#x2F;s意味着相隔一个样点，输入便改变约1.2mV。</p><p>记录应同时写探头倍率、通道量程、实际采样率、触发源&#x2F;斜率&#x2F;电平、上下阈值和低宽，再改一个条件。周期缩短五倍时，模型电压阈值保持，时间缩短五倍；若实物出现明显不同，应回查输入幅度、取样、触发和器件动态，而不是先归结为回差“消失”。</p><details class="mechanism-check"><summary>自检：CH2电平设成5V而没有新画面，是否说明OUT不再翻转？</summary><div><p>不能这样判断。模型OUT只在0.20V与约4.737V之间变化，不经过5V，因而没有有效边沿触发。先核对采集状态并恢复2.5V，不能把Normal保留的旧画面当成当前波形。</p></div></details><details class="mechanism-check"><summary>自检：为了相减，能把CH1地夹接Vin、CH2地夹接OUT吗？</summary><div><p>本篇普通接地台式示波器不允许。地夹经BNC外壳相连，电压数学相减不会解除这条物理连接。两个尖端各测信号、两地夹仍接同一GND；浮地测量须另选合适的差分或隔离方案并按其说明操作。</p></div></details>]]></content>
+      
+      
+      <categories>
+          
+          <category> 电子电路 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 回差 </tag>
+            
+            <tag> LM393B </tag>
+            
+            <tag> 示波器 </tag>
+            
+            <tag> 触发 </tag>
+            
+            <tag> 双通道测量 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>示波器采样与混叠 从时基到可信波形</title>
+      <link href="/esblog/67391.html"/>
+      <url>/esblog/67391.html</url>
+      
+        <content type="html"><![CDATA[<p><a href="/esblog/67390.html">十倍探头与补偿</a>先保证接法和衰减设置一致。波形进到示波器后，还要经过采样、存储与显示；屏幕画得平滑，仍可能对应另一条频率完全不同的信号。本篇保留同一个输入，只改变采样条件，把“看见曲线”和“取得证据”分开检查。</p><p>以下是理想均匀采样的计算预期，没有仪器实测。模型暂不计模拟带宽限制、抗混叠滤波、噪声和量化，也没有加入插值；实际仪器采用特殊采集或抽取处理时，不要求它显示同样的假慢波。</p><span id="more"></span><h2 id="先把屏幕宽度与采样间隔分开"><a href="#先把屏幕宽度与采样间隔分开" class="headerlink" title="先把屏幕宽度与采样间隔分开"></a>先把屏幕宽度与采样间隔分开</h2><p>时基说明水平方向每格代表多长时间；采样率说明每秒取得多少个点；存储深度限制一份记录能留多少点。这三个数字相关，却不能只看面板宣传的最高采样率。<a href="https://www.tek.com/en/documents/primer/oscilloscope-systems-and-controls">Tektronix 的采集系统说明</a>区分了采样、峰值检测与平均等模式；换模式后，一个显示点未必代表同一种处理。</p><p>假设一份记录有 N 个点，相邻时间相差 Δt，第一点记为零，末点就在第 N−1 个间隔之后。这里讨论的是记录首末点跨度，不把屏幕格线宽度直接当成全部存储时长。</p><div class="article-equation" id="scope-sampling-record-equation"><strong>采样 S1｜先数点之间的间隔</strong><div class="equation-body">Δt = 1 / f_s<br>T = (N − 1) Δt = (N − 1) / f_s</div><p>f_s以S/s计，Δt和T以秒计。若显示区只是整份记录的缩放片段，应从导出时间戳核对，而不是强套十格宽度。</p></div><p>例如 1001 点覆盖首末相隔 100ms，需要 10000S&#x2F;s。若只保留 101 点而跨度不变，就只剩 1000S&#x2F;s。拉长观察时间时，仪器可能改变采样率或记录点数；缩放已存波形只会放大已有数据，不能补回采集时漏掉的点。</p><h2 id="接上低压信号，留下第一份设置"><a href="#接上低压信号，留下第一份设置" class="headerlink" title="接上低压信号，留下第一份设置"></a>接上低压信号，留下第一份设置</h2><p>本轮直接观察信号发生器，不接<a href="/esblog/67387.html">放大器</a>或继电器负载。先关输出，按前篇公共参考地接法接线；普通接地探头的地夹只接该低压信号的GND。选择十倍探头并把通道衰减也设成10×，通道用配套手册规定的1MΩ输入、DC耦合。常见10×探头的尖端等效输入约10MΩ，并非把通道菜单设成10MΩ；本练习不接50Ω终端。</p><p>发生器选1kHz正弦，目标峰峰值2V、直流偏置2.5V，即节点在1.5–3.5V之间。发生器的高阻与50Ω负载标定会影响幅度和偏置显示，<a href="https://helpfiles.keysight.com/Standalone_BenchVueSoftware_PW_HelpFiles/PWFGApp/Content/Configure%20Waveforms/Waveform%20Configuration/Output%20Load%20Termination.htm">Keysight 的输出负载说明</a>专门解释了这种差别。先确认实际节点电平，再记录设置，不凭发生器屏幕数字认定输入已经正确。</p><p>垂直先用500mV&#x2F;格，调整位置让上下峰都在屏内。选择普通采样，关闭平均、峰值检测和高分辨率处理；若可选点显示，先显示原始点。时间窗口先取约100ms，同时抄下实际采样率、记录长度和采集模式，保存一份原始记录。</p><h2 id="同一条正弦，五种采样结果"><a href="#同一条正弦，五种采样结果" class="headerlink" title="同一条正弦，五种采样结果"></a>同一条正弦，五种采样结果</h2><p>数学输入和第n个样点写成下式。这里的初相固定为零，最后一列只取样点最大值减最小值，不代替仪器可能使用插值或拟合的自动峰峰值算法。</p><div class="article-equation" id="scope-sampling-sequence-equation"><strong>采样 S2｜固定输入，只移动采样时刻</strong><div class="equation-body">v(t) = 2.5 + sin(2π × 1000t)<br>v_n = 2.5 + sin(2π × 1000n / f_s)</div><p>电压单位为V，t的单位为s；n从0取到N−1。下面五份记录的首末时间均相差100ms。</p></div><table><thead><tr><th align="right">采样率 &#x2F; S&#x2F;s</th><th align="right">点数N</th><th align="right">间隔 &#x2F; µs</th><th>样点序列的特征</th><th align="right">原始点峰峰值 &#x2F; V</th></tr></thead><tbody><tr><td align="right">800</td><td align="right">81</td><td align="right">1250.000</td><td>等同200Hz正弦的样点</td><td align="right">2.000000</td></tr><tr><td align="right">900</td><td align="right">91</td><td align="right">1111.111</td><td>等同100Hz正弦的样点</td><td align="right">1.969616</td></tr><tr><td align="right">2000</td><td align="right">201</td><td align="right">500.000</td><td>相位为零时全部为2.5V</td><td align="right">0.000000</td></tr><tr><td align="right">10000</td><td align="right">1001</td><td align="right">100.000</td><td>每周期10个不同相位</td><td align="right">1.902113</td></tr><tr><td align="right">100000</td><td align="right">10001</td><td align="right">10.000</td><td>每周期100个不同相位</td><td align="right">2.000000</td></tr></tbody></table><p>900S&#x2F;s时，每次取样跨过一个完整周期又多走九分之一周期；从这些点也能连出100Hz曲线。频率读数变慢不等于发生器变慢。选整数k使差值落在零到半采样率内，可以找到一个低频等价候选。</p><div class="article-equation" id="scope-sampling-alias-equation"><strong>采样 S3｜等价序列不能唯一证明原频率</strong><div class="equation-body">f_a = |1000 − k f_s|</div><p>800、900S/s两行可取k=1，分别得到200、100Hz。这里只展示单音、均匀采样的等价关系。</p></div><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="scope-sampling-alias-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="1千赫真实输入与900样每秒取得的样点及100赫等价慢波对照，可横向查看"><img class="no-lazy" src="/images/posts/scope-sampling-alias.svg" width="1000" height="760" loading="lazy" decoding="async" alt="上图在2毫秒内画出真实1千赫输入的两个周期，下图把900样每秒的19个点画在20毫秒范围，所有点也落在100赫候选曲线上；两幅图横轴跨度不同"></div><figcaption><strong>图1｜同一批样点，也能被一条更慢的曲线穿过</strong><p>两面板分别使用2ms、20ms横轴；绿色只是与样点相容的候选，不是输入真的降频。整图来自计算，没有模拟仪器截屏。</p><a href="/images/posts/scope-sampling-alias.svg">查看原图</a></figcaption></figure><h2 id="两倍临界点与离散峰值要分开看"><a href="#两倍临界点与离散峰值要分开看" class="headerlink" title="两倍临界点与离散峰值要分开看"></a>两倍临界点与离散峰值要分开看</h2><p>2000S&#x2F;s这一行恰好在每半个输入周期取一次点。相位为零时，它们全落在正弦零交叉处；若只把初相改成π&#x2F;2，样点就改为3.5V、1.5V交替。依据理想带限重建条件，所关注的最高频率应严格低于半采样率；本例恰在等号处，不能提供与相位无关的保幅保证。</p><p>采样率提高到10000S&#x2F;s后，已经能看出1kHz周期，但十个采样相位仍可能错过真正峰顶。100000S&#x2F;s本例恰好采到峰顶，得到2V峰峰值，也不能外推到任意频率和相位。<a href="https://www.tek.com/en/documents/primer/evaluating-oscilloscopes">Tektronix 的性能说明</a>强调采样率、插值方法和模拟带宽需要一起考虑。增加采样率不能恢复被前端带宽衰减的信号。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="scope-sampling-phase-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="奈奎斯特边界的相位变化与较高采样率下峰值遗漏对照，可横向查看"><img class="no-lazy" src="/images/posts/scope-sampling-phase-peaks.svg" width="1000" height="720" loading="lazy" decoding="async" alt="左图2千样每秒时零相位样点全在2.5伏，初相改为四分之一周期则上下交替；右图1万样每秒漏过3.5伏峰顶而10万样每秒采到峰顶，原始点峰峰值分别约1.902113及2伏"></div><figcaption><strong>图2｜能识别周期，与恰好采到峰顶，是两件要分别核对的事</strong><p>左图只改变初相；右图保留零相位而改变采样率。线段用于连接样点，不作为真实模拟波形的证明。</p><a href="/images/posts/scope-sampling-phase-peaks.svg">查看原图</a></figcaption></figure><h2 id="用实际状态栏复核，再保存证据"><a href="#用实际状态栏复核，再保存证据" class="headerlink" title="用实际状态栏复核，再保存证据"></a>用实际状态栏复核，再保存证据</h2><p>固定发生器，只改一项时基或存储设置，重新记下实际采样率。若慢波频率随采样条件改变，先怀疑采集；再恢复较高采样率，比较原始点与连线。不要同时改变信号频率、触发源和采集模式，否则难以定位差别来自哪里。</p><p>并非每台仪器都能选900S&#x2F;s或91点。没有相应选项时，使用真实状态栏数值代入公式；也可导出CSV，用相邻时间戳求采样间隔，再核对首末跨度与点数。记录可能长于显示窗口，导出文件的点数也可能受保存选项限制，需按本机手册确认。</p><p><a href="/esblog/67382.html">RC低通</a>解释电路怎样改变信号，本篇检查采集过程怎样改变证据。下一篇<a href="/esblog/67392.html">触发与双通道</a>会固定采集条件，再把输入与输出的同一事件对齐；测量前仍先回查<a href="/esblog/67390.html">探头与补偿</a>。</p><details class="mechanism-check"><summary>自检：把已经存下来的慢波放大十倍，能补回漏采的峰值吗？</summary><div><p>不能。缩放或插值只处理现有样点；需要改变采集设置，重新取得更多有效样点，并检查模拟带宽和处理模式。</p></div></details><details class="mechanism-check"><summary>自检：900S/s这一行原始峰峰值为什么不是恰好2V？</summary><div><p>每周期只有九个不同采样相位，恰好没有落在正弦正负峰顶；相位覆盖使最大绝对正弦值约0.984808，最大值减最小值约1.969616V。</p></div></details>]]></content>
+      
+      
+      <categories>
+          
+          <category> 电子电路 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 示波器 </tag>
+            
+            <tag> 采样率 </tag>
+            
+            <tag> 混叠 </tag>
+            
+            <tag> 存储深度 </tag>
+            
+            <tag> 波形测量 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>示波器与十倍探头 从接地到补偿</title>
+      <link href="/esblog/67390.html"/>
+      <url>/esblog/67390.html</url>
+      
+        <content type="html"><![CDATA[<p><a href="/esblog/67389.html">继电器续流实验</a>留下了一个测量边界：万用表能核对稳态电压，却看不清毫秒波形。换上示波器前，第一步不是追求更多曲线，而是确认探头接进电路后改变了什么。本篇先完成接地、倍率和低频补偿，下一篇<a href="/esblog/67391.html">采样与混叠</a>再检查屏幕如何由离散点组成，随后用<a href="/esblog/67392.html">触发与双通道</a>建立波形之间的时间关系。</p><p>这里限定为保护接地的台式示波器、普通单端无源十倍探头，以及独立低压电源供电的5V实验。所有表和曲线都是指定等效网络的计算预期，不是某支探头的出厂指标，也没有冒充硬件实测。</p><span id="more"></span><h2 id="先确认地夹接到了哪里"><a href="#先确认地夹接到了哪里" class="headerlink" title="先确认地夹接到了哪里"></a>先确认地夹接到了哪里</h2><p>普通台式示波器的BNC外壳、探头地夹和电源保护地相连，各通道地夹通常也是同一电位。地夹并不是可以随意夹在任意两点之间的第二根表笔。<a href="https://www.tek.com/en/documents/whitepaper/abcs-probes-primer">Tek原厂探头指南的接地说明</a>要求保留保护接地，并先接探头、再接参考地、最后接信号点；拆除时先移开信号端。</p><p>因此，本轮关闭被测电源输出后，只把地夹接到此前实验统一的GND，探针才去碰分压中点、缓冲输出或比较器OUT。地夹若夹到OUT，相当于把该节点接向保护地。两个通道也不能各夹一个不同电位来“测差”。不接市电，不拔保护地；电池式、隔离输入或差分探头应另按对应手册使用，不能套用本篇连接图。</p><p>接线前把探头外壳、线缆和绝缘附件看一遍；确认电源与示波器之间有没有其他接地连接。采用最短且可靠的参考连接，探针和地夹固定好后再开低压输出。以后测更快的边沿，长地线的电感还可能增加振铃；本篇的简单电容模型尚未描述它。</p><h2 id="让探头开关和通道倍率一致"><a href="#让探头开关和通道倍率一致" class="headerlink" title="让探头开关和通道倍率一致"></a>让探头开关和通道倍率一致</h2><p>先把探头的机械开关拨到10×，示波器该通道的探头衰减也设为10×；有自动识别功能时仍核读屏幕标识。通道采用1MΩ输入和DC耦合，不选50Ω终端。DC耦合保留原直流电平，便于与<a href="/esblog/67381.html">分压读数</a>和<a href="/esblog/67386.html">跟随器输出</a>对照。</p><p><a href="https://www.keysight.com/zz/en/assets/7018-05627/application-notes/5992-2121.pdf">Keysight标准探头说明</a>用9MΩ与示波器1MΩ说明十比一衰减：探尖2.5V时，仪器输入端只有约0.25V。通道设置乘回十倍，屏幕才显示探尖电压。若机械10×而通道误设1×，稳定读数会小十倍；把垂直刻度调得更大只能改画面，不能修正这项比例错误。</p><p>倍率一致也不表示探头不取流。电阻输入有限，电容还会随频率取流；原来的分压器、RC节点或运放输出都可能受影响。补偿的目标是校正探头自身的分压比例，不是让测量端变成完全不存在的导线。</p><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="illustration" id="scope-probe-ground-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="台式示波器探头参考地、保护地及十倍探头等效网络，可横向查看"><img class="no-lazy" src="/images/posts/scope-probe-ground-compensation.svg" width="1000" height="760" loading="lazy" decoding="async" alt="探头尖接独立5伏实验的信号节点，地夹只接实验GND并经BNC外壳连到示波器保护地；下图用Ra并Ca和Rb并Cb组成分压模型，Cb为合并等效电容"></div><figcaption><strong>图1｜先建立同一参考点，再分析探头分压</strong><p>上图是连接关系，保护地不接信号节点；下图是教学等效网络，不表示拆开探头后的元件布局。Cb合并了仪器输入与线缆等效影响。</p><a href="/images/posts/scope-probe-ground-compensation.svg">查看原图</a></figcaption></figure><h2 id="用补偿端方波调平顶部"><a href="#用补偿端方波调平顶部" class="headerlink" title="用补偿端方波调平顶部"></a>用补偿端方波调平顶部</h2><p>先将探头接到实际要用的通道，再接示波器专用PROBE COMP参考端和它旁边的地端。<a href="https://download.tek.com/manual/TBS1000-Oscilloscope-Installation-and-Safety-Manual-01_071309901.pdf#page=37">Tek TBS1000手册PDF第37–38页</a>画明了这两个端子，并列出欠补偿、正确补偿与过补偿的形状。补偿信号的幅度以手中型号说明为准，不把下面2.5V算例当成校准端标称值。</p><p>从1V&#x2F;div、1ms&#x2F;div开始，选通道1上升沿触发，调到能稳定看见完整方波；若幅度不适合画面，就按实际读数调整垂直刻度。再展开前沿附近，观察上沿后是慢慢爬高、平直，还是先冲高再回落。只在专用补偿端上，按探头说明用绝缘微调工具缓慢调整补偿孔，直至顶部平坦。不要拆开外壳调整其他部件。</p><p>换通道、换探头或更换厂家指定的探尖附件后重新核对。补偿端的低频方波平直，只说明这一项匹配合适，不能据此宣称全带宽内都无误差。调好以后先移开信号端，再拆地夹，然后在断电状态转接被测低压电路。</p><h2 id="用三组电容复算为什么会弯"><a href="#用三组电容复算为什么会弯" class="headerlink" title="用三组电容复算为什么会弯"></a>用三组电容复算为什么会弯</h2><p>取上臂Ra&#x3D;9MΩ并联Ca，下臂Rb&#x3D;1MΩ并联Cb，后者固定108pF。把线缆和仪器合并进一个电容只是本算例的简化；实际型号的输入电容应查其资料。理想源突然从0变为2.5V，忽略带宽、地线电感和源阻抗，通道显示倍率固定为10。</p><div class="article-equation" id="scope-probe-divider-equation"><strong>探头 P1｜直流分电阻，快速变化分电容</strong><div class="equation-body">H(0) = R_b / (R_a + R_b) = 0.1<br>H(∞) = C_a / (C_a + C_b)<br>R_a C_a = R_b C_b<br>τ = R_a R_b(C_a + C_b) / (R_a + R_b)</div><p>H是仪器输入电压与探尖电压之比。补偿条件让两个极限相等；本组数值需要Ca=12pF。</p></div><p>由节点电流平衡还能求得整个过渡过程。下表只改变Ca，所有显示电压均已乘通道的十倍倍率；小数位为复算保留，不代表仪器分辨率。</p><table><thead><tr><th align="right">Ca &#x2F; pF</th><th align="right">直流倍率</th><th align="right">快速极限倍率</th><th align="right">刚跳变后显示 &#x2F; V</th><th align="right">最终显示 &#x2F; V</th><th align="right">网络τ &#x2F; µs</th></tr></thead><tbody><tr><td align="right">8</td><td align="right">0.100000</td><td align="right">0.068966</td><td align="right">1.724138</td><td align="right">2.500000</td><td align="right">104.4</td></tr><tr><td align="right">12</td><td align="right">0.100000</td><td align="right">0.100000</td><td align="right">2.500000</td><td align="right">2.500000</td><td align="right">108.0</td></tr><tr><td align="right">18</td><td align="right">0.100000</td><td align="right">0.142857</td><td align="right">3.571429</td><td align="right">2.500000</td><td align="right">113.4</td></tr></tbody></table><p>匹配行的指数项系数为零，零点与极点抵消；108µs只是分母对应的网络参数，理想显示没有可观察的108µs爬升。它也不是探头带宽或仪器上升时间。</p><div class="article-equation" id="scope-probe-step-equation"><strong>探头 P2｜先分清输入端电压和屏幕显示</strong><div class="equation-body">V_(disp)(t) = 10 V_s [H(0) + (H(∞) − H(0)) exp(−t/τ)]</div><p>本例Vs=2.5V且源阻抗为零。起点取阶跃后的极限，终点取充分稳定后的值；模型没有预测真实探头的极快前沿。</p></div><figure class="evidence-figure concept-figure editorial-figure" data-figure-style="chart" id="scope-probe-step-figure"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="欠补偿正确补偿和过补偿三条教学阶跃曲线，可横向查看"><img class="no-lazy" src="/images/posts/scope-probe-step-compensation.svg" width="1000" height="650" loading="lazy" decoding="async" alt="理想2.5伏阶跃在十倍通道显示下，Ca8皮法由1.724伏升向2.5伏，12皮法保持2.5伏，18皮法从3.571伏降向2.5伏；三曲线只改变补偿电容"></div><figcaption><strong>图2｜同样的最终值，前沿形状仍可不同</strong><p>画的是单次理想阶跃后的计算响应，不是厂家补偿端实测，也没有加入有限带宽、过冲寄生和周期稳态。</p><a href="/images/posts/scope-probe-step-compensation.svg">查看原图</a></figcaption></figure><p>Ca偏小，快速变化时分到的比例低，曲线从下方回到终值；Ca偏大则从上方回落。Ca正确时，这个简化模型的比例保持平坦，但节点的实际负载仍在。若校准端已经调平，被测RC仍有弯曲，就应回到电路与采样设置逐项检查，不能继续拧补偿来把真实动态“调没”。</p><details class="mechanism-check"><summary>自检：末端都显示2.5V，就能宣布三种设置一样吗？</summary><div><p>不能。它们的直流比例相同，快速极限和过渡形状不同；只看稳定读数会漏掉补偿错误。</p></div></details><details class="mechanism-check"><summary>自检：第二通道地夹可以夹在比较器OUT上，用来相减吗？</summary><div><p>本文这类台式仪器的地夹共参考地。这样做会把OUT接向保护地，必须先按共同GND建立连接；是否可用差分或隔离测量，应另核对应仪器的适用条件。</p></div></details><p>完成这些核对后，再读<a href="/esblog/67391.html">采样与混叠</a>判断“画得平滑”是否足够可信；到<a href="/esblog/67392.html">双通道触发实验</a>，两支探头仍从同一个参考点出发。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 电子电路 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 示波器 </tag>
+            
+            <tag> 无源探头 </tag>
+            
+            <tag> 探头补偿 </tag>
+            
+            <tag> 测量接地 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>继电器与续流二极管 从静态开关到感性负载</title>
       <link href="/esblog/67389.html"/>
       <url>/esblog/67389.html</url>

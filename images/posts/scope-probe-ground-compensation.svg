@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+<title id="title">接地台式示波器探头连接和补偿等效网络</title>
+<desc id="desc">探尖连接低压实验信号点，地夹连接实验GND并经BNC外壳通保护地。同一BNC的中心信号端与外壳分开绘成上下两个端子，两者不相接。下方以Ra并Ca及Rb并Cb构成补偿分压模型。</desc>
+<rect width="1000" height="760" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="46" font-size="27" font-weight="700">地夹确定参考点，探尖才去接信号</text>
+<text x="36" y="80" font-size="18" fill="#52677a">普通单端10×探头 · 保护接地台式仪器 · 仅独立低压5V实验</text>
+<rect x="48" y="110" width="540" height="280" rx="12" fill="#edf6f3" stroke="#bad7cd"/>
+<rect x="620" y="110" width="330" height="280" rx="12" fill="#edf2f8" stroke="#b8cadd"/>
+<text x="70" y="146" font-size="20" font-weight="700">已断电接线的低压电路</text>
+<text x="665" y="146" font-size="20" font-weight="700">接地台式示波器</text>
+<rect x="72" y="176" width="248" height="132" rx="8" fill="white" stroke="#9cbeb3"/>
+<text x="91" y="211" font-size="18">独立限流电源：0–5V</text>
+<text x="91" y="248" font-size="18">信号点</text><text x="91" y="287" font-size="18">公共GND</text>
+<g fill="none" stroke-width="3" stroke-linejoin="round">
+<path d="M230 243H350L445 190H520L600 245H650" stroke="#176d61"/>
+<path d="M230 282H350L410 320H650V301" stroke="#236fa2"/>
+<path d="M650 320H890V341" stroke="#236fa2"/>
+<path d="M875 341H905M880 348H900M885 355H895" stroke="#236fa2"/>
+<path d="M650 245H730V210H754" stroke="#176d61"/>
+</g>
+<circle cx="230" cy="243" r="5" fill="#176d61"/><circle cx="230" cy="282" r="5" fill="#236fa2"/>
+<circle cx="650" cy="245" r="6" fill="white" stroke="#176d61" stroke-width="3"/><circle cx="650" cy="295" r="6" fill="white" stroke="#236fa2" stroke-width="3"/>
+<path d="M335 233L359 239L347 252Z" fill="#176d61"/>
+<text x="360" y="178" font-size="17" fill="#176d61">探尖 / 信号线</text>
+<text x="355" y="352" font-size="17" fill="#236fa2">地夹 / BNC外壳</text>
+<text x="668" y="270" font-size="16" fill="#176d61">中心信号端</text>
+<text x="668" y="300" font-size="16" fill="#236fa2">外壳 / 参考地</text>
+<text x="660" y="341" font-size="14">同一BNC的两部分分开绘出</text>
+<rect x="754" y="175" width="170" height="73" rx="6" fill="#203649"/>
+<text x="776" y="206" font-size="18" fill="white">通道1：10×</text>
+<text x="775" y="232" font-size="16" fill="#9ad6c8">DC / 1MΩ</text>
+<text x="720" y="366" font-size="16" fill="#236fa2">保护地PE（保留连接）</text>
+<text x="70" y="374" font-size="16">不把地夹接在OUT；两通道也不各夹不同电位</text>
+<path d="M36 411H964" stroke="#cbd8e0"/>
+<text x="36" y="447" font-size="23" font-weight="700">教学等效：上、下臂各有一条电容通路</text>
+<g fill="none" stroke="#344f63" stroke-width="3" stroke-linejoin="round">
+<path d="M90 562H200M200 562V510H300M400 510H520V562H895M200 562V615H333M359 615H520V562"/>
+<rect x="300" y="492" width="100" height="36" fill="#eaf6f2"/>
+<path d="M333 594V636M359 594V636"/>
+<path d="M650 562V600M650 650V689H800V633M800 562V607"/>
+<rect x="633" y="600" width="34" height="50" fill="#edf2f8"/>
+<path d="M778 607H822M778 633H822M725 689V709M708 709H742M714 717H736M720 725H730"/>
+</g>
+<circle cx="200" cy="562" r="5" fill="#344f63"/><circle cx="520" cy="562" r="5" fill="#344f63"/><circle cx="650" cy="562" r="5" fill="#344f63"/><circle cx="800" cy="562" r="5" fill="#344f63"/>
+<text x="70" y="540" font-size="18">Vs：探尖</text><text x="300" y="480" font-size="18">Ra 9MΩ</text>
+<text x="282" y="665" font-size="18">Ca：8 / 12 / 18pF</text>
+<text x="545" y="544" font-size="18" fill="#176d61">Vb：仪器输入端</text>
+<text x="552" y="633" font-size="18">Rb 1MΩ</text><text x="832" y="624" font-size="18">Cb 108pF</text>
+<text x="779" y="714" font-size="16">Cb为合并等效值</text>
+<text x="36" y="744" font-size="16" fill="#52677a">下图忽略源阻抗、带宽及地线电感；两条分压支路在同一个参考地上分析。</text>
+</g></svg>
