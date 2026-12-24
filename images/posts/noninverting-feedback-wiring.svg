@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="740" viewBox="0 0 960 740" role="img" aria-labelledby="title desc">
+<title id="title">MCP6002 同相放大器接线</title>
+<desc id="desc">输入接3脚，输出1脚通过反馈电阻Rf回到2脚，2脚经Rg接地。输出另接100千欧轻负载。8脚供5伏4脚接地，B路接输入跟随器。</desc>
+<rect width="960" height="740" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="46" font-size="27" font-weight="700">输出分压进入反馈，输入仍在同相端</text>
+<text x="36" y="82" font-size="18" fill="#52677a">MCP6002-I/P · PDIP8 · 5 V 直流 · 所有 GND 相连</text>
+<g fill="none" stroke="#344f63" stroke-width="3" stroke-linejoin="round">
+<path d="M70 270H350M520 300H750V400M750 450V492M260 330H350M260 330V510M260 560V592"/>
+<path d="M350 220V380L520 300Z" fill="#e4f1eb" stroke="#26795e"/>
+<path d="M590 300V460H515M450 460H260" stroke="#26795e"/>
+<rect x="450" y="445" width="65" height="30" fill="#e4f1eb" stroke="#26795e" rx="2"/>
+<rect x="245" y="510" width="30" height="50" fill="#e2edf4" rx="2"/>
+<rect x="735" y="400" width="30" height="50" fill="#fff0d8" stroke="#a16820" rx="2"/>
+<path d="M420 253V155H650V190M630 190H670M630 204H670M650 204V240M420 347V382"/>
+<path d="M405 382H435M410 390H430M415 398H425M635 240H665M640 248H660M645 256H655M735 492H765M740 500H760M745 508H755M245 592H275M250 600H270M255 608H265"/>
+</g>
+<g fill="#344f63"><circle cx="590" cy="300" r="5"/><circle cx="260" cy="460" r="5"/><circle cx="420" cy="155" r="4"/></g>
+<g font-size="20">
+<text x="70" y="222" fill="#176d98">Vᵢ：电位器滑端</text><text x="70" y="249" font-size="17">先调约 0.50 V</text>
+<text x="365" y="279" font-size="25">+</text><text x="365" y="339" font-size="25">−</text>
+<text x="320" y="256">3</text><text x="320" y="321">2</text><text x="530" y="286">1</text>
+<text x="750" y="270" text-anchor="middle" fill="#26795e">Vₒ：输出</text>
+<text x="420" y="140" text-anchor="middle">8 接 +5 V</text><text x="445" y="379">4 接 GND</text>
+<text x="695" y="200" font-size="18">100 nF</text>
+<text x="482" y="428" text-anchor="middle" fill="#26795e">Rf 10 kΩ</text><text x="482" y="502" text-anchor="middle" font-size="18">对照：只换成 20 kΩ</text>
+<text x="225" y="541" text-anchor="end">Rg 10 kΩ</text><text x="280" y="452" font-size="18">Vₙ</text>
+<text x="790" y="418">RL 100 kΩ</text><text x="790" y="447" font-size="18">外接轻负载</text>
+</g>
+<rect x="36" y="632" width="888" height="86" rx="11" fill="#e9f0f5"/>
+<text x="56" y="659" font-size="18">电位器两端接 +5 V / GND；B 路：5 脚接滑端，6、7 脚相连。</text>
+<text x="56" y="685" font-size="18">B 路输出 7 脚不外接负载；100 nF 靠近供电脚，电源轨另保留至少 1 µF。</text>
+<text x="56" y="710" font-size="17" fill="#52677a">改线先关闭输出；主图是原理连接，面包板请按芯片顶视引脚图核线。</text>
+</g></svg>

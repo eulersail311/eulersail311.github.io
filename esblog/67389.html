@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>继电器与续流二极管 从静态开关到感性负载 | Better late than never</title><meta name="author" content="eulersail"><meta name="copyright" content="eulersail"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用5V小继电器和逻辑电平MOSFET练习低侧驱动，核对线圈与触点、续流二极管方向和关断电流环路，再用独立电感模型比较电流衰减时间及磁场能量去向。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="继电器与续流二极管 从静态开关到感性负载">
+<meta property="og:url" content="https://eulersail.com/esblog/67389.html">
+<meta property="og:site_name" content="Better late than never">
+<meta property="og:description" content="用5V小继电器和逻辑电平MOSFET练习低侧驱动，核对线圈与触点、续流二极管方向和关断电流环路，再用独立电感模型比较电流衰减时间及磁场能量去向。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://eulersail.com/img/avatar.png">
+<meta property="article:published_time" content="2026-12-21T07:22:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T07:22:00.000Z">
+<meta property="article:author" content="eulersail">
+<meta property="article:tag" content="MOSFET">
+<meta property="article:tag" content="继电器">
+<meta property="article:tag" content="续流二极管">
+<meta property="article:tag" content="电感">
+<meta property="article:tag" content="能量守恒">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eulersail.com/img/avatar.png"><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://eulersail.com/esblog/67389.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '继电器与续流二极管 从静态开关到感性负载',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-21 15:22:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/knowledge-network.css?v=20261127-1"><link rel="stylesheet" href="/css/learning-lenses.css?v=20261126-1"><link rel="stylesheet" href="/css/site-enhancements.css?v=20261221-1"><link rel="stylesheet" href="/css/home-editorial.css?v=20261221-1"><link rel="stylesheet" href="/css/ai-engineering.css?v=20261111-1"><link rel="stylesheet" href="/css/category-atlas.css?v=20261221-1"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">197</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">334</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/"><i class="fa-fw fas fa-tools"></i><span> 开发工具</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li><li><a class="site-page child" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/"><i class="fa-fw fas fa-microchip"></i><span> 电子电路</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Better late than never"><span class="site-name">Better late than never</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/network/"><i class="fa-fw fas fa-project-diagram"></i><span> 知识网络</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fa fa-compass"></i><span> 探索</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-layer-group"></i><span> 专题</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/categories/AI-%E5%B7%A5%E7%A8%8B/"><i class="fa-fw fas fa-brain"></i><span> AI 工程</span></a></li><li><a class="site-page child" href="/categories/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"><i class="fa-fw fas fa-chart-line"></i><span> 数据分析</span></a></li><li><a class="site-page child" href="/algorithms/"><i class="fa-fw fas fa-code"></i><span> 算法与竞赛</span></a></li><li><a class="site-page child" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/"><i class="fa-fw fas fa-network-wired"></i><span> 计算机基础</span></a></li><li><a class="site-page child" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/"><i class="fa-fw fas fa-tools"></i><span> 开发工具</span></a></li><li><a class="site-page child" href="/categories/%E9%9F%B3%E4%B9%90%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-music"></i><span> 音乐随笔</span></a></li><li><a class="site-page child" href="/categories/%E5%86%99%E4%BD%9C%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"><i class="fa-fw fas fa-project-diagram"></i><span> 写作与知识管理</span></a></li><li><a class="site-page child" href="/categories/%E5%8C%96%E5%AD%A6%E4%B8%8E%E6%9D%90%E6%96%99/"><i class="fa-fw fas fa-flask"></i><span> 化学与材料</span></a></li><li><a class="site-page child" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/"><i class="fa-fw fas fa-microchip"></i><span> 电子电路</span></a></li></ul></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 资源</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-route"></i><span> 阅读路径</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> 音乐实验室</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">继电器与续流二极管 从静态开关到感性负载</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-21T07:22:00.000Z" title="发表于 2026-12-21 15:22:00">2026-12-21</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-21T07:22:00.000Z" title="更新于 2026-12-21 15:22:00">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%94%B5%E5%AD%90%E7%94%B5%E8%B7%AF/">电子电路</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">1.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator" data-statistics-separator hidden>|</span><span class="post-meta-pv-cv" id="" data-flag-title="继电器与续流二极管 从静态开关到感性负载" data-statistics-container hidden><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">页面浏览量:</span><span id="busuanzi_page_pv" data-counter-state="empty" hidden="hidden"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post" data-reading-tone="circuits"><article class="post-content reading-article" id="article-container" data-reading-layout="20261021" data-reading-tone="circuits"><section class="reading-overview" data-reading-static="true" aria-labelledby="reading-overview-title"><div class="reading-overview-heading"><strong id="reading-overview-title">阅读地图</strong><span>CIRCUIT LAB</span></div><div class="reading-overview-metrics"><div class="reading-overview-metric" data-metric-kind="chapters"><i class="fas fa-list-ul" aria-hidden="true"></i><span><strong>5</strong><small>个主要章节</small></span></div><div class="reading-overview-metric" data-metric-kind="figures"><i class="far fa-image" aria-hidden="true"></i><span><strong>2</strong><small>张图片与图示</small></span></div><div class="reading-overview-metric" data-metric-kind="tables"><i class="fas fa-table" aria-hidden="true"></i><span><strong>1</strong><small>组对照与手算表</small></span></div></div><p>先确认接线、单位和元件条件，再算预期、动手测量，并改变一个条件复查。</p><details class="reading-static-chapters"><summary><strong>章节速览</strong><span>5 节 · 展开选择</span></summary><nav aria-label="本文章节速览"><ol><li><a href="#先认线圈端，再认触点端"><span>01</span><strong>先认线圈端，再认触点端</strong></a></li><li><a href="#导通规格与二极管方向各查一次"><span>02</span><strong>导通规格与二极管方向各查一次</strong></a></li><li><a href="#关断时，电流方向没有立即翻转"><span>03</span><strong>关断时，电流方向没有立即翻转</strong></a></li><li><a href="#用同一初值比较时间和能量"><span>04</span><strong>用同一初值比较时间和能量</strong></a></li><li><a href="#复测时把动作、测量与模型分开"><span>05</span><strong>复测时把动作、测量与模型分开</strong></a></li></ol></nav></details><details class="reading-visual-index"><summary id="reading-visual-index"><strong>图表索引</strong><span>3 项</span></summary><nav aria-label="本文图表索引"><ol><li data-reading-visual-kind="chart"><a href="#relay-wiring-figure"><span>图 1</span><strong>导通经过 MOSFET，关断后沿线圈与二极管形成局部环路</strong></a></li><li data-reading-visual-kind="table"><a href="#reading-visual-1"><span>表 1</span><small>所在章节「用同一初值比较时间和能量」</small></a></li><li data-reading-visual-kind="chart"><a href="#relay-decay-figure"><span>图 2</span><strong>较大的固定电感保留电流更久，能量同时流向电阻和二极管</strong></a></li></ol></nav></details></section><p><a href="/esblog/67387.html">同相放大器</a>改变信号幅度，<a href="/esblog/67388.html">比较器回差</a>把它变成带记忆的开关判断。现在转向执行端：让一只小继电器吸合，再观察为什么控制端已经关断，线圈电流却还需要一条路。与<a href="/esblog/67385.html">此前的 LED 低侧开关</a>相比，本篇新增的是磁场储能及其释放过程。</p>
+<p data-reading-numbers="true">准备限流 5V 直流电源、Omron G5V-1 DC5、Infineon IRLZ44NPbF、Vishay <span class="reading-number">1</span>N4007、<span class="reading-number">1</span>kΩ/<span class="reading-number">100</span>kΩ 电阻、先断后通的单刀双掷开关及万用表。触点演示另用独立 3V 电池、红 LED 和 <span class="reading-number">330</span>Ω 电阻，不连接市电。下面的暂态表与曲线都是计算预期，实物结果另外记录。</p>
+<span id="more"></span>
+
+<h2 id="先认线圈端，再认触点端"><a href="#先认线圈端，再认触点端" class="headerlink" title="先认线圈端，再认触点端"></a>先认线圈端，再认触点端</h2><p data-reading-numbers="true"><a target="_blank" rel="noopener" href="https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v1.pdf#page=1">Omron 原厂资料</a>第 1 页给出 5V 型号额定电流约 30mA、线圈电阻 <span class="reading-number">167</span>Ω；阻值与电流的条件为线圈 <span class="reading-quantity"><span class="reading-number">23</span>℃</span>、允差 ±<span class="reading-quantity"><span class="reading-number">10</span>%</span>。第 3 页接线图是<strong>底视图</strong>：<span class="reading-number">2</span>、<span class="reading-number">9</span> 脚为线圈，<span class="reading-number">5</span>、<span class="reading-number">6</span> 脚内部相连，是公共触点；未励磁时接通常闭 <span class="reading-number">1</span> 脚，吸合后转向常开 <span class="reading-number">10</span> 脚。不能把 <span class="reading-number">5</span>、<span class="reading-number">6</span> 当成两组独立开关。</p>
+<p data-reading-numbers="true">全部断电后，先用电阻挡找出约 <span class="reading-number">167</span>Ω 的线圈，再核对 <span class="reading-number">5</span>—<span class="reading-number">6</span>、<span class="reading-number">5</span>—<span class="reading-number">1</span> 导通而 <span class="reading-number">5</span>—<span class="reading-number">10</span> 断开。接触电阻不要求普通表精确读出毫欧数。只把电池正端接 <span class="reading-number">5</span> 脚，<span class="reading-number">10</span> 脚经 <span class="reading-number">330</span>Ω、LED 阳极到阴极回电池负端；<span class="reading-number">1</span>、<span class="reading-number">6</span> 脚留空并避免碰线。电池回路与线圈电源不连地。</p>
+<h2 id="导通规格与二极管方向各查一次"><a href="#导通规格与二极管方向各查一次" class="headerlink" title="导通规格与二极管方向各查一次"></a>导通规格与二极管方向各查一次</h2><p data-reading-numbers="true"><a target="_blank" rel="noopener" href="https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf#page=1">IRLZ44NPbF Rev.2.1 数据表</a>第 1 页规定正视封装时 <span class="reading-number">1</span> 栅、<span class="reading-number">2</span> 漏、<span class="reading-number">3</span> 源，金属片也接漏极。第 2 页在 <span class="reading-quantity"><span class="reading-number">25</span>℃</span>规定脉冲条件下，列出栅压 4.0V、电流 21A 时导通电阻最大 <span class="reading-quantity"><span class="reading-number">35</span>m</span>Ω。这里选 <span class="reading-number">0.035</span>Ω 作低电流教学模型；该行测试条件并非面包板的温升保证，不能靠外形把器件换成 IRFZ44N。</p>
+<p data-reading-numbers="true">源极 <span class="reading-number">3</span> 接 GND，漏极 <span class="reading-number">2</span> 接线圈 <span class="reading-number">9</span>，线圈 <span class="reading-number">2</span> 接 +5V。栅极 <span class="reading-number">1</span> 经 1kΩ 手动选择本电源的 +5V 或 GND，栅源间接 100kΩ 下拉。高态栅源电压约 4.95V。把 1N4007 并在线圈两端：<strong>带环的阴极接 +5V，阳极接漏极</strong>。<a target="_blank" rel="noopener" href="https://www.vishay.com/docs/88503/1n4001.pdf#page=1">Vishay 88503 第 1 页</a>明确色环标识阴极；正接电源时它应反偏。</p>
+
+<figure class="evidence-figure concept-figure" id="relay-wiring-figure" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="继电器低侧驱动、续流二极管和独立触点回路接线图，可横向查看"><img class="no-lazy" src="/images/posts/relay-flyback-wiring.svg" width="1000" height="720" loading="lazy" decoding="async" alt="G5V-1线圈2脚接5伏9脚接IRLZ44N漏极2脚，源极3脚接地，栅极1脚经1千欧手动控制并经100千欧下拉；1N4007带环阴极接5伏阳极接漏极；右图底视图标明线圈2和9，公共触点5和6，常闭1与常开10，触点另接独立3伏电池LED"></div><figcaption><strong>导通经过 MOSFET，关断后沿线圈与二极管形成局部环路</strong><p>虚线箭头表示关断初期的电流方向。继电器底视图与 MOSFET 正视图的观看方向不同；右下电池回路保持独立。</p><a href="/images/posts/relay-flyback-wiring.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<p>电源设 5.00V、限流 50mA，先用 GND 控制上电，灯应灭。拨已接好的开关到 +5V，继电器应吸合、灯亮。稳定后测线圈两端及栅源电压；线圈应获得接近 5V，正常耗流约 30mA。带电时只拨开关，移动导线前关闭输出。持续限流或不吸合时先断电，按引脚、二极管极性、栅源和线圈压降逐项排查，不能调高电压掩盖错线。</p>
+<h2 id="关断时，电流方向没有立即翻转"><a href="#关断时，电流方向没有立即翻转" class="headerlink" title="关断时，电流方向没有立即翻转"></a>关断时，电流方向没有立即翻转</h2><p data-reading-numbers="true">在线性电感模型中，电流不能瞬间从原值跳到零。MOSFET 关闭后，线圈仍让电流从 <span class="reading-number">2</span> 流向 <span class="reading-number">9</span>，漏极电压随之升高，使外接二极管正向导通；电流再经二极管回到线圈上端。此时驱动电源不在这个局部放电环路里，MOSFET 的体二极管方向也不能替代外接续流管。</p>
+<p data-reading-numbers="true">取线圈电阻 R=<span class="reading-number">167</span>Ω、导通模型电阻 <span class="reading-number">0.035</span>Ω，充分通电后的电流<span class="reading-math-render reading-math-scroll" data-reading-math-source=" I₀ " tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-sail-linear"> I₀ </annotation></semantics></math><template class="reading-math-original"> I₀ </template></span>约为 29.934mA。为单独比较电感，下面人为设 L 为 <span class="reading-number">50</span>、<span class="reading-number">100</span>、200mH，二极管压降固定 0.70V。它们不是这只继电器的三档规格：Omron 同页给出的电感参考值随衔铁状态为 0.15H、0.29H，更说明实物不能全程当作固定电感。</p>
+
+<figure class="article-equation" id="relay-decay-equation"><figcaption><strong>公式 F1｜只在线圈电流为正时使用放电方程</strong></figcaption><div class="equation-body"><span class="reading-math-render reading-math-scroll" data-reading-math-source="I₀ = 5/(167 + 0.035)" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>5</mn><mrow><mo stretchy="true" fence="true">(</mo><mrow><mn>167</mn><mo>+</mo><mn>0.035</mn></mrow><mo stretchy="true" fence="true">)</mo></mrow></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">I₀ = 5/(167 + 0.035)</annotation></semantics></math><template class="reading-math-original">I₀ = 5/(167 + 0.035)</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="L di/dt + R i + V_F = 0" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mrow><mfrac><mrow><mi>L</mi><mrow><mi>d</mi><mi>i</mi></mrow></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mrow><mi>R</mi><mi>i</mi></mrow><mo>+</mo><msub><mi>V</mi><mi>F</mi></msub></mrow><mo>=</mo><mn>0</mn></mrow></mrow><annotation encoding="application/x-sail-linear">L di/dt + R i + V_F = 0</annotation></semantics></math><template class="reading-math-original">L di/dt + R i + V_F = 0</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="i(t) = (I₀ + V_F/R) exp(−Rt/L) − V_F/R" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><mrow><mi>i</mi><mrow><mo stretchy="true" fence="true">(</mo><mi>t</mi><mo stretchy="true" fence="true">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mrow><mo stretchy="true" fence="true">(</mo><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>+</mo><mfrac><msub><mi>V</mi><mi>F</mi></msub><mi>R</mi></mfrac></mrow><mo stretchy="true" fence="true">)</mo></mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo><mrow><mo stretchy="true" fence="true">(</mo><mfrac><mrow><mo>−</mo><mrow><mi>R</mi><mi>t</mi></mrow></mrow><mi>L</mi></mfrac><mo stretchy="true" fence="true">)</mo></mrow></mrow></mrow><mo>−</mo><mfrac><msub><mi>V</mi><mi>F</mi></msub><mi>R</mi></mfrac></mrow></mrow></mrow><annotation encoding="application/x-sail-linear">i(t) = (I₀ + V_F/R) exp(−Rt/L) − V_F/R</annotation></semantics></math><template class="reading-math-original">i(t) = (I₀ + V_F/R) exp(−Rt/L) − V_F/R</template></span><br><span class="reading-math-render reading-math-scroll" data-reading-math-source="E₀ = L I₀²/2" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac></mrow></mrow><annotation encoding="application/x-sail-linear">E₀ = L I₀²/2</annotation></semantics></math><template class="reading-math-original">E₀ = L I₀²/2</template></span></div><p class="equation-note">R只含放电环路的线圈电阻。指数解首次降至零后，令电流保持零；不继续外推成反向电流。固定<span class="reading-math-render reading-math-scroll" data-reading-math-source="V_F" tabindex="0" role="group" aria-label="数学表达"><math class="reading-math-typeset" display="inline" displaystyle="true"><semantics><mrow><msub><mi>V</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-sail-linear">V_F</annotation></semantics></math><template class="reading-math-original">V_F</template></span>是本段计算假设。</p></figure>
+
+
+<h2 id="用同一初值比较时间和能量"><a href="#用同一初值比较时间和能量" class="headerlink" title="用同一初值比较时间和能量"></a>用同一初值比较时间和能量</h2><p data-reading-numbers="true">先按 <span class="reading-number">5</span>/(<span class="reading-number">167</span><span class="reading-number">+0.035</span>) 求初值，再把目标电流设为初值的 <span class="reading-quantity"><span class="reading-number">10</span>%</span>，代入方程求经过时间。二极管耗能是压降乘电流的时间积分，电阻耗能是电阻乘电流平方的积分。下表均从关断瞬间算起，能量两列积到电流归零；每行只改变 L，数值经过四舍五入。</p>
+<table id="reading-visual-1" data-reading-visual="" data-reading-visual-kind="table" data-reading-table-style="matrix" tabindex="-1">
+<thead>
+<tr>
+<th align="right">模型电感 / mH</th>
+<th align="right">初始电流 / mA</th>
+<th align="right">初始储能 / µJ</th>
+<th align="right">降到10%的时间 / ms</th>
+<th align="right">二极管耗能 / µJ</th>
+<th align="right">线圈电阻耗能 / µJ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">50</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">29.934</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">22.401</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0.466</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">4.431</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">17.969</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">100</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">29.934</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">44.802</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">0.933</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">8.863</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">35.939</span></td>
+</tr>
+<tr>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">200</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">29.934</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">89.604</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">1.866</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">17.726</span></td>
+<td align="right" class="reading-numeric-cell"><span class="reading-number">71.878</span></td>
+</tr>
+</tbody></table><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+<p data-reading-numbers="true">100mH 一行，模型电流约 <span class="reading-quantity"><span class="reading-number">1.256</span>ms</span> 归零。两处耗能之和回到约 <span class="reading-number">44.802</span>µJ，四舍五入可有末位差；因此不能把全部磁场能量都算到二极管上。电感加倍时，直流初值不变，储能和达到同一电流比例的时间都加倍。若只看稳态耗流，便看不到这个差别。</p>
+
+<figure class="evidence-figure concept-figure" id="relay-decay-figure" data-reading-visual="" data-reading-visual-kind="chart" tabindex="-1"><div class="concept-figure-canvas chart-figure-canvas" tabindex="0" role="region" aria-label="三种固定电感的电流衰减曲线和100毫亨模型的能量分配，可横向查看"><img class="no-lazy" src="/images/posts/relay-flyback-decay-energy.svg" width="1000" height="560" loading="lazy" decoding="async" alt="三条曲线同从29.934毫安出发，50、100和200毫亨分别约0.466、0.933和1.866毫秒降到初值百分之十；100毫亨模型的44.802微焦耳分为二极管8.863及线圈电阻35.939微焦耳"></div><figcaption><strong>较大的固定电感保留电流更久，能量同时流向电阻和二极管</strong><p>此图是固定参数模型的数值结果，没有把电流阈值当成继电器机械释放时间。</p><a href="/images/posts/relay-flyback-decay-energy.svg">查看原图</a></figcaption></figure><a class="reading-visual-return" href="#reading-visual-index">返回图表索引</a>
+
+
+<h2 id="复测时把动作、测量与模型分开"><a href="#复测时把动作、测量与模型分开" class="headerlink" title="复测时把动作、测量与模型分开"></a>复测时把动作、测量与模型分开</h2><p>保留续流管，把已接好的开关拨回 GND，确认继电器释放、灯灭。再断电移去控制线、保留下拉，上电也应回到关断。普通万用表不能捕捉毫秒衰减，只记录静态电压与吸合状态即可。不要为了对照而拔去续流管。模型把漏极钳在约 5.70V，但引线寄生仍会增加真实尖峰，这个数不是任何接法下的峰值保证。</p>
+<p data-reading-numbers="true">若用示波器验证，需先核对探头与接地条件，地夹只接本低压电路 GND；看电流应另安排合适的电流探头或采样网络并重新建模。线圈参考电感、衔铁运动、温升与触点弹跳都可能改变波形，不能把表中 <span class="reading-quantity"><span class="reading-number">0.933</span>ms</span> 写成某只实物的释放时间。</p>
+<p>最后回到<a href="/esblog/67388.html">比较器篇</a>：其输出上拉和正反馈共同决定阈值，直接挂继电器会过载，随意挂栅极网络也会改变负载与切换过程。完成本篇手动驱动后，下一步应分别核对输出电平、拉低电流、栅极电荷和反馈网络；把接口算清楚，再连接判断端与执行端。</p>
+
+<details><summary>自检：续流管带环端误接漏极，上电会发生什么？</summary><p>栅极拉高后，它会沿电源、二极管和MOSFET形成旁路线圈的低阻通路。应在断电时纠正极性，不能靠持续限流把错误接法当作实验状态。</p></details>
+<details><summary>自检：电感从100mH改到200mH，吸合后的直流耗流会加倍吗？</summary><p>本表保持电源与电阻不变，充分通电后的电流仍约29.934mA；加倍的是固定初值下的储能与衰减时间尺度。实际继电器的机械运动另有条件，表格没有作出动作时间保证。</p></details>
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://eulersail.com">eulersail</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://eulersail.com/esblog/67389.html">https://eulersail.com/esblog/67389.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://eulersail.com" target="_blank">Better late than never</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/MOSFET/">MOSFET</a><a class="post-meta__tags" href="/tags/%E7%BB%A7%E7%94%B5%E5%99%A8/">继电器</a><a class="post-meta__tags" href="/tags/%E7%BB%AD%E6%B5%81%E4%BA%8C%E6%9E%81%E7%AE%A1/">续流二极管</a><a class="post-meta__tags" href="/tags/%E7%94%B5%E6%84%9F/">电感</a><a class="post-meta__tags" href="/tags/%E8%83%BD%E9%87%8F%E5%AE%88%E6%81%92/">能量守恒</a></div><div class="post_share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><section class="post-continuation" aria-labelledby="post-continuation-title"><h2 id="post-continuation-title">继续阅读</h2><nav class="post-adjacent" id="pagination" aria-label="按发布时间浏览相邻文章"><a class="post-adjacent-card" href="/esblog/67388.html" rel="next"><span class="post-adjacent-direction">下一篇<span aria-hidden="true">→</span></span><strong>比较器与回差 从电压阈值到稳定切换</strong></a></nav><section class="relatedPosts" aria-labelledby="post-related-title"><h3 id="post-related-title">相关推荐</h3><ul class="relatedPosts-list"><li><a href="&#x2F;esblog&#x2F;67385.html"><time datetime="2026-12-18">2026-12-18</time><strong>MOSFET 低侧开关 从栅源电压到可靠导通</strong></a></li></ul></section></section></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">eulersail</div><div class="author-info__description">在技术、阅读与声音之间持续建立连接</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">197</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">334</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/eulersail311"><i class="fab fa-github"></i><span>GitHub</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">把零散经验整理成可以再次使用的知识</div></div><div class="card-widget card-reading-paths" id="card-reading-paths"><div class="item-headline"><i class="fas fa-route"></i><span>从这里开始</span></div><div class="item-content"><nav class="sail-path-list" aria-label="专题阅读入口">
+  <a href="/algorithms/">
+    <span class="sail-path-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+    <span><strong>算法路线</strong><small>按知识依赖逐步练习</small></span>
+  </a>
+  <a href="/music/">
+    <span class="sail-path-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+    <span><strong>音乐实验室</strong><small>从短实验进入完整作品</small></span>
+  </a>
+  <a href="/resources/#rp-circuits" data-tone="circuits">
+    <span class="sail-path-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+    <span><strong>电子电路</strong><small>从分压走向放大、判断与驱动</small></span>
+  </a>
+  <a href="/resources/">
+    <span class="sail-path-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
+    <span><strong>资源索引</strong><small>按主题找到下一篇文章</small></span>
+  </a>
+</nav>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E8%AE%A4%E7%BA%BF%E5%9C%88%E7%AB%AF%EF%BC%8C%E5%86%8D%E8%AE%A4%E8%A7%A6%E7%82%B9%E7%AB%AF"><span class="toc-text">先认线圈端，再认触点端</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%BC%E9%80%9A%E8%A7%84%E6%A0%BC%E4%B8%8E%E4%BA%8C%E6%9E%81%E7%AE%A1%E6%96%B9%E5%90%91%E5%90%84%E6%9F%A5%E4%B8%80%E6%AC%A1"><span class="toc-text">导通规格与二极管方向各查一次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E6%96%AD%E6%97%B6%EF%BC%8C%E7%94%B5%E6%B5%81%E6%96%B9%E5%90%91%E6%B2%A1%E6%9C%89%E7%AB%8B%E5%8D%B3%E7%BF%BB%E8%BD%AC"><span class="toc-text">关断时，电流方向没有立即翻转</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%90%8C%E4%B8%80%E5%88%9D%E5%80%BC%E6%AF%94%E8%BE%83%E6%97%B6%E9%97%B4%E5%92%8C%E8%83%BD%E9%87%8F"><span class="toc-text">用同一初值比较时间和能量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%8D%E6%B5%8B%E6%97%B6%E6%8A%8A%E5%8A%A8%E4%BD%9C%E3%80%81%E6%B5%8B%E9%87%8F%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%88%86%E5%BC%80"><span class="toc-text">复测时把动作、测量与模型分开</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67389.html" title="继电器与续流二极管 从静态开关到感性负载">继电器与续流二极管 从静态开关到感性负载</a><time datetime="2026-12-21T07:22:00.000Z" title="发表于 2026-12-21 15:22:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67388.html" title="比较器与回差 从电压阈值到稳定切换">比较器与回差 从电压阈值到稳定切换</a><time datetime="2026-12-21T07:21:00.000Z" title="发表于 2026-12-21 15:21:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67387.html" title="运放同相放大器 从电压跟随到可计算增益">运放同相放大器 从电压跟随到可计算增益</a><time datetime="2026-12-21T07:20:00.000Z" title="发表于 2026-12-21 15:20:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67386.html" title="运放电压跟随器 从分压负载到缓冲测量">运放电压跟随器 从分压负载到缓冲测量</a><time datetime="2026-12-18T07:45:00.000Z" title="发表于 2026-12-18 15:45:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/esblog/67385.html" title="MOSFET 低侧开关 从栅源电压到可靠导通">MOSFET 低侧开关 从栅源电压到可靠导通</a><time datetime="2026-12-18T07:44:00.000Z" title="发表于 2026-12-18 15:44:00">2026-12-18</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By eulersail</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script>function panguFn () {
+  const spaceProse = () => {
+    // A MathML expression and its verbatim annotation form an atomic unit.
+    pangu.ignoredTags = /^(script|code|pre|textarea|math|annotation|template)$/i
+    pangu.autoSpacingPage()
+  }
+  if (typeof pangu === 'object') spaceProse()
+  else {
+    getScript('https://cdn.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js')
+      .then(() => {
+        spaceProse()
+      })
+  }
+}
+
+function panguInit () {
+  if (false){
+    GLOBAL_CONFIG_SITE.isPost && panguFn()
+  } else {
+    panguFn()
+  }
+}
+
+document.addEventListener('DOMContentLoaded', panguInit)</script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaid.length === 0) return
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    Array.from($mermaid).forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const renderV10 = () => {
+        renderFn.then(({svg}) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svg)
+        })
+      }
+
+      const renderV9 = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addModeChange('mermaid', runMermaid)
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/knowledge-network.js?v=20261221-1"></script><script src="/js/article-visuals.js"></script><script src="/js/site-components.js?v=20261214-2"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script async data-pjax src="/js/page-view-counter.js?v=20261015-3"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div class="no-result" id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/haru01.model.json"},"display":{"position":"left","width":200,"height":400},"mobile":{"show":true},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>

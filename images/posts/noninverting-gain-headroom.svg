@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" role="img" aria-labelledby="title desc">
+<title id="title">增益与供电留白的关系</title>
+<desc id="desc">理想增益2和3在输入2.25伏与1.5伏触及自定4.5伏上限。三倍增益输入2伏理想要求6伏，超过5伏供电；虚线不代表真实输出。</desc>
+<rect width="960" height="650" rx="16" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203649">
+<text x="36" y="44" font-size="27" font-weight="700">增益提高，留给输入的范围随之缩小</text>
+<text x="36" y="78" font-size="18" fill="#52677a">直流理想模型 · 两方案均为 5 V 供电 · 4.5 V 为本练习自定留白</text>
+<rect x="95" y="125" width="600" height="120" fill="#fff0d8"/>
+<g stroke="#d5e0e6" stroke-width="1"><path d="M95 455H695M95 395H695M95 335H695M95 275H695M95 215H695M95 155H695M215 125V515M335 125V515M455 125V515M575 125V515M695 125V515"/></g>
+<path d="M95 125V515H705" fill="none" stroke="#344f63" stroke-width="2"/>
+<path d="M95 245H695" stroke="#a16820" stroke-width="2" stroke-dasharray="9 5"/>
+<path d="M95 215H695" stroke="#7b5965" stroke-width="2" stroke-dasharray="3 5"/>
+<path id="gain2-solid" data-gain="2" d="M95 515L635 245" fill="none" stroke="#26795e" stroke-width="4"/>
+<path id="gain2-extension" d="M635 245L695 215" fill="none" stroke="#26795e" stroke-width="3" stroke-dasharray="8 6"/>
+<path id="gain3-solid" data-gain="3" d="M95 515L455 245" fill="none" stroke="#176d98" stroke-width="4"/>
+<path id="gain3-extension" d="M455 245L575 155" fill="none" stroke="#176d98" stroke-width="3" stroke-dasharray="8 6"/>
+<g fill="#26795e" stroke="#f7fafc" stroke-width="2">
+<circle data-vi="0.5" data-rf="10000" data-videal="1" cx="215" cy="455" r="6"/>
+<circle data-vi="1" data-rf="10000" data-videal="2" cx="335" cy="395" r="6"/>
+<circle data-vi="2" data-rf="10000" data-videal="4" cx="575" cy="275" r="6"/>
+</g>
+<g fill="#176d98" stroke="#f7fafc" stroke-width="2">
+<circle data-vi="0.5" data-rf="20000" data-videal="1.5" cx="215" cy="425" r="6"/>
+<circle data-vi="1" data-rf="20000" data-videal="3" cx="335" cy="335" r="6"/>
+</g>
+<circle data-vi="2" data-rf="20000" data-videal="6" data-linear-invalid="true" cx="575" cy="155" r="8" fill="#f7fafc" stroke="#a23d4d" stroke-width="3"/>
+<path d="M590 150H718" stroke="#a23d4d" stroke-width="1.5"/>
+<g font-size="18" fill="#52677a" text-anchor="end"><text x="80" y="521">0</text><text x="80" y="461">1</text><text x="80" y="401">2</text><text x="80" y="341">3</text><text x="80" y="281">4</text><text x="80" y="221">5</text><text x="80" y="161">6</text></g>
+<g font-size="18" fill="#52677a" text-anchor="middle"><text x="95" y="544">0</text><text x="215" y="544">0.5</text><text x="335" y="544">1.0</text><text x="455" y="544">1.5</text><text x="575" y="544">2.0</text><text x="695" y="544">2.5</text></g>
+<text x="95" y="114" font-size="18">Vₒ / V</text><text x="395" y="579" text-anchor="middle" font-size="19">输入 Vᵢ / V</text>
+<g font-size="18">
+<text x="730" y="144" fill="#a23d4d">2 V × 3 = 6 V</text><text x="730" y="173" fill="#a23d4d">超过供电，不能实现</text>
+<text x="730" y="216">5 V 供电参考</text><text x="730" y="253" fill="#a16820">4.5 V 自定留白</text><text x="730" y="282" font-size="17">不是器件钳位电压</text>
+<text x="730" y="345" fill="#26795e">绿色：增益 2</text><text x="730" y="377" fill="#176d98">蓝色：增益 3</text><text x="730" y="413" font-size="17">虚线仅为理想外推</text>
+</g>
+<rect x="36" y="598" width="888" height="33" rx="8" fill="#e9f0f5"/>
+<text x="56" y="621" font-size="17">留白内仍须核输入、输出与负载条件；本图未预测真实饱和或削顶形状。</text>
+</g></svg>

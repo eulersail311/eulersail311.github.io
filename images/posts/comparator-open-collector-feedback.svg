@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+<title id="title">LM393BD开集电极反相回差网络</title><desc id="desc">A路阈值接同相输入，输出通过上拉和正反馈影响阈值；信号接反相输入。两处OUT是同一网络。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#193b36;font-size:16px}.wire{fill:none;stroke:#275d53;stroke-width:2.5;stroke-linejoin:round}.part{fill:#fff;stroke:#275d53;stroke-width:2.5}.muted{fill:#52716a;font-size:14px}.small{font-size:14px}.accent{fill:#176d61}.node{fill:#176d61}</style></defs>
+<rect width="900" height="640" rx="18" fill="#f2faf6"/>
+<text x="34" y="38" font-size="23" font-weight="700">正反馈回到同相端，上拉也在计算网络内</text>
+<text x="34" y="66" class="muted">LM393BD / SOIC8 转接板 · +5.00 V · 图中电阻按标称值</text>
+<g class="wire"><path d="M300 100H820M300 100V145M300 195V220H470M300 220V285M300 335V425M280 425H320M290 435H310M296 444H304"/><path d="M80 220H125M225 220H300"/><path d="M690 100V145M690 195V270M650 270H855"/><path d="M550 100V217.222M550 322.778V425M530 425H570M538 435H562M546 444H554"/><path d="M150 455H400V410M400 360V320H470"/><path d="M820 100V155M805 155H835M805 167H835M820 167V210M800 210H840M808 220H832M816 230H824"/></g>
+<rect class="part" x="290" y="145" width="20" height="50" data-part="Ra" data-ohms="15000"/><text x="322" y="170">15 kΩ</text><text x="322" y="190" class="small">R<tspan dy="3" font-size="11">a</tspan></text>
+<rect class="part" x="290" y="285" width="20" height="50" data-part="Rb" data-ohms="10000"/><text x="250" y="310" text-anchor="end">10 kΩ</text><text x="250" y="332" class="small" text-anchor="end">R<tspan dy="3" font-size="11">b</tspan></text>
+<rect class="part" x="125" y="210" width="100" height="20" data-part="Rf" data-ohms="100000"/><text x="175" y="193" text-anchor="middle">100 kΩ / R<tspan dy="3" font-size="11">f</tspan></text><text x="42" y="247" font-weight="700">OUT</text>
+<rect class="part" x="680" y="145" width="20" height="50" data-part="Rp" data-ohms="10000"/><text x="714" y="163">10 kΩ</text><text x="714" y="187" class="small">上拉 R<tspan dy="3" font-size="11">p</tspan></text>
+<path d="M470 175L650 270L470 365Z" class="part" data-part="comparator"/>
+<text x="486" y="230" font-size="25">+</text><text x="486" y="330" font-size="25">−</text><text x="521" y="275" font-size="18" font-weight="700">A</text>
+<text x="455" y="207" class="small" text-anchor="end">3 / IN+</text><text x="455" y="349" class="small" text-anchor="end">2 / IN−</text><text x="615" y="253" class="small">1 / OUT</text><text x="562" y="138" class="small">8</text><text x="562" y="404" class="small">4</text>
+<text x="292" y="90" class="accent" font-weight="700">+5 V</text><text x="321" y="252" class="accent">阈值 V<tspan dy="3" font-size="11">t</tspan></text>
+<text x="744" y="254" font-weight="700">OUT</text><text x="724" y="300" class="muted">只接高阻电压表</text>
+<rect class="part" x="390" y="360" width="20" height="50" data-part="Rin" data-ohms="1000"/><text x="416" y="389">1 kΩ</text><text x="65" y="460">V<tspan dy="3" font-size="11">in</tspan></text><text x="151" y="481" class="small">0–2.5 V，共地低压源</text><text x="836" y="153" class="small">100 nF</text>
+<circle class="node" cx="300" cy="100" r="4"/><circle class="node" cx="550" cy="100" r="4"/><circle class="node" cx="690" cy="100" r="4"/><circle class="node" cx="300" cy="220" r="4"/><circle class="node" cx="690" cy="270" r="4"/><circle cx="855" cy="270" r="5" fill="#fff" stroke="#176d61" stroke-width="2"/>
+<rect x="34" y="505" width="832" height="107" rx="10" fill="#e1f0e9"/>
+<text x="53" y="533" font-weight="700">两处 OUT 为同一节点，按名称用导线相连。</text>
+<text x="53" y="563">B 路：5 脚经 10 kΩ 接 GND；6 脚经 10 kΩ 接阈值节点；7 脚悬空。</text>
+<text x="53" y="592" class="muted">SOIC8 顶视图编号，转接板必须逐脚直通；所有 GND 相连，100 nF 靠近 8、4 脚。</text>
+</svg>

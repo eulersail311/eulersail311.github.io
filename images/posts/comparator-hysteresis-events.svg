@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680" role="img" aria-labelledby="title desc">
+<title id="title">同一九个输入事件的回差状态对照</title><desc id="desc">初始化高态后，有回差只在输入越过上阈2.155172伏及下阈1.898113伏时改变状态，共切换两次；无反馈以2伏判断，共切换五次。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#193b36;font-size:15px}.muted{fill:#52716a;font-size:14px}.grid{stroke:#c9ddd3;stroke-width:1}.curve{fill:none;stroke:#176d61;stroke-width:3;stroke-linejoin:round}.switch{fill:none;stroke:#885323;stroke-width:3;stroke-linejoin:round}.threshold{stroke:#739f8b;stroke-width:1.5;stroke-dasharray:6 5}</style></defs>
+<rect width="900" height="680" rx="18" fill="#f2faf6"/>
+<text x="34" y="38" font-size="23" font-weight="700">先用 0 V 建立高态，再看相同的九个输入事件</text>
+<text x="34" y="67" class="muted">100 kΩ 反馈 / 10 kΩ 上拉；低态假定 0.20 V；横轴是事件编号，不是响应时间。</text>
+<text x="41" y="110" font-weight="700">输入 / V</text><text x="159" y="131" text-anchor="end">2.30</text><text x="159" y="250" text-anchor="end">2.00</text><text x="159" y="331" text-anchor="end">1.80</text>
+<rect x="180" y="182.931034" width="640" height="102.823683" fill="#deede4" data-window-low="1.8981132075471698" data-window-high="2.1551724137931036"/>
+<path d="M180 125H820M180 245H820M180 325H820" class="grid"/>
+<path d="M180 182.931034H820M180 285.754717H820" class="threshold"/>
+<text x="159" y="188" text-anchor="end" fill="#176d61">2.155</text><text x="159" y="291" text-anchor="end" fill="#176d61">1.898</text>
+<polyline class="curve" data-inputs="1.98,2.02,1.99,2.03,2.20,2.04,1.98,1.85,2.02" points="200,253 270,237 340,249 410,233 480,165 550,229 620,253 690,305 760,237"/>
+<g fill="#176d61"><circle cx="200" cy="253" r="4"/><circle cx="270" cy="237" r="4"/><circle cx="340" cy="249" r="4"/><circle cx="410" cy="233" r="4"/><circle cx="480" cy="165" r="4"/><circle cx="550" cy="229" r="4"/><circle cx="620" cy="253" r="4"/><circle cx="690" cy="305" r="4"/><circle cx="760" cy="237" r="4"/></g>
+<text x="200" y="276" text-anchor="middle">1.98</text><text x="270" y="222" text-anchor="middle">2.02</text><text x="340" y="272" text-anchor="middle">1.99</text><text x="410" y="218" text-anchor="middle">2.03</text><text x="480" y="150" text-anchor="middle">2.20</text><text x="550" y="214" text-anchor="middle">2.04</text><text x="620" y="276" text-anchor="middle">1.98</text><text x="690" y="328" text-anchor="middle">1.85</text><text x="760" y="222" text-anchor="middle">2.02</text>
+<text x="34" y="386" font-weight="700">100 kΩ 回差</text><text x="34" y="412" class="muted">切换 2 次</text><text x="159" y="405" text-anchor="end">H</text><text x="159" y="445" text-anchor="end">L</text>
+<path d="M180 400H820M180 440H820" class="grid"/>
+<polyline class="curve" data-states="H,H,H,H,L,L,L,H,H" points="200,400 270,400 340,400 410,400 480,400 480,440 550,440 620,440 690,440 690,400 760,400 820,400"/>
+<text x="34" y="506" font-weight="700">断开反馈</text><text x="34" y="532" class="muted">切换 5 次</text><text x="159" y="525" text-anchor="end">H</text><text x="159" y="565" text-anchor="end">L</text>
+<path d="M180 520H820M180 560H820" class="grid"/>
+<polyline class="switch" data-states="H,L,H,L,L,L,H,H,L" points="200,520 270,520 270,560 340,560 340,520 410,520 410,560 480,560 550,560 620,560 620,520 690,520 760,520 760,560 820,560"/>
+<g text-anchor="middle"><text x="200" y="594">1</text><text x="270" y="594">2</text><text x="340" y="594">3</text><text x="410" y="594">4</text><text x="480" y="594">5</text><text x="550" y="594">6</text><text x="620" y="594">7</text><text x="690" y="594">8</text><text x="760" y="594">9</text></g>
+<text x="795" y="594" class="muted">事件</text>
+<text x="34" y="635">窗口内保持原状态；扰动若跨过两条边界，仍然会再次切换。</text>
+</svg>

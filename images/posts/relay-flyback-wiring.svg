@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">继电器低侧驱动与续流回路</title><desc id="desc">5伏电源经G5V-1线圈2到9脚流入IRLZ44N漏极2脚，源极3脚接地。栅极1脚经1千欧接手动开关，并经100千欧接地。1N4007阴极接5伏，阳极接漏极。关断时电流仍沿线圈向下、二极管向上。右边底视图和独立3伏电池触点回路用于核对引脚。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a55720"/></marker></defs>
+<rect width="1000" height="720" rx="16" fill="#f3f8f6"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#203d39">
+<text x="30" y="40" font-size="25" font-weight="700">关断后，给线圈电流保留回路</text>
+<text x="30" y="72" font-size="17">5V低压练习 · 接线图不是封装朝向图 · 触点侧不连接市电</text>
+<path d="M690 100 V670" stroke="#cfddd6" stroke-width="2"/>
+<g stroke="#234b42" stroke-width="3" fill="none" stroke-linejoin="round">
+<path d="M75 130 H590 V212 M390 130 V166 M390 222 V244 M390 308 V416 M390 350 H590 V250"/>
+<rect x="374" y="166" width="32" height="56" fill="#fff"/>
+<path d="M390 244 a13 8 0 0 1 0 16 a13 8 0 0 1 0 16 a13 8 0 0 1 0 16 a13 8 0 0 1 0 16"/>
+<path d="M572 212 H608 M572 250 H608 L590 212 Z" fill="#fff"/>
+<circle cx="390" cy="464" r="48" fill="#fff"/>
+<path d="M390 416 V434 H377 M377 434 V446 M377 455 V467 M377 476 V488 H390 V600 M360 436 V486 M260 460 H360"/>
+<path d="M390 434 H420 V446 M410 446 H430 M411 477 H429 L420 446 Z M420 477 V488 H390" stroke-width="2"/>
+<path d="M260 460 H300 V520 M300 565 V600 H390 M175 460 H200"/>
+<rect x="200" y="446" width="60" height="28" fill="#fff"/>
+<rect x="286" y="520" width="28" height="45" fill="#fff"/>
+<path d="M100 410 H130 M100 510 H130 M175 460 L134 415"/>
+<circle cx="175" cy="460" r="4" fill="#234b42"/><circle cx="130" cy="410" r="4" fill="#fff"/><circle cx="130" cy="510" r="4" fill="#fff"/>
+<path d="M100 510 V600 H300 M375 600 H405 M379 609 H401 M384 618 H396"/>
+</g>
+<g fill="#234b42"><circle cx="390" cy="130" r="4.5"/><circle cx="590" cy="130" r="4.5"/><circle cx="390" cy="350" r="4.5"/><circle cx="300" cy="460" r="4.5"/><circle cx="300" cy="600" r="4.5"/></g>
+<g font-size="17"><text x="75" y="116">+5V，限流50mA</text><text x="420" y="180">线圈2</text><text x="420" y="211">G5V-1 DC5</text><text x="420" y="245">电阻＋电感</text><text x="420" y="339">线圈9</text><text x="486" y="190">K 带环</text><text x="606" y="280">A</text><text x="486" y="410">1N4007</text>
+<text x="401" y="398">D / 2</text><text x="408" y="538">S / 3</text><text x="290" y="433">G / 1</text><text x="195" y="434">1kΩ</text><text x="204" y="551">100kΩ</text><text x="40" y="415">+5V</text><text x="38" y="515">GND</text><text x="115" y="575">先断后通开关</text><text x="411" y="600">GND</text><text x="460" y="476">IRLZ44NPbF</text><text x="460" y="503">正视：1G / 2D / 3S</text><text x="431" y="565">金属片也接D</text></g>
+<g stroke="#a55720" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#arrow)"><path d="M340 177 V311"/><path d="M432 375 H636"/><path d="M647 330 V157"/><path d="M625 101 H433"/></g>
+<text x="50" y="659" font-size="17" fill="#8b4c20">橙色虚线：MOSFET关断后，电流沿线圈向下、二极管向上。</text>
+<text x="50" y="689" font-size="16">开关只控制栅极；改线前关闭电源，保持续流管原位。</text>
+<text x="717" y="119" font-size="19" font-weight="700">继电器底视图</text>
+<rect x="718" y="142" width="245" height="165" rx="8" fill="#fff" stroke="#a5bfb2" stroke-width="2"/>
+<g stroke="#234b42" stroke-width="3" fill="none"><path d="M910 174 V270 M910 174 H875 V195 H846 M824 195 H800 V222 L760 192 M760 174 V192 M760 270 V249 M835 174 V207 M835 238 V270"/><rect x="824" y="207" width="22" height="31" fill="#e6f1eb"/><path d="M727 205 V250" stroke-width="7"/><path d="M846 195 C846 181 824 181 824 195" stroke="#fff" stroke-width="10"/><path d="M846 195 C846 181 824 181 824 195"/></g>
+<g fill="#234b42"><rect x="750" y="166" width="20" height="12"/><rect x="825" y="166" width="20" height="12"/><rect x="900" y="166" width="20" height="12"/><rect x="750" y="267" width="20" height="12"/><rect x="825" y="267" width="20" height="12"/><rect x="900" y="267" width="20" height="12"/></g>
+<g font-size="15"><text x="746" y="159">1 NC</text><text x="818" y="159">2线圈</text><text x="896" y="159">5 COM</text><text x="738" y="299">10 NO</text><text x="817" y="299">9线圈</text><text x="894" y="299">6 COM</text><text x="720" y="332">5与6内部相通；1、6本次留空。</text></g>
+<text x="717" y="377" font-size="19" font-weight="700">独立的3V电池回路</text>
+<g stroke="#234b42" stroke-width="3" fill="none"><path d="M740 472 V410 H808 M840 410 H922 V452 M808 410 L832 391 M922 498 V520 M922 548 V580 H740 V492"/><circle cx="808" cy="410" r="4" fill="#fff"/><circle cx="840" cy="410" r="4" fill="#fff"/><rect x="909" y="452" width="26" height="46" fill="#fff"/><path d="M907 520 H937 L922 548 Z M905 548 H939 M720 472 H760 M728 492 H752" fill="#fff"/><path d="M944 525 L957 512 M944 539 L957 526"/><path d="M951 512 H957 V518 M951 526 H957 V532"/></g>
+<g font-size="15"><text x="720" y="454">+</text><text x="720" y="518">−</text><text x="750" y="486">3V</text><text x="774" y="444">COM5</text><text x="840" y="444">NO10</text><text x="842" y="484">330Ω</text><text x="824" y="544">红LED</text><text x="720" y="619">图示触点未吸合，灯灭。</text><text x="720" y="646">与左侧GND不连接。</text></g>
+</g></svg>
